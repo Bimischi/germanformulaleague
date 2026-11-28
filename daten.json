@@ -1221,7 +1221,53 @@
      "laps": "",
      "results": [],
      "sprint": {
-      "results": [],
+      "results": [
+       {
+        "d": "joker",
+        "t": "rb",
+        "p": 1
+       },
+       {
+        "d": "mesota",
+        "t": "mer",
+        "p": 2
+       },
+       {
+        "d": "white",
+        "t": "mer",
+        "p": 3
+       },
+       {
+        "d": "luis",
+        "t": "wil",
+        "p": 4
+       },
+       {
+        "d": "x2flh0qu",
+        "t": "wil",
+        "p": 5
+       },
+       {
+        "d": "fuchs",
+        "t": "fer",
+        "p": 6
+       },
+       {
+        "d": "xksekzb1",
+        "t": "mcl",
+        "p": 7
+       },
+       {
+        "d": "x0ts2jvy",
+        "t": "rbr",
+        "p": 8
+       },
+       {
+        "d": "xiued451",
+        "t": "mcl",
+        "p": 9
+       }
+      ],
       "name": "Großer Preis von Großbritannien",
       "track": "Silverstone",
       "flag": "gb",
