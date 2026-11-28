@@ -1,6 +1,6 @@
 {
-    "stand":  "Stand nach Saison 1 · Rennen 6 (Spa)",
-    "basis":  "Ausgewertet wird nur das Bild aus den Onboard-Videos der Fahrer, dazu Ergebnis-, Ereignis- und Boxenstopp-Reiter aus dem Spiel. Rennen 1 Melbourne: Videos von Crashturtle2000, The_White_Epic, DON-FUCHSER88, Mesota, Mehlone und Italian Gamer. Rennen 2 Barcelona: The_White_Epic, Mehlone, Mesota und DON-FUCHSER88. Rennen 3 Kanada (mit Sprint): Mehlone, Crashturtle2000, Mesota, The_White_Epic und DON-FUCHSER88. Rennen 4 Österreich: Italian Gamer, The_White_Epic, Mesota, Mehlone und DON-FUCHSER88. Rennen 5 Monza: JokerFinn06, Mehlone, Mesota, The_White_Epic und Crashturtle2000; Max ohne eigenes Video, aus den Sichten der anderen bewertet. Das offizielle Ergebnis kommt von der Website, inklusive nachträglicher Strafen. Track Limits standen ab Rennen 3 auf Medium, leichtes Abkürzen wiegt deshalb wenig. Schwer wiegen unsauberes Fahren, Kontakte, ignorierte Flaggen und gefährliche Aktionen. Fahrer ohne eigenes Video wurden aus den Sichten der anderen bewertet. Strafen wegen blauer Flaggen werden nicht gewertet. In Kanada sind die Gastfahrer CHERNOSHTANOV und waltherjonas28 samt aller durch sie entstandenen Strafen herausgerechnet, Mesotas 10-s-Strafe für die gelbe Flagge war ein Spielfehler. Rennen 6 Spa (100 %): Videos von JokerFinn06, The_White_Epic, Mesota, Mehlone und Italian Gamer.",
+    "stand":  "Stand nach Saison 1 · Rennen 7 (Zandvoort mit Sprint in Silverstone)",
+    "basis":  "Ausgewertet wird nur das Bild aus den Onboard-Videos der Fahrer, dazu Ergebnis-, Ereignis- und Boxenstopp-Reiter aus dem Spiel. Rennen 1 Melbourne: Videos von Crashturtle2000, The_White_Epic, DON-FUCHSER88, Mesota, Mehlone und Italian Gamer. Rennen 2 Barcelona: The_White_Epic, Mehlone, Mesota und DON-FUCHSER88. Rennen 3 Kanada (mit Sprint): Mehlone, Crashturtle2000, Mesota, The_White_Epic und DON-FUCHSER88. Rennen 4 Österreich: Italian Gamer, The_White_Epic, Mesota, Mehlone und DON-FUCHSER88. Rennen 5 Monza: JokerFinn06, Mehlone, Mesota, The_White_Epic und Crashturtle2000; Max ohne eigenes Video, aus den Sichten der anderen bewertet. Das offizielle Ergebnis kommt von der Website, inklusive nachträglicher Strafen. Track Limits standen ab Rennen 3 auf Medium, leichtes Abkürzen wiegt deshalb wenig. Schwer wiegen unsauberes Fahren, Kontakte, ignorierte Flaggen und gefährliche Aktionen. Fahrer ohne eigenes Video wurden aus den Sichten der anderen bewertet. Strafen wegen blauer Flaggen werden nicht gewertet. In Kanada sind die Gastfahrer CHERNOSHTANOV und waltherjonas28 samt aller durch sie entstandenen Strafen herausgerechnet, Mesotas 10-s-Strafe für die gelbe Flagge war ein Spielfehler. Rennen 6 Spa (100 %): Videos von JokerFinn06, The_White_Epic, Mesota, Mehlone und Italian Gamer. Rennen 7 Zandvoort (50 %) mit Sprint in Silverstone: Videos von The_White_Epic, Mesota, JokerFinn06, Mehlone und DON-FUCHSER88; Max, Spirit und David ohne eigenes Video. Fabio fuhr im Spiel mit, steht aber nicht im Website-Ergebnis und wird deshalb nicht bewertet.",
     "skala":  [
                   {
                       "k":  "tempo",
@@ -59,7 +59,7 @@
                    {
                        "id":  "joker",
                        "gesamt":  {
-                                      "kritik":  "JokerFinn06 ist neben The_White_Epic der stärkste Fahrer der Liga: Siege in Melbourne, Österreich und Spa, dazu mehrere Poles. Wenn er fehlerfrei bleibt, ist er im Rennen kaum zu schlagen, wie das Duell über 44 Runden in Spa gezeigt hat. Teuer waren die Fehler und Strafen in Barcelona, Kanada und Monza. Im Quali fehlt ihm zuletzt etwas auf die Mercedes.",
+                                      "kritik":  "JokerFinn06 ist neben The_White_Epic der stärkste Fahrer der Liga: Siege in Melbourne, Österreich und Spa, dazu der Sprintsieg in Silverstone mit der schnellsten Runde. Wenn er fehlerfrei bleibt, ist er kaum zu schlagen. In Zandvoort schied er unverschuldet aus. Teuer waren die Fehler und Strafen in Barcelona, Kanada und Monza, dazu schwache erste Runden.",
                                       "staerken":  [
                                                        "Dauertempo über ganze Stints",
                                                        "Strategie und Stopp-Timing",
@@ -67,11 +67,12 @@
                                                    ],
                                       "schwaechen":  [
                                                          "Einzelne teure Fehler und Strafen",
-                                                         "Quali-Versuche (Spa nur ein Versuch)"
+                                                         "Erste Runden (Zandvoort)",
+                                                         "Quali-Rückstand auf die Mercedes"
                                                      ],
                                       "fokus":  [
-                                                    "Fehlerfrei bleiben, auch in der Boxengasse",
-                                                    "Im Quali mehrere Versuche fahren"
+                                                    "Starts und erste Kurven üben",
+                                                    "Beim Überholen mehr seitlichen Abstand nehmen"
                                                 ]
                                   },
                        "rennen":  [
@@ -498,27 +499,102 @@
                                                               "x":  "Ein verdienter Sieg mit einer fast perfekten Rennleistung: konstant, taktisch klug und stark im Zweikampf. Die Quali bleibt seine größte Baustelle. Im Rennen war er mit The_White_Epic der Schnellste und hat die entscheidenden Momente gewonnen."
                                                           }
                                                       ]
+                                      },
+                                      {
+                                          "s":  "s1",
+                                          "r":  "r07",
+                                          "tempo":  33,
+                                          "rv":  19,
+                                          "kon":  15,
+                                          "sau":  13,
+                                          "kurz":  "Souveräner Sprintsieg in Silverstone mit der schnellsten Runde. In Zandvoort kam er nach einem schwachen Start schon wieder nach vorne, bis Spirit ihn in Runde 13 bei 320 km/h abräumte: Totalschaden, Ausfall ohne eigene Schuld.",
+                                          "quelle":  "Eigenes Video (JokerFinn06, Sprint, Quali und Rennen bis zum Ausfall), dazu die Videos von Mesota, The_White_Epic, Mehlone und DON-FUCHSER88 sowie Ergebnis- und Ereignis-Reiter aus Mesotas Video.",
+                                          "fakten":  {
+                                                         "quali":  "P2 · 1:12.371 (+1,006 auf Mesota)",
+                                                         "start":  "Sprint P5 · Rennen P2",
+                                                         "ziel":  "Sprint P1 (4,581 s vor Mesota) · Rennen DNF in Runde 13 (Totalschaden nach Kontakt mit Spirit)",
+                                                         "runde":  "Sprint 1:30.203 (schnellste Runde) · Rennen 1:13.639",
+                                                         "stopps":  "Sprint 1 (Runde 6/7, 2,2 s) · Rennen 1 (Runde 9, Medium auf Medium, 2,2 s)",
+                                                         "strafen":  "keine Zeitstrafe. Verwarnung für Kontakt mit Mehlone (Sprint, Runde 1) und für Abkürzen (Rennen, Runde 7)"
+                                                     },
+                                          "noten":  {
+                                                        "tempo":  "Sprintsieg mit der schnellsten Runde und im Rennen die zweitschnellste Runde der gewerteten Fahrer, im Quali aber eine Sekunde hinter Mesota.",
+                                                        "rv":  "Im Sprint von P5 zum Sieg, im Rennen nach schwachem Start schon wieder auf dem Weg nach vorne. Der Ausfall war überwiegend fremdverschuldet.",
+                                                        "kon":  "Keine eigenen Dreher oder Abflüge am ganzen Wochenende, aber keine Rennpunkte.",
+                                                        "sau":  "Zwei leichte Verwarnungen (Kontakt mit Mehlone im Sprint, Abkürzen im Rennen), sonst sauber."
+                                                    },
+                                          "pos":  [
+                                                      "Sprintsieg von Startplatz 5 mit der schnellsten Runde (1:30.203).",
+                                                      "Nach dem Sprintstopp die Führung sofort zurückgeholt.",
+                                                      "Quali P2 offiziell, vor Spirit und Max.",
+                                                      "Im Rennen von P5 nach Runde 1 bis Runde 6 wieder auf P3.",
+                                                      "Nach dem Stopp 1:13.639, zweitschnellste Runde der gewerteten Fahrer."
+                                                  ],
+                                          "neg":  [
+                                                      "Rennstart: von P2 nach Runde 1 auf P5, drei Plätze verloren.",
+                                                      "Im Quali eine Sekunde hinter Mesota.",
+                                                      "Beim Überholversuch gegen Spirit wenig seitlicher Abstand gelassen."
+                                                  ],
+                                          "besser":  [
+                                                         "Den Start und die erste Kurve in Zandvoort üben.",
+                                                         "Beim Ausscheren aus dem Windschatten früher und deutlicher zur Seite ziehen.",
+                                                         "Im Quali das letzte Zehntel auf abtrocknender Strecke finden."
+                                                     ],
+                                          "analyse":  [
+                                                          {
+                                                              "t":  "Qualifying",
+                                                              "x":  "Im kurzen Zandvoort-Qualifying erreichte JokerFinn06 mit 1:12.371 offiziell P2. Zwischendurch lag er bei noch feuchter Strecke weit vorne, am Ende fehlte auf Mesota aber eine Sekunde. Auf Spirit hatte er knapp 0,6 s Vorsprung. In Silverstone ging er von Startplatz 5 in den Sprint."
+                                                          },
+                                                          {
+                                                              "t":  "Sprint",
+                                                              "x":  "Der Sprint war die Glanzleistung des Wochenendes. Von P5 aus arbeitete er sich in der ersten Runde nach vorne, ein leichter Kontakt mit Mehlone brachte eine Verwarnung, aber keine Folgen. In Runde 3 übernahm er die Führung, verlor sie nur während der Stopp-Phase (2,2 s Standzeit) und war ab Runde 8 wieder vorne. Mit der schnellsten Runde (1:30.203) und 4,6 s Vorsprung auf Mesota gewann er verdient."
+                                                          },
+                                                          {
+                                                              "t":  "Start und Runde 1",
+                                                              "x":  "Von Startplatz 2 verlor er in der ersten Runde drei Plätze an Spirit, Max und David. In Sektor 1 lagen gelbe Flaggen aus, laut Mehlones Video kam er kurz von der Strecke ab, ein Kontakt ist im Onboard nicht zu sehen. Nach Runde 1 war er Sechster im Spiel."
+                                                          },
+                                                          {
+                                                              "t":  "Rennverlauf und Pace",
+                                                              "x":  "In den Runden 2 bis 6 kämpfte er sich wieder auf P4 im Spiel vor und blieb im Pulk innerhalb einer Sekunde zu den Vorderleuten. Nach seinem Stopp fuhr er 1:13.639 und holte zügig Plätze zurück. Bis zum Ausfall war das Tempo konkurrenzfähig für die Top 5. In Runde 13 lag er mit frischen Reifen direkt hinter Spirit."
+                                                          },
+                                                          {
+                                                              "t":  "Strategie und Boxenstopps",
+                                                              "x":  "Im Sprint ein Stopp in Runde 6/7 mit 2,2 s, danach zurück an die Spitze. Im Rennen war ein Zwei-Stopp-Plan vorgesehen, der erste Stopp kam in Runde 9 (2,2 s). Danach kam er auf P8 heraus, der Undercut wirkte aber schon: Bis Runde 13 war er wieder Sechster und schnell unterwegs."
+                                                          },
+                                                          {
+                                                              "t":  "Zweikämpfe",
+                                                              "x":  "Die Zweikämpfe im Sprint waren entschlossen und bis auf den leichten Kontakt mit Mehlone sauber. In Runde 13 setzte er auf Start-Ziel mit DRS und 320 km/h zum Überholen von Spirit an. Spirit zog spät nach rechts in seine Linie, das Hinterrad des McLaren traf Jokers Frontflügel. Die Schuld liegt überwiegend bei Spirit, die Überlappung war allerdings gering. Spirit fuhr weiter, Joker schied aus."
+                                                          },
+                                                          {
+                                                              "t":  "Fehler und Strafen",
+                                                              "x":  "Eigene Dreher oder Abflüge gab es am ganzen Wochenende nicht. Das Spiel verwarnte ihn für den Kontakt mit Mehlone im Sprint und für Abkürzen in Runde 7 des Rennens. Direkt vor dem Unfall zeigte das Spiel \u0027Saubere Runden x5\u0027. Der Ausfall war ein vom Spiel erzwungener Totalschaden, kein Aufgeben."
+                                                          },
+                                                          {
+                                                              "t":  "Fazit",
+                                                              "x":  "Ein Wochenende mit zwei Gesichtern: souveräner Sprintsieg mit der schnellsten Runde, im Rennen ein Ausfall nach einem überwiegend fremdverschuldeten Kontakt. Der schwache Rennstart kostete Plätze, das Tempo danach war gut. Ohne den Unfall war ein Top-5-Ergebnis, eher ein Podium realistisch. Die Bewertung zieht ihm für den Ausfall nichts ab."
+                                                          }
+                                                      ]
                                       }
                                   ]
                    },
                    {
                        "id":  "mesota",
                        "gesamt":  {
-                                      "kritik":  "Mesota ist der konstanteste Podiumsfahrer der Liga: P2 in Melbourne, Kanada (Rennen und Sprint) und Monza, P3 in Barcelona, dazu die meisten Überholungen in Kanada. Seine Stärken sind Starts, Kampfgeist und starke Pace-Phasen wie der Hard-Stint in Monza mit der lange gehaltenen schnellsten Runde. Was ihn Siege kostet, sind teure Einzelfehler: Kontakte in Runde 1 in Kanada und Österreich und der Alleinunfall aus der Führung in Monza. Dazu kommen gelegentliche Auffahrer im Zweikampf.",
+                                      "kritik":  "Mesota hat das Tempo für Siege: Pole in Zandvoort und Spa, dazu P2 in Melbourne, Kanada, Monza und im Sprint in Silverstone. Seine Stärken sind Quali-Runden, Starts und Aufholjagden nach Rückschlägen. Was ihn Siege kostet, sind teure Einzelfehler: Alleinunfälle in Monza und Zandvoort, der Ausritt in Spa, Kontakte in Runde 1 und in Zandvoort eine Durchfahrtsstrafe wegen zu hohem Tempo unter Safety Car.",
                                       "staerken":  [
+                                                       "Quali-Tempo",
                                                        "Starts",
-                                                       "Kampfgeist und Überholmanöver",
-                                                       "Starke Pace auf Hard",
-                                                       "Schnelle Boxenstopps",
-                                                       "Konstante Podien"
+                                                       "Aufholjagden und Überholmanöver",
+                                                       "Schnelle Boxenstopps"
                                                    ],
                                       "schwaechen":  [
-                                                         "Teure Einzelfehler (Lesmo in Monza)",
-                                                         "Kontakte in Runde 1 und beim Anbremsen"
+                                                         "Teure Einzelfehler (Monza, Spa, Zandvoort)",
+                                                         "Disziplin unter Safety Car und bei Neustarts",
+                                                         "Kontakte in Runde 1"
                                                      ],
                                       "fokus":  [
-                                                    "In Führung Risiko an Kurvenausgängen rausnehmen",
-                                                    "Im Zweikampf beim Anbremsen mehr Abstand lassen"
+                                                    "Unter Safety Car das Delta einhalten",
+                                                    "Direkt hinter anderen Autos in schnellen Kurven Abstand halten"
                                                 ]
                                   },
                        "rennen":  [
@@ -959,25 +1035,102 @@
                                                               "x":  "Mesota hatte das schnellste Auto über eine Runde, die schnellste Rennrunde und war der sauberste Fahrer im Feld. Den Sieg kostete er sich selbst durch den Abflug in Runde 1 und eine Strategie mit drei Stopps. Die Aufholjagd danach war stark: Von P9 kämpfte er sich mit fünf eigenen Überholmanövern bis auf P3 nach vorne. P4 mit schnellster Runde ist gute Schadensbegrenzung, liegt aber unter seinem Potenzial."
                                                           }
                                                       ]
+                                      },
+                                      {
+                                          "s":  "s1",
+                                          "r":  "r07",
+                                          "tempo":  34,
+                                          "rv":  16,
+                                          "kon":  8,
+                                          "sau":  9,
+                                          "kurz":  "Pole und P2 im Sprint zeigen das Tempo, im Rennen machten eigene Fehler daraus nur P6: Ausritt in Runde 11, Durchfahrtsstrafe wegen zu hohem Tempo unter Safety Car, Mauerunfall in Runde 17 nach der Aufholjagd auf P3 und ein Dreher in Runde 35.",
+                                          "quelle":  "Eigenes Video (Mesota, Sprint, Quali, Rennen mit Ergebnis-, Ereignis- und Boxenstopp-Reiter), dazu die Videos von The_White_Epic, JokerFinn06, Mehlone und DON-FUCHSER88.",
+                                          "fakten":  {
+                                                         "quali":  "Pole · 1:11.365 (im Spiel 0,027 s hinter Fabio, der nicht gewertet wird)",
+                                                         "start":  "Sprint P3 · Rennen P1",
+                                                         "ziel":  "Sprint P2 (4,581 s hinter Joker) · Rennen P6 (im Spiel P7, 42,569 s hinter dem Sieger)",
+                                                         "runde":  "Sprint 1:30.418 · Rennen 1:13.680",
+                                                         "stopps":  "Sprint 1 (Runde 6) · Rennen 5: Runde 10 Medium auf Hard (2,2 s), Runde 13 unter Safety Car mit Frontflügel (8,3 s), Runde 17 nur Reifen nach dem Unfall (2,2 s), Runde 18 Frontflügel (7,4 s), Runde 26 Medium auf Hard (2,2 s)",
+                                                         "strafen":  "Durchfahrtsstrafe wegen zu hohem Tempo unter Safety Car (Runde 13), zwei Verwarnungen für Kontakte mit Spirit beim Neustart (Runde 20 und 21)"
+                                                     },
+                                          "noten":  {
+                                                        "tempo":  "Quali nur 0,027 s hinter der Bestzeit und offiziell Pole, im Sprint die zweitschnellste Runde der gewerteten Fahrer. Im Rennen klar langsamer als Fabio.",
+                                                        "rv":  "Sprint P2, Start gewonnen und drei Runden geführt, nach Flügelschaden und Strafe beim Neustart bis auf P3 vorgekämpft (höher gewichtet). Danach durch eigene Fehler alles verloren.",
+                                                        "kon":  "Drei Fahrfehler in einem Rennen (Kiesbett, Mauer, Dreher) und die Safety-Car-Strafe.",
+                                                        "sau":  "Durchfahrtsstrafe wegen des Tempos unter Safety Car und zwei Kollisionsverwarnungen. Der Kontakt in Runde 13 ging laut Spiel auf Spirit."
+                                                    },
+                                          "pos":  [
+                                                      "Pole in Zandvoort, nur 0,027 s hinter Fabio.",
+                                                      "Sprint P2 ohne Strafe mit zwölf sauberen Runden.",
+                                                      "Rennstart gewonnen und die Runden 1 bis 3 geführt.",
+                                                      "Nach Flügelschaden und Strafe beim Neustart in Runde 16/17 von P6 auf P3 vorgefahren.",
+                                                      "Trotz Schaden und Strafe ins Ziel gekommen."
+                                                  ],
+                                          "neg":  [
+                                                      "Runde 17: in der schnellen Linkskurve direkt hinter Mehlone das Heck verloren, Mauer, Safety Car ausgelöst.",
+                                                      "Durchfahrtsstrafe wegen zu hohem Tempo unter Safety Car.",
+                                                      "Ausritt ins Kiesbett in Runde 11 und Dreher in Runde 35.",
+                                                      "Zwei Kollisionsverwarnungen mit Spirit beim Neustart in Runde 20 und 21."
+                                                  ],
+                                          "besser":  [
+                                                         "Unter Safety Car und VSC das Delta einhalten.",
+                                                         "In schnellen Kurven direkt hinter einem anderen Auto mehr Abstand halten, dort fehlt Abtrieb.",
+                                                         "Bei Neustarts mehr Abstand zum Vordermann."
+                                                     ],
+                                          "analyse":  [
+                                                          {
+                                                              "t":  "Qualifying",
+                                                              "x":  "Im kurzen Zandvoort-Qualifying fuhr Mesota auf Soft eine 1:11.365 und lag damit nur 0,027 s hinter Fabio (1:11.338 auf Medium). JokerFinn06 als Nächster hatte schon über eine Sekunde Rückstand. Weil Fabio im Website-Ergebnis nicht gewertet wird, steht Mesota offiziell auf der Pole. Fahrerisch war das die stärkste Session des Wochenendes."
+                                                          },
+                                                          {
+                                                              "t":  "Sprint",
+                                                              "x":  "In Silverstone startete Mesota von Platz 3 und lag fast den ganzen Sprint auf P2 hinter JokerFinn06. In den letzten Runden war der Abstand zeitweise unter einer Sekunde, im Ziel waren es 4,6 s, nachdem die Batterie am Ende leer war. Mit 1:30.418 fuhr er die zweitschnellste Runde der gewerteten Fahrer, ohne Strafe und mit durchgehend sauberen Runden. Im Spiel klar P2 vor The_White_Epic."
+                                                          },
+                                                          {
+                                                              "t":  "Start und Runde 1",
+                                                              "x":  "Von Startplatz 2 im Spiel übernahm Mesota schon in Kurve 1 die Führung von Fabio. Die erste Runde verlief ohne Kontakt, danach lagen 0,3 s Vorsprung vor. Die Führung hielt bis Ende Runde 3, dann ging Fabio auf Hard auf der Geraden sauber vorbei."
+                                                          },
+                                                          {
+                                                              "t":  "Rennverlauf und Pace",
+                                                              "x":  "Danach verlor Mesota auf Medium pro Runde 0,5 bis 1 s auf Fabio, in Runde 10 waren es 9 s. Ein Ausritt ins Kiesbett in Runde 11 kostete einen Platz an Mehlone. In Runde 13 folgten Flügelschaden nach Kontakt mit Spirit und die Durchfahrtsstrafe. Trotzdem kämpfte er sich beim Neustart in Runde 16/17 von P6 bis auf P3 vor, das zeigte das Potenzial. Direkt danach verlor er in der schnellen Linkskurve hinter Mehlone das Heck und schlug rechts in die Mauer ein. Danach lag er auf P8, kam durch Davids Stopp noch auf P7 im Spiel, und ein Dreher in Runde 35 hätte diesen Platz fast gekostet (1,6 s vor David im Ziel). Die beste Runde (1:13.680) war die drittschnellste der gewerteten Fahrer."
+                                                          },
+                                                          {
+                                                              "t":  "Strategie und Boxenstopps",
+                                                              "x":  "Fünf Stopps: Runde 10 Medium auf Hard (2,2 s), Runde 13 unter Safety Car mit Frontflügel (8,3 s, hinter White gestapelt), Runde 17 nur Reifen nach dem Mauerkontakt, Runde 18 ein weiterer Stopp mit Frontflügel (7,4 s) und Runde 26 Medium auf Hard. Der frühe erste Stopp ließ Max und DON-FUCHSER88 per Overcut vorbei. Dass nach dem Unfall in zwei Runden hintereinander gestoppt wurde, erst für Reifen, dann für den Flügel, kostete zusätzlich. Zusammen mit der abgesessenen Durchfahrtsstrafe war das Rennen damit gelaufen."
+                                                          },
+                                                          {
+                                                              "t":  "Zweikämpfe",
+                                                              "x":  "Die Duelle mit Fabio am Anfang waren fair. In Runde 13 gab es einen Kontakt mit Spirit, den das Spiel Spirit anlastete, Mesota bekam dabei aber einen Flügelschaden. Beim Neustart in Runde 20 fuhr Mesota in der Ziehharmonika auf Spirit auf, in Runde 21 kam eine zweite Kollisionsverwarnung dazu, Folgen für Spirit sind nicht zu erkennen. Absichtliches Dirty Driving ist nicht zu sehen."
+                                                          },
+                                                          {
+                                                              "t":  "Fehler und Strafen",
+                                                              "x":  "Ausritt in Runde 11 (Kiesbett, Platzverlust), Mauerunfall in Runde 17 (Schaden, Safety Car, von P3 zurück), Dreher in Runde 35 (Stillstand). Dazu die Durchfahrtsstrafe wegen zu hohem Tempo unter Safety Car in Runde 13, abgesessen in Runde 21/22, und zwei Kollisionsverwarnungen mit Spirit."
+                                                          },
+                                                          {
+                                                              "t":  "Fazit",
+                                                              "x":  "Das Tempo für den Sieg war da: Pole, Sprint P2 und drei Runden Führung im Rennen. Im Hauptrennen machten eigene Fehler und die Safety-Car-Strafe aus der Pole nur P6. Die Aufholjagd nach Flügelschaden und Strafe bis auf P3 wird höher gewichtet, sie zeigt das Potenzial, wurde aber durch den eigenen Unfall beendet. Mehr Disziplin unter Safety Car und bei Neustarts ist der größte Hebel."
+                                                          }
+                                                      ]
                                       }
                                   ]
                    },
                    {
                        "id":  "luis",
                        "gesamt":  {
-                                      "kritik":  "Mehlone ist ein kluger Rennfahrer mit guten Strategien und starken Aufholjagden, wie von P9 auf P6 in Spa. Sein Grundtempo liegt aber deutlich hinter der Spitze, im Quali in Spa sogar über 10 s. In Österreich kam ein klarer Minuspunkt dazu: ein später Divebomb gegen Leokobra ohne Entschuldigung.",
+                                      "kritik":  "Mehlone ist ein kluger, meist sehr sauberer Rennfahrer mit guten Strategien: P2 in Zandvoort ohne eine einzige Verwarnung. Viele seiner Plätze kommen aber über Fehler, Stopps und Ausfälle anderer, sein Grundtempo liegt deutlich hinter der Spitze, im Quali in Spa über 10 s und in Zandvoort 3,9 s. In Österreich kam ein klarer Minuspunkt dazu: ein später Divebomb gegen Leokobra ohne Entschuldigung.",
                                       "staerken":  [
-                                                       "Strategie",
-                                                       "Aufholjagden",
+                                                       "Strategie und Stopp-Timing unter Safety Car",
+                                                       "Sauberkeit",
                                                        "Ruhe in chaotischen Phasen"
                                                    ],
                                       "schwaechen":  [
                                                          "Grundtempo in Quali und Rennen",
+                                                         "Starts von weit vorne (Sprint-Pole verloren)",
                                                          "Späte Bremsmanöver im Zweikampf (Österreich)"
                                                      ],
                                       "fokus":  [
                                                     "Quali-Tempo und Reifenwahl verbessern",
-                                                    "Nur mit Überlappung vor dem Bremspunkt angreifen"
+                                                    "Angriffe aktiver planen statt auf Fehler anderer zu warten"
                                                 ]
                                   },
                        "rennen":  [
@@ -1414,25 +1567,100 @@
                                                               "x":  "Eine Aufholjagd von P9 auf P6 trotz schwacher Quali und zwei Rückschlägen in Runde 10. Das reine Tempo reicht noch nicht für vorne. Der Titel Fahrer des Tages passt zu dieser Aufholjagd."
                                                           }
                                                       ]
+                                      },
+                                      {
+                                          "s":  "s1",
+                                          "r":  "r07",
+                                          "tempo":  26,
+                                          "rv":  19,
+                                          "kon":  15,
+                                          "sau":  15,
+                                          "kurz":  "Das sauberste Wochenende im Feld: keine Verwarnung, keine Strafe, 36 saubere Runden in Zandvoort. P2 im Rennen kam aber vor allem durch Fehler, Stopps und den Ausfall anderer, im Quali fehlten 3,9 s und im Sprint ging die Pole verloren.",
+                                          "quelle":  "Eigenes Video (Mehlone, Gamertag Luisloli89, Sprint, Quali und Rennen), dazu die Videos von Mesota, The_White_Epic, DON-FUCHSER88 und JokerFinn06 sowie Ergebnis-, Ereignis- und Boxenstopp-Reiter aus Mesotas Video.",
+                                          "fakten":  {
+                                                         "quali":  "P5 · 1:15.245 (+3,880 auf Mesota)",
+                                                         "start":  "Sprint P1 · Rennen P5",
+                                                         "ziel":  "Sprint P4 · Rennen P2 (im Spiel P3, 4,968 s hinter dem Sieger)",
+                                                         "runde":  "Sprint 1:30.834 · Rennen 1:14.048",
+                                                         "stopps":  "Sprint 1 (Runde 6, Soft auf Medium) · Rennen 2: Runde 8 Medium auf Medium (2,2 s), Runde 17 unter Safety Car Medium auf Hard (2,2 s)",
+                                                         "strafen":  "keine, keine Verwarnung"
+                                                     },
+                                          "noten":  {
+                                                        "tempo":  "Startplatz 1 im Sprint und viertbeste Sprintrunde, im Zandvoort-Quali aber 3,9 s zurück und im Rennen nur Mittelfeld-Runden.",
+                                                        "rv":  "Sehr gute erste Runde im Rennen und gutes Stopp-Timing unter Safety Car, aber viele Plätze kamen durch Fehler und Stopps anderer, mehrere Duelle gingen verloren.",
+                                                        "kon":  "Rennen komplett fehlerfrei, im Sprint aber schwacher Start und ein Ausritt ins Gras.",
+                                                        "sau":  "Kein Kontakt, keine Verwarnung, keine Strafe. Sauberster Fahrer verdient."
+                                                    },
+                                          "pos":  [
+                                                      "Fehlerfreies Rennen mit 36 sauberen Runden.",
+                                                      "Erste Rennrunde stark: David und Max sauber überholt, von P5 auf P4 (offiziell).",
+                                                      "Zweiter Stopp geschickt unter Safety Car gelegt.",
+                                                      "Im Sprint Max in der letzten Runde mit DRS überholt.",
+                                                      "Alle Zweikämpfe ohne Kontakt."
+                                                  ],
+                                          "neg":  [
+                                                      "Im Sprint von Startplatz 1 in Runde 1 bis auf P6 durchgereicht, dazu ein Ausritt ins Gras.",
+                                                      "Im Zandvoort-Quali 3,9 s hinter der Bestzeit.",
+                                                      "Duelle gegen Joker, DON-FUCHSER88 und Fabio verloren."
+                                                  ],
+                                          "besser":  [
+                                                         "Start und erste Runde auf kalten Reifen sicherer fahren, um eine Pole zu halten.",
+                                                         "Eine schnelle Quali-Runde in Zandvoort gezielt üben.",
+                                                         "Angriffe mit Overtake und ERS aktiver planen."
+                                                     ],
+                                          "analyse":  [
+                                                          {
+                                                              "t":  "Qualifying",
+                                                              "x":  "Im Sprint stand Mehlone in Silverstone auf Startplatz 1. In Zandvoort lief das kurze Qualifying deutlich schlechter: Mit 1:15.245 reichte es nur zu P5, 3,9 s hinter Mesota und über eine Sekunde hinter Spirit und Max. Die Strecke trocknete ab, die schnellen Zeiten kamen erst spät. Das war die schwächste Einzelleistung seines Wochenendes."
+                                                          },
+                                                          {
+                                                              "t":  "Sprint",
+                                                              "x":  "Von der Pole verlor er in der ersten Runde ohne Kontakt nacheinander Max, Mesota, Joker, Spirit und Fabio. Am Ende von Runde 1 folgte ein Ausritt ins Gras, der ihn auf P9 warf. Danach profitierte er von Davids Dreher und einem Zwischenfall vor ihm in Runde 4, lag lange knapp hinter Max und überholte ihn in der letzten Runde mit DRS auf der Hangar-Geraden. P4 war gute Schadensbegrenzung, von der Pole aus aber zu wenig."
+                                                          },
+                                                          {
+                                                              "t":  "Start und Runde 1",
+                                                              "x":  "Von Startplatz 5 ging er sauber an David vorbei. Als JokerFinn06 in Sektor 2 von der Strecke kam, rückte er auf, und noch in Runde 1 überholte er Max am Kurvenausgang außen ohne Kontakt. Nach einer Runde lag er auf P4 im Spiel, die beste Phase seines Wochenendes."
+                                                          },
+                                                          {
+                                                              "t":  "Rennverlauf und Pace",
+                                                              "x":  "Im ersten Stint hielt er den Anschluss an Spirit, verlor in Runde 6 aber einen Platz an Joker. Mit einer besten Runde von 1:14.048 fuhr er gleichmäßig, hatte aber nicht das Tempo von DON-FUCHSER88, Fabio oder The_White_Epic, die alle schneller waren. Nach den Safety-Car-Phasen hing er mehrere Runden 0,2 bis 0,9 s hinter White und David, ohne einen Angriff durchzubringen. In der Schlussphase holte White von 15,5 auf 3,6 s auf. P3 auf der Strecke und offiziell P2 kamen durch fehlerfreies Fahren und durch Fehler, Stopps und den Ausfall anderer."
+                                                          },
+                                                          {
+                                                              "t":  "Strategie und Boxenstopps",
+                                                              "x":  "Der erste Stopp in Runde 8 (2,2 s, Medium auf Medium) war früh, danach kam er schnell wieder nach vorne, als die anderen stoppten. Den zweiten Stopp auf Hard legte er geschickt unter Safety Car und verlor dadurch kaum Zeit. Fabio musste dreimal mehr stoppen, wodurch Mehlone ab Runde 29 auf der Strecke Zweiter war, bis Fabio in Runde 34 vorbeiging. Die Strategie war solide und kostete keine Plätze."
+                                                          },
+                                                          {
+                                                              "t":  "Zweikämpfe",
+                                                              "x":  "Alle Zweikämpfe waren sauber, kein Kontakt, kein Abdrängen, kein Abkürzen. Aktive Überholmanöver gab es gegen David und Max in der ersten Rennrunde, gegen Max mit DRS im Sprint und gegen Fabio beim Neustart in Runde 17. Die übrigen Plätze kamen durch Fehler (Joker, David, Fabio), Boxenstopps und Jokers Ausfall. Defensiv verlor er faire Duelle gegen Joker, DON-FUCHSER88 und zweimal gegen Fabio. \u0027Meiste Überholungen\u0027 spiegelt daher eher den Netto-Gewinn an Plätzen als viele eigene Manöver."
+                                                          },
+                                                          {
+                                                              "t":  "Fehler und Strafen",
+                                                              "x":  "Der einzige echte Fahrfehler war der Ausritt am Ende der ersten Sprintrunde, der drei Plätze kostete, dazu der schwache Start von der Pole. Im Rennen blieb er komplett fehlerfrei, das Spiel zeigte \u0027Saubere Runden x36\u0027. Strafen oder Verwarnungen gab es an diesem Wochenende keine."
+                                                          },
+                                                          {
+                                                              "t":  "Fazit",
+                                                              "x":  "Ein sehr sauberes Wochenende mit P4 im Sprint und P2 in Zandvoort. Die Ergebnisse sind gut, beruhen aber zu einem großen Teil auf Fehlern, Stopps und dem Ausfall anderer und darauf, dass Fabio nicht gewertet wird. Das Quali-Tempo in Zandvoort und die verlorene Pole im Sprint sind die klaren Baustellen. Der Titel als sauberster Fahrer ist verdient."
+                                                          }
+                                                      ]
                                       }
                                   ]
                    },
                    {
                        "id":  "white",
                        "gesamt":  {
-                                      "kritik":  "The_White_Epic ist der konstanteste Spitzenfahrer der Liga: in jedem Rennen ganz vorne im Tempo, kaum Kontakte und kaum Fehler. In Spa fuhr er fehlerfrei auf Siegniveau und verlor nur durch den Undercut von JokerFinn06. Was ihm noch fehlt, ist die letzte Konsequenz in engen Duellen und beim Stopp-Timing.",
+                                      "kritik":  "The_White_Epic ist der konstanteste Spitzenfahrer der Liga: in jedem Rennen ganz vorne im Tempo, kaum Kontakte und kaum Fehler. In Zandvoort fuhr er nach einem Quali-Abflug zweimal von ganz hinten aufs Podium und hatte die schnellste Rennrunde der gewerteten Fahrer. Was ihm noch fehlt, ist eine sichere erste Quali-Runde und die letzte Konsequenz in engen Duellen.",
                                       "staerken":  [
-                                                       "Eine-Runde-Tempo",
                                                        "Spitzenpace im Rennen",
+                                                       "Aufholjagden ohne Risiko",
                                                        "Sauberkeit"
                                                    ],
                                       "schwaechen":  [
-                                                         "Stopp-Timing gegen direkte Gegner",
-                                                         "Positionen nach eigenen Überholmanövern halten"
+                                                         "Quali-Fehler unter Druck (Zandvoort)",
+                                                         "Stopp-Timing gegen direkte Gegner"
                                                      ],
                                       "fokus":  [
-                                                    "Den Undercut des Gegners abdecken",
-                                                    "Angriffe in der Schlussphase planen"
+                                                    "Im Quali zuerst eine sichere Runde setzen",
+                                                    "Den Undercut des Gegners abdecken"
                                                 ]
                                   },
                        "rennen":  [
@@ -1869,6 +2097,81 @@
                                                               "x":  "The_White_Epic fuhr in Spa ein Rennen auf Siegniveau. Den Sieg verlor er nicht durch Tempo oder Fehler, sondern durch den Undercut von JokerFinn06 und weil seine Angriffe auf der Kemmel-Geraden nicht hielten. Ein starkes und absolut sauberes P2."
                                                           }
                                                       ]
+                                      },
+                                      {
+                                          "s":  "s1",
+                                          "r":  "r07",
+                                          "tempo":  31,
+                                          "rv":  22,
+                                          "kon":  14,
+                                          "sau":  14,
+                                          "kurz":  "Zweimal von ganz hinten aufs Podium: P3 im Sprint von Startplatz 8 und P3 in Zandvoort vom letzten Startplatz, mit der schnellsten Rennrunde aller gewerteten Fahrer. Den letzten Startplatz hatte er sich mit einem Abflug in der Quali selbst eingebrockt.",
+                                          "quelle":  "Eigenes Video (The_White_Epic, Sprint, Quali und Rennen), dazu die Videos von Mesota, JokerFinn06, Mehlone und DON-FUCHSER88 sowie Ergebnis-, Ereignis- und Boxenstopp-Reiter aus Mesotas Video.",
+                                          "fakten":  {
+                                                         "quali":  "ohne Zeit · Abflug mit Mauerkontakt, vom Spiel disqualifiziert, Startplatz 8 (letzter)",
+                                                         "start":  "Sprint P7 · Rennen P8",
+                                                         "ziel":  "Sprint P3 im Spiel (Website P2, 6,457 s hinter dem Sieger) · Rennen P3 (8,606 s hinter dem Sieger)",
+                                                         "runde":  "Sprint 1:31.333 · Rennen 1:13.600 (schnellste Runde der gewerteten Fahrer)",
+                                                         "stopps":  "Sprint 1 (Runde 6, Soft auf Medium, 2,2 s) · Rennen 2: Runde 13 unter Safety Car Hard auf Medium mit Frontflügel (6,2 s), Runde 28 Medium auf Medium (2,2 s)",
+                                                         "strafen":  "keine. Quali-Disqualifikation nach dem Abflug"
+                                                     },
+                                          "noten":  {
+                                                        "tempo":  "Schnellste Rennrunde der gewerteten Fahrer und eine starke Schlussphase, aber keine Quali-Zeit und im Sprint knapp eine Sekunde hinter Joker.",
+                                                        "rv":  "Zweimal von hinten aufs Podium, kluge Stopps und Max im Sprint sechs Runden lang abgewehrt. Ein Teil kam über das Safety-Car-Timing.",
+                                                        "kon":  "Sprint und Rennen fehlerfrei, der Quali-Abflug mit Disqualifikation wiegt aber schwer.",
+                                                        "sau":  "Keine Strafe, nur ein leichter Rennunfall mit David in Runde 1."
+                                                    },
+                                          "pos":  [
+                                                      "Sprint P3 von Startplatz 8.",
+                                                      "Rennen P3 vom letzten Startplatz.",
+                                                      "Schnellste Rennrunde aller gewerteten Fahrer (1:13.600).",
+                                                      "Starke Schlussphase: Abstand auf Mehlone von 15,5 auf 3,6 s verkürzt.",
+                                                      "Max im Sprint sechs Runden lang ohne Kontakt abgewehrt."
+                                                  ],
+                                          "neg":  [
+                                                      "Quali-Abflug mit Mauerkontakt und Disqualifikation, letzter Startplatz.",
+                                                      "In Runde 1 nach Kontakt mit David von P7 zurück auf P9 (Spiel).",
+                                                      "Erster Stint auf Hard zu lang, in Runde 11 und 12 von drei Autos überholt."
+                                                  ],
+                                          "besser":  [
+                                                         "Im kurzen Quali zuerst eine sichere Runde setzen und erst dann ans Limit gehen.",
+                                                         "In der Hugenholtzbocht in Runde 1 mehr Platz lassen.",
+                                                         "Den ersten Stint an den Undercut der Gegner anpassen."
+                                                     ],
+                                          "analyse":  [
+                                                          {
+                                                              "t":  "Qualifying",
+                                                              "x":  "Das kurze Zandvoort-Qualifying endete ohne gewertete Zeit. Nach einer ersten Runde von 1:19.181 lag der letzte Versuch rund 0,7 s im Plus, ehe das Auto kurz vor Schluss ausbrach und in die Begrenzung ging. Mit kaputtem Frontflügel blieb der Wagen stehen, das Spiel meldete eine Disqualifikation (\u0027Blockieren der Boxengasse\u0027). Damit ging es vom letzten Startplatz ins Rennen. Das Tempo für die vorderen Reihen wäre da gewesen, der Fehler war selbst verschuldet."
+                                                          },
+                                                          {
+                                                              "t":  "Sprint",
+                                                              "x":  "In Silverstone startete er von Platz 8 auf Soft und war nach zwei Runden Fünfter. Er stoppte am Ende von Runde 6 zusammen mit Teamkollege Mesota direkt hinter ihm in der Gasse, trotzdem mit 2,2 s Standzeit. Weil andere später stoppten, lag er ab Runde 8 auf P3 und hielt Max in den letzten sechs Runden mit teils nur 0,1 bis 0,5 s Abstand hinter sich. Im Ziel fehlten 1,9 s auf Mesota. Ein fehlerfreier, kluger Sprint; die Website führt ihn doppelt auf P2, im Spiel war es P3."
+                                                          },
+                                                          {
+                                                              "t":  "Start und Runde 1",
+                                                              "x":  "Vom letzten Startplatz gewann er bis zur Tarzan-Kurve zwei Plätze. In der Hugenholtzbocht kam es zum Rad-an-Rad-Duell mit David, die Autos berührten sich leicht, White musste über Randstein und Auslauf und fiel wieder zurück. Der Funk meldete leichte Schäden am Frontflügel. Wer den Kontakt auslöste, ist nicht eindeutig, es wirkte wie ein Rennunfall."
+                                                          },
+                                                          {
+                                                              "t":  "Rennverlauf und Pace",
+                                                              "x":  "Auf Hard blieb er die ersten zehn Runden hinten und kam durch die Stopps der anderen bis auf P4. Mit alten Reifen überholten ihn in Runde 11 und 12 Mesota, Mehlone und Joker. Nach den Safety-Car-Phasen lag er auf P2 und hielt mehrere Runden Anschluss an Max und später Fabio, bis DON-FUCHSER88 in Runde 28 vorbeiging. Im Schluss-Stint war er einer der Schnellsten: Den Rückstand auf Mehlone verkürzte er von 15,5 auf 3,6 s. Mit 1:13.600 fuhr er die schnellste Runde aller gewerteten Fahrer."
+                                                          },
+                                                          {
+                                                              "t":  "Strategie und Boxenstopps",
+                                                              "x":  "Der erste Stopp in Runde 13 unter Safety Car war gut getimt, dauerte mit dem Frontflügelwechsel aber 6,2 s. Viele Gegner stoppten in der zweiten Safety-Car-Phase, dadurch rückte er ohne eigenes Zutun auf P2 vor. Der zweite Stopp in Runde 28 (2,2 s) warf ihn auf P6 zurück, die frischen Reifen ermöglichten danach aber das Überholen von David und die Aufholjagd. Eine flexible, gut genutzte Zwei-Stopp-Strategie."
+                                                          },
+                                                          {
+                                                              "t":  "Zweikämpfe",
+                                                              "x":  "Im Sprint überholte er in den ersten Runden mehrere Fahrer und verteidigte P3 gegen Max sechs Runden lang ohne Berührung. Im Rennen verlor er Plätze vor allem wegen alter Reifen, wehrte sich dabei aber fair, gegen Fabio und DON-FUCHSER88 auf älteren Reifen ohne Chance. Das Manöver gegen David in Runde 29 auf Start-Ziel mit DRS war sauber. Mit Mesota gab es kein echtes Duell: Mesota ging in Runde 11 mit frischen Reifen vorbei, in Runde 17 verunfallte Mesota allein und White zog vorbei."
+                                                          },
+                                                          {
+                                                              "t":  "Fehler und Strafen",
+                                                              "x":  "Der einzige große Fehler war der Abflug in der Quali mit Disqualifikation. Im Rennen gab es den leichten Kontakt in Runde 1, danach fuhr er fehlerfrei. Strafen oder Verwarnungen gab es weder im Sprint noch im Rennen. Der Quali-Fehler kostete realistisch einen besseren Platz im Rennen."
+                                                          },
+                                                          {
+                                                              "t":  "Fazit",
+                                                              "x":  "Ein starkes Wochenende mit zwei Podien, beide aus den letzten Startreihen. Tempo und Übersicht waren gut, die Schlussphase im Rennen beeindruckend. Ein Teil des Ergebnisses kam über das Safety-Car-Timing, die Punkte sicherte er aber mit sauberem Fahren. Ohne den Quali-Abflug wäre um den Sieg gefahren worden."
+                                                          }
+                                                      ]
                                       }
                                   ]
                    },
@@ -2179,19 +2482,21 @@
                    {
                        "id":  "fuchs",
                        "gesamt":  {
-                                      "kritik":  "DON-FUCHSER88 holt mit Rennverstand mehr heraus, als sein Tempo hergibt. In Spa kam ein Podium dazu, das er nicht nur über Strategie, sondern auch über einen gewonnenen Zweikampf mit Mesota holte. Im Quali und im Rundentempo liegt er aber weiter rund 1,5 bis 2 s hinter der Spitze.",
+                                      "kritik":  "DON-FUCHSER88 holt mit Rennverstand mehr heraus, als sein Tempo hergibt. In Spa kam ein Podium dazu, in Zandvoort der erste Sieg, von Startplatz 7 und trotz eines unverschuldeten Mauerkontakts. Der Sieg kam aber auch durch Fehler und Strafen anderer. Im Quali und im Rundentempo liegt er weiter rund eine Sekunde oder mehr hinter der Spitze, dazu kamen ein verschlafener Sprintstart und eine verpasste Quali-Runde.",
                                       "staerken":  [
                                                        "Rennverstand und Strategie",
-                                                       "Starts",
-                                                       "Faire Zweikämpfe ohne Kontakt"
+                                                       "Überholmanöver nach Neustarts",
+                                                       "Faire Zweikämpfe ohne Kontakt",
+                                                       "Ruhe unter Druck in der Schlussphase"
                                                    ],
                                       "schwaechen":  [
                                                          "Quali-Tempo",
-                                                         "Rennpace"
+                                                         "Rennpace",
+                                                         "Starts im Sprint (Zandvoort-Wochenende)"
                                                      ],
                                       "fokus":  [
                                                     "Tempo im Zeitfahren trainieren",
-                                                    "Neustarts besser verteidigen"
+                                                    "Startprozedur und Reifenwahl im Quali vorbereiten"
                                                 ]
                                   },
                        "rennen":  [
@@ -2551,6 +2856,82 @@
                                                           {
                                                               "t":  "Fazit",
                                                               "x":  "Ein starkes Podium, diesmal nicht nur über Strategie und die Fehler anderer, sondern auch über einen gewonnenen Zweikampf. Mesotas Abflug und der Ausritt von Max haben geholfen, das Tempo fehlte aber weiter auf die Spitze. Unsicherheit: kein eigenes Video."
+                                                          }
+                                                      ]
+                                      },
+                                      {
+                                          "s":  "s1",
+                                          "r":  "r07",
+                                          "tempo":  26,
+                                          "rv":  22,
+                                          "kon":  14,
+                                          "sau":  13,
+                                          "kurz":  "Sieg in Zandvoort von Startplatz 7, obwohl Spirit ihn beim Neustart an die Mauer drückte. Der Sieg kam aus Rennverstand, drei eigenen Überholmanövern und Fehlern der anderen, nicht aus überlegenem Tempo. Sprint und Quali waren durch eigene Fehler schwach.",
+                                          "quelle":  "Eigenes Video (DON-FUCHSER88, Sprint, Quali und Rennen), dazu die Videos von Mesota, The_White_Epic, Mehlone und JokerFinn06 sowie Ereignis- und Boxenstopp-Reiter aus Mesotas Video. Den Ton haben wir nur bei der Kontaktszene mit Spirit angehört.",
+                                          "fakten":  {
+                                                         "quali":  "P7 · 1:24.466 (nur eine Runde auf Intermediates, +13,1 s)",
+                                                         "start":  "Sprint P6 · Rennen P7",
+                                                         "ziel":  "Sprint P5 · Rennen P1, 0,393 s vor Fabio (im Spiel P2, nicht gewertet)",
+                                                         "runde":  "Sprint 1:31.145 · Rennen 1:13.965",
+                                                         "stopps":  "Sprint 1 (Runde 7, 2,2 s) · Rennen 2: Runde 12 Hard auf Medium (3,0 s), Runde 17/18 unter Safety Car mit neuem Frontflügel (8,2 s)",
+                                                         "strafen":  "keine Zeitstrafe. Verwarnungen für Kontakte mit Fabio (Sprint) und David (Rennen, Runde 1)"
+                                                     },
+                                          "noten":  {
+                                                        "tempo":  "Rundenzeiten in Sprint und Rennen nur Mittelfeld, rund 0,9 s hinter der Spitze, im Quali keine Trockenrunde.",
+                                                        "rv":  "Sieg von Startplatz 7 trotz fremdverschuldetem Mauerkontakt und Reparaturstopp, drei saubere Überholmanöver nach dem Neustart und eine kontaktfreie Verteidigung gegen den viel schnelleren Fabio.",
+                                                        "kon":  "Verschlafener Sprintstart, Sprintkontakt mit Fabio und verpasste Trockenrunde im Quali, im Rennen danach fehlerfrei.",
+                                                        "sau":  "Zwei Verwarnungen nach Rennunfällen, keine Strafe. Beim Neustart in Runde 17 war er Opfer, nicht Verursacher."
+                                                    },
+                                          "pos":  [
+                                                      "Rennsieg in Zandvoort von Startplatz 7.",
+                                                      "Nach dem Mauerkontakt in Runde 17 von P8 zurück an die Spitze.",
+                                                      "Nach dem Neustart in Runde 21 David, Mehlone und The_White_Epic sauber überholt.",
+                                                      "19 Runden auf denselben Medium-Reifen gehalten und Fabio um 0,393 s abgewehrt.",
+                                                      "Im Sprint nach P9 in Runde 1 noch auf P5 gekommen."
+                                                  ],
+                                          "neg":  [
+                                                      "Sprintstart im Leerlauf, von Startplatz 6 auf P9.",
+                                                      "Sprint Runde 4: Kontakt mit Fabio beim Ausweichen, drei Plätze verloren und Verwarnung.",
+                                                      "Im Quali nur eine Runde auf Intermediates, auf abtrocknender Strecke nicht mehr ausgerückt.",
+                                                      "Erster Stopp eine Runde vor dem Safety Car, zweimal \u0027Einbiegen spät\u0027 bei der Boxeneinfahrt."
+                                                  ],
+                                          "besser":  [
+                                                         "Startprozedur vorbereiten, damit beim Erlöschen der Ampel ein Gang drin ist.",
+                                                         "Im Quali bei abtrocknender Strecke rechtzeitig auf Slicks wechseln und eine Trockenrunde setzen.",
+                                                         "Boxeneinfahrt sauberer treffen."
+                                                     ],
+                                          "analyse":  [
+                                                          {
+                                                              "t":  "Qualifying",
+                                                              "x":  "Im kurzen Zandvoort-Qualifying fuhr DON-FUCHSER88 nur eine Runde, früh auf Intermediates bei noch feuchter Strecke: 1:24.466, das reichte kurz für P5. Danach blieb er in der Garage, ein Hinweis auf unpassende Reifen erschien, ein weiterer Versuch folgte nicht. Die Strecke trocknete schnell ab und die Spitze fiel auf 1:11, deshalb rutschte er auf den vorletzten Startplatz (P7 offiziell). Ob Absicht oder ein Problem dahintersteckte, ist im Bild nicht zu erkennen."
+                                                          },
+                                                          {
+                                                              "t":  "Sprint",
+                                                              "x":  "In Silverstone stand das Auto beim Erlöschen der Ampel noch im Leerlauf, nach Runde 1 lag er von Startplatz 6 aus auf P9. Bis Runde 4 kämpfte er sich auf P5 vor, verlor dann beim Ausweichen um den sich drehenden Spirit nach einem Kontakt mit Fabio drei Plätze und bekam eine Verwarnung. Wer den Kontakt verursachte, ist nicht eindeutig, es wirkte wie ein Rennunfall. Nach dem Stopp in Runde 7 (2,2 s) fuhr er solide zu Ende, auf der Website steht P5. Die beste Runde lag knapp eine Sekunde hinter der Spitze."
+                                                          },
+                                                          {
+                                                              "t":  "Start und Runde 1",
+                                                              "x":  "Von Startplatz 7 auf Hard fiel er direkt nach dem Start einen Platz zurück, holte im Verlauf der ersten Runde aber zwei Plätze. In einer Kurve gab es einen leichten Kontakt mit David, beide bekamen eine Verwarnung, Folgen hatte das keine. Ein unspektakulärer, aber ordentlicher Rennbeginn."
+                                                          },
+                                                          {
+                                                              "t":  "Rennverlauf und Pace",
+                                                              "x":  "Bis Runde 8 hielt er P7 im Mittelfeld, durch die Stopps der anderen lag er ab Runde 10 auf P3/P4. Beim Neustart in Runde 17 drückte ihn Spirit in der Anfahrt zu Kurve 1 an die Mauer: Frontflügel kaputt, Stillstand, Rückwärtsgang, P8. Nach dem zweiten Neustart in Runde 21 kam seine beste Phase: Binnen sieben Runden überholte er David, Mehlone und The_White_Epic. Mit Fabios letztem Stopp übernahm er in Runde 29 die Führung und hielt sie auf alten Medium-Reifen gegen den bis zu 4 s pro Runde schnelleren Fabio, der Vorsprung schmolz von 16,4 s auf 0,393 s im Ziel. Seine beste Runde (1:13.965) zeigt, dass das reine Tempo eher Mittelfeld war."
+                                                          },
+                                                          {
+                                                              "t":  "Strategie und Boxenstopps",
+                                                              "x":  "Der Start auf Hard mit langem erstem Stint bis Runde 12 war vernünftig, der Stopp kam aber eine Runde vor dem Safety Car, sodass andere günstiger wechselten. Der zweite Stopp unter Safety Car war wegen des Frontflügels erzwungen, kostete in der Neutralisierung aber wenig. Entscheidend war, dass er damit bis ins Ziel kam, während Fabio noch einmal an die Box musste. So wurde aus dem Notstopp die Siegstrategie. Beide Stopps zeigten den Hinweis \u0027Einbiegen spät\u0027."
+                                                          },
+                                                          {
+                                                              "t":  "Zweikämpfe",
+                                                              "x":  "Die Überholmanöver nach dem Neustart in Runde 21 waren entschlossen und sauber, die Verteidigung gegen Fabio in der Schlussphase kontaktfrei. Beim Neustart in Runde 17 war er klar Opfer: Spirit zog innen beim Einlenken nach rechts und klemmte ihn an der Mauer ein, das Spiel gab Spirit 10 s. Spirit gab den Platz nicht zurück, eine Entschuldigung ist nicht zu hören. Die Kontakte mit Fabio (Sprint) und David (Rennen) waren eher Rennunfälle."
+                                                          },
+                                                          {
+                                                              "t":  "Fehler und Strafen",
+                                                              "x":  "Der größte eigene Fehler war der verschlafene Sprintstart, danach die verpasste Trockenrunde im Quali. Der Sprintkontakt mit Fabio kostete drei Plätze. Im Rennen unterlief ihm kein Fahrfehler, die beiden Verwarnungen blieben ohne Zeitstrafe."
+                                                          },
+                                                          {
+                                                              "t":  "Fazit",
+                                                              "x":  "Ein Wochenende mit holprigem Beginn und starkem Ende. Im Rennen profitierte er von Fabios Zusatzstopp, Max\u0027 Strafen, Mesotas Fehlern, Jokers Ausfall und den Safety-Car-Phasen. Er überholte nach dem Neustart aber auch drei Fahrer aus eigener Kraft und hielt dem Druck bis zur Linie stand, obwohl er selbst einen Mauerkontakt ohne eigene Schuld wegstecken musste. Der Sieg ist eine Mischung aus Glück, Strategie und Rennvermögen, weniger aus Tempo."
                                                           }
                                                       ]
                                       }
@@ -3554,17 +3935,18 @@
                    {
                        "id":  "x0ts2jvy",
                        "gesamt":  {
-                                      "kritik":  "Max ist ein solider Mittelfeldfahrer mit vielen Überholmanövern, in Spa die meisten im Feld. Sprintsieg in Kanada, P4 in Österreich und P5 in Spa. Abzüge gibt es für Ausritte und Track-Limit-Strafen.",
+                                      "kritik":  "Max ist ein solider Mittelfeldfahrer mit vielen Überholmanövern: Sprintsieg in Kanada, P4 in Österreich, P5 in Spa und in Zandvoort sogar kurz in Führung. Abzüge gibt es für Ausritte und vor allem für vermeidbare Strafen: Track Limits und in Zandvoort zweimal 10 s für Rasen in der Boxengasse.",
                                       "staerken":  [
                                                        "Starts und Überholmanöver",
-                                                       "Konstante Ergebnisse"
+                                                       "Konstante Ergebnisse",
+                                                       "Rennpace"
                                                    ],
                                       "schwaechen":  [
-                                                         "Ausritte unter Druck",
-                                                         "Track Limits"
+                                                         "Vermeidbare Strafen (Boxengasse, Track Limits)",
+                                                         "Ausritte unter Druck"
                                                      ],
                                       "fokus":  [
-                                                    "In La Source sicherer bremsen",
+                                                    "Boxeneinfahrten sauber treffen",
                                                     "Track Limits einhalten"
                                                 ]
                                   },
@@ -3843,6 +4225,269 @@
                                                           {
                                                               "t":  "Fazit",
                                                               "x":  "Ein ordentliches Rennen auf P5 mit vielen Überholmanövern. Mit weniger Ausrutschern wäre er länger vorne geblieben. Unsicherheit: kein eigenes Video."
+                                                          }
+                                                      ]
+                                      },
+                                      {
+                                          "s":  "s1",
+                                          "r":  "r07",
+                                          "tempo":  28,
+                                          "rv":  16,
+                                          "kon":  10,
+                                          "sau":  10,
+                                          "kurz":  "Von Startplatz 2 im Sprint auf P7 durch eine 10-s-Strafe, im Rennen zwischenzeitlich Führender und am Ende P5. Zweimal 10 s für Fahren über den Rasen in der Boxengasse kosteten ihn ein Podium.",
+                                          "quelle":  "Kein eigenes Video. Bewertet aus den Sichten von The_White_Epic, Mehlone, DON-FUCHSER88, Mesota und JokerFinn06 sowie aus Ergebnis-, Ereignis- und Boxenstopp-Reiter. Gamertag im Spiel: walthermaximilian18.",
+                                          "fakten":  {
+                                                         "quali":  "P4 · 1:14.481 (+3,116 auf Mesota)",
+                                                         "start":  "Sprint P2 · Rennen P4",
+                                                         "ziel":  "Sprint P7 (10-s-Strafe) · Rennen P5 (im Spiel P6)",
+                                                         "runde":  "Sprint 1:30.900 · Rennen 1:13.841",
+                                                         "stopps":  "Sprint 1 · Rennen 2: Runde 12 Hard auf Medium (2,2 s), Runde 25 Medium auf Medium (2,2 s)",
+                                                         "strafen":  "Sprint 10 s (Grund im Bild nicht zu sehen) · Rennen zweimal 10 s für Fahren über den Rasen in der Boxengasse (Runde 12 und 25), Verwarnung für Überfahren der weißen Linie an der Boxenausfahrt, Verwarnung für Kontakt mit David in Runde 1"
+                                                     },
+                                          "noten":  {
+                                                        "tempo":  "Startplatz 2 im Sprint und gute Rennrunden um 1:13.8, im Zandvoort-Quali aber 3,1 s zurück.",
+                                                        "rv":  "Im Sprint gut vorne mitgefahren, im Rennen bis an die Spitze gekommen. Platz 3 im Sprint verteidigte White gegen ihn, im Rennen kosteten die Strafen ein mögliches Podium.",
+                                                        "kon":  "Derselbe Fehler an der Boxeneinfahrt zweimal im selben Rennen.",
+                                                        "sau":  "Keine unfairen Zweikämpfe, aber drei Zeitstrafen am Wochenende und zwei Verwarnungen."
+                                                    },
+                                          "pos":  [
+                                                      "Sprint von Startplatz 2, in den ersten Runden vorne dabei.",
+                                                      "Im Rennen in Runde 1 an JokerFinn06 vorbei.",
+                                                      "Rennen zwischen Runde 23 und 25 angeführt.",
+                                                      "Gute Rennpace mit 1:13.841."
+                                                  ],
+                                          "neg":  [
+                                                      "Zweimal 10 s für Fahren über den Rasen in der Boxengasse (Runde 12 und 25), dazu eine Verwarnung an der Boxenausfahrt.",
+                                                      "Im Sprint 10 s Strafe, von P5 auf der Strecke auf P7 zurück.",
+                                                      "In der letzten Sprintrunde von Mehlone mit DRS überholt.",
+                                                      "Kontakt mit David in Runde 1 (beide verwarnt)."
+                                                  ],
+                                          "besser":  [
+                                                         "Boxeneinfahrt und -ausfahrt in Zandvoort üben, die Linien genau treffen.",
+                                                         "In der Verteidigung die DRS-Zone im Blick haben.",
+                                                         "Im Quali auf abtrocknender Strecke zum richtigen Zeitpunkt die letzte Runde setzen."
+                                                     ],
+                                          "analyse":  [
+                                                          {
+                                                              "t":  "Qualifying",
+                                                              "x":  "Im kurzen Zandvoort-Qualifying fuhr Max 1:14.481 und kam damit auf P4, 3,1 s hinter Mesota und 1,5 s hinter Spirit. Die schnellen Zeiten kamen erst spät auf trockener Strecke. Im Sprint stand er in Silverstone auf Startplatz 2."
+                                                          },
+                                                          {
+                                                              "t":  "Sprint",
+                                                              "x":  "Max ging in der ersten Runde an Mehlone vorbei und fuhr anfangs vorne mit. Nach den Stopps lag er hinter The_White_Epic auf P4 und griff ihn sechs Runden lang an, teils nur 0,1 bis 0,5 s dahinter, ohne vorbeizukommen. In der letzten Runde überholte ihn Mehlone mit DRS. Eine 10-s-Strafe, deren Grund im Bild nicht zu sehen ist, warf ihn auf P7 zurück."
+                                                          },
+                                                          {
+                                                              "t":  "Start und Runde 1",
+                                                              "x":  "Von Startplatz 4 ging er in der ersten Runde an JokerFinn06 vorbei. Dabei gab es einen leichten Kontakt mit David, beide bekamen eine Verwarnung. Noch in Runde 1 überholte ihn Mehlone außen am Kurvenausgang, nachdem Max einen schlechten Ausgang erwischt hatte."
+                                                          },
+                                                          {
+                                                              "t":  "Rennverlauf und Pace",
+                                                              "x":  "Im ersten Stint fuhr er vorne im Mittelfeld auf Hard und kam per Overcut an Mesota vorbei. Nach den Safety-Car-Phasen lag er ab Runde 21 auf P1 bis P2 und führte das Rennen von Runde 23 bis 25, vor The_White_Epic. Seine beste Runde (1:13.841) war gutes Mittelfeld-Tempo. Nach dem zweiten Stopp und den Strafen blieb ihm P5 offiziell, rund 18 bis 20 s vor Mesota und hinter Spirit."
+                                                          },
+                                                          {
+                                                              "t":  "Strategie und Boxenstopps",
+                                                              "x":  "Zwei Stopps in Runde 12 und 25, beide schnell (2,2 s). Bei beiden fuhr er an der Boxeneinfahrt über den Rasen und bekam jeweils 10 s, beim zweiten kam eine Verwarnung für die weiße Linie an der Boxenausfahrt dazu. Die Strategie selbst war gut, die Ausführung an der Boxengasse kostete ein mögliches Podium."
+                                                          },
+                                                          {
+                                                              "t":  "Zweikämpfe",
+                                                              "x":  "Im Sprint griff er White sechs Runden lang fair an, ohne Kontakt. Im Rennen gab es in Runde 1 einen leichten Kontakt mit David, für den beide verwarnt wurden. Unfaire Manöver sind von ihm nicht zu sehen."
+                                                          },
+                                                          {
+                                                              "t":  "Fehler und Strafen",
+                                                              "x":  "Drei Zeitstrafen am Wochenende: 10 s im Sprint (Grund nicht zu sehen) und zweimal 10 s im Rennen für denselben Fehler an der Boxeneinfahrt. Dazu zwei Verwarnungen. Fahrfehler wie Dreher oder Abflüge sind nicht bekannt."
+                                                          },
+                                                          {
+                                                              "t":  "Fazit",
+                                                              "x":  "Max hatte an diesem Wochenende das Tempo für einen Platz vorne, im Rennen führte er sogar. Vermeidbare Strafen an der Boxengasse und im Sprint kosteten ihn aber deutlich mehr als jeder Zweikampf. Saubere Boxeneinfahrten sind die einfachste Verbesserung."
+                                                          }
+                                                      ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "xksekzb1",
+                       "gesamt":  {
+                                      "kritik":  "Spirit kam in Zandvoort neu in die Liga und zeigte mit Quali P3 und P4 im Rennen gutes Tempo. Seine Fahrweise im Zweikampf war aber die unsauberste im Feld: JokerFinn06 schied nach einem späten Spurwechsel auf der Geraden aus, DON-FUCHSER88 drückte er an die Mauer, dazu ein Kontakt mit Mesota, ohne Platzrückgabe.",
+                                      "staerken":  [
+                                                       "Quali-Tempo",
+                                                       "Starts"
+                                                   ],
+                                      "schwaechen":  [
+                                                         "Spurwechsel und Platz lassen im Zweikampf",
+                                                         "Dreher im Sprint"
+                                                     ],
+                                      "fokus":  [
+                                                    "Auf Geraden die Linie halten, wenn jemand ausschert",
+                                                    "Nach Kontakten den Platz zurückgeben"
+                                                ]
+                                  },
+                       "rennen":  [
+                                      {
+                                          "s":  "s1",
+                                          "r":  "r07",
+                                          "tempo":  27,
+                                          "rv":  15,
+                                          "kon":  11,
+                                          "sau":  3,
+                                          "kurz":  "Erstes Wochenende in der Liga mit Quali P3 und P4 im Rennen, aber das unsauberste Rennen im Feld: In Runde 13 räumte er JokerFinn06 bei 320 km/h ab (Totalschaden), beim Neustart drückte er DON-FUCHSER88 an die Mauer (10 s), dazu ein Kontakt mit Mesota. Kein Platz zurückgegeben, keine Entschuldigung zu hören.",
+                                          "quelle":  "Kein eigenes Video. Bewertet aus den Sichten von JokerFinn06, DON-FUCHSER88, Mesota, The_White_Epic und Mehlone sowie aus Ergebnis-, Ereignis- und Boxenstopp-Reiter. Gamertag im Spiel: Spirityooo.",
+                                          "fakten":  {
+                                                         "quali":  "P3 · 1:12.954 (+1,589 auf Mesota)",
+                                                         "start":  "Sprint P6 · Rennen P3",
+                                                         "ziel":  "Sprint P6 · Rennen P4 (im Spiel P5, 21,999 s hinter dem Sieger)",
+                                                         "runde":  "Sprint 1:31.789 · Rennen 1:13.974",
+                                                         "stopps":  "Sprint 1 · Rennen 3: Runde 9 Medium auf Hard (2,2 s), Runde 17 mit Frontflügel (7,5 s), Runde 29 Medium auf Soft (2,2 s)",
+                                                         "strafen":  "10 s für schwere Kollision mit DON-FUCHSER88 (Runde 17), Verwarnungen für Kontakte mit Mesota (Runde 13) und DON-FUCHSER88. Jokers Totalschaden blieb ohne Strafe"
+                                                     },
+                                          "noten":  {
+                                                        "tempo":  "Starkes Quali auf P3 und solide Rennrunden im Mittelfeld, im Sprint aber nur hinten dabei.",
+                                                        "rv":  "Guter Rennstart mit zwei Plätzen Gewinn und P4 im Ziel, aber die Plätze kamen teils über Kontakte, nach denen andere ausschieden oder zurückfielen.",
+                                                        "kon":  "Alleiniger Dreher im Sprint (Runde 4) und drei Kontakte im Rennen.",
+                                                        "sau":  "Jokers Ausfall überwiegend verursacht, DON-FUCHSER88 an die Mauer gedrückt (10 s), Kontakt mit Mesota. Kein Platz zurückgegeben."
+                                                    },
+                                          "pos":  [
+                                                      "Quali P3 mit 1:12.954 im ersten Ligarennen.",
+                                                      "Guter Rennstart, in Runde 1 an JokerFinn06 vorbei.",
+                                                      "P4 im Rennen."
+                                                  ],
+                                          "neg":  [
+                                                      "Runde 13: auf Start-Ziel spät nach rechts in Jokers Linie gezogen, Kontakt bei 320 km/h, Joker scheidet mit Totalschaden aus.",
+                                                      "Runde 17, Neustart: in der Anfahrt zu Kurve 1 nach rechts gezogen und DON-FUCHSER88 an die Mauer gedrückt, 10 s.",
+                                                      "Kontakt mit Mesota in Runde 13 (Verwarnung).",
+                                                      "Sprint Runde 4: alleiniger Dreher, der einen Folgeunfall hinter ihm auslöste."
+                                                  ],
+                                          "besser":  [
+                                                         "Auf Geraden die Linie halten, wenn ein Auto im Windschatten ausschert, und nur einmal die Spur wechseln.",
+                                                         "Beim Einlenken in Kurve 1 Platz für das Auto außen lassen.",
+                                                         "Nach einem verursachten Kontakt den Platz zurückgeben und sich entschuldigen."
+                                                     ],
+                                          "analyse":  [
+                                                          {
+                                                              "t":  "Qualifying",
+                                                              "x":  "Im ersten Ligawochenende fuhr Spirit im Zandvoort-Qualifying eine 1:12.954 und lag damit auf P3, nur 0,6 s hinter JokerFinn06 und 1,6 s hinter Mesota. Er war damit schneller als Max, Mehlone und David. Das zeigt gutes Grundtempo auf eine Runde."
+                                                          },
+                                                          {
+                                                              "t":  "Sprint",
+                                                              "x":  "In Silverstone startete er von Platz 6 und war in den ersten Runden im Mittelfeld unterwegs. In Runde 4 drehte er sich allein, beim Ausweichen kam es hinter ihm zum Kontakt zwischen DON-FUCHSER88 und Fabio. Nach einem Stopp kam er auf P6 ins Ziel, mit 1:31.789 eine der langsameren Bestzeiten im Feld."
+                                                          },
+                                                          {
+                                                              "t":  "Start und Runde 1",
+                                                              "x":  "Von Startplatz 3 kam er gut weg und ging in der ersten Runde an JokerFinn06 vorbei. Laut Jokers Video lagen in Sektor 1 gelbe Flaggen aus. Ein Kontakt in Runde 1 ist von ihm nicht bekannt."
+                                                          },
+                                                          {
+                                                              "t":  "Rennverlauf und Pace",
+                                                              "x":  "Im ersten Stint fuhr er vorne im Mittelfeld und stoppte in Runde 9 auf Hard. In Runde 13 kam es auf Start-Ziel zum Unfall mit Joker, kurz zuvor zum Kontakt mit Mesota. Unter Safety Car lag er auf P4. Nach dem Neustart in Runde 17 und dem Kontakt mit DON-FUCHSER88 musste er selbst mit neuem Frontflügel an die Box. Am Ende kam er auf P5 im Spiel ins Ziel, offiziell P4, 22 s hinter dem Sieger. Die beste Runde (1:13.974) war Mittelfeld."
+                                                          },
+                                                          {
+                                                              "t":  "Strategie und Boxenstopps",
+                                                              "x":  "Drei Stopps: Runde 9 Medium auf Hard, Runde 17 mit Frontflügel nach dem Kontakt mit DON-FUCHSER88 (7,5 s) und Runde 29 auf Soft für den Schluss-Stint. Der dritte Stopp war ein Extra-Stopp, der aus dem Schaden folgte. Mit nur einem Stopp mehr als die Spitze hielt er den Schaden aber in Grenzen."
+                                                          },
+                                                          {
+                                                              "t":  "Zweikämpfe",
+                                                              "x":  "Hier liegt das große Problem dieses Wochenendes. In Runde 13 setzte Joker auf Start-Ziel mit DRS zum Überholen an, Spirit zog spät nach rechts in seine Linie, sein Hinterrad traf Jokers Frontflügel bei rund 320 km/h. Joker drehte sich und schied mit Totalschaden aus, Spirit fuhr weiter, das löste das Safety Car aus. Beim Neustart in Runde 17 lag er innen neben DON-FUCHSER88, zog beim Einlenken nach rechts und klemmte ihn an der Mauer ein; DON verlor den Flügel und fiel auf P8 zurück, das Spiel gab Spirit 10 s. Dazu kam ein Kontakt mit Mesota in Runde 13, für den das Spiel Spirit verwarnte. Nach keinem der Kontakte gab er einen Platz zurück, eine Entschuldigung ist in DONs Video nicht zu hören."
+                                                          },
+                                                          {
+                                                              "t":  "Fehler und Strafen",
+                                                              "x":  "Alleiniger Dreher im Sprint, im Rennen drei von ihm verursachte Kontakte, davon einer mit Ausfall des Gegners. Das Spiel bestrafte nur den Kontakt mit DON-FUCHSER88 mit 10 s, Jokers Totalschaden blieb ohne Strafe. Die Strafe änderte am offiziellen P4 nichts."
+                                                          },
+                                                          {
+                                                              "t":  "Fazit",
+                                                              "x":  "Spirit hat Tempo, wie Quali P3 und P4 im Rennen zeigen. Das Ergebnis ist aber auf Kosten anderer entstanden: Ein Gegner schied aus, ein zweiter musste mit neuem Flügel an die Box. Für ein erstes Ligawochenende ist das Tempo gut, die Fahrweise im Zweikampf muss deutlich sauberer werden."
+                                                          }
+                                                      ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "xiued451",
+                       "gesamt":  {
+                                      "kritik":  "David kam in Zandvoort neu in die Liga. Quali und Sprint waren schwach, im Rennen zeigte die beste Runde von 1:13.723 aber, dass das Tempo da ist. Drei Kontakte in der ersten Rennrunde und ein Dreher im Sprint kosteten viel.",
+                                      "staerken":  [
+                                                       "Rennpace im Schluss-Stint"
+                                                   ],
+                                      "schwaechen":  [
+                                                         "Erste Runden mit vielen Kontakten",
+                                                         "Quali- und Sprinttempo"
+                                                     ],
+                                      "fokus":  [
+                                                    "In Runde 1 mehr Platz lassen",
+                                                    "Quali-Runde auf abtrocknender Strecke üben"
+                                                ]
+                                  },
+                       "rennen":  [
+                                      {
+                                          "s":  "s1",
+                                          "r":  "r07",
+                                          "tempo":  24,
+                                          "rv":  13,
+                                          "kon":  10,
+                                          "sau":  10,
+                                          "kurz":  "Erstes Wochenende in der Liga: Letzter im Sprint nach einem Dreher, im Rennen P7 mit einer überraschend guten besten Runde. Drei Kontakte in der ersten Rennrunde (Max, DON-FUCHSER88, The_White_Epic) und ein früher Flügelwechsel.",
+                                          "quelle":  "Kein eigenes Video. Bewertet aus den Sichten von The_White_Epic, Mehlone, DON-FUCHSER88, Mesota und JokerFinn06 sowie aus Ergebnis-, Ereignis- und Boxenstopp-Reiter. Gamertag im Spiel: DxvidNora7.",
+                                          "fakten":  {
+                                                         "quali":  "P6 · 1:17.264 (+5,899 auf Mesota)",
+                                                         "start":  "Sprint P8 · Rennen P6",
+                                                         "ziel":  "Sprint P8 (35,8 s hinter dem Sieger) · Rennen P7 (im Spiel P8, 44,206 s hinter dem Sieger)",
+                                                         "runde":  "Sprint 1:33.204 · Rennen 1:13.723",
+                                                         "stopps":  "Sprint 1 · Rennen 3: Runde 8 mit Frontflügel (7,4 s), Runde 12 Medium auf Hard (2,2 s), Runde 30 (2,3 s)",
+                                                         "strafen":  "keine Zeitstrafe. Verwarnungen für Kontakte mit Max und DON-FUCHSER88 in Runde 1"
+                                                     },
+                                          "noten":  {
+                                                        "tempo":  "Im Sprint klar die langsamste Bestzeit, im Quali fast 6 s zurück. Im Rennen aber 1:13.723, nur 0,1 s hinter der schnellsten Runde der gewerteten Fahrer.",
+                                                        "rv":  "Starke erste Rennrunde nach vorne, danach durch Schaden und Stopps zurück. Kam im Rennen fast noch an Mesota heran.",
+                                                        "kon":  "Dreher im Sprint, Flügelschaden in Runde 8 nach den Kontakten aus Runde 1.",
+                                                        "sau":  "Drei Kontakte in Runde 1, zwei davon mit Verwarnung für beide Seiten. Keine Strafe, nichts Absichtliches zu sehen."
+                                                    },
+                                          "pos":  [
+                                                      "Rennen beendet und P7 geholt.",
+                                                      "Beste Rennrunde 1:13.723, nur 0,1 s hinter der schnellsten der gewerteten Fahrer.",
+                                                      "Gute erste Rennrunde, in Runde 1 an JokerFinn06 vorbei.",
+                                                      "Am Ende bis auf 1,6 s an Mesota herangekommen."
+                                                  ],
+                                          "neg":  [
+                                                      "Sprint: Dreher in Runde 3, Letzter mit 35,8 s Rückstand.",
+                                                      "Drei Kontakte in der ersten Rennrunde (Max, DON-FUCHSER88, The_White_Epic).",
+                                                      "Früher Flügelwechsel in Runde 8.",
+                                                      "Im Quali fast 6 s hinter der Pole."
+                                                  ],
+                                          "besser":  [
+                                                         "In Runde 1 mehr Platz lassen, vor allem in der Hugenholtzbocht.",
+                                                         "Die schnellen Rennrunden auch in Quali und Sprint abrufen.",
+                                                         "Im Sprint die ersten Runden ruhiger angehen."
+                                                     ],
+                                          "analyse":  [
+                                                          {
+                                                              "t":  "Qualifying",
+                                                              "x":  "Im ersten Ligawochenende fuhr David im Zandvoort-Qualifying 1:17.264 und kam damit auf P6, fast 6 s hinter Mesota. Die Strecke trocknete erst spät ab, ein Teil des Rückstands kann daher vom Timing kommen. Im Sprint startete er in Silverstone von Platz 8."
+                                                          },
+                                                          {
+                                                              "t":  "Sprint",
+                                                              "x":  "Im Sprint drehte er sich in Runde 3, was ihn ans Ende des Feldes warf. Er kam mit 35,8 s Rückstand als Letzter ins Ziel. Mit 1:33.204 hatte er die langsamste Bestzeit im Feld."
+                                                          },
+                                                          {
+                                                              "t":  "Start und Runde 1",
+                                                              "x":  "In der ersten Rennrunde ging er an JokerFinn06 vorbei, hatte dabei aber gleich drei Kontakte: mit Max und mit DON-FUCHSER88, wofür jeweils beide Seiten verwarnt wurden, und in der Hugenholtzbocht Rad an Rad mit The_White_Epic, der über den Auslauf ausweichen musste. Keiner dieser Kontakte wirkte absichtlich, es waren eher Rennunfälle aus zu wenig Platz. Ein Frontflügelschaden blieb wohl zurück."
+                                                          },
+                                                          {
+                                                              "t":  "Rennverlauf und Pace",
+                                                              "x":  "In Runde 8 musste er für einen neuen Frontflügel an die Box und fiel zurück. Unter Safety Car lag er weit hinten, rund 29 s hinter der Spitze. Nach den Neustarts fuhr er im Mittelfeld mit, White überholte ihn in Runde 29. Seine beste Runde (1:13.723) war fast so schnell wie die der Spitze. Nach seinem letzten Stopp in Runde 30 kam er bis auf 1,6 s an Mesota heran, der sich in Runde 35 gedreht hatte."
+                                                          },
+                                                          {
+                                                              "t":  "Strategie und Boxenstopps",
+                                                              "x":  "Drei Stopps: Runde 8 mit Flügelwechsel (7,4 s), Runde 12 Medium auf Hard und Runde 30 für den Schluss-Stint. Der erste Stopp war erzwungen und kostete am meisten. Danach war die Strategie unauffällig."
+                                                          },
+                                                          {
+                                                              "t":  "Zweikämpfe",
+                                                              "x":  "Die drei Kontakte in Runde 1 waren das Hauptproblem, auch wenn keiner klar allein auf David ging. Danach sind keine weiteren Kontakte bekannt. Gegen White verlor er in Runde 29 einen fairen Zweikampf auf Start-Ziel."
+                                                          },
+                                                          {
+                                                              "t":  "Fehler und Strafen",
+                                                              "x":  "Dreher im Sprint, drei Kontakte in der ersten Rennrunde mit zwei Verwarnungen. Zeitstrafen gab es keine."
+                                                          },
+                                                          {
+                                                              "t":  "Fazit",
+                                                              "x":  "Ein schwieriges erstes Wochenende mit wenig Tempo in Quali und Sprint. Die beste Rennrunde zeigt aber, dass mehr möglich ist. Ruhigere erste Runden würden viel Zeit und Schaden sparen."
                                                           }
                                                       ]
                                       }
