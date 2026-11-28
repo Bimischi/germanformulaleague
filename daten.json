@@ -1227,52 +1227,46 @@
        "p": 1
       },
       {
-       "d": "x2flh0qu",
+       "d": "luis",
        "t": "wil",
        "a": true,
        "p": 2
       },
       {
-       "d": "luis",
-       "t": "wil",
-       "a": true,
-       "p": 3
-      },
-      {
        "d": "white",
        "t": "mer",
        "a": true,
-       "p": 4
+       "p": 3
       },
       {
        "d": "xksekzb1",
        "t": "mcl",
        "a": true,
-       "p": 5
+       "p": 4
       },
       {
        "d": "x0ts2jvy",
        "t": "rbr",
        "a": true,
-       "p": 6
+       "p": 5
       },
       {
        "d": "mesota",
        "t": "mer",
        "a": true,
-       "p": 7
+       "p": 6
       },
       {
        "d": "xiued451",
        "t": "mcl",
        "a": true,
-       "p": 8
+       "p": 7
       },
       {
        "d": "joker",
        "t": "rb",
        "a": true,
-       "p": 9
+       "s": "DNF"
       }
      ],
      "sprint": {
@@ -1331,7 +1325,8 @@
      "ot": "luis",
      "clean": "luis",
      "dotd": "fuchs",
-     "fl": "x2flh0qu"
+     "fl": "white",
+     "pole": "mesota"
     },
     {
      "id": "r08",
