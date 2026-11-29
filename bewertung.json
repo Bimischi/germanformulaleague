@@ -1,6 +1,6 @@
 {
-    "stand":  "Stand nach Saison 1 · Rennen 7 (Zandvoort mit Sprint in Silverstone)",
-    "basis":  "Ausgewertet wird nur das Bild aus den Onboard-Videos der Fahrer, dazu Ergebnis-, Ereignis- und Boxenstopp-Reiter aus dem Spiel. Rennen 1 Melbourne: Videos von Crashturtle2000, The_White_Epic, DON-FUCHSER88, Mesota, Mehlone und Italian Gamer. Rennen 2 Barcelona: The_White_Epic, Mehlone, Mesota und DON-FUCHSER88. Rennen 3 Kanada (mit Sprint): Mehlone, Crashturtle2000, Mesota, The_White_Epic und DON-FUCHSER88. Rennen 4 Österreich: Italian Gamer, The_White_Epic, Mesota, Mehlone und DON-FUCHSER88. Rennen 5 Monza: JokerFinn06, Mehlone, Mesota, The_White_Epic und Crashturtle2000; Max ohne eigenes Video, aus den Sichten der anderen bewertet. Das offizielle Ergebnis kommt von der Website, inklusive nachträglicher Strafen. Track Limits standen ab Rennen 3 auf Medium, leichtes Abkürzen wiegt deshalb wenig. Schwer wiegen unsauberes Fahren, Kontakte, ignorierte Flaggen und gefährliche Aktionen. Fahrer ohne eigenes Video wurden aus den Sichten der anderen bewertet. Strafen wegen blauer Flaggen werden nicht gewertet. In Kanada sind die Gastfahrer CHERNOSHTANOV und waltherjonas28 samt aller durch sie entstandenen Strafen herausgerechnet, Mesotas 10-s-Strafe für die gelbe Flagge war ein Spielfehler. Rennen 6 Spa (100 %): Videos von JokerFinn06, The_White_Epic, Mesota, Mehlone und Italian Gamer. Rennen 7 Zandvoort (50 %) mit Sprint in Silverstone: Videos von The_White_Epic, Mesota, JokerFinn06, Mehlone und DON-FUCHSER88; Max, Spirit und David ohne eigenes Video. Fabio fuhr im Spiel mit, steht aber nicht im Website-Ergebnis und wird deshalb nicht bewertet.",
+    "stand":  "Stand nach Saison 1 · Rennen 8 (Imola)",
+    "basis":  "Ausgewertet wird nur das Bild aus den Onboard-Videos der Fahrer, dazu Ergebnis-, Ereignis- und Boxenstopp-Reiter aus dem Spiel. Rennen 1 Melbourne: Videos von Crashturtle2000, The_White_Epic, DON-FUCHSER88, Mesota, Mehlone und Italian Gamer. Rennen 2 Barcelona: The_White_Epic, Mehlone, Mesota und DON-FUCHSER88. Rennen 3 Kanada (mit Sprint): Mehlone, Crashturtle2000, Mesota, The_White_Epic und DON-FUCHSER88. Rennen 4 Österreich: Italian Gamer, The_White_Epic, Mesota, Mehlone und DON-FUCHSER88. Rennen 5 Monza: JokerFinn06, Mehlone, Mesota, The_White_Epic und Crashturtle2000; Max ohne eigenes Video, aus den Sichten der anderen bewertet. Das offizielle Ergebnis kommt von der Website, inklusive nachträglicher Strafen. Track Limits standen ab Rennen 3 auf Medium, leichtes Abkürzen wiegt deshalb wenig. Schwer wiegen unsauberes Fahren, Kontakte, ignorierte Flaggen und gefährliche Aktionen. Fahrer ohne eigenes Video wurden aus den Sichten der anderen bewertet. Strafen wegen blauer Flaggen werden nicht gewertet. In Kanada sind die Gastfahrer CHERNOSHTANOV und waltherjonas28 samt aller durch sie entstandenen Strafen herausgerechnet, Mesotas 10-s-Strafe für die gelbe Flagge war ein Spielfehler. Rennen 6 Spa (100 %): Videos von JokerFinn06, The_White_Epic, Mesota, Mehlone und Italian Gamer. Rennen 7 Zandvoort (50 %) mit Sprint in Silverstone: Videos von The_White_Epic, Mesota, JokerFinn06, Mehlone und DON-FUCHSER88; Max, Spirit und David ohne eigenes Video. Fabio fuhr im Spiel mit, steht aber nicht im Website-Ergebnis und wird deshalb nicht bewertet. Rennen 8 Imola (50 %, Mischwetter): Videos von Crashturtle2000, Mehlone, JokerFinn06, Mesota und DON-FUCHSER88; The_White_Epic, Spirit, David, Max und Danolo Frenzi ohne eigenes Video. Spirit kam auf der Strecke als Erster ins Ziel, offiziell gilt die Website-Wertung mit JokerFinn06 als Sieger.",
     "skala":  [
                   {
                       "k":  "tempo",
@@ -59,7 +59,7 @@
                    {
                        "id":  "joker",
                        "gesamt":  {
-                                      "kritik":  "JokerFinn06 ist neben The_White_Epic der stärkste Fahrer der Liga: Siege in Melbourne, Österreich und Spa, dazu der Sprintsieg in Silverstone mit der schnellsten Runde. Wenn er fehlerfrei bleibt, ist er kaum zu schlagen. In Zandvoort schied er unverschuldet aus. Teuer waren die Fehler und Strafen in Barcelona, Kanada und Monza, dazu schwache erste Runden.",
+                                      "kritik":  "JokerFinn06 ist neben The_White_Epic der stärkste Fahrer der Liga: Siege in Melbourne, Österreich, Spa und offiziell in Imola, dazu der Sprintsieg in Silverstone. Wenn er fehlerfrei bleibt, ist er kaum zu schlagen, wie das faire Duell mit Spirit in Imola gezeigt hat. In Zandvoort schied er unverschuldet aus. Teuer waren die Fehler und Strafen in Barcelona, Kanada und Monza, dazu einzelne schwache erste Runden.",
                                       "staerken":  [
                                                        "Dauertempo über ganze Stints",
                                                        "Strategie und Stopp-Timing",
@@ -67,12 +67,12 @@
                                                    ],
                                       "schwaechen":  [
                                                          "Einzelne teure Fehler und Strafen",
-                                                         "Erste Runden (Zandvoort)",
-                                                         "Quali-Rückstand auf die Mercedes"
+                                                         "Tempo im Regen (Imola)",
+                                                         "Quali-Rückstand auf die Schnellsten"
                                                      ],
                                       "fokus":  [
-                                                    "Starts und erste Kurven üben",
-                                                    "Beim Überholen mehr seitlichen Abstand nehmen"
+                                                    "Tempo auf Intermediates verbessern",
+                                                    "Starts und erste Kurven üben"
                                                 ]
                                   },
                        "rennen":  [
@@ -574,13 +574,84 @@
                                                               "x":  "Ein Wochenende mit zwei Gesichtern: souveräner Sprintsieg mit der schnellsten Runde, im Rennen ein Ausfall nach einem überwiegend fremdverschuldeten Kontakt. Der schwache Rennstart kostete Plätze, das Tempo danach war gut. Ohne den Unfall war ein Top-5-Ergebnis, eher ein Podium realistisch. Die Bewertung zieht ihm für den Ausfall nichts ab."
                                                           }
                                                       ]
+                                      },
+                                      {
+                                          "s":  "s1",
+                                          "r":  "r08",
+                                          "tempo":  34,
+                                          "rv":  21,
+                                          "kon":  18,
+                                          "sau":  14,
+                                          "kurz":  "Fehlerfreies, schnelles und faires Rennen im Mischwetter: Führung nach Runde 1, viele saubere Duelle mit Spirit und zwei gut getimte Stopps. Auf der Strecke kam er 4,6 s hinter Spirit ins Ziel, offiziell ist er Sieger.",
+                                          "quelle":  "Eigenes Video (JokerFinn06, nur Rennen), dazu die Videos von Mesota, Crashturtle2000, DON-FUCHSER88 und Mehlone sowie Quali-, Ergebnis-, Ereignis- und Boxenstopp-Reiter aus Mesotas Video.",
+                                          "fakten":  {
+                                                         "quali":  "P3 · 1:15.884 (+1,052)",
+                                                         "start":  "P3",
+                                                         "ziel":  "P1 offiziell (auf der Strecke P2, 4,601 s hinter Spirit)",
+                                                         "runde":  "1:19.669",
+                                                         "stopps":  "2 · Runde 7 Intermediate auf Medium, Runde 16 Medium auf Intermediate (je ca. 2,2 s)",
+                                                         "strafen":  "keine. Verwarnungen für Track Limits in Runde 27 und 30"
+                                                     },
+                                          "noten":  {
+                                                        "tempo":  "Im Trockenen auf dem Niveau von Spirit, beste Runde 1:19.669. Im Regen 3 bis 5 s hinter Spirit, aber klar vor allen anderen.",
+                                                        "rv":  "Von P3 nach Runde 1 in Führung, viele faire Positionswechsel mit Spirit und White und beide Stopps im richtigen Fenster.",
+                                                        "kon":  "Kein Dreher, kein Abflug, stabile Abstände bei wechselndem Wetter.",
+                                                        "sau":  "Kein Kontakt, keine Strafe, nur zwei Track-Limit-Verwarnungen."
+                                                    },
+                                          "pos":  [
+                                                      "Starke erste Runde: an Spirit und The_White_Epic vorbei in Führung.",
+                                                      "Mehrere saubere DRS-Überholmanöver gegen Spirit auf Start-Ziel.",
+                                                      "Fehlerfrei durch das Mischwetter.",
+                                                      "Beide Stopps schnell und im richtigen Moment, beim Regenwechsel an White vorbei.",
+                                                      "Fast 30 s Vorsprung auf den Dritten."
+                                                  ],
+                                          "neg":  [
+                                                      "Auf der Strecke 4,6 s hinter Spirit, im Regen langsamer als er.",
+                                                      "Spirits entscheidendes Manöver in Tosa in Runde 13 nicht mehr beantwortet.",
+                                                      "Zwei Track-Limit-Verwarnungen."
+                                                  ],
+                                          "besser":  [
+                                                         "Tempo auf Intermediates verbessern.",
+                                                         "Innenlinie in Tosa und Rivazza früher schließen.",
+                                                         "Track Limits auch im Regen einhalten."
+                                                     ],
+                                          "analyse":  [
+                                                          {
+                                                              "t":  "Qualifying",
+                                                              "x":  "JokerFinn06 stand mit 1:15.884 auf Startplatz 3, 1,05 s hinter Spirit und knapp 0,2 s hinter The_White_Epic. Auf Mesota hatte er nur 0,12 s Vorsprung. Das Qualifying ist in seinem Video nicht enthalten, die Zeiten stammen aus Mesotas Video."
+                                                          },
+                                                          {
+                                                              "t":  "Start und Runde 1",
+                                                              "x":  "Beim Start auf nasser Strecke verlor er kurz Platz 3 an Mesota, holte ihn aber noch vor Tamburello fair zurück. In der ersten Runde ging er an Spirit vorbei und überholte am Ende der Runde auch The_White_Epic. Er beendete Runde 1 als Führender, alle Manöver ohne Kontakt."
+                                                          },
+                                                          {
+                                                              "t":  "Rennverlauf und Pace",
+                                                              "x":  "Nach zwei Runden an der Spitze fiel er auf Intermediates hinter White und Spirit zurück, holte Platz 2 in Runde 4 aber zurück. In der trockenen Phase lag er meist 1,5 bis 2 s hinter White und kämpfte lange mit Spirit um Platz 2; seine beste Runde (1:19.669) zeigt Spitzentempo. Nach dem zweiten Stopp lag er 3 bis 5 s hinter Spirit und kam im stärker werdenden Regen nicht mehr heran. Auf der Strecke wurde er mit 4,6 s Rückstand Zweiter, fast 30 s vor White."
+                                                          },
+                                                          {
+                                                              "t":  "Strategie und Boxenstopps",
+                                                              "x":  "Zwei Stopps: Ende Runde 7 von Intermediate auf Medium und Ende Runde 16 beim einsetzenden Regen zurück auf Intermediate, beide um 2,2 s. Beim zweiten Stopp kam er zusammen mit Spirit an die Box und zog damit am bis dahin führenden White vorbei, der im Wetterwechsel rund 30 s verlor. Die Wahl von Medium statt Hard in der trockenen Phase brachte keinen Nachteil."
+                                                          },
+                                                          {
+                                                              "t":  "Zweikämpfe",
+                                                              "x":  "Das Duell mit Spirit war das Rennen: Überholungen in Runde 3, 4, 10, 11 und 13, alle fair und ohne Berührung. Seine eigenen Manöver setzte er mit Windschatten und DRS auf Start-Ziel. Auch die Duelle mit White in Runde 1 und 2 waren sauber. Spirits Manöver innen in Tosa in Runde 13 war das entscheidende, darauf hatte er keine Antwort mehr."
+                                                          },
+                                                          {
+                                                              "t":  "Fehler und Strafen",
+                                                              "x":  "Im ganzen Rennen ist kein Fahrfehler, Dreher oder Kontakt zu sehen. Das Spiel verwarnte ihn in Runde 27 und 30 wegen Track Limits, ohne Folgen. Eine Strafe gab es nicht."
+                                                          },
+                                                          {
+                                                              "t":  "Fazit",
+                                                              "x":  "Ein fehlerfreies, schnelles und faires Rennen, auf der Strecke der klare Zweite hinter Spirit. Den offiziellen Sieg verdankt er einer nachträglichen Wertung gegen Spirit, deren Grund in den Videos nicht zu sehen ist. Unabhängig davon war es mit Führung nach Runde 1, guten Stopps und starken Zweikämpfen eine der besten Leistungen im Feld."
+                                                          }
+                                                      ]
                                       }
                                   ]
                    },
                    {
                        "id":  "mesota",
                        "gesamt":  {
-                                      "kritik":  "Mesota hat das Tempo für Siege: Pole in Zandvoort und Spa, dazu P2 in Melbourne, Kanada, Monza und im Sprint in Silverstone. Seine Stärken sind Quali-Runden, Starts und Aufholjagden nach Rückschlägen. Was ihn Siege kostet, sind teure Einzelfehler: Alleinunfälle in Monza und Zandvoort, der Ausritt in Spa, Kontakte in Runde 1 und in Zandvoort eine Durchfahrtsstrafe wegen zu hohem Tempo unter Safety Car.",
+                                      "kritik":  "Mesota hat das Tempo für Siege: Pole in Zandvoort und Spa, dazu P2 in Melbourne, Kanada, Monza und im Sprint in Silverstone. Seine Stärken sind Quali-Runden, Starts, Aufholjagden und saubere Rennen wie in Imola ohne einen einzigen Ereignis-Eintrag. Was ihn Siege und Podien kostet, sind teure Einzelfehler: Alleinunfälle in Monza und Zandvoort, die Ausritte in Spa und Imola und in Zandvoort die Durchfahrtsstrafe unter Safety Car.",
                                       "staerken":  [
                                                        "Quali-Tempo",
                                                        "Starts",
@@ -588,13 +659,13 @@
                                                        "Schnelle Boxenstopps"
                                                    ],
                                       "schwaechen":  [
-                                                         "Teure Einzelfehler (Monza, Spa, Zandvoort)",
-                                                         "Disziplin unter Safety Car und bei Neustarts",
-                                                         "Kontakte in Runde 1"
+                                                         "Teure Einzelfehler (Monza, Spa, Zandvoort, Imola)",
+                                                         "Tempo im starken Regen",
+                                                         "Disziplin unter Safety Car"
                                                      ],
                                       "fokus":  [
-                                                    "Unter Safety Car das Delta einhalten",
-                                                    "Direkt hinter anderen Autos in schnellen Kurven Abstand halten"
+                                                    "Unter Druck in Bremszonen das Risiko herausnehmen",
+                                                    "Linie und Bremspunkte im Regen anpassen"
                                                 ]
                                   },
                        "rennen":  [
@@ -1111,26 +1182,97 @@
                                                               "x":  "Das Tempo für den Sieg war da: Pole, Sprint P2 und drei Runden Führung im Rennen. Im Hauptrennen machten eigene Fehler und die Safety-Car-Strafe aus der Pole nur P6. Die Aufholjagd nach Flügelschaden und Strafe bis auf P3 wird höher gewichtet, sie zeigt das Potenzial, wurde aber durch den eigenen Unfall beendet. Mehr Disziplin unter Safety Car und bei Neustarts ist der größte Hebel."
                                                           }
                                                       ]
+                                      },
+                                      {
+                                          "s":  "s1",
+                                          "r":  "r08",
+                                          "tempo":  31,
+                                          "rv":  18,
+                                          "kon":  15,
+                                          "sau":  15,
+                                          "kurz":  "Sauberes Rennen ohne einen einzigen Ereignis-Eintrag, mit der zweitschnellsten Rennrunde und der frühesten richtigen Reaktion auf den Regen. P3 lag elf Runden lang in der Hand und ging durch einen Ausritt in Rivazza in Runde 28 an White verloren.",
+                                          "quelle":  "Eigenes Video (Mesota, Quali und Rennen mit Ergebnis-, Ereignis- und Boxenstopp-Reiter), dazu die Videos von JokerFinn06, Crashturtle2000, DON-FUCHSER88 und Mehlone.",
+                                          "fakten":  {
+                                                         "quali":  "P4 · 1:16.005 (+1,173)",
+                                                         "start":  "P4",
+                                                         "ziel":  "P4 (44,183 s hinter dem Sieger auf der Strecke)",
+                                                         "runde":  "1:19.543 (zweitschnellste Runde)",
+                                                         "stopps":  "2 · Runde 8 Intermediate auf Medium (2,233 s), Runde 15 Medium auf Intermediate (2,216 s)",
+                                                         "strafen":  "keine, kein Ereignis-Eintrag"
+                                                     },
+                                          "noten":  {
+                                                        "tempo":  "Quali nur 0,12 s hinter Platz 3 und die zweitschnellste Rennrunde, im starken Regen aber 1,5 bis 2 s pro Runde langsamer als White und Joker.",
+                                                        "rv":  "Als Erster der Spitzengruppe auf Intermediates und elf Runden auf P3. Das Podium ging durch den späten ersten Stopp und den eigenen Ausritt verloren.",
+                                                        "kon":  "Im Trockenen sehr gleichmäßig, im starken Regen schwankend mit einem Ausritt.",
+                                                        "sau":  "Kein Kontakt, keine Verwarnung, keine Strafe."
+                                                    },
+                                          "pos":  [
+                                                      "Zweitschnellste Rennrunde (1:19.543).",
+                                                      "Als Erster der Spitzengruppe in Runde 15 auf Intermediates gewechselt, dadurch ab Runde 18 P3.",
+                                                      "Kein einziger Eintrag im Ereignis-Reiter.",
+                                                      "Zwei fehlerfreie Stopps mit 2,2 s.",
+                                                      "Sauberer Start, kurz P3."
+                                                  ],
+                                          "neg":  [
+                                                      "Erster Stopp eine Runde später als die direkten Gegner, rund 10 s verloren.",
+                                                      "Im starken Regen bis zu 2 s pro Runde langsamer als White.",
+                                                      "Runde 28: Ausritt ins Kiesbett in Rivazza, P3 an White verloren."
+                                                  ],
+                                          "besser":  [
+                                                         "Den Wechsel von Intermediate auf Slicks früher erkennen.",
+                                                         "Linie und Bremspunkte im starken Regen anpassen.",
+                                                         "Unter Druck von hinten das Risiko in Rivazza herausnehmen."
+                                                     ],
+                                          "analyse":  [
+                                                          {
+                                                              "t":  "Qualifying",
+                                                              "x":  "Mesota fuhr im kurzen Qualifying eine 1:16.005 und kam auf P4, 1,17 s hinter Spirit, aber nur 0,12 s hinter JokerFinn06. Crashturtle2000 lag nur 0,034 s dahinter. Die Bestzeit kam trotz gelber Flagge in Sektor 3, der letzte Versuch wurde nicht beendet."
+                                                          },
+                                                          {
+                                                              "t":  "Start und Runde 1",
+                                                              "x":  "Beim Start kam Mesota besser weg als JokerFinn06 und lag kurz auf P3. Joker holte sich den Platz vor Tamburello fair zurück. Runde 1 endete kontaktfrei auf P4."
+                                                          },
+                                                          {
+                                                              "t":  "Rennverlauf und Pace",
+                                                              "x":  "Auf Intermediates hielt Mesota in den ersten sieben Runden den Anschluss an Spirit (0,6 bis 3,7 s). Im Trockenen auf Medium fuhr er die zweitschnellste Runde des Rennens und hielt den Abstand zur Spitze konstant bei rund 15 s. Ab Runde 18 lag er durch den frühen Wechsel auf Intermediates und Whites Doppelstopp auf P3. Im starken Regen verlor er dann bis zu 2 s pro Runde auf White, und in Runde 28 rutschte er in Rivazza ins Kiesbett; White war 0,36 s dahinter und ging vorbei. P4 war danach nie mehr in Gefahr, Crashturtle2000 lag über 40 s zurück."
+                                                          },
+                                                          {
+                                                              "t":  "Strategie und Boxenstopps",
+                                                              "x":  "Der erste Stopp kam in Runde 8 eine Runde später als bei den direkten Gegnern und kostete rund 10 s, aber keinen Platz. Den Wechsel zurück auf Intermediates machte Mesota in Runde 15 als Erster der Spitzengruppe, eine gute Entscheidung, die zusammen mit Whites Doppelstopp Platz 3 brachte. Beide Stopps waren mit 2,2 s fehlerfrei. Auf Full Wets wechselte er nicht, wie die drei Fahrer vor ihm."
+                                                          },
+                                                          {
+                                                              "t":  "Zweikämpfe",
+                                                              "x":  "Mesota hatte im ganzen Rennen keinen Kontakt und keinen Eintrag im Ereignis-Reiter. Das Startduell mit Joker war fair. Platz 3 gegen White ging nicht im Zweikampf verloren, sondern durch den eigenen Ausritt. Die Plätze kamen vor allem über die Strategie."
+                                                          },
+                                                          {
+                                                              "t":  "Fehler und Strafen",
+                                                              "x":  "Keine Strafe und keine Verwarnung, weder in der Quali noch im Rennen. Der einzige sichtbare Fahrfehler war der Ausritt in Rivazza in Runde 28 im starken Regen, der direkt P3 kostete. Der späte erste Stopp ist eher ein strategischer Fehler."
+                                                          },
+                                                          {
+                                                              "t":  "Fazit",
+                                                              "x":  "Ein sauberes, punktestarkes Rennen auf P4. Die Trockenpace war stark, die Regenpace und der späte erste Stopp verhinderten das Podium. P3 lag nach der guten Regen-Entscheidung lange in der Hand und ging durch einen eigenen Fehler verloren."
+                                                          }
+                                                      ]
                                       }
                                   ]
                    },
                    {
                        "id":  "luis",
                        "gesamt":  {
-                                      "kritik":  "Mehlone ist ein kluger, meist sehr sauberer Rennfahrer mit guten Strategien: P2 in Zandvoort ohne eine einzige Verwarnung. Viele seiner Plätze kommen aber über Fehler, Stopps und Ausfälle anderer, sein Grundtempo liegt deutlich hinter der Spitze, im Quali in Spa über 10 s und in Zandvoort 3,9 s. In Österreich kam ein klarer Minuspunkt dazu: ein später Divebomb gegen Leokobra ohne Entschuldigung.",
+                                      "kritik":  "Mehlone ist ein kluger, meist sauberer Rennfahrer mit guten Strategien: P2 in Zandvoort ohne eine Verwarnung. Viele Plätze kommen aber über Fehler und Ausfälle anderer, das Grundtempo liegt hinter der Spitze. Zwei klare Minuspunkte: der Divebomb gegen Leokobra in Österreich und in Imola das unsichere Zurückkommen auf die Strecke mit Kollision gegen Max, danach gab er krank auf.",
                                       "staerken":  [
-                                                       "Strategie und Stopp-Timing unter Safety Car",
-                                                       "Sauberkeit",
-                                                       "Ruhe in chaotischen Phasen"
+                                                       "Strategie und Stopp-Timing",
+                                                       "Sauberkeit in normalen Rennen",
+                                                       "Quali-Runden in Imola und Silverstone"
                                                    ],
                                       "schwaechen":  [
-                                                         "Grundtempo in Quali und Rennen",
-                                                         "Starts von weit vorne (Sprint-Pole verloren)",
-                                                         "Späte Bremsmanöver im Zweikampf (Österreich)"
+                                                         "Grundtempo im Rennen",
+                                                         "Fehler unter schwierigen Bedingungen (Imola)",
+                                                         "Zurückkommen auf die Strecke nach einem Abflug"
                                                      ],
                                       "fokus":  [
-                                                    "Quali-Tempo und Reifenwahl verbessern",
-                                                    "Angriffe aktiver planen statt auf Fehler anderer zu warten"
+                                                    "Nach einem Abflug Verkehr abwarten und parallel zurückkommen",
+                                                    "Angriffe aktiver planen"
                                                 ]
                                   },
                        "rennen":  [
@@ -1642,25 +1784,96 @@
                                                               "x":  "Ein sehr sauberes Wochenende mit P4 im Sprint und P2 in Zandvoort. Die Ergebnisse sind gut, beruhen aber zu einem großen Teil auf Fehlern, Stopps und dem Ausfall anderer und darauf, dass Fabio nicht gewertet wird. Das Quali-Tempo in Zandvoort und die verlorene Pole im Sprint sind die klaren Baustellen. Der Titel als sauberster Fahrer ist verdient."
                                                           }
                                                       ]
+                                      },
+                                      {
+                                          "s":  "s1",
+                                          "r":  "r08",
+                                          "tempo":  22,
+                                          "rv":  8,
+                                          "kon":  5,
+                                          "sau":  5,
+                                          "kurz":  "Gute Quali auf P6, danach ein Rennen voller Fehler am Tamburello: Ausritt in Runde 1, unsicheres Zurückkommen in Runde 10 mit Kollision gegen Max und Durchfahrtsstrafe, Dreher in Runde 14 und danach freiwillig aufgegeben. Laut Videotitel war er krank.",
+                                          "quelle":  "Eigenes Video (Mehlone, Gamertag Luisloli89, Quali und Rennen bis zur Aufgabe), dazu die Videos von Mesota, Crashturtle2000, JokerFinn06 und DON-FUCHSER88 sowie Ereignis- und Boxenstopp-Reiter aus Mesotas Video. Den Ton haben wir nur bei der Kontaktszene mit Max angehört.",
+                                          "fakten":  {
+                                                         "quali":  "P6 · 1:16.295 (+1,463)",
+                                                         "start":  "P6",
+                                                         "ziel":  "DNF in Runde 14 (Session freiwillig beendet)",
+                                                         "runde":  "1:20.883",
+                                                         "stopps":  "1 · Runde 6 Intermediate auf Medium (2,2 s), dazu die Durchfahrtsstrafe in Runde 10",
+                                                         "strafen":  "Durchfahrtsstrafe für schwere Kollision mit Max (Runde 10), Track-Limit-Verwarnung (Runde 2)"
+                                                     },
+                                          "noten":  {
+                                                        "tempo":  "Gute Quali auf P6 und gutes Tempo auf Intermediates, auf Slicks aber 1,5 s hinter der Spitze.",
+                                                        "rv":  "In Runde 1 vier Plätze verloren, keinen Platz im Zweikampf gewonnen und das Rennen freiwillig beendet.",
+                                                        "kon":  "Drei Fehler am Tamburello in 14 Runden.",
+                                                        "sau":  "Unsicheres Zurückkommen auf die Strecke mit schwerer Kollision und Durchfahrtsstrafe. Im eigenen Stream räumte er die Schuld ein, eine Entschuldigung an Max ist nicht zu hören."
+                                                    },
+                                          "pos":  [
+                                                      "Quali P6, zwischenzeitlich sogar P2.",
+                                                      "Gutes Tempo auf Intermediates, von 5,3 s auf 0,5 s an DON-FUCHSER88 heran.",
+                                                      "Stopp auf Slicks im richtigen Moment (2,2 s).",
+                                                      "Im eigenen Stream die Schuld an der Kollision offen eingeräumt."
+                                                  ],
+                                          "neg":  [
+                                                      "Runde 10: nach dem Abflug langsam quer auf die Ideallinie zurückgerollt, Max traf ihn, Durchfahrtsstrafe.",
+                                                      "Drei Fehler am Tamburello (Runde 1, 10 und 14).",
+                                                      "In Runde 1 von P6 auf P10.",
+                                                      "Nach dem Dreher in Runde 14 das Rennen freiwillig beendet."
+                                                  ],
+                                          "besser":  [
+                                                         "Nach einem Abflug den Verkehr abwarten und parallel zur Strecke zurückkommen.",
+                                                         "Am Tamburello vorsichtiger bremsen und beschleunigen, vor allem auf feuchter Strecke.",
+                                                         "Wenn möglich das Rennen zu Ende fahren."
+                                                     ],
+                                          "analyse":  [
+                                                          {
+                                                              "t":  "Qualifying",
+                                                              "x":  "Mehlone zeigte im kurzen Qualifying eine solide Leistung und lag zwischenzeitlich sogar auf P2. Mit 1:16.295 reichte es am Ende für P6, 1,46 s hinter Spirit. Vor allem im Mittelsektor fehlte Zeit auf die Spitze. Für ein Mischwetterrennen war das eine gute Ausgangslage."
+                                                          },
+                                                          {
+                                                              "t":  "Start und Runde 1",
+                                                              "x":  "Auf nasser Strecke verlor er auf der Start-Ziel-Geraden einen Platz an Max. Am Tamburello-Ausgang rutschte Max vor ihm, Mehlone wich außen aus und landete im Kiesbett. Er fiel von P7 auf P10 zurück, ein Kontakt ist nicht zu erkennen. Die Szene ist eher ein Fahrfehler unter schwierigen Bedingungen."
+                                                          },
+                                                          {
+                                                              "t":  "Rennverlauf und Pace",
+                                                              "x":  "In den Runden 2 bis 6 fuhr er auf Intermediates gutes Tempo und kam von 5,3 s auf 0,5 s an DON-FUCHSER88 heran, ohne vorbeizukommen. Nach dem Wechsel auf Slicks kam er durch die Stopps der anderen bis auf P7. In Runde 10 folgte der Abflug am Tamburello mit Kollision und Durchfahrtsstrafe, danach lag er auf P10. In Runde 14 drehte er sich erneut am Tamburello und beendete danach die Session."
+                                                          },
+                                                          {
+                                                              "t":  "Strategie und Boxenstopps",
+                                                              "x":  "Der Wechsel von Intermediate auf Medium am Ende von Runde 6 kam zusammen mit fast dem ganzen Feld und war richtig, die Standzeit lag bei 2,2 s. Die Durchfahrtsstrafe saß er sofort in Runde 10 ab, das kostete rund 25 s. Der geplante zweite Stopp kam wegen der Aufgabe nicht mehr zustande."
+                                                          },
+                                                          {
+                                                              "t":  "Zweikämpfe",
+                                                              "x":  "Echte Zweikämpfe aus eigener Kraft gab es kaum, die Plätze 7 und 8 kamen über die Stopps anderer. Die einzige Kontaktszene verursachte er selbst: In Runde 10 rollte er mit 14 bis 20 km/h quer aus dem Kiesbett auf die Ideallinie zurück, Max kam mit hohem Tempo und konnte nicht mehr ausweichen. Im eigenen Stream sagte er mehrfach, dass es sein Fehler war, eine direkte Entschuldigung an Max ist nicht zu hören."
+                                                          },
+                                                          {
+                                                              "t":  "Fehler und Strafen",
+                                                              "x":  "Drei Fehler am Tamburello: Ausritt in Runde 1, Abflug mit unsicherem Zurückkommen in Runde 10 und Dreher in Runde 14. Für die Kollision mit Max gab es eine Durchfahrtsstrafe, dazu eine Track-Limit-Verwarnung in Runde 2. Der Ausfall war kein Unfall und kein Verbindungsabbruch, das Auto war fahrbereit, er beendete die Session selbst."
+                                                          },
+                                                          {
+                                                              "t":  "Fazit",
+                                                              "x":  "Nach einem guten sechsten Startplatz wurde das Rennen zu einem schwierigen Nachmittag. Die selbst verursachte Kollision mit Max warf ihn ans Ende des Feldes, nach einem weiteren Dreher beendete er die Session. Laut Videotitel war er krank, das erklärt einen Teil der Fehler. Wichtig für die nächsten Rennen ist vor allem, nach einem Abflug sicher auf die Strecke zurückzukommen."
+                                                          }
+                                                      ]
                                       }
                                   ]
                    },
                    {
                        "id":  "white",
                        "gesamt":  {
-                                      "kritik":  "The_White_Epic ist der konstanteste Spitzenfahrer der Liga: in jedem Rennen ganz vorne im Tempo, kaum Kontakte und kaum Fehler. In Zandvoort fuhr er nach einem Quali-Abflug zweimal von ganz hinten aufs Podium und hatte die schnellste Rennrunde der gewerteten Fahrer. Was ihm noch fehlt, ist eine sichere erste Quali-Runde und die letzte Konsequenz in engen Duellen.",
+                                      "kritik":  "The_White_Epic ist der konstanteste Spitzenfahrer der Liga: in jedem Rennen ganz vorne im Tempo, kaum Kontakte und kaum Fehler, in Imola wieder sauberster Fahrer. In Zandvoort kam er zweimal von hinten aufs Podium. Teuer waren zuletzt Entscheidungen und Einzelfehler: der Quali-Abflug in Zandvoort und in Imola der Wechsel auf Hard beim Regen, der ihn aus der Führung warf.",
                                       "staerken":  [
                                                        "Spitzenpace im Rennen",
                                                        "Aufholjagden ohne Risiko",
                                                        "Sauberkeit"
                                                    ],
                                       "schwaechen":  [
-                                                         "Quali-Fehler unter Druck (Zandvoort)",
-                                                         "Stopp-Timing gegen direkte Gegner"
+                                                         "Reifenwahl bei Wetterwechsel (Imola)",
+                                                         "Quali-Fehler unter Druck (Zandvoort)"
                                                      ],
                                       "fokus":  [
-                                                    "Im Quali zuerst eine sichere Runde setzen",
-                                                    "Den Undercut des Gegners abdecken"
+                                                    "Beim Wetterwechsel den Reifen an den Gegnern ausrichten",
+                                                    "Im Quali zuerst eine sichere Runde setzen"
                                                 ]
                                   },
                        "rennen":  [
@@ -2172,6 +2385,74 @@
                                                               "x":  "Ein starkes Wochenende mit zwei Podien, beide aus den letzten Startreihen. Tempo und Übersicht waren gut, die Schlussphase im Rennen beeindruckend. Ein Teil des Ergebnisses kam über das Safety-Car-Timing, die Punkte sicherte er aber mit sauberem Fahren. Ohne den Quali-Abflug wäre um den Sieg gefahren worden."
                                                           }
                                                       ]
+                                      },
+                                      {
+                                          "s":  "s1",
+                                          "r":  "r08",
+                                          "tempo":  33,
+                                          "rv":  19,
+                                          "kon":  15,
+                                          "sau":  15,
+                                          "kurz":  "Startplatz 2, 13 Runden in Führung und sauberster Fahrer. Beim Regenwechsel in Runde 16 ging er auf Hard statt auf Intermediate, musste eine Runde später noch einmal rein und verlor rund 30 s und die Führung. Im Regen holte er sich P3 von Mesota zurück.",
+                                          "quelle":  "Kein eigenes Video in diesem Rennen. Bewertet aus den Sichten von JokerFinn06, Mesota, Crashturtle2000, DON-FUCHSER88 und Mehlone sowie aus Quali-, Ergebnis-, Ereignis- und Boxenstopp-Reiter.",
+                                          "fakten":  {
+                                                         "quali":  "P2 · 1:15.698 (+0,866)",
+                                                         "start":  "P2",
+                                                         "ziel":  "P3 (32,933 s hinter dem Sieger auf der Strecke)",
+                                                         "runde":  "1:19.647",
+                                                         "stopps":  "3 · Runde 7 Intermediate auf Medium, Runde 16 Medium auf Hard, Runde 17 Hard auf Intermediate (je ca. 2,2 s)",
+                                                         "strafen":  "keine, kein Ereignis-Eintrag"
+                                                     },
+                                          "noten":  {
+                                                        "tempo":  "Startplatz 2 und eine der schnellsten Rennrunden, im starken Regen schneller als Mesota und Crashturtle2000.",
+                                                        "rv":  "Führte das Rennen von Runde 3 bis 15, verlor die Führung aber durch den falschen Reifen beim Regenwechsel. P3 danach mit einem Überholmanöver zurückgeholt.",
+                                                        "kon":  "Fahrerisch ohne Fehler, aber die Reifenwahl in Runde 16 kostete rund 30 s.",
+                                                        "sau":  "Kein Kontakt, keine Verwarnung, keine Strafe. Sauberster Fahrer."
+                                                    },
+                                          "pos":  [
+                                                      "Quali P2.",
+                                                      "Rennen von Runde 3 bis 15 angeführt.",
+                                                      "Kein einziger Ereignis-Eintrag, sauberster Fahrer.",
+                                                      "Im starken Regen bis zu 2 s pro Runde schneller als Mesota, in Runde 28 P3 zurückgeholt."
+                                                  ],
+                                          "neg":  [
+                                                      "In Runde 16 bei einsetzendem Regen auf Hard gewechselt, eine Runde später erneut an die Box, rund 30 s und die Führung verloren.",
+                                                      "In Runde 1 von Joker überholt."
+                                                  ],
+                                          "besser":  [
+                                                         "Beim Wetterwechsel den Reifen an Wetterradar und Gegnern ausrichten.",
+                                                         "Bei Unsicherheit eine Runde länger draußen bleiben statt auf den falschen Reifen zu wechseln."
+                                                     ],
+                                          "analyse":  [
+                                                          {
+                                                              "t":  "Qualifying",
+                                                              "x":  "The_White_Epic stand mit 1:15.698 auf Startplatz 2, 0,87 s hinter Spirit und knapp 0,2 s vor JokerFinn06. Es gibt diesmal kein eigenes Video, die Daten kommen aus den Quali-Tabellen der anderen Videos."
+                                                          },
+                                                          {
+                                                              "t":  "Start und Runde 1",
+                                                              "x":  "White kam auf nasser Strecke gut weg und lag in Runde 1 kurz vorne. Am Ende der ersten Runde ging JokerFinn06 sauber an ihm vorbei. Beide Duelle mit Joker in Runde 1 und 2 verliefen ohne Kontakt."
+                                                          },
+                                                          {
+                                                              "t":  "Rennverlauf und Pace",
+                                                              "x":  "Von Runde 3 bis 15 führte White das Rennen, in der trockenen Phase meist 1,5 bis 2 s vor Joker. Beim einsetzenden Regen ging er in Runde 16 auf Hard, musste eine Runde später auf Intermediate wechseln und verlor dabei rund 30 s; er fiel bis auf P5 zurück. Im starken Regen war er danach klar schneller als Mesota und Crashturtle2000, holte bis zu 2 s pro Runde auf Mesota auf und ging in Runde 28 vorbei, als Mesota in Rivazza ins Kiesbett rutschte. Ins Ziel kam er auf P3, gut 28 s hinter Joker."
+                                                          },
+                                                          {
+                                                              "t":  "Strategie und Boxenstopps",
+                                                              "x":  "Drei Stopps: Runde 7 auf Medium, Runde 16 auf Hard und Runde 17 auf Intermediate, alle mit rund 2,2 s Standzeit. Der Wechsel auf Hard in Runde 16 war der entscheidende Fehler des Rennens, mit Intermediate wäre er sehr wahrscheinlich im Kampf um den Sieg geblieben. Ob es eine Fehlbedienung oder eine bewusste Wahl war, ist ohne eigenes Video nicht zu sagen."
+                                                          },
+                                                          {
+                                                              "t":  "Zweikämpfe",
+                                                              "x":  "Die Duelle mit Joker und Spirit in den ersten Runden waren sauber. Das Überholmanöver gegen Mesota in Runde 28 entstand aus dessen Ausritt in Rivazza, White war direkt dahinter und nutzte die Chance ohne Kontakt. Das Spiel kürte ihn zum saubersten Fahrer."
+                                                          },
+                                                          {
+                                                              "t":  "Fehler und Strafen",
+                                                              "x":  "Fahrfehler sind aus den anderen Videos nicht bekannt, Verwarnungen oder Strafen gab es keine. Der einzige große Fehler war die Reifenwahl in Runde 16."
+                                                          },
+                                                          {
+                                                              "t":  "Fazit",
+                                                              "x":  "White hatte das Tempo für den Sieg und führte das Rennen 13 Runden lang. Die Reifenwahl beim Wetterwechsel kostete ihn die Führung und rund 30 s. Mit einer starken Regenphase holte er sich danach immerhin das Podium zurück."
+                                                          }
+                                                      ]
                                       }
                                   ]
                    },
@@ -2482,21 +2763,20 @@
                    {
                        "id":  "fuchs",
                        "gesamt":  {
-                                      "kritik":  "DON-FUCHSER88 holt mit Rennverstand mehr heraus, als sein Tempo hergibt. In Spa kam ein Podium dazu, in Zandvoort der erste Sieg, von Startplatz 7 und trotz eines unverschuldeten Mauerkontakts. Der Sieg kam aber auch durch Fehler und Strafen anderer. Im Quali und im Rundentempo liegt er weiter rund eine Sekunde oder mehr hinter der Spitze, dazu kamen ein verschlafener Sprintstart und eine verpasste Quali-Runde.",
+                                      "kritik":  "DON-FUCHSER88 holt mit Rennverstand mehr heraus, als sein Tempo hergibt: Podium in Spa, Sieg in Zandvoort von Startplatz 7, in Imola von P9 auf P7. Im Quali und im Rundentempo liegt er aber weiter rund eine Sekunde oder mehr hinter der Spitze. Dazu kamen zuletzt Fehler in den ersten Runden und Reifenentscheidungen im Regen, die Plätze kosteten.",
                                       "staerken":  [
                                                        "Rennverstand und Strategie",
-                                                       "Überholmanöver nach Neustarts",
-                                                       "Faire Zweikämpfe ohne Kontakt",
-                                                       "Ruhe unter Druck in der Schlussphase"
+                                                       "Überholmanöver nach Neustarts und Stopps",
+                                                       "Faire Zweikämpfe ohne Kontakt"
                                                    ],
                                       "schwaechen":  [
                                                          "Quali-Tempo",
-                                                         "Rennpace",
-                                                         "Starts im Sprint (Zandvoort-Wochenende)"
+                                                         "Rennpace, vor allem auf Full Wets",
+                                                         "Fehler in Runde 1 (Silverstone, Imola)"
                                                      ],
                                       "fokus":  [
                                                     "Tempo im Zeitfahren trainieren",
-                                                    "Startprozedur und Reifenwahl im Quali vorbereiten"
+                                                    "Reifenwechsel im Regen nur bei klarem Vorteil"
                                                 ]
                                   },
                        "rennen":  [
@@ -2934,25 +3214,96 @@
                                                               "x":  "Ein Wochenende mit holprigem Beginn und starkem Ende. Im Rennen profitierte er von Fabios Zusatzstopp, Max\u0027 Strafen, Mesotas Fehlern, Jokers Ausfall und den Safety-Car-Phasen. Er überholte nach dem Neustart aber auch drei Fahrer aus eigener Kraft und hielt dem Druck bis zur Linie stand, obwohl er selbst einen Mauerkontakt ohne eigene Schuld wegstecken musste. Der Sieg ist eine Mischung aus Glück, Strategie und Rennvermögen, weniger aus Tempo."
                                                           }
                                                       ]
+                                      },
+                                      {
+                                          "s":  "s1",
+                                          "r":  "r08",
+                                          "tempo":  25,
+                                          "rv":  16,
+                                          "kon":  14,
+                                          "sau":  13,
+                                          "kurz":  "Von P9 auf P7 mit fairen Zweikämpfen und kurz der schnellsten Rennrunde. Ein Ausritt in Runde 1 kostete einen Platz an Danolo Frenzi, und der dritte Stopp auf Full Wets in Runde 23 kostete P5.",
+                                          "quelle":  "Eigenes Video (DON-FUCHSER88, nur Rennen), dazu die Videos von Mesota, JokerFinn06, Crashturtle2000 und Mehlone sowie Quali-, Ergebnis-, Ereignis- und Boxenstopp-Reiter aus Mesotas Video.",
+                                          "fakten":  {
+                                                         "quali":  "P9 · 1:17.496 (+2,664)",
+                                                         "start":  "P9",
+                                                         "ziel":  "P7 (+1 Runde)",
+                                                         "runde":  "1:20.699",
+                                                         "stopps":  "3 · Runde 6 Intermediate auf Medium (1,8 s), Runde 16 Medium auf Intermediate (2,2 s), Runde 23 Intermediate auf Full Wet (2,2 s)",
+                                                         "strafen":  "keine Zeitstrafe. Verwarnung für Abkürzen in Runde 19"
+                                                     },
+                                          "noten":  {
+                                                        "tempo":  "Gute Medium-Pace und kurz die schnellste Rennrunde, aber rund 1 s pro Runde hinter Mesota und im Nassen 1,5 bis 2 s langsamer.",
+                                                        "rv":  "Zwei Plätze gewonnen, im Regen zwischenzeitlich P5. Der Ausritt in Runde 1 und die Reifenwahl im Regen kosteten zwei Plätze.",
+                                                        "kon":  "Keine Dreher, aber zwei Ausritte in Runde 1 und deutlicher Tempoabfall auf Full Wets.",
+                                                        "sau":  "Keine Kontakte, eine Verwarnung wegen Abkürzens."
+                                                    },
+                                          "pos":  [
+                                                      "Früher und guter Wechsel auf Medium, in Runde 8 kurz die schnellste Rennrunde.",
+                                                      "David und Mehlone in Runde 7 und 8 mit frischen Medium-Reifen überholt.",
+                                                      "In Runde 20 bis 23 auf Intermediates P5 gehalten.",
+                                                      "Drei saubere Stopps, alle Zweikämpfe ohne Kontakt."
+                                                  ],
+                                          "neg":  [
+                                                      "Runde 1: weit über den Randstein in Villeneuve und durchs Kiesbett in Tosa, Platz an Danolo Frenzi verloren.",
+                                                      "Der Stopp auf Full Wets in Runde 23 kostete zwei Plätze.",
+                                                      "Quali nur P9."
+                                                  ],
+                                          "besser":  [
+                                                         "In Runde 1 bei feuchter Strecke in Tosa und Villeneuve früher bremsen.",
+                                                         "Einen zusätzlichen Reifenwechsel im Regen nur bei klarem Vorteil machen.",
+                                                         "Fahrzeugkontrolle auf Full Wets üben."
+                                                     ],
+                                          "analyse":  [
+                                                          {
+                                                              "t":  "Qualifying",
+                                                              "x":  "DON-FUCHSER88 kam mit 1:17.496 auf P9, 2,66 s hinter Spirit und nur 0,05 s hinter David. Hinter ihm stand nur Danolo Frenzi. Für ein Rennen mit wechselhaftem Wetter war das eine schwierige Ausgangslage. Das Qualifying ist in seinem Video nicht enthalten."
+                                                          },
+                                                          {
+                                                              "t":  "Start und Runde 1",
+                                                              "x":  "Der Start auf feuchter Strecke gelang ordentlich, er ging an Mehlone vorbei auf P8. In der Villeneuve-Schikane kam er weit über den Randstein, in der Tosa rutschte er außen durchs Kiesbett. Danolo Frenzi nutzte das und ging vorbei, damit lag er nach Runde 1 wieder auf P9. Kontakte gab es keine."
+                                                          },
+                                                          {
+                                                              "t":  "Rennverlauf und Pace",
+                                                              "x":  "Bis Runde 6 fuhr er auf Intermediates um 1:30 bis 1:32. Nach dem frühen Wechsel auf Medium war er schnell, fuhr in Runde 8 kurz die schnellste Rennrunde und später 1:20.699, verlor aber rund eine Sekunde pro Runde auf Mesota. Im Regen hielt er auf Intermediates P5. Auf Full Wets fiel das Tempo deutlich ab, Crashturtle2000 und David waren pro Runde 1,5 bis 2 s schneller."
+                                                          },
+                                                          {
+                                                              "t":  "Strategie und Boxenstopps",
+                                                              "x":  "Drei saubere Stopps: Runde 6 auf Medium (1,8 s), Runde 16 auf Intermediate und Runde 23 auf Full Wet (je 2,2 s). Der frühe Wechsel auf Medium brachte Zeit. Der dritte Stopp kostete zwei Plätze: David blieb ohne weiteren Stopp auf Intermediates und war schneller, Crashturtle2000 hatte seinen Wet-Stopp schon hinter sich."
+                                                          },
+                                                          {
+                                                              "t":  "Zweikämpfe",
+                                                              "x":  "Alle Zweikämpfe waren fair und ohne Berührung. In Runde 1 ging er an Mehlone vorbei, in Runde 7 und 8 überholte er mit frischen Medium-Reifen David und Mehlone. Den Platz an Danolo Frenzi verlor er durch den eigenen Ausritt. In der zweiten Rennhälfte waren die Abstände zu groß für Duelle."
+                                                          },
+                                                          {
+                                                              "t":  "Fehler und Strafen",
+                                                              "x":  "Die beiden Ausritte in Runde 1 waren die auffälligsten Fehler. In Runde 19 verwarnte ihn das Spiel wegen Abkürzens, eine Strafe folgte nicht. Dreher, Mauerkontakte oder Kollisionen gab es nicht."
+                                                          },
+                                                          {
+                                                              "t":  "Fazit",
+                                                              "x":  "P7 entspricht dem Startplatz plus zwei Plätzen, einer davon durch Mehlones Ausfall. P5 war im Regen erreichbar, ging aber durch den Wechsel auf Full Wets und das schwache Tempo darauf verloren. Mehr Kontrolle in Runde 1 und bessere Reifenentscheidungen im Regen sind die wichtigsten Ansatzpunkte."
+                                                          }
+                                                      ]
                                       }
                                   ]
                    },
                    {
                        "id":  "crash",
                        "gesamt":  {
-                                      "kritik":  "Crashturtle2000 hat Spitzentempo, das er zu selten ins Ziel bringt: Abflug und Verbindungsabbruch in Melbourne, Auffahrunfall und Mauerunfall in Kanada. In Österreich zeigte er mit P3, was fehlerfrei möglich ist. In Monza fuhr er laut Spiel die zweitschnellste Runde, wurde nach Kontakten in Runde 1 und einem Abflug in der letzten Runde aber nur Sechster.",
+                                      "kritik":  "Crashturtle2000 hat Top-5-Tempo im Quali, das er lange nicht ins Ziel brachte: Abflug und Verbindungsabbruch in Melbourne, Auffahrunfall und Mauerunfall in Kanada. In Österreich mit P3 und in Imola mit einem fehlerfreien P5 zeigte er, was möglich ist, wenn er ohne Fehler bleibt.",
                                       "staerken":  [
-                                                       "Spitzenrunden im Rennen",
-                                                       "Starts"
+                                                       "Quali-Tempo",
+                                                       "Konstanz in fehlerfreien Rennen",
+                                                       "Saubere Zweikämpfe"
                                                    ],
                                       "schwaechen":  [
-                                                         "Kontakte in Runde 1",
-                                                         "Fehler unter Druck und in Schlussrunden",
-                                                         "Track Limits"
+                                                         "Fehler und Kontakte in Runde 1 (früher)",
+                                                         "Reifenwahl im Regen (Imola)",
+                                                         "Tempo auf Intermediates"
                                                      ],
                                       "fokus":  [
-                                                    "In Runde 1 Abstand halten und sauber zurück auf die Strecke kommen",
-                                                    "Schlussrunden mit Puffer fahren"
+                                                    "In Runde 1 Abstand halten",
+                                                    "Im Regen die Reifenwahl an den Gegnern ausrichten"
                                                 ]
                                   },
                        "rennen":  [
@@ -3240,6 +3591,77 @@
                                                           {
                                                               "t":  "Fazit",
                                                               "x":  "Das Tempo war da, wie die zweitschnellste Runde zeigt. Runde 1 mit zwei Kontakten, die Strategie und der Fehler in der letzten Runde machten daraus P6. Mit einer sauberen ersten Runde war mindestens P5 drin."
+                                                          }
+                                                      ]
+                                      },
+                                      {
+                                          "s":  "s1",
+                                          "r":  "r08",
+                                          "tempo":  28,
+                                          "rv":  17,
+                                          "kon":  17,
+                                          "sau":  15,
+                                          "kurz":  "Fehlerfreies, sauberes Rennen von P5 auf P5: keine Dreher, kein Kontakt, drei saubere Stopps und auf Hard das Tempo von Mesota. Der Wechsel auf Full Wets in Runde 19 kostete wahrscheinlich P4.",
+                                          "quelle":  "Eigenes Video (Crashturtle2000, Stream mit Quali und Rennen), dazu die Videos von Mesota, JokerFinn06, DON-FUCHSER88 und Mehlone sowie Ergebnis-, Ereignis- und Boxenstopp-Reiter aus Mesotas Video.",
+                                          "fakten":  {
+                                                         "quali":  "P5 · 1:16.039 (+1,207)",
+                                                         "start":  "P5",
+                                                         "ziel":  "P5 (1:30,278 hinter dem Sieger auf der Strecke)",
+                                                         "runde":  "1:20.309",
+                                                         "stopps":  "3 · Runde 7 Intermediate auf Hard, Runde 15 Hard auf Intermediate, Runde 19 Intermediate auf Full Wet (je 2,2 s)",
+                                                         "strafen":  "keine, kein eigener Ereignis-Eintrag"
+                                                     },
+                                          "noten":  {
+                                                        "tempo":  "Quali nur 0,034 s hinter Mesota, auf Hard auf Mesota-Niveau, auf Intermediates und Full Wets aber deutlich langsamer.",
+                                                        "rv":  "P5 sicher gehalten und beide Duelle in Runde 2 gewonnen, aber keine eigenen Überholmanöver und eine teure Reifenwahl.",
+                                                        "kon":  "Sehr gleichmäßige Runden ohne Ausreißer, kein Fehler im ganzen Rennen.",
+                                                        "sau":  "Kein Kontakt, keine Strafe, faire Duelle. In Runde 2 war er Opfer eines Kontakts von David."
+                                                    },
+                                          "pos":  [
+                                                      "Fehlerfreies Rennen ohne Dreher oder Abflug.",
+                                                      "Quali P5, nur 0,034 s hinter Mesota.",
+                                                      "Duelle mit David und Danolo Frenzi in Runde 2 sauber gewonnen.",
+                                                      "Hard-Stint mit 1:20,3 auf Mesota-Niveau.",
+                                                      "Drei fehlerfreie Stopps mit 2,2 s."
+                                                  ],
+                                          "neg":  [
+                                                      "Der Wechsel auf Full Wets in Runde 19 kostete viel Zeit und wahrscheinlich P4.",
+                                                      "Auf Intermediates rund 1 s pro Runde langsamer als Mesota.",
+                                                      "Keine eigenen Überholmanöver auf der Strecke."
+                                                  ],
+                                          "besser":  [
+                                                         "Die Reifenwahl im Regen an den Rundenzeiten der Gegner auf Intermediates ausrichten.",
+                                                         "Das Tempo auf Intermediates verbessern.",
+                                                         "Im Quali schon den ersten Versuch sauber setzen."
+                                                     ],
+                                          "analyse":  [
+                                                          {
+                                                              "t":  "Qualifying",
+                                                              "x":  "Crashturtle2000 kam mit 1:16.039 auf P5, nur 0,034 s hinter Mesota und 1,2 s hinter Spirit. Die entscheidende Zeit kam erst im letzten Versuch, vorher stand eine 1:16.400. Damit lag er vor Teamkollege Max und vor Mehlone."
+                                                          },
+                                                          {
+                                                              "t":  "Start und Runde 1",
+                                                              "x":  "Der Start auf feuchter Strecke gelang ohne Platzverlust, P5 hielt er durch die erste Runde. In Runde 2 ging David im Windschatten vor Tamburello vorbei, kam in der Schikane aber weit heraus, und Crashturtle2000 war sofort wieder vorne; das Spiel verwarnte David für einen Kontakt. Direkt danach folgte ein faires Rad-an-Rad-Duell mit Danolo Frenzi bis Variante Alta, das er ohne Kontakt gewann."
+                                                          },
+                                                          {
+                                                              "t":  "Rennverlauf und Pace",
+                                                              "x":  "Im ersten Stint auf Intermediates verlor er rund eine Sekunde pro Runde auf Mesota. Auf Hard zeigte er seine beste Phase mit 1:20,3 bis 1:21,3 und hielt das Tempo von Mesota. Mit dem Regen lag er zwischenzeitlich auf P4. Auf Full Wets war er im Schlussdrittel aber 2 bis 3 s pro Runde langsamer als White und Mesota auf Intermediates und kam 45 s hinter Mesota auf P5 ins Ziel, 7,5 s vor David."
+                                                          },
+                                                          {
+                                                              "t":  "Strategie und Boxenstopps",
+                                                              "x":  "Drei Stopps mit je 2,2 s: Runde 7 auf Hard, Runde 15 auf Intermediate und Runde 19 auf Full Wets. Die ersten beiden passten zum Wetter. Der dritte Stopp erwies sich als Nachteil, weil White und Mesota auf Intermediates deutlich schneller blieben; er verlor P4 an White und wurde erst durch DONs späteren Stopp wieder Fünfter."
+                                                          },
+                                                          {
+                                                              "t":  "Zweikämpfe",
+                                                              "x":  "Echte Duelle gab es nur in Runde 2 gegen David und Danolo Frenzi, beide gewann er sauber und ohne eigenes Verschulden. Danach liefen alle Platzwechsel über Boxenstopps. Eigene Überholmanöver auf der Strecke gab es nicht, die Fahrer vor ihm waren schneller und die Verfolger kamen nie nah genug heran."
+                                                          },
+                                                          {
+                                                              "t":  "Fehler und Strafen",
+                                                              "x":  "Im ganzen Rennen gab es keinen Dreher, keinen Abflug und keinen Kontakt durch ihn. Im Ereignis-Reiter steht er nur als Betroffener bei Davids Kontakt in Runde 2. Der einzige nennenswerte Fehler war die Reifenwahl im Regen."
+                                                          },
+                                                          {
+                                                              "t":  "Fazit",
+                                                              "x":  "Ein sauberes, konstantes Rennen, Startplatz 5 auch im Ziel bestätigt. Nach den Fehlern in Melbourne und Kanada zeigte er wie in Österreich, was fehlerfrei möglich ist. Mit Intermediates bis ins Ziel wäre P4 wahrscheinlich gewesen."
                                                           }
                                                       ]
                                       }
@@ -3709,18 +4131,19 @@
                    {
                        "id":  "xdqaca26",
                        "gesamt":  {
-                                      "kritik":  "Danolo Frenzi bleibt im Tempo der Langsamste im Feld. In Spa wurde er in den ersten Runden mehrfach von Tore79 abgeräumt, bekam aber auch selbst Warnungen und 10 s für Track Limits. Seine Ergebnisse kommen vor allem durch Ausfälle und Probleme anderer.",
+                                      "kritik":  "Danolo Frenzi fährt seit Kanada im hinteren Feld mit. Die Zweikämpfe sind meist fair, in Imola mit zwei sauberen Duellen in den ersten Runden. Tempo, Quali und Strategie reichen aber noch nicht für das Mittelfeld: In Imola Totalschaden in der Quali, vier Stopps und zwei Runden Rückstand.",
                                       "staerken":  [
-                                                       "Bringt die Rennen ins Ziel"
+                                                       "Faire Zweikämpfe",
+                                                       "Durchhalten bis ins Ziel"
                                                    ],
                                       "schwaechen":  [
                                                          "Grundtempo",
-                                                         "Kontakte in den ersten Runden",
-                                                         "Track Limits"
+                                                         "Quali-Fehler",
+                                                         "Reifenstrategie"
                                                      ],
                                       "fokus":  [
-                                                    "Zeitfahren auf den Ligastrecken",
-                                                    "Mehr Abstand zu unberechenbaren Gegnern"
+                                                    "In der Quali zuerst eine sichere Runde setzen",
+                                                    "Weniger, besser getimte Stopps"
                                                 ]
                                   },
                        "rennen":  [
@@ -3929,25 +4352,93 @@
                                                               "x":  "Ein schwieriges Rennen, das schon in den ersten Runden durch die Kontakte mit Tore79 verdorben war. Im Tempo bleibt er hinten. Unsicherheit: kein eigenes Video."
                                                           }
                                                       ]
+                                      },
+                                      {
+                                          "s":  "s1",
+                                          "r":  "r08",
+                                          "tempo":  18,
+                                          "rv":  11,
+                                          "kon":  7,
+                                          "sau":  13,
+                                          "kurz":  "Ein schwieriges Rennen: Totalschaden in der Quali, letzter Startplatz, vier Stopps und am Ende zwei Runden zurück auf P9. Positiv: zwei faire Duelle in Runde 1 und 2 ohne Kontakt.",
+                                          "quelle":  "Kein eigenes Video. Bewertet aus den Sichten von DON-FUCHSER88, Crashturtle2000, Mesota, Mehlone und JokerFinn06 sowie aus Quali-, Ergebnis-, Ereignis- und Boxenstopp-Reiter.",
+                                          "fakten":  {
+                                                         "quali":  "P10 · 1:19.445 (+4,613), danach Totalschaden in Runde 2 der Quali",
+                                                         "start":  "P10",
+                                                         "ziel":  "P9 (+2 Runden)",
+                                                         "runde":  "1:21.124",
+                                                         "stopps":  "4 · Runde 6 Intermediate auf Intermediate, Runde 8 Intermediate auf Hard (3,1 s), dazu zwei weitere im Regen",
+                                                         "strafen":  "keine, kein Ereignis-Eintrag im Rennen"
+                                                     },
+                                          "noten":  {
+                                                        "tempo":  "Quali 4,6 s zurück und die Rennrunden am Ende des Feldes.",
+                                                        "rv":  "In Runde 1 an DON-FUCHSER88 vorbei, danach aber durch Stopps und fehlendes Tempo bis auf zwei Runden zurück.",
+                                                        "kon":  "Totalschaden in der Quali, vier Stopps und ein großer Zeitverlust zwischen Runde 7 und 10.",
+                                                        "sau":  "Keine Kontakte und keine Verwarnungen im Rennen, faire Duelle mit DON-FUCHSER88 und Crashturtle2000."
+                                                    },
+                                          "pos":  [
+                                                      "In Runde 1 DON-FUCHSER88 sauber überholt.",
+                                                      "Faires Rad-an-Rad-Duell mit Crashturtle2000 in Runde 2.",
+                                                      "Im Rennen keine Kontakte und keine Verwarnungen."
+                                                  ],
+                                          "neg":  [
+                                                      "Totalschaden in der Quali, letzter Startplatz.",
+                                                      "Vier Stopps, darunter ein Wechsel von Intermediate auf Intermediate in Runde 6.",
+                                                      "Zwischen Runde 7 und 10 über 20 s verloren, am Ende zwei Runden zurück."
+                                                  ],
+                                          "besser":  [
+                                                         "In der Quali zuerst eine sichere Runde setzen.",
+                                                         "Die Reifenstrategie an den Gegnern ausrichten, statt zusätzliche Stopps zu machen.",
+                                                         "Grundtempo im Trockenen trainieren."
+                                                     ],
+                                          "analyse":  [
+                                                          {
+                                                              "t":  "Qualifying",
+                                                              "x":  "Danolo Frenzi fuhr eine 1:19.445 und kam auf P10, 4,6 s hinter Spirit und fast 2 s hinter DON-FUCHSER88. In Runde 2 der Quali meldete das Spiel einen Totalschaden. Damit startete er vom letzten Platz."
+                                                          },
+                                                          {
+                                                              "t":  "Start und Runde 1",
+                                                              "x":  "In der ersten Runde ging er sauber an DON-FUCHSER88 vorbei, als dieser in der Tosa durchs Kiesbett rutschte. In Runde 2 lieferte er sich ein faires Rad-an-Rad-Duell mit Crashturtle2000 von Acque Minerali bis Variante Alta und lag kurz vor ihm, ehe Crashturtle2000 wieder vorbeiging. Beides ohne Kontakt."
+                                                          },
+                                                          {
+                                                              "t":  "Rennverlauf und Pace",
+                                                              "x":  "Zwischen Runde 7 und 10 fiel er auf über 20 s Rückstand zum Vordermann zurück, den Grund zeigt keines der Videos. Seine beste Runde (1:21.124) lag 1,7 s hinter der schnellsten. Im Regen verlor er weiter Zeit und kam zwei Runden zurück auf P9 ins Ziel."
+                                                          },
+                                                          {
+                                                              "t":  "Strategie und Boxenstopps",
+                                                              "x":  "Vier Stopps, so viele wie kein anderer: In Runde 6 wechselte er von Intermediate auf Intermediate, in Runde 8 auf Hard (3,1 s), danach folgten zwei Stopps im Regen. Der Stopp in Runde 6 ohne Reifentypwechsel kostete Zeit ohne erkennbaren Nutzen."
+                                                          },
+                                                          {
+                                                              "t":  "Zweikämpfe",
+                                                              "x":  "Die Duelle mit DON-FUCHSER88 und Crashturtle2000 in den ersten beiden Runden waren fair. Danach gab es keine Zweikämpfe mehr, die Abstände waren zu groß. Im Ereignis-Reiter des Rennens steht kein Eintrag."
+                                                          },
+                                                          {
+                                                              "t":  "Fehler und Strafen",
+                                                              "x":  "Der Totalschaden in der Quali war der teuerste Fehler. Im Rennen gab es keine Strafen und keine Verwarnungen. Der große Zeitverlust ab Runde 7 ist im Bild nicht erklärt."
+                                                          },
+                                                          {
+                                                              "t":  "Fazit",
+                                                              "x":  "Ein schweres Rennen, in dem Tempo und Strategie nicht reichten. Die Zweikämpfe waren aber sauber, das ist eine gute Basis. Mehr Ruhe in der Quali und weniger Stopps wären der erste Schritt."
+                                                          }
+                                                      ]
                                       }
                                   ]
                    },
                    {
                        "id":  "x0ts2jvy",
                        "gesamt":  {
-                                      "kritik":  "Max ist ein solider Mittelfeldfahrer mit vielen Überholmanövern: Sprintsieg in Kanada, P4 in Österreich, P5 in Spa und in Zandvoort sogar kurz in Führung. Abzüge gibt es für Ausritte und vor allem für vermeidbare Strafen: Track Limits und in Zandvoort zweimal 10 s für Rasen in der Boxengasse.",
+                                      "kritik":  "Max ist ein solider Mittelfeldfahrer mit vielen Überholmanövern: Sprintsieg in Kanada, P4 in Österreich, P5 in Spa, in Zandvoort kurz in Führung und in Imola die meisten Überholmanöver. Abzüge gibt es vor allem für vermeidbare Strafen: In Zandvoort und Imola zusammen vier Zeitstrafen an der Boxengasse, dazu Track Limits.",
                                       "staerken":  [
                                                        "Starts und Überholmanöver",
-                                                       "Konstante Ergebnisse",
-                                                       "Rennpace"
+                                                       "Rennpace im Mittelfeld"
                                                    ],
                                       "schwaechen":  [
-                                                         "Vermeidbare Strafen (Boxengasse, Track Limits)",
-                                                         "Ausritte unter Druck"
+                                                         "Wiederholte Strafen an der Boxeneinfahrt",
+                                                         "Track Limits und Abkürzen"
                                                      ],
                                       "fokus":  [
-                                                    "Boxeneinfahrten sauber treffen",
-                                                    "Track Limits einhalten"
+                                                    "Boxeneinfahrt in Ruhe üben",
+                                                    "Strafen beim nächsten Stopp absitzen"
                                                 ]
                                   },
                        "rennen":  [
@@ -4302,24 +4793,95 @@
                                                               "x":  "Max hatte an diesem Wochenende das Tempo für einen Platz vorne, im Rennen führte er sogar. Vermeidbare Strafen an der Boxengasse und im Sprint kosteten ihn aber deutlich mehr als jeder Zweikampf. Saubere Boxeneinfahrten sind die einfachste Verbesserung."
                                                           }
                                                       ]
+                                      },
+                                      {
+                                          "s":  "s1",
+                                          "r":  "r08",
+                                          "tempo":  25,
+                                          "rv":  15,
+                                          "kon":  10,
+                                          "sau":  9,
+                                          "kurz":  "Die meisten Überholmanöver im Feld und kurz P2 während der Stopps, aber wieder Strafen an der Boxengasse: 10 s für Rasen in der Boxengasse und noch einmal 10 s, weil die Strafe nicht abgesessen wurde. Am Ende P8.",
+                                          "quelle":  "Kein eigenes Video. Bewertet aus den Sichten von Mehlone, Crashturtle2000, Mesota, JokerFinn06 und DON-FUCHSER88 sowie aus Ergebnis-, Ereignis- und Boxenstopp-Reiter. Gamertag im Spiel: walthermaximilian18.",
+                                          "fakten":  {
+                                                         "quali":  "P7 · 1:16.507 (+1,675)",
+                                                         "start":  "P7",
+                                                         "ziel":  "P8 (+1 Runde, mit 10-s-Strafe)",
+                                                         "runde":  "1:20.892",
+                                                         "stopps":  "3 · Runde 8 Intermediate auf Medium, Runde 14 Medium auf Intermediate, Runde 18 auf Full Wet",
+                                                         "strafen":  "10 s für Rasen in der Boxengasse (Runde 18), weitere 10 s für die nicht abgesessene Strafe (Runde 31). Verwarnungen für Abkürzen (Runde 11) und Track Limits (Runde 30)"
+                                                     },
+                                          "noten":  {
+                                                        "tempo":  "Quali P7 mit 1,7 s Rückstand und eine Rennrunde von 1:20.892, im Mittelfeld.",
+                                                        "rv":  "Die meisten Überholmanöver im Feld und kurz P2 durch die Strategie, aber durch Strafen und den frühen Full-Wet-Stopp zurückgefallen.",
+                                                        "kon":  "Rutscher in Runde 1, derselbe Boxengassen-Fehler wie in Zandvoort und zwei weitere Verwarnungen.",
+                                                        "sau":  "Zwei Zeitstrafen und zwei Verwarnungen. In Runde 10 war er Opfer von Mehlones unsicherem Zurückkommen auf die Strecke."
+                                                    },
+                                          "pos":  [
+                                                      "Die meisten Überholmanöver im Feld.",
+                                                      "Während der ersten Stopp-Phase kurz P2.",
+                                                      "Nach dem Kontakt mit Mehlone in Runde 10 ohne Zeitverlust weitergefahren."
+                                                  ],
+                                          "neg":  [
+                                                      "Runde 18: 10 s für Fahren über den Rasen in der Boxengasse, wie schon zweimal in Zandvoort.",
+                                                      "Die Strafe nicht abgesessen, deshalb weitere 10 s.",
+                                                      "Rutscher am Tamburello in Runde 1.",
+                                                      "Verwarnungen für Abkürzen und Track Limits."
+                                                  ],
+                                          "besser":  [
+                                                         "Boxeneinfahrt in Ruhe üben, die Linie zwischen Strecke und Boxengasse genau treffen.",
+                                                         "Zeitstrafen beim nächsten Stopp absitzen.",
+                                                         "Track Limits einhalten."
+                                                     ],
+                                          "analyse":  [
+                                                          {
+                                                              "t":  "Qualifying",
+                                                              "x":  "Max kam mit 1:16.507 auf P7, 1,7 s hinter Spirit und 0,2 s hinter Mehlone. Teamkollege Crashturtle2000 war 0,47 s schneller."
+                                                          },
+                                                          {
+                                                              "t":  "Start und Runde 1",
+                                                              "x":  "Auf der Start-Ziel-Geraden ging er an Mehlone vorbei, rutschte dann aber am Tamburello-Ausgang. Mehlone wich außen aus und landete im Kies, ein Kontakt ist nicht zu erkennen. Max kam ohne Folgen weiter."
+                                                          },
+                                                          {
+                                                              "t":  "Rennverlauf und Pace",
+                                                              "x":  "Mit einem späteren Stopp lag Max in Runde 8 kurz auf P2. In Runde 10 rollte Mehlone vor ihm quer aus dem Kiesbett zurück auf die Strecke, Max konnte nicht mehr ausweichen und traf ihn; er verlor kaum Zeit, Mehlone bekam eine Durchfahrtsstrafe. Im Regen wechselte er früh auf Full Wets und fiel zurück. Seine beste Runde (1:20.892) war Mittelfeld. Mit den Strafen kam er eine Runde zurück auf P8 ins Ziel."
+                                                          },
+                                                          {
+                                                              "t":  "Strategie und Boxenstopps",
+                                                              "x":  "Drei Stopps: Runde 8 auf Medium, Runde 14 auf Intermediate und Runde 18 auf Full Wet. Beim dritten Stopp fuhr er über den Rasen in der Boxengasse, das brachte 10 s, und weil die Strafe nicht abgesessen wurde, kamen in Runde 31 noch einmal 10 s dazu. Der frühe Wechsel auf Full Wets war wie bei Crashturtle2000 und DON-FUCHSER88 eher ein Nachteil."
+                                                          },
+                                                          {
+                                                              "t":  "Zweikämpfe",
+                                                              "x":  "Das Spiel gab ihm die Auszeichnung für die meisten Überholmanöver, ein großer Teil davon nach den Stopps-Phasen. Unfaire Manöver sind von ihm nicht zu sehen. Der Kontakt mit Mehlone in Runde 10 geht klar auf Mehlone."
+                                                          },
+                                                          {
+                                                              "t":  "Fehler und Strafen",
+                                                              "x":  "Zweimal 10 s Zeitstrafe, beide aus demselben Fehler an der Boxengasse, der ihn schon in Zandvoort zwei Strafen gekostet hatte. Dazu Verwarnungen für Abkürzen in Runde 11 und Track Limits in Runde 30 und der Rutscher in Runde 1."
+                                                          },
+                                                          {
+                                                              "t":  "Fazit",
+                                                              "x":  "Max hatte genug Tempo für das Mittelfeld und überholte viel, verlor aber wieder mehr durch vermeidbare Strafen als durch Zweikämpfe. Die Boxeneinfahrt ist inzwischen ein wiederkehrendes Problem. Saubere Stopps würden ihm sofort mehrere Plätze bringen."
+                                                          }
+                                                      ]
                                       }
                                   ]
                    },
                    {
                        "id":  "xksekzb1",
                        "gesamt":  {
-                                      "kritik":  "Spirit kam in Zandvoort neu in die Liga und zeigte mit Quali P3 und P4 im Rennen gutes Tempo. Seine Fahrweise im Zweikampf war aber die unsauberste im Feld: JokerFinn06 schied nach einem späten Spurwechsel auf der Geraden aus, DON-FUCHSER88 drückte er an die Mauer, dazu ein Kontakt mit Mesota, ohne Platzrückgabe.",
+                                      "kritik":  "Spirit ist seit Zandvoort in der Liga und hat das größte Tempo im Feld: Quali P3 in Zandvoort, Pole mit 0,87 s Vorsprung, schnellste Runde und auf der Strecke der Sieg in Imola. In Zandvoort war die Fahrweise aber die unsauberste im Feld, JokerFinn06 schied aus und DON-FUCHSER88 landete an der Mauer. In Imola waren die Duelle mit Joker fair, offiziell kostete ihn eine nachträgliche Wertung den Sieg.",
                                       "staerken":  [
                                                        "Quali-Tempo",
-                                                       "Starts"
+                                                       "Rennpace, auch im Regen",
+                                                       "Überholmanöver"
                                                    ],
                                       "schwaechen":  [
-                                                         "Spurwechsel und Platz lassen im Zweikampf",
-                                                         "Dreher im Sprint"
+                                                         "Spurwechsel und Platz lassen im Zweikampf (Zandvoort)",
+                                                         "Kontakte beim Überrunden"
                                                      ],
                                       "fokus":  [
-                                                    "Auf Geraden die Linie halten, wenn jemand ausschert",
-                                                    "Nach Kontakten den Platz zurückgeben"
+                                                    "Die saubere Linie aus Imola in jedem Zweikampf halten",
+                                                    "Am Start die Pole verteidigen"
                                                 ]
                                   },
                        "rennen":  [
@@ -4396,23 +4958,95 @@
                                                               "x":  "Spirit hat Tempo, wie Quali P3 und P4 im Rennen zeigen. Das Ergebnis ist aber auf Kosten anderer entstanden: Ein Gegner schied aus, ein zweiter musste mit neuem Flügel an die Box. Für ein erstes Ligawochenende ist das Tempo gut, die Fahrweise im Zweikampf muss deutlich sauberer werden."
                                                           }
                                                       ]
+                                      },
+                                      {
+                                          "s":  "s1",
+                                          "r":  "r08",
+                                          "tempo":  38,
+                                          "rv":  21,
+                                          "kon":  17,
+                                          "sau":  11,
+                                          "kurz":  "Pole mit 0,87 s Vorsprung, schnellste Runde und auf der Strecke als Erster im Ziel. Anders als in Zandvoort waren die Duelle mit JokerFinn06 fair. Offiziell P2, vermutlich wegen einer nachträglichen Strafe, der Grund ist in den Videos nicht zu sehen.",
+                                          "quelle":  "Kein eigenes Video. Bewertet aus den Sichten von JokerFinn06, Mesota, Crashturtle2000, DON-FUCHSER88 und Mehlone sowie aus Quali-, Ergebnis-, Ereignis- und Boxenstopp-Reiter. Gamertag im Spiel diesmal jaeifSpirit.",
+                                          "fakten":  {
+                                                         "quali":  "Pole · 1:14.832 (0,866 s vor White)",
+                                                         "start":  "P1",
+                                                         "ziel":  "P2 offiziell (auf der Strecke P1, 4,601 s vor JokerFinn06)",
+                                                         "runde":  "1:19.402 (schnellste Runde)",
+                                                         "stopps":  "2 · Wechsel auf Slicks (Hard) in der ersten Stopp-Phase, Runde 16 zurück auf Intermediate",
+                                                         "strafen":  "im Spiel nur Verwarnungen: Abkürzen in der Quali (Runde 4), Kollision mit David in Runde 31. Offiziell hinter Joker, vermutlich nachträgliche Strafe"
+                                                     },
+                                          "noten":  {
+                                                        "tempo":  "Klar das schnellste Auto: Pole mit 0,87 s Vorsprung, schnellste Rennrunde und im Regen 3 bis 5 s pro Stint schneller als Joker.",
+                                                        "rv":  "Auf der Strecke gewonnen, das entscheidende Manöver in Tosa in Runde 13 sauber gesetzt. Am Start aber an Joker und White verloren.",
+                                                        "kon":  "Im Rennen keine Dreher oder Abflüge, die Abstände im Regen kontrolliert.",
+                                                        "sau":  "Die Duelle mit Joker waren fair. Abzug für den Kontakt mit David in Runde 31 und die nachträgliche Wertung, deren Grund wir nicht sehen."
+                                                    },
+                                          "pos":  [
+                                                      "Pole mit 1:14.832, 0,87 s vor White.",
+                                                      "Schnellste Rennrunde (1:19.402).",
+                                                      "Auf der Strecke als Erster im Ziel, 4,6 s vor Joker.",
+                                                      "Faire Duelle mit Joker, entscheidendes Manöver innen in Tosa.",
+                                                      "Im Regen das schnellste Auto im Feld."
+                                                  ],
+                                          "neg":  [
+                                                      "Am Start an Joker und White verloren.",
+                                                      "Kontakt mit David in Runde 31 (Verwarnung).",
+                                                      "Offiziell nur P2, vermutlich wegen einer nachträglichen Strafe."
+                                                  ],
+                                          "besser":  [
+                                                         "Am Start die Pole verteidigen.",
+                                                         "Beim Überrunden mehr Platz lassen.",
+                                                         "Die saubere Linie aus diesem Rennen in jedem Zweikampf halten."
+                                                     ],
+                                          "analyse":  [
+                                                          {
+                                                              "t":  "Qualifying",
+                                                              "x":  "Spirit fuhr im kurzen Qualifying eine 1:14.832 und holte die Pole mit 0,87 s Vorsprung auf The_White_Epic und 1,05 s auf JokerFinn06. Das war der deutlichste Abstand im ganzen Feld. Das Spiel verwarnte ihn in Runde 4 wegen Abkürzens, ohne Folgen."
+                                                          },
+                                                          {
+                                                              "t":  "Start und Runde 1",
+                                                              "x":  "Auf nasser Strecke kam er nicht optimal weg und verlor in der ersten Runde die Führung an JokerFinn06 und The_White_Epic. Kontakte sind dabei nicht zu sehen. Nach Runde 1 lag er auf P3."
+                                                          },
+                                                          {
+                                                              "t":  "Rennverlauf und Pace",
+                                                              "x":  "In den ersten Runden auf Intermediates kämpfte er mit Joker um Platz 2, in der trockenen Phase auf Hard fuhr er die schnellste Runde des Rennens (1:19.402). Ab Runde 16 führte er das Rennen, nachdem White im Wetterwechsel zurückgefallen war. Im Regen hielt er Joker konstant 3 bis 5 s hinter sich und kam auf der Strecke mit 4,6 s Vorsprung ins Ziel."
+                                                          },
+                                                          {
+                                                              "t":  "Strategie und Boxenstopps",
+                                                              "x":  "Zwei Stopps: in der ersten Phase auf Slicks, dabei Hard statt Medium wie Joker, und in Runde 16 beim Regen zurück auf Intermediate, zusammen mit Joker. Die Wahl passte, er verlor dabei keinen Platz auf Joker und kam vor White heraus."
+                                                          },
+                                                          {
+                                                              "t":  "Zweikämpfe",
+                                                              "x":  "Das lange Duell mit Joker, mit Positionswechseln in Runde 3, 4, 10, 11 und 13, war von beiden Seiten fair und ohne Berührung, ein klarer Fortschritt zu Zandvoort. Das entscheidende Manöver setzte er in Runde 13 innen in Tosa. In Runde 31 gab es einen Kontakt mit David, für den das Spiel Spirit verwarnte; die Szene ist in keinem der Videos zu sehen."
+                                                          },
+                                                          {
+                                                              "t":  "Fehler und Strafen",
+                                                              "x":  "Im Rennen sind keine Dreher oder Abflüge bekannt. Im Spiel gab es nur die Verwarnung für den Kontakt mit David. Offiziell steht er hinter Joker, auf der Strecke war er 4,6 s vorne, es muss also eine nachträgliche Strafe von mindestens 5 s gegeben haben. Der Grund steht nicht im Spiel und ist in den Videos nicht zu sehen."
+                                                          },
+                                                          {
+                                                              "t":  "Fazit",
+                                                              "x":  "Spirit war in Imola das schnellste Auto: Pole, schnellste Runde und auf der Strecke der Sieg. Im Zweikampf mit Joker fuhr er diesmal sauber. Abzüge gibt es für den Kontakt mit David und die nachträgliche Wertung, die ihn den offiziellen Sieg kostete."
+                                                          }
+                                                      ]
                                       }
                                   ]
                    },
                    {
                        "id":  "xiued451",
                        "gesamt":  {
-                                      "kritik":  "David kam in Zandvoort neu in die Liga. Quali und Sprint waren schwach, im Rennen zeigte die beste Runde von 1:13.723 aber, dass das Tempo da ist. Drei Kontakte in der ersten Rennrunde und ein Dreher im Sprint kosteten viel.",
+                                      "kritik":  "David ist seit Zandvoort in der Liga. In Zandvoort waren Quali und Sprint schwach und die erste Runde voller Kontakte, in Imola kam er mit kluger Reifenwahl im Regen von Startplatz 8 auf P6. Das Grundtempo liegt noch deutlich hinter dem Mittelfeld, die ersten Runden sind weiter unruhig.",
                                       "staerken":  [
-                                                       "Rennpace im Schluss-Stint"
+                                                       "Reifenwahl im Regen (Imola)",
+                                                       "Rennpace im Schluss-Stint (Zandvoort)"
                                                    ],
                                       "schwaechen":  [
-                                                         "Erste Runden mit vielen Kontakten",
+                                                         "Erste Runden mit Kontakten",
                                                          "Quali- und Sprinttempo"
                                                      ],
                                       "fokus":  [
-                                                    "In Runde 1 mehr Platz lassen",
-                                                    "Quali-Runde auf abtrocknender Strecke üben"
+                                                    "In den ersten Runden mehr Platz lassen",
+                                                    "Quali-Runde üben"
                                                 ]
                                   },
                        "rennen":  [
@@ -4488,6 +5122,75 @@
                                                           {
                                                               "t":  "Fazit",
                                                               "x":  "Ein schwieriges erstes Wochenende mit wenig Tempo in Quali und Sprint. Die beste Rennrunde zeigt aber, dass mehr möglich ist. Ruhigere erste Runden würden viel Zeit und Schaden sparen."
+                                                          }
+                                                      ]
+                                      },
+                                      {
+                                          "s":  "s1",
+                                          "r":  "r08",
+                                          "tempo":  24,
+                                          "rv":  17,
+                                          "kon":  13,
+                                          "sau":  11,
+                                          "kurz":  "Von Startplatz 8 auf P6, vor allem weil er im Regen auf Intermediates blieb, während Crashturtle2000 und DON-FUCHSER88 auf Full Wets wechselten und Zeit verloren. Dazu ein Kontakt mit Crashturtle2000 in Runde 2 und ein Ausritt in der Schikane.",
+                                          "quelle":  "Kein eigenes Video. Bewertet aus den Sichten von Crashturtle2000, Mesota, DON-FUCHSER88, JokerFinn06 und Mehlone sowie aus Ergebnis-, Ereignis- und Boxenstopp-Reiter. Gamertag im Spiel: DxvidNora7.",
+                                          "fakten":  {
+                                                         "quali":  "P8 · 1:17.442 (+2,610)",
+                                                         "start":  "P8",
+                                                         "ziel":  "P6 (+1 Runde)",
+                                                         "runde":  "1:21.041",
+                                                         "stopps":  "2 · Runde 7 Intermediate auf Hard, Runde 15 Hard auf Intermediate (je ca. 2,2 s)",
+                                                         "strafen":  "keine Zeitstrafe. Verwarnungen für Kontakt mit Crashturtle2000 (Runde 2) und Track Limits (Runde 27); Spirit wurde für einen Kontakt mit ihm in Runde 31 verwarnt"
+                                                     },
+                                          "noten":  {
+                                                        "tempo":  "Quali 2,6 s zurück und die Rennrunden im hinteren Mittelfeld, im Regen auf Intermediates aber schneller als die Fahrer auf Full Wets.",
+                                                        "rv":  "Zwei Plätze gewonnen, vor allem durch die richtige Reifenwahl im Regen und Mehlones Ausfall.",
+                                                        "kon":  "Ausritt in der Schikane in Runde 2, danach ohne bekannte Fehler.",
+                                                        "sau":  "Kontakt mit Crashturtle2000 in Runde 2 (Verwarnung) und eine Track-Limit-Verwarnung."
+                                                    },
+                                          "pos":  [
+                                                      "Von Startplatz 8 auf P6.",
+                                                      "Im Regen auf Intermediates geblieben, dadurch zwei Plätze gegen die Fahrer auf Full Wets gewonnen.",
+                                                      "Nur zwei Stopps, weniger als die meisten Gegner."
+                                                  ],
+                                          "neg":  [
+                                                      "Runde 2: nach dem Überholen von Crashturtle2000 Kontakt und weit raus in der Schikane, Platz sofort wieder verloren.",
+                                                      "Track-Limit-Verwarnung in Runde 27.",
+                                                      "Im Trockenen und im Quali deutlich langsamer als das Mittelfeld."
+                                                  ],
+                                          "besser":  [
+                                                         "Nach einem Überholmanöver die Schikane sauber anbremsen, statt den Platz durch einen Ausritt wieder herzugeben.",
+                                                         "Track Limits auch im Regen einhalten.",
+                                                         "Quali-Tempo verbessern."
+                                                     ],
+                                          "analyse":  [
+                                                          {
+                                                              "t":  "Qualifying",
+                                                              "x":  "David fuhr im Qualifying 1:17.442 und kam auf P8, 2,6 s hinter Spirit und knapp 0,9 s hinter Max. Vor ihm lagen alle Fahrer aus dem vorderen Mittelfeld, hinter ihm nur DON-FUCHSER88 und Danolo Frenzi."
+                                                          },
+                                                          {
+                                                              "t":  "Start und Runde 1",
+                                                              "x":  "In der ersten Runde auf nasser Strecke gewann er einen Platz. In Runde 2 ging er im Windschatten vor Tamburello an Crashturtle2000 vorbei, berührte ihn und kam in der Schikane weit heraus; Crashturtle2000 war sofort wieder vorne. Das Spiel verwarnte David für den Kontakt, er verlor dabei rund 3 s."
+                                                          },
+                                                          {
+                                                              "t":  "Rennverlauf und Pace",
+                                                              "x":  "In der trockenen Phase fuhr er auf Hard im hinteren Mittelfeld und wurde in Runde 7 und 8 von DON-FUCHSER88 auf frischen Medium-Reifen überholt. Seine beste Runde (1:21.041) lag 1,6 s hinter der schnellsten. Im Regen blieb er auf Intermediates und war damit pro Runde 1,5 bis 2 s schneller als DON-FUCHSER88 und Crashturtle2000 auf Full Wets. So kam er bis auf P6, 7,5 s hinter Crashturtle2000."
+                                                          },
+                                                          {
+                                                              "t":  "Strategie und Boxenstopps",
+                                                              "x":  "Nur zwei Stopps: Runde 7 auf Hard und Runde 15 zurück auf Intermediate. Den dritten Stopp auf Full Wets, den Crashturtle2000, DON-FUCHSER88 und Max machten, ließ er aus, und genau das brachte ihm die Plätze. Es war die beste Strategie im Mittelfeld."
+                                                          },
+                                                          {
+                                                              "t":  "Zweikämpfe",
+                                                              "x":  "Der Kontakt mit Crashturtle2000 in Runde 2 ging laut Spiel auf David, Folgen hatte er vor allem für ihn selbst. In Runde 31 verwarnte das Spiel Spirit für einen Kontakt mit David beim Überrunden; die Szene ist in keinem Video zu sehen. Weitere Kontakte sind nicht bekannt."
+                                                          },
+                                                          {
+                                                              "t":  "Fehler und Strafen",
+                                                              "x":  "Ausritt in der Schikane in Runde 2, dazu Verwarnungen für den Kontakt mit Crashturtle2000 und für Track Limits in Runde 27. Zeitstrafen gab es keine."
+                                                          },
+                                                          {
+                                                              "t":  "Fazit",
+                                                              "x":  "P6 ist ein gutes Ergebnis für das zweite Ligarennen, es kam aber mehr aus der Reifenwahl im Regen und Mehlones Ausfall als aus Tempo. Die Startphase war mit dem Kontakt in Runde 2 wieder unruhig. Im Vergleich zu Zandvoort war das Rennen deutlich sauberer."
                                                           }
                                                       ]
                                       }
