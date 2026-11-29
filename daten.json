@@ -1327,20 +1327,20 @@
      "weekend": 4,
      "slot": "R2",
      "time": "",
-     "weather": "",
+     "weather": "mixed",
      "laps": "",
      "results": [
       {
        "d": "xksekzb1",
        "t": "mcl",
        "a": true,
-       "p": 1
+       "p": 2
       },
       {
        "d": "joker",
        "t": "rb",
        "a": true,
-       "p": 2
+       "p": 1
       },
       {
        "d": "white",
