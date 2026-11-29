@@ -1469,5 +1469,59 @@
     }
    ]
   }
- ]
+ ],
+ "penaltyRules": {
+  "steps": [
+   {
+    "at": 3,
+    "type": "grid",
+    "grid": 2
+   },
+   {
+    "at": 5,
+    "type": "grid",
+    "grid": 1
+   },
+   {
+    "at": 7,
+    "type": "grid",
+    "grid": 1
+   },
+   {
+    "at": 9,
+    "type": "grid",
+    "grid": 1
+   },
+   {
+    "at": 10,
+    "type": "grid",
+    "grid": 1
+   },
+   {
+    "at": 11,
+    "type": "grid",
+    "grid": 1
+   },
+   {
+    "at": 12,
+    "type": "quali",
+    "grid": 1
+   },
+   {
+    "at": 13,
+    "type": "grid",
+    "grid": 1
+   },
+   {
+    "at": 14,
+    "type": "grid",
+    "grid": 1
+   },
+   {
+    "at": 15,
+    "type": "season",
+    "grid": 1
+   }
+  ]
+ }
 }
