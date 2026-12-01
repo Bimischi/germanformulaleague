@@ -528,6 +528,28 @@ tr.wk td{background:var(--panel-2);font-family:var(--f-display);font-weight:700;
 .np-foot{margin-top:10px;padding-top:6px;font-size:12px;color:#6b6556;text-align:center;font-style:italic}
 @media (max-width:760px){.np{padding:14px 12px}.np-mast img{width:44px;height:44px}.np-mast b{font-size:28px}.np-mast em{font-size:11px;padding:4px 8px}.np h1.np-hl{font-size:36px}.np-dek{font-size:16px}.np-cols{grid-template-columns:minmax(0,1fr)}.np-card.first .np-hl{font-size:32px}.np-hl{font-size:26px}.np-pod img{height:70px}.np-pod.p1 img{height:100px}.np-pod b{font-size:14px}.np-pn{font-size:26px}.np-fazit{flex-direction:column;align-items:flex-start}.np-fazit b{margin-left:44px}.np-bar{font-size:11px}}
 @media print{body{background:#fff!important}#ticker,header.top,footer,.np-back,#savebar-slot{display:none!important}main.wrap{padding:0!important;max-width:none!important}.np{box-shadow:none;max-width:none;padding:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* Startseite */
+.st-hero{display:flex;align-items:center;gap:18px;margin:6px 0 22px}
+.st-hero img{width:86px;height:86px}
+.st-hero h1{margin:0;font-family:var(--f-display);font-weight:900;font-style:italic;text-transform:uppercase;font-size:44px;line-height:1;letter-spacing:.01em}
+.st-hero p{margin:6px 0 0;color:var(--muted)}
+.st-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.st-tile{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;min-height:230px;padding:22px 24px;border-radius:12px;text-decoration:none;color:var(--fg);background:linear-gradient(135deg,#1c1f26 0%,#121318 100%);border:1px solid var(--line);transition:transform .2s,border-color .2s,box-shadow .2s}
+.st-tile:hover{transform:translateY(-3px);border-color:var(--tc);box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.st-tile:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--tc)}
+.t-ch{--tc:#E10600}.t-nw{--tc:#FFCC00}.t-dr{--tc:#2EC8E8}.t-me{--tc:#3DDC84}
+.st-kick{font-family:var(--f-display);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;color:var(--tc);position:relative;z-index:1}
+.st-t{font-family:var(--f-display);font-weight:900;font-style:italic;text-transform:uppercase;font-size:46px;line-height:.95;position:relative;z-index:1}
+.st-sub{max-width:62%;color:#c9ccd2;font-size:15px;line-height:1.35;position:relative;z-index:1}
+.st-img{position:absolute;right:18px;bottom:14px;height:78%;max-width:42%;object-fit:contain;filter:drop-shadow(0 12px 16px rgba(0,0,0,.6));opacity:.95;transition:transform .3s}
+.t-me .st-img{right:0;bottom:0;height:100%;max-width:55%;object-fit:cover;opacity:.55;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%)}
+.st-tile:hover .st-img{transform:scale(1.05)}
+.st-go{margin-top:auto;font-family:var(--f-display);font-weight:900;font-size:34px;line-height:1;color:var(--tc);position:relative;z-index:1}
+.st-admin{display:flex;align-items:center;gap:16px;margin-top:16px;padding:14px 20px;border-radius:10px;background:var(--panel);border:1px dashed var(--line);color:var(--fg);text-decoration:none}
+.st-admin b{font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:20px}
+.st-admin span{color:var(--muted);font-size:14px}.st-admin .st-go{margin:0 0 0 auto;font-size:26px;color:var(--gold)}
+.st-login{margin:18px 0 0;text-align:center;font-size:13px}.st-login a{color:var(--dim)}
+@media (max-width:760px){.st-grid{grid-template-columns:minmax(0,1fr)}.st-hero h1{font-size:28px}.st-hero img{width:56px;height:56px}.st-tile{min-height:170px;padding:18px}.st-t{font-size:34px}.st-sub{max-width:64%;font-size:14px}}
 .my-menu{margin-left:auto;position:relative;flex:none;order:2}
 .my-area{order:2}.top-in>.tabs{order:3}
 .my-chip{list-style:none;display:flex;align-items:center;gap:9px;cursor:pointer;padding:4px 12px 4px 4px;border:1px solid rgba(255,204,0,.55);border-radius:999px;background:linear-gradient(135deg,#2a2208,#15171C)}
@@ -1092,10 +1114,10 @@ function viewSocials(){
 }
 
 function header(){
-  var tabs=[['championship','Championship'],['news','News'],['tabelle','Tabelle'],['kalender','Kalender'],['fahrer','Fahrer'],['marktwerte','Marktwerte'],['bewertung','Bewertung'],['strafen','Strafen'],['rekorde','Rekorde'],['socials','Socials']];
-  if(auth.token) tabs.push(['verwaltung','Verwaltung']);
+  var tabs=[['championship','Championship'],['tabelle','Tabelle'],['kalender','Kalender'],['fahrer','Fahrer'],['marktwerte','Marktwerte'],['bewertung','Bewertung'],['strafen','Strafen'],['rekorde','Rekorde'],['socials','Socials']];
+  /* Verwaltung: über die Startseite (Kachel für die Liga-Leitung) */
   var dirty=isDirty()&&!!auth.token;
-  return '<header class="top"><div class="top-in"><a class="brand" href="#championship"><img class="emblem" src="logo.png" width="58" height="58" alt=""><span class="brand-name"><b>German Formula League</b><span>Standings</span></span></a><nav class="tabs" aria-label="Bereiche">'+
+  return '<header class="top"><div class="top-in"><a class="brand" href="#start" title="Zur Startseite"><img class="emblem" src="logo.png" width="58" height="58" alt=""><span class="brand-name"><b>German Formula League</b><span>Standings</span></span></a><nav class="tabs" aria-label="Bereiche">'+
     tabs.map(function(t){return '<a href="#'+t[0]+'"'+(ui.view===t[0]?' aria-current="page"':'')+'><span>'+t[1]+'</span>'+(t[0]==='verwaltung'&&dirty?'<i class="dot" title="Unveröffentlichte Änderungen"></i>':'')+'</a>';}).join('')+
     '</nav>'+myArea()+'</div></header>';
 }
@@ -2417,6 +2439,23 @@ function footer(){
   var s=S(ui.season);
   return '<footer class="foot"><div class="foot-in"><span>German Formula League · <a href="#verwaltung">'+(auth.token?'Verwaltung'+(auth.user?' ('+esc(auth.user)+')':''):'Login Liga-Leitung')+'</a> · <a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a>'+footSocials()+'</span>'+(s?'<span>Punkte '+esc(s.name)+': '+esc(pointsText(s))+'</span>':'')+'</div></footer>';
 }
+/* ---------- Startseite: 4 große Felder (Championship, News, Fahrer, Mein Bereich) + Verwaltung für die Liga-Leitung ---------- */
+function viewStart(){
+  var s=S(defaultSeason()),dr=s?driverRows(s):[],L=allNews(),n=L[0],me=null,cash=null;
+  try{me=JSON.parse(localStorage.getItem('gfl-bereich-me'));var st=me&&JSON.parse(localStorage.getItem('gfl-bereich:'+me));if(st)cash=st.cash;}catch(e){}
+  var rs=s?sortedRaces(s):[],dn=rs.filter(done).length,nx=rs.filter(function(r){return !done(r);})[0];
+  var lead=dr[0],sec=dr[1],act=s?s.drivers.filter(function(d){return d.active!==false;}).length:0;
+  function tile(cls,href,kick,title,sub,img,extra){return '<a class="st-tile '+cls+'" href="'+href+'"><span class="st-kick">'+kick+'</span><b class="st-t">'+title+'</b><span class="st-sub">'+sub+'</span>'+(extra||'')+(img?'<img class="st-img" src="'+img+'" alt="" loading="lazy">':'')+'<span class="st-go">›</span></a>';}
+  var h='<section class="st-hero"><img src="logo.png" alt=""><div><h1>German Formula League</h1><p>'+(s?esc(s.name)+' · F1 25 · '+dn+' von '+rs.length+' Rennen'+(nx?' · Nächstes: '+esc(nx.name)+(nx.dateLabel?' ('+esc(nx.dateLabel)+')':''):''):'')+'</p></div></section><div class="st-grid">';
+  h+=tile('t-ch','#championship','Fahrer- &amp; Konstrukteurs-WM','Championship',lead?esc(dName(s,lead.id))+' führt mit '+fmtP(lead.total)+' Punkten'+(sec?' · '+fmtP(lead.total-sec.total)+' vor '+esc(dName(s,sec.id)):''):'Tabelle, Kalender und Ergebnisse','bereich-img/t_wdc.webp');
+  h+=tile('t-nw','#news','GFL Racing News','News',n?esc(n.ha+' '+n.hb):'Nach jedem Rennen eine neue Ausgabe',n?'bereich-img/t_'+troKey(n.r)+'.webp':'');
+  h+=tile('t-dr','#fahrer','Alle Fahrer im Überblick','Fahrer',act+' Fahrer · Profile, Marktwerte, Bewertungen und Strafen','bereich-img/m_wcc_1.webp');
+  h+=tile('t-me','bereich.html','Konto · Börse · Trophäen · Villen','Mein Bereich',me?esc(me)+(cash!=null?' · Konto € '+Math.round(cash).toLocaleString('de-DE'):''):'Mit deinem Zugangscode anmelden und loslegen','bereich-img/h_dub_ext.webp');
+  h+='</div>';
+  if(auth.token)h+='<a class="st-admin" href="#verwaltung"><b>Verwaltung</b><span>Ergebnisse, Fahrer, Strafen und Marktwert-Teams pflegen</span><span class="st-go">›</span></a>';
+  else h+='<p class="st-login"><a href="#verwaltung">Login Liga-Leitung</a></p>';
+  return h;
+}
 /* ---------- GFL Kurier: Rennberichte als Zeitung, automatisch aus den Renndaten ---------- */
 function seasonUpTo(s,r){var o={};for(var k in s)o[k]=s[k];var rs=sortedRaces(s),i=rs.indexOf(r);o.races=rs.slice(0,i+1);return o;}
 function nName(s,id){return id?dName(s,id):'';}
@@ -2499,7 +2538,7 @@ function render(anim){
   if(!S(ui.season))ui.season=defaultSeason();
   var v=ui.view;
   var tk=document.getElementById('ticker');if(tk){var th=newsTicker();if(tk.getAttribute('data-h')!==String(th.length)+th.slice(-80)){tk.innerHTML=th;tk.setAttribute('data-h',String(th.length)+th.slice(-80));}}
-  var body=v==='news'?viewNews():v==='championship'?viewChampionship():v==='kalender'?viewKalender():v==='bewertung'?viewBewertung():v==='rekorde'?viewRekorde():v==='strafen'?viewStrafen():v==='socials'?viewSocials():v==='fahrer'?viewFahrer():v==='marktwerte'?viewMarktwerte():v==='verwaltung'?viewAdmin():v==='impressum'?viewImpressum():v==='datenschutz'?viewDatenschutz():viewTabelle();
+  var body=v==='start'?viewStart():v==='news'?viewNews():v==='championship'?viewChampionship():v==='kalender'?viewKalender():v==='bewertung'?viewBewertung():v==='rekorde'?viewRekorde():v==='strafen'?viewStrafen():v==='socials'?viewSocials():v==='fahrer'?viewFahrer():v==='marktwerte'?viewMarktwerte():v==='verwaltung'?viewAdmin():v==='impressum'?viewImpressum():v==='datenschutz'?viewDatenschutz():viewTabelle();
   document.getElementById('app').innerHTML=header()+'<main class="wrap'+(anim?' enter':'')+'">'+body+'</main>'+footer()+'<div id="savebar-slot"></div>';
   updateSavebar();
   if(ui.rateScroll&&v==="bewertung"){ui.rateScroll=false;setTimeout(function(){var rd=document.getElementById("rate-detail");if(rd)rd.scrollIntoView({behavior:"smooth",block:"start"});},40);}
@@ -2509,8 +2548,8 @@ function render(anim){
 function navRender(){
   render(true);
 }
-var VIEWS=['championship','news','tabelle','kalender','fahrer','marktwerte','bewertung','strafen','rekorde','socials','verwaltung','impressum','datenschutz'];
-function readHash(){var h=location.hash.replace('#','');ui.view=VIEWS.indexOf(h)>=0?h:'championship';}
+var VIEWS=['start','championship','news','tabelle','kalender','fahrer','marktwerte','bewertung','strafen','rekorde','socials','verwaltung','impressum','datenschutz'];
+function readHash(){var h=location.hash.replace('#','');ui.view=VIEWS.indexOf(h)>=0?h:'start';}
 window.addEventListener('hashchange',function(){var before=ui.view;readHash();if(before!==ui.view){navRender();window.scrollTo(0,0);}});
 function go(view){
   var before=ui.view;ui.view=VIEWS.indexOf(view)>=0?view:'championship';
