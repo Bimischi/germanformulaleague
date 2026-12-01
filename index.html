@@ -1568,8 +1568,33 @@ function mwHist(s){
   });
   MWH={key:s.id+':'+JSON.stringify(MW.stand),races:races,rows:rows};return MWH;
 }
-function mwHistSection(s,tm){
-  var H=mwHist(s),R=H.races,n=R.length;if(n<2)return '';
+/* Marktwert-Entwicklung insgesamt (alle Saisons hintereinander) oder pro Saison; laufende Saison kalibriert, ältere Saisons mit der Rohformel */
+function mwSeasonsList(){return draft.seasons.filter(function(x){return !x.demo;});}
+function mwHistFor(scope){
+  var cur=S(defaultSeason()),L=mwSeasonsList(),parts=scope==='all'?L:L.filter(function(x){return x.id===scope;}),races=[],rows={},order=[];
+  MW.fahrer.forEach(function(f){rows[f.name]={name:f.name,id:'',v:[]};order.push(f.name);});
+  parts.forEach(function(s){
+    var H=s===cur?mwHist(s):null,rs=sortedRaces(s).filter(counted),pre=L.length>1&&scope==='all'?'S'+(L.indexOf(s)+1)+' ':'';
+    rs.forEach(function(r){races.push({name:(L.length>1?s.name+' · ':'')+r.name,short:pre+(r.short||'')});});
+    order.forEach(function(nm){var row=rows[nm],vals;
+      if(H){var hr=H.rows.filter(function(x){return x.name===nm;})[0];vals=hr?hr.v:rs.map(function(){return null;});if(hr&&hr.id)row.id=hr.id;}
+      else{var id='';s.drivers.forEach(function(d){if(d.name===nm)id=d.id;});if(id&&!row.id)row.id=id;vals=rs.map(function(r,i){var x=id?mwRaw(s,id,rs.slice(0,i+1)):null;return x===null?null:Math.round(x*2)/2;});}
+      row.v=row.v.concat(vals);});
+  });
+  return {races:races,rows:order.map(function(n){return rows[n];})};
+}
+function mwScopeSection(s,tm){
+  var L=mwSeasonsList(),sc=ui.mwScope||'all';if(sc!=='all'&&!L.some(function(x){return x.id===sc;}))sc='all';
+  var H=mwHistFor(sc);
+  var h='<h3 class="pen-h">Marktwert-Entwicklung</h3><div class="mw-sel"><button class="mw-pick'+(sc==='all'?' on':'')+'" data-act="mwScope" data-id="all">Gesamt</button>'+
+    L.map(function(x){return '<button class="mw-pick'+(sc===x.id?' on':'')+'" data-act="mwScope" data-id="'+esc(x.id)+'">'+esc(x.name)+'</button>';}).join('')+'</div>';
+  var st=H.rows.map(function(r){var v=r.v.filter(function(x){return x!==null;});if(!v.length)return null;return {name:r.name,id:r.id,a:v[0],z:v[v.length-1],hi:Math.max.apply(null,v),lo:Math.min.apply(null,v),n:v.length};}).filter(Boolean).sort(function(a,b){return b.z-a.z;});
+  h+='<p class="ch-hint">'+(sc==='all'?'Über alle Saisons: erster Wert in der Liga bis heute.':'Nur diese Saison: erster Wert der Saison bis zum letzten Rennen.')+' Werte in Mio. €.</p><div class="mwt-wrap"><table class="mwt"><thead><tr><th>Fahrer</th><th>Start</th><th>Aktuell</th><th>Veränderung</th><th>Höchster</th><th>Tiefster</th><th>Rennen</th></tr></thead><tbody>'+
+    st.map(function(r){var d=r.z-r.a,c=tm(r.id&&drv(s,r.id)&&drv(s,r.id).team).color;return '<tr><th><span class="tm"><i style="background:'+esc(c)+'"></i>'+esc(r.name)+'</span></th><td>'+fmtP(r.a)+'</td><td><b>'+fmtP(r.z)+'</b></td><td class="'+(d>0?'up':d<0?'dn':'')+'"><b>'+(d>0?'▲ +':d<0?'▼ −':'± ')+fmtP(Math.abs(d))+'</b>'+(r.a?' <small>('+(d>=0?'+':'−')+Math.round(Math.abs(d)/r.a*100)+' %)</small>':'')+'</td><td>'+fmtP(r.hi)+'</td><td>'+fmtP(r.lo)+'</td><td>'+r.n+'</td></tr>';}).join('')+'</tbody></table></div>';
+  return h+mwHistSection(s,tm,H);
+}
+function mwHistSection(s,tm,H0){
+  var H=H0||mwHist(s),R=H.races,n=R.length;if(n<2)return '';
   var sel=ui.mwSel||H.rows.slice(0,5).map(function(r){return r.name;}),seen={};
   var W=900,Ht=340,pl=44,pr=120,pt=16,pb=34,mx=0;
   H.rows.forEach(function(r){r.v.forEach(function(x){if(x!==null&&x>mx)mx=x;});});mx=Math.ceil((mx+2)/10)*10;
@@ -1613,7 +1638,7 @@ function viewMarktwerte(){
       '<div class="mw-seats">'+ds.map(function(f){return '<em>'+esc(f.name)+'</em>';}).join('')+(ds.length<MW_SEATS?'<em class="free">'+(MW_SEATS-ds.length)+' frei</em>':'')+'</div>'+
       (ds.length>MW_SEATS?'<small class="no">mehr als '+MW_SEATS+' Fahrer</small>':full?'':'')+'</div>';}).join('')+'</div>';
   var max=Math.max.apply(null,MW.fahrer.map(function(f){return f.wert;}))||1;
-  h+=mwHistSection(s,tm);
+  h+=mwScopeSection(s,tm);
   h+='<h3 class="pen-h">Marktwerte der Fahrer</h3><p class="ch-hint">Fahrer anklicken: In welche Teams kann er?</p><div class="mw-list">'+MW.fahrer.map(function(f,i){
     var open=ui.mwOpen===f.name,at=A[f.name],ok=MW.teams.filter(function(t){return f.wert>=t.min;}),no=MW.teams.filter(function(t){return f.wert<t.min;});
     var r='<div class="mw-row'+(open?' open':'')+'" data-act="mwOpen" data-id="'+esc(f.name)+'" role="button" tabindex="0" aria-expanded="'+open+'"><span class="mw-pos">'+(i+1)+'</span>'+
@@ -2275,6 +2300,7 @@ function doAction(act,el){
     case 'mwSel':(function(){var H=MWH,all=H?H.rows.map(function(r){return r.name;}):[],cur=(ui.mwSel||all.slice(0,5)).slice();
       if(id==='*top')cur=all.slice(0,5);else if(id==='*all')cur=all;else{var k=cur.indexOf(id);if(k>=0)cur.splice(k,1);else cur.push(id);}ui.mwSel=cur;})();break;
     case 'mwOpen':ui.mwOpen=ui.mwOpen===id?null:id;break;
+    case 'mwScope':ui.mwScope=id;break;
     case 'penOpen':ui.penOpen=ui.penOpen===id?null:id;break;
     case 'penAdd':{s=S(ui.admSeason);if(!s)break;
       var pd=(document.getElementById('pf-d')||{}).value||'',prr=(document.getElementById('pf-r')||{}).value||'',pp=+((document.getElementById('pf-p')||{}).value)||0,pw=((document.getElementById('pf-why')||{}).value||'').trim(),pl=+((document.getElementById('pf-lap')||{}).value)||0;
