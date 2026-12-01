@@ -303,7 +303,7 @@ function act(a,id){
   if(a==='logout'){ME=null;P=null;ls('gfl-bereich-me',null);V.tab='acc';render();return;}
   if(a==='area'){V.tab='acc';V.visit=null;render();scrollTo(0,0);return;}
   if(a==='tab'){V.tab=id;V.visit=null;V.edit=false;render();scrollTo(0,0);return;}
-  if(a==='sel'){V.sel=id;}
+  if(a==='sel'){V.sel=id;render();if(innerWidth<980){var dh=document.querySelector('.det-head');if(dh){var hh=(document.querySelector('header.top')||{offsetHeight:0}).offsetHeight;window.scrollTo(0,dh.getBoundingClientRect().top+scrollY-hh-10);}}return;}
   if(a==='cat'){V.cat=id;}
   if(a==='goshop'){V.cat=id;V.tab='shop';V.visit=null;}
   if(!ME&&['q','buyS','sellS','acc','edit','mv','shelf','unshelf','moveto','buy','sell'].indexOf(a)>=0){ob('who');return;}
