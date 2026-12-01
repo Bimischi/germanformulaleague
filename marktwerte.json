@@ -1,0 +1,32 @@
+{
+ "stand": "Nach Rennen 8 (Imola), 30.11.2026",
+ "saison": "Saison 2 (Anfang 2027)",
+ "teams": [
+  {"id": "mcl", "name": "McLaren", "min": 34},
+  {"id": "rbr", "name": "Red Bull", "min": 32},
+  {"id": "mer", "name": "Mercedes", "min": 30},
+  {"id": "fer", "name": "Ferrari", "min": 28},
+  {"id": "wil", "name": "Williams", "min": 18},
+  {"id": "rb", "name": "Racing Bulls", "min": 15},
+  {"id": "haa", "name": "Haas", "min": 12},
+  {"id": "ast", "name": "Aston Martin", "min": 9},
+  {"id": "alp", "name": "Alpine", "min": 5},
+  {"id": "sau", "name": "Kick Sauber", "min": 0}
+ ],
+ "fahrer": [
+  {"id": "white", "name": "The_White_Epic", "wert": 47.5},
+  {"id": "joker", "name": "JokerFinn06", "wert": 44},
+  {"id": "mesota", "name": "Mesota", "wert": 41.5},
+  {"id": "fuchs", "name": "DON-FUCHSER88", "wert": 34.5},
+  {"id": "luis", "name": "Mehlone", "wert": 34.5},
+  {"id": "x0ts2jvy", "name": "Max", "wert": 31},
+  {"id": "xksekzb1", "name": "Spirit", "wert": 29.5},
+  {"id": "crash", "name": "Crashturtle2000", "wert": 26},
+  {"id": "ds4", "name": "Italian Gamer", "wert": 21.5},
+  {"id": "xw9zsshm", "name": "Leokobra", "wert": 17.5},
+  {"id": "xiued451", "name": "David", "wert": 17.5},
+  {"id": "xdqaca26", "name": "Danolo Frenzi", "wert": 15.5},
+  {"id": "tore", "name": "Tore79", "wert": 6},
+  {"id": "", "name": "TomTom", "wert": 2}
+ ]
+}

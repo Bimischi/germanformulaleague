@@ -451,6 +451,17 @@ tr.wk td{background:var(--panel-2);font-family:var(--f-display);font-weight:700;
 .pen-inc-s{margin:0;color:var(--muted);font-size:12.5px}
 .pen-inc-g{margin:0;color:#FFB3AB;font-weight:700;font-size:13.5px;border-top:1px solid rgba(225,6,0,.35);padding-top:6px}
 .pen-lapin{width:70px}.pen-whyin{min-width:220px}
+.mw-info p{margin:0 0 6px}.mw-info p:last-child{margin:0}
+.mw-teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:8px}
+.mw-team{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--tc);border-radius:6px;padding:10px 12px;display:grid;gap:2px}
+.mw-team b{font-size:16px}.mw-team span{color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums}
+.mw-list{display:grid;gap:4px}
+.mw-row{display:grid;grid-template-columns:34px minmax(0,1.2fr) minmax(0,2fr) 110px;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 12px}
+.mw-pos{font-family:var(--f-display);font-weight:800;font-size:20px;color:var(--muted);text-align:center}
+.mw-name{font-weight:700;display:flex;align-items:center;gap:6px;min-width:0;overflow-wrap:anywhere}
+.mw-bar{height:6px;background:var(--panel-2);border-radius:3px;overflow:hidden}.mw-bar i{display:block;height:100%;background:linear-gradient(90deg,#E10600,#FFCC00);border-radius:3px}
+.mw-val{text-align:right;font-family:var(--f-display);font-weight:800;font-size:19px;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.mw-row{grid-template-columns:28px minmax(0,1fr) 96px}.mw-bar{grid-column:2/-1;grid-row:2}}
 .pen-reg{display:grid;gap:8px}
 .pen-ladder{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px}
 .pen-step-c{background:var(--panel);border:1px solid var(--line);border-top:3px solid #F3C744;border-radius:6px;padding:8px 10px;display:grid;gap:2px}
@@ -963,7 +974,7 @@ function viewSocials(){
 }
 
 function header(){
-  var tabs=[['championship','Championship'],['tabelle','Tabelle'],['kalender','Kalender'],['fahrer','Fahrer'],['bewertung','Bewertung'],['strafen','Strafen'],['rekorde','Rekorde'],['socials','Socials']];
+  var tabs=[['championship','Championship'],['tabelle','Tabelle'],['kalender','Kalender'],['fahrer','Fahrer'],['marktwerte','Marktwerte'],['bewertung','Bewertung'],['strafen','Strafen'],['rekorde','Rekorde'],['socials','Socials']];
   if(auth.token) tabs.push(['verwaltung','Verwaltung']);
   var dirty=isDirty()&&!!auth.token;
   return '<header class="top"><div class="top-in"><a class="brand" href="#championship"><img class="emblem" src="logo.png" width="58" height="58" alt=""><span class="brand-name"><b>German Formula League</b><span>Standings</span></span></a><nav class="tabs" aria-label="Bereiche">'+
@@ -1346,6 +1357,24 @@ function driverCard(s,d,st){
     '<dl class="dc-stats"><div><dt>Punkte</dt><dd>'+fmtP(st.total||0)+'</dd></div><div><dt>Rennen</dt><dd>'+(st.starts||0)+'</dd></div><div><dt>Siege</dt><dd>'+(st.wins||0)+'</dd></div>'+
     '<div><dt>Podien</dt><dd>'+(st.pod||0)+'</dd></div><div><dt>Poles</dt><dd>'+(st.poles||0)+'</dd></div><div><dt>Bestes</dt><dd>'+(st.best?'P'+st.best:'–')+'</dd></div></dl>'+rateBtn(d.id)+'</article>';
 }
+/* ---------- Marktwerte (marktwerte.json, gepflegt von Claude) ---------- */
+var MW=null;
+function mwFmt(v){return fmtP(v)+' Mio. €';}
+function viewMarktwerte(){
+  var h='<div class="sec-head"><div><h2>Marktwerte</h2><p class="meta">'+(MW?esc(MW.saison)+' · Stand: '+esc(MW.stand):'Wird geladen …')+'</p></div></div>';
+  if(!MW) return h+emptyBox('Marktwerte werden geladen','Einen Moment bitte.');
+  var s=S(defaultSeason());
+  function tm(id){return (s&&team(s,id))||{color:'#4A505C'};}
+  function nat(id){var d=s&&id?drv(s,id):null;return d&&d.nat?flag(d.nat)+' ':'';}
+  h+='<section class="panel mw-info"><p>Zur neuen Saison werden die Teams neu zusammengestellt. Jeder Fahrer hat einen <b>Marktwert</b>, der aus seinen bisherigen Leistungen in der Liga berechnet wird. Jedes Team hat einen <b>Mindestwert</b>. Bei der Teamwahl wird darauf geachtet, dass diese Mindestwerte erfüllt sind, damit die Teams möglichst ausgeglichen besetzt werden.</p><p class="muted">Die Werte werden nach den Rennwochenenden neu berechnet. Details zur Berechnung und zum Ablauf der Teamverteilung folgen.</p></section>';
+  h+='<h3 class="pen-h">Mindestwerte der Teams</h3><div class="mw-teams">'+MW.teams.map(function(t){
+    return '<div class="mw-team" style="--tc:'+esc(tm(t.id).color)+'"><b>'+esc(t.name)+'</b><span>'+(t.min>0?'ab '+mwFmt(t.min):'kein Mindestwert')+'</span></div>';}).join('')+'</div>';
+  var max=Math.max.apply(null,MW.fahrer.map(function(f){return f.wert;}))||1;
+  h+='<h3 class="pen-h">Marktwerte der Fahrer</h3><div class="mw-list">'+MW.fahrer.map(function(f,i){
+    return '<div class="mw-row"><span class="mw-pos">'+(i+1)+'</span><span class="mw-name">'+nat(f.id)+esc(f.name)+'</span><span class="mw-bar"><i style="width:'+Math.max(2,Math.round(f.wert/max*100))+'%"></i></span><b class="mw-val">'+mwFmt(f.wert)+'</b></div>';}).join('')+'</div>';
+  return h;
+}
+
 function viewFahrer(){
   var s=S(ui.season);
   if(!s) return emptyBox('Noch keine Saison','Lege in der Verwaltung die erste Saison an.');
@@ -2176,7 +2205,7 @@ function render(anim){
   var a=document.activeElement,fid=a&&a.id;
   if(!S(ui.season))ui.season=defaultSeason();
   var v=ui.view;
-  var body=v==='championship'?viewChampionship():v==='kalender'?viewKalender():v==='bewertung'?viewBewertung():v==='rekorde'?viewRekorde():v==='strafen'?viewStrafen():v==='socials'?viewSocials():v==='fahrer'?viewFahrer():v==='verwaltung'?viewAdmin():v==='impressum'?viewImpressum():v==='datenschutz'?viewDatenschutz():viewTabelle();
+  var body=v==='championship'?viewChampionship():v==='kalender'?viewKalender():v==='bewertung'?viewBewertung():v==='rekorde'?viewRekorde():v==='strafen'?viewStrafen():v==='socials'?viewSocials():v==='fahrer'?viewFahrer():v==='marktwerte'?viewMarktwerte():v==='verwaltung'?viewAdmin():v==='impressum'?viewImpressum():v==='datenschutz'?viewDatenschutz():viewTabelle();
   document.getElementById('app').innerHTML=header()+'<main class="wrap'+(anim?' enter':'')+'">'+body+'</main>'+footer()+'<div id="savebar-slot"></div>';
   updateSavebar();
   if(ui.rateScroll&&v==="bewertung"){ui.rateScroll=false;setTimeout(function(){var rd=document.getElementById("rate-detail");if(rd)rd.scrollIntoView({behavior:"smooth",block:"start"});},40);}
@@ -2186,7 +2215,7 @@ function render(anim){
 function navRender(){
   render(true);
 }
-var VIEWS=['championship','tabelle','kalender','fahrer','bewertung','strafen','rekorde','socials','verwaltung','impressum','datenschutz'];
+var VIEWS=['championship','tabelle','kalender','fahrer','marktwerte','bewertung','strafen','rekorde','socials','verwaltung','impressum','datenschutz'];
 function readHash(){var h=location.hash.replace('#','');ui.view=VIEWS.indexOf(h)>=0?h:'championship';}
 window.addEventListener('hashchange',function(){var before=ui.view;readHash();if(before!==ui.view){navRender();window.scrollTo(0,0);}});
 function go(view){
@@ -2233,6 +2262,7 @@ function load(){
     DATA=d;draft=clone(DATA);
     ui.season=defaultSeason();ui.admSeason=ui.season;
     readHash();render();showNotice();
+    fetch("marktwerte.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(m){if(m&&m.fahrer){MW=m;if(ui.view==="marktwerte")render();}}).catch(function(){});
     fetch("bewertung.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(b){if(b&&b.fahrer){RATE=b;if(ui.view!=="verwaltung")render();}}).catch(function(){});
     var tok=storedToken();
     if(tok){var remember=false;try{remember=!!localStorage.getItem('gfl-token');}catch(e){}login(tok,remember,true);}
