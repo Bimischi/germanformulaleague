@@ -262,10 +262,13 @@ function act(a,id){
   if(a==='guest'){ob('guest');return;}
   if(a==='close'){ob();return;}
   if(a==='pick'){ob('code',id);return;}
-  if(a==='code'){var v=(document.getElementById('codein').value||'').trim().toUpperCase(),err=document.getElementById('codeerr');
+  if(a==='code'){var raw=(document.getElementById('codein').value||'').toUpperCase().replace(/[^A-Z0-9]/g,''),err=document.getElementById('codeerr');
+    if(raw.indexOf('GFL')!==0)raw='GFL'+raw;var v=raw.length===11?raw.slice(0,3)+'-'+raw.slice(3,7)+'-'+raw.slice(7):raw;
     if(!v){err.textContent='Bitte gib deinen Code ein.';return;}
     if(!CODES||!CODES[id]){err.textContent='Für diesen Fahrer gibt es noch keinen Code. Melde dich bei der Ligaleitung.';return;}
-    sha(id+':'+v).then(function(h){if(h===CODES[id]){login(id);toast('<b>Angemeldet.</b> Willkommen, '+esc(id)+'!');}else err.textContent='Der Code passt nicht zu '+id+'.';});return;}
+    sha(id+':'+v).then(function(h){if(h===CODES[id]){login(id);toast('<b>Angemeldet.</b> Willkommen, '+esc(id)+'!');return;}
+      var names=Object.keys(CODES);Promise.all(names.map(function(n){return sha(n+':'+v);})).then(function(hs){var o=null;hs.forEach(function(x,i){if(x===CODES[names[i]])o=names[i];});
+        err.textContent=o?'Dieser Code gehört zu '+o+'. Geh zurück und wähle '+o+' aus.':'Der Code passt nicht zu '+id+'. Bitte genau abtippen oder einen neuen Code bei der Ligaleitung holen.';});});return;}
   if(a==='logout'){ME=null;P=null;ls('gfl-bereich-me',null);V.tab='acc';render();return;}
   if(a==='area'){V.tab='acc';V.visit=null;render();scrollTo(0,0);return;}
   if(a==='tab'){V.tab=id;V.visit=null;V.edit=false;render();scrollTo(0,0);return;}
