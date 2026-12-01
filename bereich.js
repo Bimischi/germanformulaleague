@@ -112,7 +112,7 @@ function gcd(){var s=Math.ceil((GTICK-(Date.now()%GTICK))/1000);return '0:'+('0'
 function cd(){var ms=TICK-(Date.now()%TICK),s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
 
 /* ---------- Spielstand ---------- */
-function blank(){return {cash:0,ledger:[],hold:{},life:{houses:[],house:null,cars:[],watches:[],shelf:[],lager:[],acc:'glas'},paid:{}};}
+function blank(){return {cash:0,ledger:[],hold:{},life:{houses:[],house:null,cars:[],watches:[],extras:[],shelf:[],lager:[],acc:'glas'},paid:{}};}
 /* ---------- Server (Supabase, Frankfurt): Spielstand, Überweisungen, öffentliche Profile ----------
    Anonyme Anmeldung je Gerät, Fahrer wird per Zugangscode verknüpft (claim_driver). Der Schlüssel unten ist der öffentliche „publishable“-Key. */
 var SB_URL='https://vrcofsvkwnauopitufbi.supabase.co',SB_KEY='sb_publishable_zoC5b-PDcL0FT6MnL7FMNw_kNTcREWl',ONLINE=false,PROFILES={},pushT=null;
@@ -139,7 +139,31 @@ function depot(){var v=0;Object.keys(P?P.hold:{}).forEach(function(k){v+=P.hold[
 function myTrophies(n){return WINS.filter(function(w){return w.n===n;});}
 function syncShelf(){var L=P.life;myTrophies(ME).forEach(function(w){if(L.shelf.indexOf(w.key)<0&&L.lager.indexOf(w.key)<0){if(L.shelf.length<cap().n)L.shelf.push(w.key);else L.lager.push(w.key);}});}
 function home(){return P&&P.life.house?byId(HOUSES,P.life.house):null;}
-function cap(){var h=home()||BASE;return {rows:h.rows,cols:h.cols,n:h.rows*h.cols,gar:h.gar};}
+/* Runde 3 (02.12.2026): weitere Häuser, Autos, Uhren und Extras (Bilder je 4 pro KI-Bild erzeugt) */
+HOUSES=HOUSES.concat([{id:'rh',n:'Reihenhaus mit Carport',p:250000,rows:2,cols:5,gar:1,d:'Klein, gemütlich, mit Carport und Vorgarten.'},
+  {id:'bauer',n:'Bauernhof in Bayern',p:1200000,rows:3,cols:5,gar:3,d:'Holzbalkone, Blumenkästen und die Alpen vor der Tür.'},
+  {id:'kan',n:'Blockhaus am See in Kanada',p:1600000,rows:3,cols:5,gar:2,d:'Mitten im Wald, mit eigenem Steg am See.'},
+  {id:'fin',n:'Finca auf Mallorca',p:3000000,rows:3,cols:6,gar:3,d:'Naturstein, Olivenbäume und Pool in der Sonne.'},
+  {id:'stm',n:'Chalet in St. Moritz',p:6000000,rows:4,cols:5,gar:4,d:'Holz-Chalet mit Kamin, Schnee und Bergpanorama.'},
+  {id:'mia',n:'Glasvilla in Miami',p:8000000,rows:4,cols:6,gar:5,d:'Moderne Glasfront, Palmen und Infinity-Pool.'},
+  {id:'ari',n:'Wüstenvilla in Arizona',p:10000000,rows:4,cols:6,gar:5,d:'Rote Felsen, Kakteen und ein Pool mitten in der Wüste.'},
+  {id:'com',n:'Villa am Comer See',p:12000000,rows:4,cols:6,gar:5,d:'Historische Villa mit Terrassengarten und Bootssteg.'},
+  {id:'mco',n:'Hafenvilla in Monaco',p:18000000,rows:4,cols:7,gar:6,d:'Über dem Hafen, mit Blick auf die Yachten und die Rennstrecke.'},
+  {id:'mal',n:'Hanghaus in Malibu',p:22000000,rows:5,cols:6,gar:7,d:'An der Klippe über dem Pazifik.'},
+  {id:'tex',n:'Ranch in Texas',p:25000000,rows:5,cols:6,gar:12,d:'Weiße Zäune, Pferde und eine Garage für zwölf Autos.'},
+  {id:'loi',n:'Schloss an der Loire',p:35000000,rows:5,cols:8,gar:8,d:'Türme, Schlossgarten und ein Schrank für 40 Trophäen.'}]).sort(function(a,b){return a.p-b.p;});
+CARS=CARS.concat([{id:'corsa',n:'Opel Corsa',p:20000},{id:'kaefer',n:'VW Käfer',p:25000},{id:'abarth',n:'Fiat 500 Abarth',p:30000},{id:'mx5',n:'Mazda MX-5',p:35000},
+  {id:'civic',n:'Honda Civic Type R',p:50000},{id:'ae86',n:'Toyota AE86 Trueno',p:60000},{id:'mustang',n:'Ford Mustang GT',p:60000},{id:'bulli',n:'VW Bulli T1',p:90000},
+  {id:'rx7',n:'Mazda RX-7 FD',p:90000},{id:'plaid',n:'Tesla Model S Plaid',p:110000},{id:'delta',n:'Lancia Delta Integrale',p:120000},{id:'z06',n:'Chevrolet Corvette Z06',p:130000},
+  {id:'evo2',n:'Mercedes 190E Evo II',p:200000},{id:'rrsv',n:'Range Rover SV',p:220000},{id:'r34',n:'Nissan Skyline R34 GT-R',p:250000},{id:'urus',n:'Lamborghini Urus',p:250000},
+  {id:'db12',n:'Aston Martin DB12',p:250000},{id:'bentley',n:'Bentley Continental GT',p:260000},{id:'quattro',n:'Audi Sport Quattro',p:400000},{id:'cull',n:'Rolls-Royce Cullinan',p:400000},
+  {id:'m1',n:'BMW M1',p:600000},{id:'lfa',n:'Lexus LFA',p:900000},{id:'fordgt',n:'Ford GT',p:1000000},{id:'959',n:'Porsche 959',p:1800000},{id:'veyron',n:'Bugatti Veyron',p:1900000},
+  {id:'nevera',n:'Rimac Nevera',p:2200000},{id:'f50',n:'Ferrari F50',p:4500000},{id:'mclf1',n:'McLaren F1',p:20000000},{id:'gto',n:'Ferrari 250 GTO',p:50000000}]).sort(function(a,b){return a.p-b.p;});
+WATCHES=WATCHES.concat([{id:'gshock',n:'Casio G-Shock',p:150},{id:'cartier',n:'Cartier Santos',p:8000},{id:'gmt',n:'Rolex GMT-Master II Pepsi',p:18000},{id:'hublot',n:'Hublot Big Bang',p:25000},
+  {id:'ap',n:'Audemars Piguet Royal Oak',p:60000},{id:'rm27',n:'Richard Mille RM 27 (Nadal)',p:900000}]).sort(function(a,b){return a.p-b.p;});
+var EXTRAS=[{id:'rig',n:'Rennsimulator-Rig',p:25000,d:'Drei Monitore, Schalensitz, Lenkrad und Pedale. Für die GFL-Rennen.'},
+  {id:'heli',n:'Hubschrauber',p:3000000,d:'Schnell zur Strecke, ohne Stau.'},{id:'yacht',n:'Motoryacht',p:8000000,d:'Für das Wochenende in Monaco.'},
+  {id:'jet',n:'Privatjet',p:45000000,d:'Zu jedem Grand Prix der Welt.'},{id:'super',n:'Superyacht',p:120000000,d:'Das größte Boot im Hafen.'}];function cap(){var h=home()||BASE;return {rows:h.rows,cols:h.cols,n:h.rows*h.cols,gar:h.gar};}
 function payouts(){
   var d=D(ME);if(!d)return;var g=salary(d);
   if(!P.paid.start){P.paid.start=1;if(g.sum)money(g.sum,'Startgeld: Gehalt nach WM-Stand ('+fmtP(g.own+g.half)+' Punkte)');}
@@ -256,7 +280,7 @@ function vHome(){
     '<div class="panel"><h3>Noch kein Haus</h3><p class="muted" style="margin:0 0 10px">Deine Trophäen stehen im Driver Hub. Mit einer Villa bekommst du einen größeren Schrank und mehr Garagenplätze.</p><button class="btn" data-a="goshop" data-id="house">Villen ansehen</button></div>';
   if(L.houses.length>1)x+='<div class="chips" style="margin-top:12px">'+L.houses.map(function(id){var hh=byId(HOUSES,id);return '<button class="chip'+(L.house===id?' on':'')+'" data-a="moveto" data-id="'+id+'">'+esc(hh.n)+'</button>';}).join('')+'</div>';
   x+='<p style="margin-top:12px"><button class="btn gold" data-a="tab" data-id="vault">Gold kaufen · zum Tresor</button></p>';
-  x+='<h3 class="pen-h" style="margin-top:22px">Garage · '+L.cars.length+' von '+c.gar+' Plätzen</h3><div class="garage"><div class="bays">'+bays+'</div></div><p style="margin-top:14px"><button class="btn" data-a="goshop" data-id="car">Zum Autohaus</button></p>';
+  x+='<h3 class="pen-h" style="margin-top:22px">Garage · '+L.cars.length+' von '+c.gar+' Plätzen</h3><div class="garage"><div class="bays">'+bays+'</div></div><p style="margin-top:14px"><button class="btn" data-a="goshop" data-id="car">Zum Autohaus</button></p>';var ex=L.extras||[];x+='<h3 class="pen-h" style="margin-top:22px">Extras</h3>'+(ex.length?'<div class="bays">'+ex.map(function(id){var e=byId(EXTRAS,id);return '<div class="bay"><img src="'+img('x_'+e.id)+'" alt=""><b>'+esc(e.n)+'</b><button class="btn sec" style="margin-top:8px;padding:4px 10px;font-size:12px" data-a="sell" data-id="x:'+e.id+'">Verkaufen ('+eur(Math.round(e.p*0.8))+')</button></div>';}).join('')+'</div>':'<p class="muted">Noch keine Extras. Rennsimulator, Hubschrauber, Yacht oder Privatjet gibt es im Shop.</p>')+'<p style="margin-top:14px"><button class="btn" data-a="goshop" data-id="extra">Extras ansehen</button></p>';
   return x;
 }
 function vVault(){
@@ -281,16 +305,16 @@ function vWatchList(){
     :'<div class="panel"><p class="muted" style="margin:0">Der Tresor ist leer.</p><button class="btn" style="margin-top:10px" data-a="goshop" data-id="watch">Zum Juwelier</button></div>');
 }
 function vShop(){
-  var cat=V.cat,list=cat==='house'?HOUSES:cat==='car'?CARS:WATCHES,L=P&&P.life;
-  var h='<div class="sec-head"><div><p class="eyebrow">Mein Bereich · nur Spielgeld</p><h2>Shop</h2></div><div class="chips"><button class="chip'+(cat==='house'?' on':'')+'" data-a="cat" data-id="house">Villen</button><button class="chip'+(cat==='car'?' on':'')+'" data-a="cat" data-id="car">Autos</button><button class="chip'+(cat==='watch'?' on':'')+'" data-a="cat" data-id="watch">Uhren</button></div></div><div class="cards">';
+  var cat=V.cat,list=cat==='house'?HOUSES:cat==='car'?CARS:cat==='extra'?EXTRAS:WATCHES,L=P&&P.life;if(L&&!L.extras)L.extras=[];
+  var h='<div class="sec-head"><div><p class="eyebrow">Mein Bereich · nur Spielgeld</p><h2>Shop</h2></div><div class="chips"><button class="chip'+(cat==='house'?' on':'')+'" data-a="cat" data-id="house">Villen</button><button class="chip'+(cat==='car'?' on':'')+'" data-a="cat" data-id="car">Autos</button><button class="chip'+(cat==='watch'?' on':'')+'" data-a="cat" data-id="watch">Uhren</button><button class="chip'+(cat==='extra'?' on':'')+'" data-a="cat" data-id="extra">Extras</button></div></div><div class="cards">';
   list.forEach(function(x){
-    var own=L&&(cat==='house'?L.houses.indexOf(x.id)>=0:cat==='car'?L.cars.indexOf(x.id)>=0:L.watches.indexOf(x.id)>=0),act='';
+    var own=L&&(cat==='house'?L.houses.indexOf(x.id)>=0:cat==='car'?L.cars.indexOf(x.id)>=0:cat==='extra'?L.extras.indexOf(x.id)>=0:L.watches.indexOf(x.id)>=0),act='';
     if(!L)act='<button class="btn sec" data-a="who">Anmelden</button>';
     else if(cat==='house'&&own)act=L.house===x.id?'<span class="owned">Du wohnst hier</span>':'<button class="btn sec" data-a="moveto" data-id="'+x.id+'">Einziehen</button>';
     else if(own)act='<span class="owned">Gehört dir</span>';
     else act='<button class="btn green" data-a="buy" data-id="'+cat+':'+x.id+'"'+(P.cash<x.p?' disabled title="Zu wenig Geld"':'')+'>Kaufen</button>';
-    var info=cat==='house'?'Trophäenschrank '+x.rows*x.cols+' Plätze · Garage '+x.gar+' Autos':cat==='car'?'Braucht einen freien Garagenplatz':'Kommt in den Tresor, kann in den Schrank';
-    h+='<div class="card"><div class="ph'+(cat==='house'?' photo':'')+'"><img src="'+img((cat==='house'?'h_':cat==='car'?'c_':'w_')+x.id+(cat==='house'?'_ext':''))+'" alt="" loading="lazy"></div><div class="bd"><b>'+esc(x.n)+'</b><small>'+(x.d?esc(x.d)+'<br>':'')+info+'</small><div class="pr"><b>'+eur(x.p)+'</b>'+act+'</div></div></div>';
+    var info=cat==='house'?'Trophäenschrank '+x.rows*x.cols+' Plätze · Garage '+x.gar+' Autos':cat==='car'?'Braucht einen freien Garagenplatz':cat==='extra'?'Gehört zu deinem Zuhause':'Kommt in den Tresor, kann in den Schrank';
+    h+='<div class="card"><div class="ph'+(cat==='house'?' photo':'')+'"><img src="'+img((cat==='house'?'h_':cat==='car'?'c_':cat==='extra'?'x_':'w_')+x.id+(cat==='house'?'_ext':''))+'" alt="" loading="lazy"></div><div class="bd"><b>'+esc(x.n)+'</b><small>'+(x.d?esc(x.d)+'<br>':'')+info+'</small><div class="pr"><b>'+eur(x.p)+'</b>'+act+'</div></div></div>';
   });
   return h+'</div><p class="note">Bezahlt wird vom Konto (Gehalt und Börsengewinne). Verkaufen bringt 80 % zurück. Alle Bilder sind KI-generiert.</p>';
 }
@@ -480,11 +504,12 @@ function act(a,id){
   if(a==='shelf'){if(L.shelf.length>=c.n){toast('Der Schrank ist voll.');return;}L.lager=L.lager.filter(function(k){return k!==id;});if(L.shelf.indexOf(id)<0)L.shelf.push(id);}
   if(a==='unshelf'){L.shelf=L.shelf.filter(function(k){return k!==id;});if(id.indexOf('t:')===0&&L.lager.indexOf(id)<0)L.lager.push(id);}
   if(a==='moveto'){L.house=id;toast('<b>Umgezogen:</b> '+esc(byId(HOUSES,id).n)+'.');}
-  if(a==='buy'){var p2=id.split(':'),cat=p2[0],x=byId(cat==='house'?HOUSES:cat==='car'?CARS:WATCHES,p2[1]);
+  if(a==='buy'){var p2=id.split(':'),cat=p2[0],x=byId(cat==='house'?HOUSES:cat==='car'?CARS:cat==='extra'?EXTRAS:WATCHES,p2[1]);if(!L.extras)L.extras=[];
     if(P.cash<x.p){toast('Zu wenig Geld auf dem Konto.');return;}
     if(cat==='car'&&L.cars.length>=c.gar){toast('Kein freier Garagenplatz. Kauf eine Villa mit größerer Garage oder verkauf ein Auto.');return;}
-    if(cat==='house'){L.houses.push(x.id);L.house=x.id;}else if(cat==='car')L.cars.push(x.id);else L.watches.push(x.id);
-    save();render();money(-x.p,'Kauf: '+x.n);toast('<b>Gekauft:</b> '+esc(x.n)+(cat==='house'?'. Du bist eingezogen, dein Schrank ist jetzt größer.':cat==='car'?'. Steht in deiner Garage.':'. Liegt im Tresor.'));renderMain();return;}
+    if(cat==='house'){L.houses.push(x.id);L.house=x.id;}else if(cat==='car')L.cars.push(x.id);else if(cat==='extra')L.extras.push(x.id);else L.watches.push(x.id);
+    save();render();money(-x.p,'Kauf: '+x.n);toast('<b>Gekauft:</b> '+esc(x.n)+(cat==='house'?'. Du bist eingezogen, dein Schrank ist jetzt größer.':cat==='car'?'. Steht in deiner Garage.':cat==='extra'?'. Gehört jetzt dir, zu sehen unter Zuhause.':'. Liegt im Tresor.'));renderMain();return;}
+  if(a==='sell'&&id.indexOf('x:')===0){var ex=byId(EXTRAS,id.slice(2));L.extras=(L.extras||[]).filter(function(k){return k!==ex.id;});save();render();money(Math.round(ex.p*0.8),'Verkauf: '+ex.n);renderMain();return;}
   if(a==='sell'){var p3=id.split(':'),isCar=p3[0]==='c',y=byId(isCar?CARS:WATCHES,p3[1]);
     if(isCar)L.cars=L.cars.filter(function(k){return k!==y.id;});else{L.watches=L.watches.filter(function(k){return k!==y.id;});L.shelf=L.shelf.filter(function(k){return k!=='w:'+y.id;});}
     save();render();money(Math.round(y.p*0.8),'Verkauf: '+y.n);renderMain();return;}
