@@ -459,7 +459,7 @@ function act(a,id){
     if(amt<1000){toast('Mindestens 1.000 €.');return;}if(amt>P.cash){toast('Nicht genug Geld auf dem Konto.');return;}
     pushNow().then(function(){return rpc('transfer',{p_to:id,p_amount:amt,p_note:note});}).then(function(r){var from=P.cash;P.cash=+r.cash;P.ledger.unshift({l:'Überweisung an '+id+(note?' („'+note+'“)':''),v:-amt,at:Date.now()});save();countTo(from,P.cash);renderMain();toast('<b>Überwiesen:</b> '+eur(amt)+' an '+esc(id)+'.');})
       .catch(function(e){toast('Überweisung fehlgeschlagen: '+esc(e.message));});return;}
-  if(a==='logout'){ME=null;P=null;ls('gfl-bereich-me',null);V.tab='acc';render();return;}
+  if(a==='logout'){ME=null;P=null;ls('gfl-bereich-me',null);try{localStorage.setItem('gfl-gast','1');}catch(e){}V.tab='acc';render();return;}
   if(a==='area'){V.tab='acc';V.visit=null;render();scrollTo(0,0);return;}
   if(a==='tab'){V.tab=id;V.visit=null;V.edit=false;render();scrollTo(0,0);return;}
   if(a==='sel'){V.sel=id;render();if(innerWidth<980){var dh=document.querySelector('.det-head');if(dh){var hh=(document.querySelector('header.top')||{offsetHeight:0}).offsetHeight;window.scrollTo(0,dh.getBoundingClientRect().top+scrollY-hh-10);}}return;}

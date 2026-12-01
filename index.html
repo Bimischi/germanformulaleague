@@ -549,7 +549,25 @@ tr.wk td{background:var(--panel-2);font-family:var(--f-display);font-weight:700;
 .st-admin b{font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:20px}
 .st-admin span{color:var(--muted);font-size:14px}.st-admin .st-go{margin:0 0 0 auto;font-size:26px;color:var(--gold)}
 .st-login{margin:18px 0 0;text-align:center;font-size:13px}.st-login a{color:var(--dim)}
-@media (max-width:760px){.st-grid{grid-template-columns:minmax(0,1fr)}.st-hero h1{font-size:28px}.st-hero img{width:56px;height:56px}.st-tile{min-height:170px;padding:18px}.st-t{font-size:34px}.st-sub{max-width:64%;font-size:14px}}
+.st-grid.st-g3{grid-template-columns:repeat(3,minmax(0,1fr))}.st-g3 .st-t{font-size:40px}.st-g3 .st-sub{max-width:60%}.st-g3 .st-img{height:50%;max-width:36%}
+.my-guest{margin-left:auto;order:2;flex:none;padding:8px 16px;border:1px solid var(--line);border-radius:999px;color:var(--muted);text-decoration:none;font-family:var(--f-display);font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+.my-guest:hover{color:var(--fg);border-color:var(--gold)}
+/* Willkommens-Abfrage beim ersten Besuch */
+html.gate-on{overflow:hidden}
+.gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;background:radial-gradient(circle at 50% 30%,rgba(225,6,0,.18),transparent 60%),rgba(8,9,12,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:gateIn .35s ease}
+@keyframes gateIn{from{opacity:0}to{opacity:1}}
+.gate-box{width:100%;max-width:460px;text-align:center;padding:34px 28px 26px;border-radius:16px;background:linear-gradient(160deg,#1c1f26,#111217);border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.gate-box img{width:96px;height:96px}
+.gate-box h2{margin:12px 0 4px;font-family:var(--f-display);font-weight:900;font-style:italic;text-transform:uppercase;font-size:30px;line-height:1.05}
+.gate-box p{margin:0 0 22px;color:var(--muted);font-size:15px;line-height:1.45}
+.gate-btn{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;padding:14px 18px;border-radius:10px;text-decoration:none;font-family:var(--f-display);font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:19px;cursor:pointer;box-sizing:border-box}
+.gate-btn small{font-family:var(--f-body,inherit);font-weight:500;text-transform:none;letter-spacing:0;font-size:13px;opacity:.8}
+.gate-in{background:var(--gold);color:#16130a;border:0}
+.gate-in:hover{filter:brightness(1.08)}
+.gate-skip{margin-top:10px;background:transparent;color:var(--fg);border:1px solid var(--line)}
+.gate-skip:hover{border-color:var(--fg)}
+.gate-note{margin:16px 0 0!important;font-size:12.5px!important;color:var(--dim)!important}
+@media (max-width:760px){.st-grid,.st-grid.st-g3{grid-template-columns:minmax(0,1fr)}.st-g3 .st-t{font-size:34px}.gate-box{padding:26px 18px 20px}.gate-box h2{font-size:24px}.st-hero h1{font-size:28px}.st-hero img{width:56px;height:56px}.st-tile{min-height:170px;padding:18px}.st-t{font-size:34px}.st-sub{max-width:64%;font-size:14px}}
 .my-menu{margin-left:auto;position:relative;flex:none;order:2}
 .my-area{order:2}.top-in>.tabs{order:3}
 .my-chip{list-style:none;display:flex;align-items:center;gap:9px;cursor:pointer;padding:4px 12px 4px 4px;border:1px solid rgba(255,204,0,.55);border-radius:999px;background:linear-gradient(135deg,#2a2208,#15171C)}
@@ -1124,12 +1142,22 @@ function header(){
 /* Profil oben rechts: angemeldet in „Mein Bereich“ (bereich.html, localStorage gfl-bereich-me) -> Icon mit Name und Menü */
 function myArea(){
   var me=null,cash=null;try{me=JSON.parse(localStorage.getItem('gfl-bereich-me'));var st=me&&JSON.parse(localStorage.getItem('gfl-bereich:'+me));if(st)cash=st.cash;}catch(e){}
+  if(!me&&isGuest())return '<a class="my-guest" href="bereich.html" title="Als GFL-Fahrer mit Zugangscode anmelden">Anmelden</a>';
   if(!me)return '<a class="my-area" href="bereich.html" title="Konto, Trophäenschrank, Börse, Villen, Autos und Uhren"><i aria-hidden="true">★</i><span><small>Fahrer</small>Mein Bereich</span></a>';
   var s=S(defaultSeason()),col='#4A505C';if(s)s.drivers.forEach(function(d){if(d.name===me){var t=team(s,d.team);if(t)col=t.color;}});
   var ini=me.replace(/[^A-Za-z]/g,'').slice(0,2).toUpperCase(),L=[['acc','Übersicht'],['hub','Trophäen'],['mkt','Börse'],['bets','Wetten'],['drv','Fahrer'],['home','Zuhause & Garage'],['vault','Tresor & Gold'],['shop','Shop']];
   return '<details class="my-menu"><summary class="my-chip" title="Mein Bereich"><span class="my-ava" style="--tc:'+esc(col)+'">'+esc(ini)+'</span><span class="my-nm"><small>Mein Bereich</small>'+esc(me)+'</span><b aria-hidden="true">▾</b></summary>'+
     '<div class="my-drop"><div class="my-hd"><b>'+esc(me)+'</b>'+(cash!==null?'<span>Konto € '+Math.round(cash).toLocaleString('de-DE')+'</span>':'')+'</div>'+
     L.map(function(l){return '<a href="bereich.html#'+l[0]+'">'+esc(l[1])+'</a>';}).join('')+'<button type="button" data-act="myLogout">Abmelden</button></div></details>';
+}
+/* Gast: „Überspringen“ in der Willkommens-Abfrage -> nur Championship, News und Fahrer auf der Startseite */
+function isGuest(){try{return localStorage.getItem('gfl-gast')==='1';}catch(e){return true;}}
+function isMe(){try{return !!JSON.parse(localStorage.getItem('gfl-bereich-me'));}catch(e){return false;}}
+function gate(){
+  return '<div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="gate-box"><img src="logo.png" alt=""><h2 id="gate-h">Willkommen bei der GFL</h2><p>Fährst du in der German Formula League? Dann melde dich mit deinem Zugangscode an.</p>'+
+    '<a class="gate-btn gate-in" href="bereich.html">Als Fahrer anmelden<small>Konto, Börse, Trophäen und mehr</small></a>'+
+    '<button type="button" class="gate-btn gate-skip" data-act="gateSkip">Überspringen<small>Championship, News und Fahrer ansehen</small></button>'+
+    '<p class="gate-note">Anmelden kannst du dich später jederzeit oben rechts.</p></div></div>';
 }
 document.addEventListener('click',function(e){var o=document.querySelectorAll('details.my-menu[open]');for(var i=0;i<o.length;i++)if(!o[i].contains(e.target))o[i].removeAttribute('open');});
 function seasonChips(act,cur){
@@ -2242,7 +2270,8 @@ function doAction(act,el){
     case 'addTeam':s=S(ui.admSeason);if(s){var nt={id:uid(),name:'Neues Team',color:'#8E95A2'};s.teams.push(nt);changed();render();var el1=document.getElementById('tn-'+nt.id);if(el1){el1.focus();el1.select();}return;}break;
     case 'delTeam':s=S(ui.admSeason);if(s&&!usedTeam(s,id)){s.teams=s.teams.filter(function(t){return t.id!==id;});s.drivers.forEach(function(d){if(d.team===id)d.team='';});changed();}break;
     case 'newsOpen':ui.newsId=id||null;if(ui.view!=='news'){location.hash='news';}window.scrollTo(0,0);break;
-    case 'myLogout':try{localStorage.removeItem('gfl-bereich-me');}catch(e){}break;
+    case 'myLogout':try{localStorage.removeItem('gfl-bereich-me');localStorage.setItem('gfl-gast','1');}catch(e){}break;
+    case 'gateSkip':try{localStorage.setItem('gfl-gast','1');}catch(e){}break;
     case 'mwSel':(function(){var H=MWH,all=H?H.rows.map(function(r){return r.name;}):[],cur=(ui.mwSel||all.slice(0,5)).slice();
       if(id==='*top')cur=all.slice(0,5);else if(id==='*all')cur=all;else{var k=cur.indexOf(id);if(k>=0)cur.splice(k,1);else cur.push(id);}ui.mwSel=cur;})();break;
     case 'mwOpen':ui.mwOpen=ui.mwOpen===id?null:id;break;
@@ -2450,10 +2479,11 @@ function viewStart(){
   h+=tile('t-ch','#championship','Fahrer- &amp; Konstrukteurs-WM','Championship',lead?esc(dName(s,lead.id))+' führt mit '+fmtP(lead.total)+' Punkten'+(sec?' · '+fmtP(lead.total-sec.total)+' vor '+esc(dName(s,sec.id)):''):'Tabelle, Kalender und Ergebnisse','bereich-img/t_wdc.webp');
   h+=tile('t-nw','#news','GFL Racing News','News',n?esc(n.ha+' '+n.hb):'Nach jedem Rennen eine neue Ausgabe',n?'bereich-img/t_'+troKey(n.r)+'.webp':'');
   h+=tile('t-dr','#fahrer','Alle Fahrer im Überblick','Fahrer',act+' Fahrer · Profile, Marktwerte, Bewertungen und Strafen','bereich-img/m_wcc_1.webp');
-  h+=tile('t-me','bereich.html','Konto · Börse · Trophäen · Villen','Mein Bereich',me?esc(me)+(cash!=null?' · Konto € '+Math.round(cash).toLocaleString('de-DE'):''):'Mit deinem Zugangscode anmelden und loslegen','bereich-img/h_dub_ext.webp');
+  var guest=!me&&isGuest();if(guest)h=h.replace('<div class="st-grid">','<div class="st-grid st-g3">');
+  if(!guest)h+=tile('t-me','bereich.html','Konto · Börse · Trophäen · Villen','Mein Bereich',me?esc(me)+(cash!=null?' · Konto € '+Math.round(cash).toLocaleString('de-DE'):''):'Mit deinem Zugangscode anmelden und loslegen','bereich-img/h_dub_ext.webp');
   h+='</div>';
   if(auth.token)h+='<a class="st-admin" href="#verwaltung"><b>Verwaltung</b><span>Ergebnisse, Fahrer, Strafen und Marktwert-Teams pflegen</span><span class="st-go">›</span></a>';
-  else h+='<p class="st-login"><a href="#verwaltung">Login Liga-Leitung</a></p>';
+  else h+='<p class="st-login">'+(guest?'<a href="bereich.html">Als Fahrer anmelden</a> · ':'')+'<a href="#verwaltung">Login Liga-Leitung</a></p>';
   return h;
 }
 /* ---------- GFL Kurier: Rennberichte als Zeitung, automatisch aus den Renndaten ---------- */
@@ -2540,6 +2570,9 @@ function render(anim){
   var tk=document.getElementById('ticker');if(tk){var th=newsTicker();if(tk.getAttribute('data-h')!==String(th.length)+th.slice(-80)){tk.innerHTML=th;tk.setAttribute('data-h',String(th.length)+th.slice(-80));}}
   var body=v==='start'?viewStart():v==='news'?viewNews():v==='championship'?viewChampionship():v==='kalender'?viewKalender():v==='bewertung'?viewBewertung():v==='rekorde'?viewRekorde():v==='strafen'?viewStrafen():v==='socials'?viewSocials():v==='fahrer'?viewFahrer():v==='marktwerte'?viewMarktwerte():v==='verwaltung'?viewAdmin():v==='impressum'?viewImpressum():v==='datenschutz'?viewDatenschutz():viewTabelle();
   document.getElementById('app').innerHTML=header()+'<main class="wrap'+(anim?' enter':'')+'">'+body+'</main>'+footer()+'<div id="savebar-slot"></div>';
+  var g=!isMe()&&!isGuest()&&['impressum','datenschutz','verwaltung'].indexOf(v)<0;
+  if(g)document.getElementById('app').insertAdjacentHTML('beforeend',gate());
+  document.documentElement.classList.toggle('gate-on',g);
   updateSavebar();
   if(ui.rateScroll&&v==="bewertung"){ui.rateScroll=false;setTimeout(function(){var rd=document.getElementById("rate-detail");if(rd)rd.scrollIntoView({behavior:"smooth",block:"start"});},40);}
   if(fid){var el=document.getElementById(fid);if(el)try{el.focus({preventScroll:true});}catch(e){}}
