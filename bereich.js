@@ -172,16 +172,16 @@ function vHub(){
   if(!who)return h+'<div class="panel"><p class="muted" style="margin:0">Melde dich an oder wähle oben einen Fahrer aus, um seinen Trophäenschrank zu sehen.</p></div>'+vCatalog();
   var mine=!V.visit,keys,c,acc;
   if(mine){keys=P.life.shelf;c=cap();acc=P.life.acc;}else{keys=myTrophies(who).map(function(w){return w.key;});c={rows:Math.max(BASE.rows,Math.ceil(keys.length/BASE.cols)),cols:BASE.cols};acc='glas';}
-  var tro=myTrophies(who),wins=tro.filter(function(w){return !w.gold&&!w.medal;}).length,titles=tro.filter(function(w){return w.gold;}).length,meds=tro.filter(function(w){return w.medal;}).length,rows='',dark=ls('gfl-bereich-dark');
+  var tro=myTrophies(who),wins=tro.filter(function(w){return !w.gold&&!w.medal;}).length,titles=tro.filter(function(w){return w.gold;}).length,meds=tro.filter(function(w){return w.medal;}).length,rows='',th=ls('gfl-bereich-cab')||'schwarz',THS=[['schwarz','Schwarz'],['graphit','Graphit'],['grau','Grau'],['weiss','Weiß']];
   for(var r=0;r<c.rows;r++){var cells='';for(var k=0;k<c.cols;k++){var i=r*c.cols+k,key=keys[i],it=key&&shelfItem(key);
     if(!it){cells+='<div class="cub empty"><span>Frei</span></div>';continue;}
     cells+='<div class="cub'+(it.gold?' gold':'')+(it.w?' w':'')+(it.med?' med':'')+'">'+(V.edit&&mine?'<div class="sedit"><button data-a="mv" data-id="'+i+':-1" title="nach links">◀</button><button data-a="mv" data-id="'+i+':1" title="nach rechts">▶</button><button data-a="unshelf" data-id="'+esc(key)+'" title="ins Lager">✕</button></div>':'')+
       '<img src="'+it.src+'" alt="'+esc(it.l)+'"><div class="cap"><b>'+esc(it.l)+'</b><small>'+esc(it.sub)+'</small></div></div>';}
     rows+='<div class="cab-row" style="grid-template-columns:repeat('+c.cols+',minmax(0,1fr))">'+cells+'</div>';}
   var hs=mine?home():null;
-  h+='<div class="hub acc-'+acc+(dark?' dark':'')+'"><div class="hub-hd"><div><p class="kick">GFL Driver Hub</p><h2>'+esc(who)+'</h2><p class="meta">'+(hs?esc(hs.n)+' · ':'')+'Schrank mit '+(c.rows*c.cols)+' Plätzen</p></div>'+
+  h+='<div class="hub acc-'+acc+(th!=='weiss'?' dark th-'+th:'')+'"><div class="hub-hd"><div><p class="kick">GFL Driver Hub</p><h2>'+esc(who)+'</h2><p class="meta">'+(hs?esc(hs.n)+' · ':'')+'Schrank mit '+(c.rows*c.cols)+' Plätzen</p></div>'+
     '<div class="hub-stats"><div><b>'+wins+'</b><span>Siege</span></div><div><b>'+meds+'</b><span>Medaillen</span></div><div><b>'+titles+'</b><span>Titel</span></div>'+
-    '<button class="mode-tg" data-a="dark" title="Hell / Dunkel umschalten">'+(dark?'☀ Hell':'☾ Dunkel')+'</button></div></div><div class="cab">'+rows+'</div>';
+    '<div class="sw-row" title="Farbe des Schranks">'+THS.map(function(x){return '<button class="sw sw-'+x[0]+(th===x[0]?' on':'')+'" data-a="cabth" data-id="'+x[0]+'" title="'+x[1]+'" aria-label="Schrank '+x[1]+'"></button>';}).join('')+'</div></div></div><div class="cab">'+rows+'</div>';
   if(mine)h+='<div class="hub-ft"><div class="chips">'+ACCS.map(function(a){return '<button class="chip'+(acc===a[0]?' on':'')+'" data-a="acc" data-id="'+a[0]+'">'+a[1]+'</button>';}).join('')+'</div><button class="btn '+(V.edit?'gold':'')+'" data-a="edit">'+(V.edit?'Fertig':'Anordnung ändern')+'</button></div>';
   h+='</div>';
   if(mine){var lager=P.life.lager.slice();P.life.watches.forEach(function(id){var k='w:'+id;if(P.life.shelf.indexOf(k)<0&&lager.indexOf(k)<0)lager.push(k);});
@@ -291,7 +291,7 @@ function act(a,id){
   if(a==='who'){ob('who');return;}
   if(a==='guest'){ob('guest');return;}
   if(a==='close'){ob();return;}
-  if(a==='dark'){ls('gfl-bereich-dark',!ls('gfl-bereich-dark'));renderMain();return;}
+  if(a==='cabth'){ls('gfl-bereich-cab',id);renderMain();return;}
   if(a==='pick'){ob('code',id);return;}
   if(a==='code'){var raw=(document.getElementById('codein').value||'').toUpperCase().replace(/[^A-Z0-9]/g,''),err=document.getElementById('codeerr');
     if(raw.indexOf('GFL')!==0)raw='GFL'+raw;var v=raw.length===11?raw.slice(0,3)+'-'+raw.slice(3,7)+'-'+raw.slice(7):raw;
