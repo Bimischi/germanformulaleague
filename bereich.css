@@ -318,3 +318,17 @@ main{max-width:1240px;margin:0 auto;padding:26px 16px 70px}
 .house-hero .room-tag{top:auto;bottom:16px;z-index:2}
 .note{font-size:13px;color:var(--muted);margin:10px 0 0}
 @media (max-width:640px){.cab-row{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}.cab{gap:8px}.cub{height:170px}.cub img{max-height:96px;margin-bottom:50px}.cub .cap b{font-size:11px}.cub .cap small{font-size:10px}.cub .cap{padding:0 4px}.hub-hd h2{font-size:27px}.hub-stats b{font-size:24px}.cab,.hub-hd,.hub-ft{padding-left:14px;padding-right:14px}.house-hero{height:240px}}
+/* Profil-Menü oben rechts */
+.my-menu{position:relative}
+.my-menu summary{list-style:none}
+.my-menu summary::-webkit-details-marker{display:none}
+.me-chip .caret{color:var(--gold);font-size:12px;margin-left:2px}
+.my-drop{position:absolute;right:0;top:calc(100% + 8px);z-index:60;min-width:230px;background:#111317;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:8px;box-shadow:0 18px 40px rgba(0,0,0,.55);padding:6px;display:grid;text-align:left}
+.my-hd{padding:8px 10px 10px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.my-hd b{display:block;font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:17px}
+.my-hd span{color:#8DF5A8;font-weight:700;font-variant-numeric:tabular-nums;font-size:14px}
+.my-drop a,.my-drop button{display:block;text-align:left;padding:9px 10px;border-radius:5px;color:var(--fg);text-decoration:none;font-weight:600;background:none;border:0}
+.my-drop a:hover,.my-drop button:hover,.my-drop button.on{background:var(--panel-2)}
+.my-drop button.on{box-shadow:inset 3px 0 0 var(--gold)}
+.my-drop .out{color:var(--muted);border-top:1px solid var(--line);border-radius:0 0 5px 5px;margin-top:4px}
+@media (max-width:640px){.hud .me-chip div,.hud .me-chip .caret{display:none}.hud .me-chip{padding:3px}}

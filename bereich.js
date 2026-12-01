@@ -104,7 +104,10 @@ function hud(){
   var h=document.getElementById('hud');
   if(!ME){h.innerHTML='<button class="login-btn" data-a="who">Anmelden</button>';return;}
   var d=D(ME),t=d&&T(d.t0)||{color:'#4A505C',name:'ohne Team'};
-  h.innerHTML='<div class="me-chip" data-a="area" title="Mein Bereich"><span class="ava" style="--tc:'+t.color+'">'+ini(ME)+'</span><div><em>Mein Bereich</em><b>'+esc(ME)+'</b></div></div>'+
+  var L=[['acc','Übersicht'],['hub','Trophäen'],['mkt','Börse'],['home','Zuhause & Garage'],['vault','Tresor'],['shop','Shop']];
+  h.innerHTML='<details class="my-menu"><summary class="me-chip" title="Mein Bereich"><span class="ava" style="--tc:'+t.color+'">'+ini(ME)+'</span><div><em>Mein Bereich</em><b>'+esc(ME)+'</b></div><span class="caret">▾</span></summary>'+
+    '<div class="my-drop"><div class="my-hd"><b>'+esc(ME)+'</b><span>Konto '+eur(Math.round(P.cash))+'</span></div>'+L.map(function(l){return '<button data-a="tab" data-id="'+l[0]+'"'+(V.tab===l[0]?' class="on"':'')+'>'+esc(l[1])+'</button>';}).join('')+
+    '<a href="index.html#championship">Zur Website</a><button class="out" data-a="logout">Abmelden</button></div></details>'+
     '<div class="cash"><div class="cash-v" id="cashv">'+eur(Math.round(shown))+'</div><div class="cash-s">Depot <b id="depv">'+eur(Math.round(depot()))+'</b></div><div id="pops"></div></div>';
 }
 
@@ -301,7 +304,9 @@ function renderMain(){
   var q=document.getElementById('qty');if(q)q.addEventListener('input',function(){V.qty=Math.max(0,Math.floor(+q.value||0));document.getElementById('sum').innerHTML=sumHtml(selT());});
   var vs=document.getElementById('visitSel');if(vs)vs.addEventListener('change',function(){V.visit=vs.value||null;V.edit=false;renderMain();});
 }
+window.addEventListener('hashchange',function(){var t=(location.hash||'').slice(1);if(t==='logout')act('logout');else if(['acc','hub','home','vault','mkt','shop'].indexOf(t)>=0&&t!==V.tab)act('tab',t);});
 document.addEventListener('click',function(e){
+  var o=document.querySelectorAll('details.my-menu[open]');for(var i=0;i<o.length;i++)if(!o[i].contains(e.target)||e.target.closest('.my-drop button'))o[i].removeAttribute('open');
   var tb=e.target.closest('#pnav button');if(tb){act('tab',tb.dataset.tab);return;}
   var b=e.target.closest('[data-a]');if(!b||b.disabled)return;act(b.dataset.a,b.dataset.id);
 });

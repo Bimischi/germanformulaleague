@@ -460,6 +460,23 @@ tr.wk td{background:var(--panel-2);font-family:var(--f-display);font-weight:700;
 .my-area i{width:30px;height:30px;border-radius:50%;background:var(--gold);color:#16130a;display:grid;place-items:center;font-style:normal;font-size:15px}
 .my-area span{font-family:var(--f-display);font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:15px;line-height:1.05}
 .my-area small{display:block;font-size:10.5px;letter-spacing:.16em;color:var(--gold);font-weight:700}
+.my-menu{margin-left:auto;position:relative;flex:none;order:2}
+.my-area{order:2}.top-in>.tabs{order:3}
+.my-chip{list-style:none;display:flex;align-items:center;gap:9px;cursor:pointer;padding:4px 12px 4px 4px;border:1px solid rgba(255,204,0,.55);border-radius:999px;background:linear-gradient(135deg,#2a2208,#15171C)}
+.my-chip::-webkit-details-marker{display:none}
+.my-chip:hover,.my-menu[open] .my-chip{border-color:var(--gold)}
+.my-ava{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--tc);color:#0D0E11;font-family:var(--f-display);font-weight:800;font-size:15px;box-shadow:0 0 0 2px var(--gold)}
+.my-nm{font-family:var(--f-display);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:15px;line-height:1.05;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.my-nm small{display:block;font-size:10.5px;letter-spacing:.16em;color:var(--gold);font-weight:700}
+.my-chip b{color:var(--gold);font-size:12px}
+.my-drop{position:absolute;right:0;top:calc(100% + 8px);z-index:60;min-width:230px;background:#111317;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:8px;box-shadow:0 18px 40px rgba(0,0,0,.55);padding:6px;display:grid}
+.my-hd{padding:8px 10px 10px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.my-hd b{display:block;font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:17px}
+.my-hd span{color:#8DF5A8;font-weight:700;font-variant-numeric:tabular-nums;font-size:14px}
+.my-drop a,.my-drop button{display:block;text-align:left;padding:9px 10px;border-radius:5px;color:var(--fg);text-decoration:none;font:inherit;font-weight:600;background:none;border:0;cursor:pointer}
+.my-drop a:hover,.my-drop button:hover{background:var(--panel-2)}
+.my-drop button{color:var(--muted);border-top:1px solid var(--line);border-radius:0 0 5px 5px;margin-top:4px}
+@media (max-width:760px){.my-menu{order:2}.my-chip{padding:3px}.my-nm,.my-chip b{display:none}}
 @media (max-width:760px){.top-in .brand{flex:1 1 0;min-width:0}.top-in .tabs{order:3}.my-area{order:2;flex-direction:column;gap:2px;padding:4px 6px;border-radius:10px}.my-area i{width:34px;height:34px;font-size:17px}.my-area span{font-size:10.5px;letter-spacing:.06em}.my-area small{display:none}}
 .mw-sel{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .mw-pick{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--tc,var(--dim));border-radius:4px;padding:4px 10px;font:inherit;font-size:13.5px;color:var(--muted);cursor:pointer}
@@ -1011,8 +1028,19 @@ function header(){
   var dirty=isDirty()&&!!auth.token;
   return '<header class="top"><div class="top-in"><a class="brand" href="#championship"><img class="emblem" src="logo.png" width="58" height="58" alt=""><span class="brand-name"><b>German Formula League</b><span>Standings</span></span></a><nav class="tabs" aria-label="Bereiche">'+
     tabs.map(function(t){return '<a href="#'+t[0]+'"'+(ui.view===t[0]?' aria-current="page"':'')+'><span>'+t[1]+'</span>'+(t[0]==='verwaltung'&&dirty?'<i class="dot" title="Unveröffentlichte Änderungen"></i>':'')+'</a>';}).join('')+
-    '</nav><a class="my-area" href="bereich.html" title="Konto, Trophäenschrank, Börse, Villen, Autos und Uhren"><i aria-hidden="true">★</i><span><small>Fahrer</small>Mein Bereich</span></a></div></header>';
+    '</nav>'+myArea()+'</div></header>';
 }
+/* Profil oben rechts: angemeldet in „Mein Bereich“ (bereich.html, localStorage gfl-bereich-me) -> Icon mit Name und Menü */
+function myArea(){
+  var me=null,cash=null;try{me=JSON.parse(localStorage.getItem('gfl-bereich-me'));var st=me&&JSON.parse(localStorage.getItem('gfl-bereich:'+me));if(st)cash=st.cash;}catch(e){}
+  if(!me)return '<a class="my-area" href="bereich.html" title="Konto, Trophäenschrank, Börse, Villen, Autos und Uhren"><i aria-hidden="true">★</i><span><small>Fahrer</small>Mein Bereich</span></a>';
+  var s=S(defaultSeason()),col='#4A505C';if(s)s.drivers.forEach(function(d){if(d.name===me){var t=team(s,d.team);if(t)col=t.color;}});
+  var ini=me.replace(/[^A-Za-z]/g,'').slice(0,2).toUpperCase(),L=[['acc','Übersicht'],['hub','Trophäen'],['mkt','Börse'],['home','Zuhause & Garage'],['vault','Tresor'],['shop','Shop']];
+  return '<details class="my-menu"><summary class="my-chip" title="Mein Bereich"><span class="my-ava" style="--tc:'+esc(col)+'">'+esc(ini)+'</span><span class="my-nm"><small>Mein Bereich</small>'+esc(me)+'</span><b aria-hidden="true">▾</b></summary>'+
+    '<div class="my-drop"><div class="my-hd"><b>'+esc(me)+'</b>'+(cash!==null?'<span>Konto € '+Math.round(cash).toLocaleString('de-DE')+'</span>':'')+'</div>'+
+    L.map(function(l){return '<a href="bereich.html#'+l[0]+'">'+esc(l[1])+'</a>';}).join('')+'<button type="button" data-act="myLogout">Abmelden</button></div></details>';
+}
+document.addEventListener('click',function(e){var o=document.querySelectorAll('details.my-menu[open]');for(var i=0;i<o.length;i++)if(!o[i].contains(e.target))o[i].removeAttribute('open');});
 function seasonChips(act,cur){
   return draft.seasons.map(function(s){
     return '<button class="chip" data-act="'+act+'" data-id="'+esc(s.id)+'" aria-pressed="'+(s.id===cur)+'">'+esc(s.name)+(s.demo?' <span class="tag">Demo</span>':'')+'</button>';
@@ -2121,6 +2149,7 @@ function doAction(act,el){
       draft.seasons.unshift(ns);ui.admSeason=ns.id;ui.admRace=null;changed();break;}
     case 'addTeam':s=S(ui.admSeason);if(s){var nt={id:uid(),name:'Neues Team',color:'#8E95A2'};s.teams.push(nt);changed();render();var el1=document.getElementById('tn-'+nt.id);if(el1){el1.focus();el1.select();}return;}break;
     case 'delTeam':s=S(ui.admSeason);if(s&&!usedTeam(s,id)){s.teams=s.teams.filter(function(t){return t.id!==id;});s.drivers.forEach(function(d){if(d.team===id)d.team='';});changed();}break;
+    case 'myLogout':try{localStorage.removeItem('gfl-bereich-me');}catch(e){}break;
     case 'mwSel':(function(){var H=MWH,all=H?H.rows.map(function(r){return r.name;}):[],cur=(ui.mwSel||all.slice(0,5)).slice();
       if(id==='*top')cur=all.slice(0,5);else if(id==='*all')cur=all;else{var k=cur.indexOf(id);if(k>=0)cur.splice(k,1);else cur.push(id);}ui.mwSel=cur;})();break;
     case 'mwOpen':ui.mwOpen=ui.mwOpen===id?null:id;break;
