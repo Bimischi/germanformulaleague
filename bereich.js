@@ -34,7 +34,16 @@ var WATCHES=[{id:'tag',n:'TAG Heuer Monaco',p:7500},{id:'omg',n:'Omega Speedmast
 var TROMAP=[['Australien','aus'],['Spanien','esp'],['Kanada','can'],['sterreich','aut'],['Monza','mon'],['Belgien','bel'],['Niederlande','ned'],['Emilia','imo'],['Imola','imo'],['Italien','imo'],['Abu Dhabi','abu'],['Brasilien','bra'],['Paulo','bra']];
 var ACCS=[['glas','Glas'],['eiche','Eiche'],['carbon','Carbon'],['gold','Gold']];
 
-var DATA,SEA,MWD,CODES,BEW={},DRV=[],TEAMS=[],STOCKS=[],WINS=[],HIST={},EV=[],NEWS=[],D0,NDAYS,P=null,ME=null;
+/* Weltmarkt (02.12.2026): bekannte Unternehmen mit FIKTIVEN Kursen (nicht die echten Börsenkurse), nur Spielgeld.
+   [Kürzel, Name, Branche, Grundkurs €, Schwankung, Farbe] */
+var GEN=[['NVDA','Nvidia','Chips & KI',64,1.8,'#76B900'],['AMD','AMD','Chips',38,1.7,'#ED1C24'],['AAPL','Apple','Technik',92,1.0,'#A2AAAD'],['MSFT','Microsoft','Software',140,0.9,'#00A4EF'],
+  ['GOOG','Alphabet','Internet',76,1.1,'#4285F4'],['AMZN','Amazon','Handel & Cloud',58,1.2,'#FF9900'],['META','Meta','Soziale Netzwerke',110,1.4,'#0866FF'],['TSLA','Tesla','Elektroautos',47,2.2,'#CC0000'],
+  ['INTC','Intel','Chips',12,1.5,'#0071C5'],['ASML','ASML','Chip-Maschinen',210,1.3,'#10069F'],['SAP','SAP','Software',88,0.9,'#0FAAFF'],['SONY','Sony','Unterhaltung',22,1.1,'#5865F2'],
+  ['SIE','Siemens','Industrie',72,0.9,'#009999'],['ALV','Allianz','Versicherung',118,0.7,'#003781'],['BAS','BASF','Chemie',26,1.0,'#21A0D2'],['BAY','Bayer','Pharma',18,1.4,'#10384F'],
+  ['DTE','Deutsche Telekom','Telekommunikation',15,0.6,'#E20074'],['VOW','Volkswagen','Autos',54,1.2,'#1E3C78'],['BMW','BMW','Autos',48,1.0,'#1C69D4'],['MBG','Mercedes-Benz Group','Autos',41,1.0,'#9AA0A6'],
+  ['DHL','DHL Group','Logistik',21,0.9,'#FFCC00'],['ADS','Adidas','Sportartikel',66,1.3,'#BBBBBB'],['DBK','Deutsche Bank','Bank',9,1.5,'#0018A8'],['KO','Coca-Cola','Getränke',33,0.5,'#F40009'],
+  ['MCD','McDonald\u2019s','Gastronomie',95,0.6,'#FFC72C'],['NKE','Nike','Sportartikel',44,1.2,'#EEEEEE'],['DIS','Disney','Unterhaltung',37,1.1,'#113CCF'],['NFLX','Netflix','Streaming',160,1.6,'#E50914'],
+  ['SHEL','Shell','Energie',19,0.9,'#FBCE07'],['NESN','Nestlé','Lebensmittel',52,0.5,'#8C6E52']];var DATA,SEA,MWD,CODES,BEW={},DRV=[],TEAMS=[],STOCKS=[],WINS=[],HIST={},EV=[],NEWS=[],D0,NDAYS,P=null,ME=null;
 var V={tab:'acc',sel:'F1X',qty:1000,cat:'house',visit:null,edit:false},shown=0,slot=Math.floor(Date.now()/TICK);
 
 /* ---------- Helfer ---------- */
@@ -68,7 +77,7 @@ function build(){
   s.teams.forEach(function(t){var sp=SP[t.id]||[t.name,t.id.toUpperCase(),1,1],m=byId(MWD.teams||[],t.id);
     TEAMS.push({id:t.id,name:t.name,color:t.color||'#4A505C',sp:sp[0],tk:sp[1],base:sp[2],vol:sp[3],tp:tr[t.id]||0,min:m?m.min:0});});
   var TINV=TEAMS.map(function(t){var x=TI[t.id]||[t.name+' Racing',t.id.toUpperCase()+'R'];return {id:t.id,name:t.name,color:t.color,sp:x[0],tk:x[1],team:true,vol:1};});
-  STOCKS=[{id:'etf',name:'Ganze Liga',color:'#FFCC00',sp:'Formel 1',tk:'F1X',etf:true}].concat(TINV,TEAMS);
+  STOCKS=[{id:'etf',name:'Ganze Liga',color:'#FFCC00',sp:'Formel 1',tk:'F1X',etf:true}].concat(TINV,TEAMS,GEN.map(function(g){return {id:'gen-'+g[0],name:g[2],color:g[5],sp:g[1],tk:g[0],gen:true,vol:g[4],base:g[3]};}));
   /* Siege -> Trophäen */
   var races=sortedRaces(s);
   races.forEach(function(r){if(!done(r))return;var w=null;r.results.forEach(function(x){if(x.p===1&&!x.s)w=x;});if(!w)return;
@@ -93,6 +102,7 @@ function build(){
     for(var i=0;i<NDAYS;i++){var f=f0*Math.pow(1+drift,i-NDAYS+1)*(1+0.06*Math.sin(i/9+wave));
       p+=(f-p)*0.06+p*0.019*t.vol*(r()*2-1);var rd0=rday[i];if(rd0){var tp=(tper[t.id]||{})[rd0.id]||0;p*=0.985+0.045*(tp/rd0.mx)+r()*0.004;}a.push(Math.round(p*100)/100);}
     HIST[t.tk]=a;});
+  STOCKS.forEach(function(t){if(!t.gen)return;var r=rng(hash('GEN:'+t.tk)),dr=(r()-0.3)*0.0022,p=t.base*(0.8+0.25*r()),a=[];for(var i=0;i<NDAYS;i++){var tg=t.base*Math.pow(1+dr,i-NDAYS+1)*(1+0.05*Math.sin(i/11+r()*0.2));p+=(tg-p)*0.05+p*0.014*t.vol*(r()*2-1);a.push(Math.round(Math.max(1,p)*100)/100);}HIST[t.tk]=a;});
   var er=rng(hash('F1X')),ep=100,tr0=100,ea=[];for(var j=0;j<NDAYS;j++){tr0*=1.0025;ep+=(tr0-ep)*0.3+ep*0.004*(er()*2-1);ea.push(Math.round(ep*100)/100);}HIST.F1X=ea;
   /* Team-Anteile: Kurs = 20 € + 0,45 € je Konstrukteurspunkt (kumuliert), springt an Renntagen */
   var trs=teamRows(s),per={};trs.forEach(function(t){per[t.id]=t.per||{};});
@@ -221,13 +231,29 @@ function vAcc(){
     '<div class="fact"><dt>Aktien &amp; Gold</dt><dd>'+eur(Math.round(depot()+goldVal()))+'</dd></div><div class="fact"><dt>Gesamtvermögen</dt><dd>'+eur(Math.round(P.cash+depot()+goldVal()))+'</dd></div></dl>'+
     (function(){var fs=fixSal(d),sp=seasonPts(d);return '<div class="sal"><div><p class="eyebrow" style="margin:0">Festgehalt diese Saison</p><b class="up">'+eur(fs.sum)+'</b></div><p>'+(fs.r&&fs.rt!=null?esc(t.name)+': '+eur(fs.r[0])+' bis '+eur(fs.r[1])+' · deine Ø-Bewertung '+fmtP(Math.round(fs.rt*10)/10)+' → '+Math.round(fs.f*100)+' % der Spanne':'Noch keine Bewertung: Einstiegsgehalt')+'<br>Anteilig nach jedem Rennen ('+eur(Math.round(fs.sum/raceCount()))+' pro Rennen).</p></div>'+
       '<div class="sal"><div><p class="eyebrow" style="margin:0">Punkte & Konstrukteurs-Bonus</p><b class="up">'+eur(Math.round(sp/2*RATE))+'</b></div><p>Nach jedem Rennen: deine Punkte × '+eur(RATE)+' (bisher '+fmtP(sp)+' Punkte).<br>Am Saisonende: die Hälfte deiner Punkte als Konstrukteurs-Bonus (Stand jetzt).</p></div>';})()+'</section>';
-  h+='<section class="panel"><h3>Kontobewegungen</h3>'+(P.ledger.length?'<ul class="ledger">'+P.ledger.map(function(l){return '<li><span>'+esc(l.l)+'</span><b class="'+(l.v>=0?'up':'dn')+'">'+(l.v>=0?'+ ':'− ')+eur(Math.abs(Math.round(l.v)))+'</b></li>';}).join('')+'</ul>':'<p class="muted" style="margin:0">Noch keine Buchungen.</p>')+'</section></div>';
+  h+='</div>';
   h+='<div style="display:grid;gap:18px"><section class="panel"><h3>Team für die nächste Saison</h3>'+(nt&&d.t!==d.t0?'<p style="margin:0">Eingeteilt bei <b>'+esc(nt.name)+'</b>.</p>':nt&&DATA.marktZuteilung&&DATA.marktZuteilung[d.n]?'<p style="margin:0">Du bleibst bei <b>'+esc(nt.name)+'</b>.</p>':'<p class="muted" style="margin:0">Noch nicht eingeteilt. Melde dich bei der Ligaleitung.</p>')+
     '<p class="note">Wer sich zuerst meldet, behält den Platz. Bei zu vielen Interessenten entscheidet der Marktwert. <a href="index.html#marktwerte" style="color:var(--gold)">Zu den Marktwerten</a></p></section>'+
-    '<section class="panel"><h3>Schnellzugriff</h3><div class="chips"><button class="chip" data-a="tab" data-id="hub">Trophäenschrank</button><button class="chip" data-a="tab" data-id="mkt">Börse</button><button class="chip" data-a="tab" data-id="home">Zuhause &amp; Garage</button><button class="chip" data-a="tab" data-id="shop">Shop</button></div></section></div></div>'+vHow();
+    '<section class="panel"><h3>Schnellzugriff</h3><div class="chips"><button class="chip" data-a="tab" data-id="hub">Trophäenschrank</button><button class="chip" data-a="tab" data-id="mkt">Börse</button><button class="chip" data-a="tab" data-id="home">Zuhause &amp; Garage</button><button class="chip" data-a="tab" data-id="shop">Shop</button></div></section></div></div>'+
+    '<section class="panel" style="margin-top:18px"><h3>Konto</h3><div class="grid2 acc-split"><div><p class="eyebrow">Kontobewegungen</p>'+(P.ledger.length?'<ul class="ledger" style="max-height:420px;overflow:auto">'+P.ledger.map(function(l){return '<li><span>'+esc(l.l)+'</span><b class="'+(l.v>=0?'up':'dn')+'">'+(l.v>=0?'+ ':'− ')+eur(Math.abs(Math.round(l.v)))+'</b></li>';}).join('')+'</ul>':'<p class="muted" style="margin:0">Noch keine Buchungen.</p>')+'</div><div><p class="eyebrow">Kontostand im Verlauf</p>'+cashChart()+'</div></div></section>'+vHow();
   return h;
 }
-function vHow(){
+/* Kontostand-Verlauf: aus den Buchungen rückwärts gerechnet (neueste zuerst gespeichert) */
+function cashChart(){
+  var L=P.ledger.slice(0,300),b=P.cash,pts=[{t:Date.now(),v:b,l:'Jetzt'}];L.forEach(function(e){pts[pts.length-1].l=e.l;b-=e.v;pts.push({t:e.at,v:b,l:'Vorher'});});pts.reverse();
+  if(pts.length<2)return '<p class="muted" style="margin:0">Noch keine Kontobewegungen.</p>';
+  var n=pts.length,W=600,H=260,pl=78,pr=12,pt=14,pb=28,vs=pts.map(function(p){return p.v;}),mn=Math.min.apply(null,vs),mx=Math.max.apply(null,vs);if(mx-mn<1){mx+=1;mn-=1;}var pd=(mx-mn)*0.08;mn-=pd;mx+=pd;
+  function X(i){return pl+i/(n-1)*(W-pl-pr);}function Y(v){return pt+(1-(v-mn)/(mx-mn))*(H-pt-pb);}
+  function sh(v){var a=Math.abs(v);return (v<0?'−':'')+(a>=1e6?fmtP(Math.round(a/1e5)/10)+' Mio':a>=1e3?fmtP(Math.round(a/100)/10)+' T':Math.round(a))+' €';}
+  var g='';for(var k=0;k<=4;k++){var v=mn+(mx-mn)*k/4;g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="rgba(255,255,255,.08)"/><text x="'+(pl-8)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end" font-size="12" fill="#8a8f99">'+sh(v)+'</text>';}
+  var d='',dots='';pts.forEach(function(p,i){d+=(i?' L':'M')+X(i).toFixed(1)+' '+Y(p.v).toFixed(1);if(n<=60||i===n-1)dots+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(p.v).toFixed(1)+'" r="'+(i===n-1?4.5:2.5)+'" fill="#3DDC84"><title>'+esc(p.l)+': '+eur(Math.round(p.v))+'</title></circle>';});
+  function dt(ms){var x=new Date(ms);return ('0'+x.getDate()).slice(-2)+'.'+('0'+(x.getMonth()+1)).slice(-2)+'.';}
+  var up=pts[n-1].v>=pts[0].v,col=up?'#3DDC84':'#FF5A5F';
+  return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" role="img" aria-label="Kontostand im Verlauf"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+col+'" stop-opacity=".35"/><stop offset="1" stop-color="'+col+'" stop-opacity="0"/></linearGradient></defs>'+g+
+    '<path d="'+d+' L'+X(n-1).toFixed(1)+' '+(H-pb)+' L'+pl+' '+(H-pb)+' Z" fill="url(#cg)"/><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2.5" stroke-linejoin="round"/>'+dots.replace(/#3DDC84/g,col)+
+    '<text x="'+pl+'" y="'+(H-8)+'" font-size="12" fill="#8a8f99">'+dt(pts[0].t||Date.now())+'</text><text x="'+(W-pr)+'" y="'+(H-8)+'" font-size="12" fill="#8a8f99" text-anchor="end">heute</text></svg>'+
+    '<p class="note" style="margin:6px 0 0">'+(n-1)+' Buchungen · Start '+eur(Math.round(pts[0].v))+' · jetzt '+eur(Math.round(pts[n-1].v))+'</p>';
+}function vHow(){
   return '<div class="how"><section class="panel"><h3>Anmelden</h3><ul><li>Fahrer auswählen und den Zugangscode der Ligaleitung eingeben.</li><li>Neues Gerät? Einfach wieder mit dem Code anmelden.</li><li>Dein Spielstand liegt sicher auf dem GFL-Server. Meldest du dich auf einem neuen Gerät an, wird das alte abgemeldet.</li></ul></section>'+
     '<section class="panel"><h3>Geld</h3><ul><li>Nach jedem Rennen: deine Punkte × '+eur(RATE)+'. Ändern Strafen später die Punkte, wird das Konto angepasst (auch ins Minus).</li><li>Festgehalt je nach Team und Fahrerbewertung, anteilig nach jedem Rennen.</li><li>Am Saisonende: die Hälfte deiner Punkte als Konstrukteurs-Bonus. Weltmeister-Bonus: 5 Mio. € (ab 20 Rennen pro Saison 10 Mio. €). Konstrukteurs-Weltmeister: 1,5 Mio. € pro Fahrer (ab 20 Rennen 2,5 Mio. €).</li><li>Zum Start gibt es einmalig ein Startgeld nach dem WM-Stand.</li><li>Nur Spielgeld: nichts einzahlen, nichts auszahlen.</li></ul></section>'+
     '<section class="panel"><h3>Ausgeben</h3><ul><li>Börse mit Sponsor-Aktien und dem Formel 1 ETF, neue Kurse alle 2,5 Minuten, Dividenden nach jedem Rennen.</li><li>Villen, Autos und Uhren im Shop.</li><li>Größeres Haus = größerer Trophäenschrank und Garage.</li></ul></section></div>';
@@ -405,7 +431,7 @@ function goldPrice(){var a=goldHist(),p0=a[Math.max(0,a.length-2)],p1=a[a.length
 /* Dividenden (% pro Saison, nach jedem Rennen anteilig): nur Formel-1-Index und Sponsor-Aktien, keine Team-Anteile.
    Start nach echtem Vorbild: Aramco als Hochdividenden-Wert mit 5 %. Jede abgeschlossene Saison passt die Rendite leicht an
    (Team in den Top 3 +8 %, Top 5 +4 %, letzte 3 -3 % relativ), maximal 8 %. */
-var DIV0={ARMC:5.0,PTRN:3.6,BWT:2.8,MGI:2.2,F1X:2.0,ORCL:1.4,KICK:1.1,RACE:0.9,V:0.8,MA:0.7,TEAM:0.3};
+var DIV0={ALV:4.2,BAS:4.8,BAY:3.0,DTE:3.6,VOW:4.5,BMW:4.6,MBG:5.0,DHL:3.9,DBK:2.5,KO:3.1,MCD:2.4,NKE:1.8,SHEL:4.1,NESN:3.4,SIE:2.6,SAP:1.2,MSFT:0.8,AAPL:0.5,ARMC:5.0,PTRN:3.6,BWT:2.8,MGI:2.2,F1X:2.0,ORCL:1.4,KICK:1.1,RACE:0.9,V:0.8,MA:0.7,TEAM:0.3};
 function divY(t){if(!t||t.team)return 0;var y=DIV0[t.tk]||0;if(!y)return 0;
   DATA.seasons.filter(function(s){return !s.demo&&s.id!==SEA.id&&sortedRaces(s).length&&sortedRaces(s).every(done);}).forEach(function(s){
     if(t.etf){y*=1.03;return;}var tr=teamRows(s),n=tr.length,i=-1;tr.forEach(function(r,k){if(r.id===t.id)i=k;});if(i<0)return;y*=i<3?1.08:i<5?1.04:i>=n-3?0.97:1;});
@@ -441,12 +467,12 @@ function vMkt(){
   var h='<div class="sec-head"><div><p class="eyebrow">Mein Bereich · simulierte Kurse</p><h2>Börse</h2></div><div class="upd">Nächstes Kurs-Update in <b id="cd">'+cd()+'</b><br><span style="letter-spacing:.04em;text-transform:none;font-family:var(--f-body);font-weight:400">Für alle gleich, nur Spielgeld</span></div></div>';
   if(items)h+='<div class="ticker"><div class="ticker-l">News</div><div style="overflow:hidden;flex:1"><div class="ticker-t">'+items+items+'</div></div></div>';
   var grp='';
-  h+='<div class="mkt"><div class="stocks">'+STOCKS.map(function(x){var p=price(x.tk),c=p/prev(x.tk)-1,g=x.etf?'Formel 1':x.team?'Teams':'Aktien',hd='';
-    if(g!==grp){grp=g;hd='<p class="grp">'+(x.etf?'Formel 1 · die ganze Liga':x.team?'Teams · Kurs folgt den GFL-Punkten':'Aktien · Sponsoren der Teams')+'</p>';}
-    return hd+'<button class="st'+(x.tk===V.sel?' on':'')+'" style="--tc:'+x.color+'" data-a="sel" data-id="'+x.tk+'"><i></i><div><b>'+esc(x.sp)+'<span class="tk">'+x.tk+'</span>'+(x.id===mt&&!x.etf?'<span class="own">−'+Math.round(RABATT*100)+' %</span>':'')+'</b><small>'+(x.etf?'Alle Teams · steigt stetig':x.team?'Team-Anteil · '+fmtP((T(x.id)||{}).tp||0)+' Punkte':'Sponsor von '+esc(x.name))+(divY(x)?' · Div. '+fmtP(divY(x))+' %':'')+'</small></div>'+spark(x.tk,x.color)+'<div class="px" data-px="'+x.tk+'">'+eur(p,2)+'<small class="'+(c>=0?'up':'dn')+'">'+pct(c)+'</small></div></button>';}).join('')+'</div>';
+  h+='<div class="mkt"><div class="stocks">'+STOCKS.map(function(x){var p=price(x.tk),c=p/prev(x.tk)-1,g=x.etf?'Formel 1':x.team?'Teams':x.gen?'Welt':'Aktien',hd='';
+    if(g!==grp){grp=g;hd='<p class="grp">'+(x.etf?'Formel 1 · die ganze Liga':x.team?'Teams · Kurs folgt den GFL-Punkten':x.gen?'Weltmarkt · bekannte Unternehmen, fiktive Kurse':'Aktien · Sponsoren der Teams')+'</p>';}
+    return hd+'<button class="st'+(x.tk===V.sel?' on':'')+'" style="--tc:'+x.color+'" data-a="sel" data-id="'+x.tk+'"><i></i><div><b>'+esc(x.sp)+'<span class="tk">'+x.tk+'</span>'+(x.id===mt&&!x.etf?'<span class="own">−'+Math.round(RABATT*100)+' %</span>':'')+'</b><small>'+(x.etf?'Alle Teams · steigt stetig':x.team?'Team-Anteil · '+fmtP((T(x.id)||{}).tp||0)+' Punkte':x.gen?esc(x.name):'Sponsor von '+esc(x.name))+(divY(x)?' · Div. '+fmtP(divY(x))+' %':'')+'</small></div>'+spark(x.tk,x.color)+'<div class="px" data-px="'+x.tk+'">'+eur(p,2)+'<small class="'+(c>=0?'up':'dn')+'">'+pct(c)+'</small></div></button>';}).join('')+'</div>';
   var p=price(t.tk),c=p/prev(t.tk)-1,a=HIST[t.tk],c30=p/a[Math.max(0,a.length-31)]-1,hold=P&&P.hold[t.tk]||{n:0,cost:0};
-  h+='<div style="display:grid;gap:18px"><section class="panel" style="--tc:'+t.color+'"><div class="det-head"><div><p class="eyebrow">'+(t.etf?'Index über die ganze Liga':t.team?'Team-Anteil · Kurs folgt den GFL-Punkten':'Aktie · Sponsor von '+esc(t.name))+'</p><h2>'+esc(t.sp)+' <span class="muted" style="font-size:18px">'+t.tk+'</span></h2></div><div class="det-px"><b data-px2="'+t.tk+'">'+eur(p,2)+'</b><div class="'+(c>=0?'up':'dn')+'" style="font-weight:700">'+pct(c)+' heute · '+pct(c30)+' 30 T.</div></div></div>';
-  h+=t.etf?'<p class="muted" style="margin:0;font-size:13.5px">Steckt in allen Teams gleichzeitig, wächst langsam, aber stetig und schwankt kaum.</p>':t.team?'<p class="muted" style="margin:0;font-size:13.5px">Direkt ins Team investieren: Der Kurs steigt mit jedem Konstrukteurspunkt, den das Team in der GFL holt ('+fmtP((T(t.id)||{}).tp||0)+' Punkte bisher). Fahrer: '+(DRV.filter(function(d){return d.t0===t.id;}).map(function(d){return esc(d.n);}).join(', ')||'keine')+'.</p>':'<p class="muted" style="margin:0;font-size:13.5px">Fahrer: '+(DRV.filter(function(d){return d.t===t.id;}).map(function(d){return esc(d.n)+' ('+fmtP(d.w)+')';}).join(', ')||'keine')+'. Der Kurs folgt der Teamstärke (Marktwerte) und Rennsiegen.</p>';
+  h+='<div style="display:grid;gap:18px"><section class="panel" style="--tc:'+t.color+'"><div class="det-head"><div><p class="eyebrow">'+(t.etf?'Index über die ganze Liga':t.team?'Team-Anteil · Kurs folgt den GFL-Punkten':t.gen?'Weltmarkt · '+esc(t.name):'Aktie · Sponsor von '+esc(t.name))+'</p><h2>'+esc(t.sp)+' <span class="muted" style="font-size:18px">'+t.tk+'</span></h2></div><div class="det-px"><b data-px2="'+t.tk+'">'+eur(p,2)+'</b><div class="'+(c>=0?'up':'dn')+'" style="font-weight:700">'+pct(c)+' heute · '+pct(c30)+' 30 T.</div></div></div>';
+  h+=t.gen?'<p class="muted" style="margin:0;font-size:13.5px">Fiktiver Kurs, nicht der echte Börsenkurs. Bewegt sich unabhängig von der GFL. Keine Verbindung zum Unternehmen, nur Spielgeld.</p>':t.etf?'<p class="muted" style="margin:0;font-size:13.5px">Steckt in allen Teams gleichzeitig, wächst langsam, aber stetig und schwankt kaum.</p>':t.team?'<p class="muted" style="margin:0;font-size:13.5px">Direkt ins Team investieren: Der Kurs steigt mit jedem Konstrukteurspunkt, den das Team in der GFL holt ('+fmtP((T(t.id)||{}).tp||0)+' Punkte bisher). Fahrer: '+(DRV.filter(function(d){return d.t0===t.id;}).map(function(d){return esc(d.n);}).join(', ')||'keine')+'.</p>':'<p class="muted" style="margin:0;font-size:13.5px">Fahrer: '+(DRV.filter(function(d){return d.t===t.id;}).map(function(d){return esc(d.n)+' ('+fmtP(d.w)+')';}).join(', ')||'keine')+'. Der Kurs folgt der Teamstärke (Marktwerte) und Rennsiegen.</p>';
   if(divY(t))h+='<p class="note" style="margin:6px 0 0">Dividende: <b style="color:var(--gold)">'+fmtP(divY(t))+' % pro Saison</b>, nach jedem Rennen anteilig aufs Konto (je 1.000 Aktien zurzeit '+eur(Math.round(1000*price(t.tk)*divY(t)/100/raceCount()))+').</p>';
   else if(t.team)h+='<p class="note" style="margin:6px 0 0">Team-Anteile zahlen keine Dividende, sie leben vom Kurs.</p>';
   h+='<div class="chart">'+bigChart(t)+'</div>';

@@ -427,3 +427,7 @@ main{max-width:1240px;margin:0 auto;padding:26px 16px 70px}
   .brand b{display:none}
   .hud{width:auto;margin-left:auto;flex:1 1 auto;min-width:0;justify-content:flex-end}
 }
+/* Fußzeile mit Spielgeld-Hinweis, Impressum und Datenschutz (02.12.2026) */
+.bfoot{max-width:1240px;margin:34px auto 0;padding:18px 16px 28px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.55}
+.bfoot p{margin:0 0 8px}.bfoot b{color:var(--fg)}.bfoot a{color:var(--gold)}
+.bfoot-l{font-family:var(--f-display);letter-spacing:.06em;text-transform:uppercase;font-size:12px}
