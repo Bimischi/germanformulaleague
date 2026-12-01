@@ -1,5 +1,5 @@
 /* GFL „Mein Bereich“: Konto, Gehalt, Börse, Trophäenschrank, Häuser, Garage, Tresor, Shop.
-   Testphase: Spielstand liegt im Browser des Geräts (localStorage „gfl-bereich:<Name>“). Ein Server (Datenbank) kommt später.
+   Spielstand auf dem GFL-Server (Supabase, Frankfurt) + Kopie im Browser (localStorage „gfl-bereich:<Name>“).
    Daten live aus daten.json + marktwerte.json, Punkte-Logik aus bereich-liga.js (Kopie aus index.html). Nur Spielgeld. */
 (function(){
 'use strict';
@@ -112,7 +112,23 @@ function cd(){var ms=TICK-(Date.now()%TICK),s=Math.ceil(ms/1000);return Math.flo
 
 /* ---------- Spielstand ---------- */
 function blank(){return {cash:0,ledger:[],hold:{},life:{houses:[],house:null,cars:[],watches:[],shelf:[],lager:[],acc:'glas'},paid:{}};}
-function save(){if(ME)ls('gfl-bereich:'+ME,P);}
+/* ---------- Server (Supabase, Frankfurt): Spielstand, Überweisungen, öffentliche Profile ----------
+   Anonyme Anmeldung je Gerät, Fahrer wird per Zugangscode verknüpft (claim_driver). Der Schlüssel unten ist der öffentliche „publishable“-Key. */
+var SB_URL='https://vrcofsvkwnauopitufbi.supabase.co',SB_KEY='sb_publishable_zoC5b-PDcL0FT6MnL7FMNw_kNTcREWl',ONLINE=false,PROFILES={},pushT=null;
+function sbAuth(){
+  var s=ls('gfl-sb');if(s&&s.at&&s.exp>Date.now()+60000)return Promise.resolve(s);
+  var H={apikey:SB_KEY,'Content-Type':'application/json'};
+  var ref=s&&s.rt?fetch(SB_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:H,body:JSON.stringify({refresh_token:s.rt})}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}):Promise.resolve(null);
+  return ref.then(function(j){if(j&&j.access_token)return j;return fetch(SB_URL+'/auth/v1/signup',{method:'POST',headers:H,body:'{}'}).then(function(r){if(!r.ok)throw new Error('Server-Anmeldung fehlgeschlagen');return r.json();});})
+    .then(function(j){var n={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000};ls('gfl-sb',n);return n;});
+}
+function sb(path,body){return sbAuth().then(function(s){return fetch(SB_URL+path,{method:body!==undefined?'POST':'GET',headers:{apikey:SB_KEY,Authorization:'Bearer '+s.at,'Content-Type':'application/json'},body:body!==undefined?JSON.stringify(body):undefined});})
+  .then(function(r){return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null;}catch(e){}if(!r.ok)throw new Error((j&&j.message)||('Serverfehler '+r.status));return j;});});}
+function rpc(fn,args){return sb('/rest/v1/rpc/'+fn,args||{});}
+function pushNow(){clearTimeout(pushT);return ONLINE&&ME?rpc('save_state',{p_state:P}):Promise.resolve();}
+function save(){if(!ME)return;ls('gfl-bereich:'+ME,P);if(ONLINE){clearTimeout(pushT);pushT=setTimeout(function(){rpc('save_state',{p_state:P}).catch(function(e){console.warn('Speichern auf dem Server fehlgeschlagen',e);});},700);}}
+function pullInbox(){if(!ONLINE||!ME)return;rpc('claim_inbox').then(function(r){if(!r||!(+r.amount))return;(r.log||[]).forEach(function(x){money(+x.amount,'Überweisung von '+x.from+(x.note?' („'+x.note+'“)':''));});toast('<b>Geld erhalten:</b> '+eur(+r.amount));}).catch(function(){});}
+function loadProfiles(){return fetch(SB_URL+'/rest/v1/profiles?select=*',{headers:{apikey:SB_KEY}}).then(function(r){return r.ok?r.json():[];}).then(function(l){PROFILES={};(l||[]).forEach(function(p){PROFILES[p.name]=p;});if(V.tab==='drv')renderMain();}).catch(function(){});}
 function salary(d){var t=T(d.t0),half=t?t.tp/2:0;return {own:d.pts,half:half,team:t,sum:Math.round((d.pts+half)*RATE)};}
 function money(delta,label){var from=P.cash;P.cash+=delta;P.ledger.unshift({l:label,v:delta,at:Date.now()});save();
   var el=document.getElementById('pops');if(el){var p=document.createElement('div');p.className='pop '+(delta>=0?'up':'dn');p.textContent=(delta>=0?'+ ':'− ')+eur(Math.abs(Math.round(delta)));el.appendChild(p);setTimeout(function(){p.remove();},2500);}
@@ -129,8 +145,11 @@ function payouts(){
   settleBets();var races=sortedRaces(SEA);if(races.length&&races.every(done)&&!P.paid[SEA.id]){P.paid[SEA.id]=1;if(g.sum)money(g.sum,'Gehalt '+SEA.name);}
   save();
 }
-function login(name){ME=name;ls('gfl-bereich-me',name);P=ls('gfl-bereich:'+name)||blank();
-  Object.keys(OLDTK).forEach(function(o){var h=P.hold[o];if(h){var n=OLDTK[o],x=P.hold[n]||{n:0,cost:0};x.n+=h.n;x.cost+=h.cost;P.hold[n]=x;delete P.hold[o];}});shown=P.cash;syncShelf();save();ob();render();payouts();}
+function login(name,srv){ME=name;ls('gfl-bereich-me',name);
+  var fresh=!(srv&&typeof srv==='object'&&Object.keys(srv).length);P=fresh?(ls('gfl-bereich:'+name)||blank()):srv;
+  var b=blank();Object.keys(b).forEach(function(k){if(P[k]==null)P[k]=b[k];});Object.keys(b.life).forEach(function(k){if(P.life[k]==null)P.life[k]=b.life[k];});
+  Object.keys(OLDTK).forEach(function(o){var h=P.hold[o];if(h){var n=OLDTK[o],x=P.hold[n]||{n:0,cost:0};x.n+=h.n;x.cost+=h.cost;P.hold[n]=x;delete P.hold[o];}});
+  shown=P.cash;syncShelf();ls('gfl-bereich:'+name,P);if(ONLINE&&fresh)pushNow().catch(function(){});ob();render();payouts();pullInbox();}
 
 /* ---------- Kopfzeile ---------- */
 function hud(){
@@ -160,7 +179,7 @@ function vAcc(){
   return h;
 }
 function vHow(){
-  return '<div class="how"><section class="panel"><h3>Anmelden</h3><ul><li>Fahrer auswählen und den Zugangscode der Ligaleitung eingeben.</li><li>Neues Gerät? Einfach wieder mit dem Code anmelden.</li><li><b>Testphase:</b> Der Spielstand liegt vorerst auf diesem Gerät. Bald kommt ein Server dazu.</li></ul></section>'+
+  return '<div class="how"><section class="panel"><h3>Anmelden</h3><ul><li>Fahrer auswählen und den Zugangscode der Ligaleitung eingeben.</li><li>Neues Gerät? Einfach wieder mit dem Code anmelden.</li><li>Dein Spielstand liegt sicher auf dem GFL-Server. Meldest du dich auf einem neuen Gerät an, wird das alte abgemeldet.</li></ul></section>'+
     '<section class="panel"><h3>Geld</h3><ul><li>Gehalt am Saisonende: eigene WM-Punkte + Hälfte der Teampunkte, je Punkt '+eur(RATE)+'.</li><li>Zum Start gibt es das Gehalt nach dem aktuellen WM-Stand.</li><li>Nur Spielgeld: nichts einzahlen, nichts auszahlen.</li></ul></section>'+
     '<section class="panel"><h3>Ausgeben</h3><ul><li>Börse mit Sponsor-Aktien und dem Formel 1 ETF, neue Kurse alle 5 Minuten.</li><li>Villen, Autos und Uhren im Shop.</li><li>Größeres Haus = größerer Trophäenschrank und Garage.</li></ul></section></div>';
 }
@@ -216,7 +235,14 @@ function vDrivers(){
       '<div class="dstats"><div><span>Marktwert</span><b>'+fmtP(sel.w)+' Mio. €</b></div><div><span>WM-Punkte</span><b>'+fmtP(sel.pts)+'</b></div><div><span>Siege</span><b>'+w.length+'</b></div><div><span>Medaillen</span><b>'+m.length+'</b></div><div><span>Gehalt (Prognose)</span><b>'+mio(g.sum)+'</b></div></div>'+
       (tro.length?'<p class="eyebrow">Trophäen &amp; Medaillen</p><div class="dmini">'+tro.map(function(x){return '<img src="'+img(x.img)+'" alt="" title="'+esc(x.l+' · '+x.sub)+'">';}).join('')+'</div>':'<p class="muted">Noch keine Trophäen.</p>')+
       '<div class="tbtns" style="max-width:520px"><button class="btn" data-a="visit" data-id="'+esc(sel.n)+'">Trophäenschrank ansehen</button>'+(sel.n!==ME?'<button class="btn sec" data-a="tab" data-id="mkt">Team-Anteile kaufen</button>':'')+'</div>'+
-      (sel.n!==ME?'<div class="lockbox" style="margin-top:14px"><h3 style="margin-bottom:6px">Geld überweisen · Haus ansehen</h3><p class="muted" style="margin:0">Kommt mit dem Server: Solange jeder Spielstand nur auf dem eigenen Gerät liegt, kann eine Überweisung bei '+esc(sel.n)+' nicht ankommen, und seine Villen und Autos sind von hier aus nicht sichtbar.</p></div>':'')+'</section>';}
+      (function(){var pr=PROFILES[sel.n],x='',cars=(pr&&pr.cars)||[],wa=(pr&&pr.watches)||[];
+        if(pr&&pr.house){var hh=byId(HOUSES,pr.house);if(hh)x+='<div class="house-hero" style="height:230px;margin-top:14px;background-image:url('+img('h_'+hh.id+'_ext')+')"><div class="room-tag"><b>'+esc(hh.n)+'</b><small>'+esc(sel.n)+' wohnt hier</small></div></div>';}
+        if(cars.length)x+='<p class="eyebrow" style="margin-top:12px">Garage ('+cars.length+')</p><div class="dmini">'+cars.map(function(c){var cc=byId(CARS,c);return cc?'<img src="'+img('c_'+c)+'" alt="" title="'+esc(cc.n)+'" style="height:58px">':'';}).join('')+'</div>';
+        if(wa.length)x+='<p class="eyebrow" style="margin-top:12px">Uhren ('+wa.length+')</p><div class="dmini">'+wa.map(function(c){return '<img src="'+img('w_'+c)+'" alt="" style="height:58px">';}).join('')+'</div>';
+        if(pr&&pr.gold)x+='<p class="muted" style="margin-top:10px">Im Tresor: <b style="color:#ffe08a">'+pr.gold+' Goldbarren</b></p>';
+        if(!pr)x+='<p class="muted" style="margin-top:12px">'+esc(sel.n)+' hat „Mein Bereich“ noch nicht genutzt.</p>';else if(!pr.house&&!cars.length)x+='<p class="muted" style="margin-top:12px">Noch keine Villa und keine Autos.</p>';
+        if(sel.n!==ME)x+=ME&&ONLINE?'<div class="lockbox" style="margin-top:14px"><h3 style="margin-bottom:8px">Geld überweisen</h3><div class="qty"><input id="tamt" type="number" min="1000" step="1000" placeholder="Betrag in €" inputmode="numeric"><input id="tnote" type="text" maxlength="120" placeholder="Nachricht (optional)" style="flex:1;min-width:150px;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:7px 10px"></div><button class="btn gold" data-a="send" data-id="'+esc(sel.n)+'">An '+esc(sel.n)+' überweisen</button><p class="note">Kommt sofort an, auch wenn '+esc(sel.n)+' gerade nicht online ist. Dein Konto: '+eur(Math.round(P.cash))+'</p></div>':'<p class="note">Zum Überweisen bitte anmelden.</p>';
+        return x;})()+'</section>';}
   return h;
 }
 function needMe(){return '<div class="panel"><h3>Nur mit Fahrer-Account</h3><p class="muted" style="margin:0 0 10px">Melde dich mit deinem Zugangscode an.</p><button class="btn" data-a="who">Anmelden</button></div>';}
@@ -372,7 +398,7 @@ function ob(step,who){
   if(step==='code'){var d=D(who),t=T(d.t0)||{color:'#4A505C',name:'ohne Team'};
     h='<h2>Zugangscode</h2><p class="lead">Gib den Code ein, den du von der Ligaleitung bekommen hast.</p><div class="pick"><span class="ava" style="--tc:'+t.color+'">'+ini(d.n)+'</span><div><b>'+esc(d.n)+'</b><span class="muted">'+esc(t.name)+'</span></div></div>'+
       '<input class="code-in" id="codein" maxlength="13" placeholder="GFL-····-····" autocomplete="off" spellcheck="false"><div class="code-err" id="codeerr"></div><button class="btn" style="width:100%;padding:12px" data-a="code" data-id="'+esc(d.n)+'">Anmelden</button>'+
-      '<div class="lock"><span>🔒</span><span>Kein Passwort, keine E-Mail. Den Code bekommst du privat von der Ligaleitung. Testphase: Dein Spielstand wird auf diesem Gerät gespeichert.</span></div><button class="back" data-a="who">Zurück zur Auswahl</button>';}
+      '<div class="lock"><span>🔒</span><span>Kein Passwort, keine E-Mail. Den Code bekommst du privat von der Ligaleitung. Dein Spielstand liegt sicher auf dem GFL-Server.</span></div><button class="back" data-a="who">Zurück zur Auswahl</button>';}
   if(step==='guest')h='<div class="ob-logo"><img src="logo.png" alt=""></div><h2>Willkommen!</h2><p class="lead">Als Gast kannst du dir die Börse und die Trophäenschränke ansehen. Mitspielen geht mit einem Fahrer-Account: Melde dich dazu im Discord bei der Ligaleitung.</p><button class="btn" style="width:100%" data-a="close">Weiter als Gast</button><button class="back" data-a="who">Zurück</button>';
   o.innerHTML='<div class="ov"><div class="ob">'+(step!=='who'?'':'<button class="back" style="margin:0 0 6px auto" data-a="close">Schließen ✕</button>')+h+'</div></div>';
   var ci=document.getElementById('codein');if(ci){ci.focus();ci.addEventListener('keydown',function(e){if(e.key==='Enter')act('code',who);});}
@@ -402,10 +428,17 @@ function act(a,id){
   if(a==='code'){var raw=(document.getElementById('codein').value||'').toUpperCase().replace(/[^A-Z0-9]/g,''),err=document.getElementById('codeerr');
     if(raw.indexOf('GFL')!==0)raw='GFL'+raw;var v=raw.length===11?raw.slice(0,3)+'-'+raw.slice(3,7)+'-'+raw.slice(7):raw;
     if(!v){err.textContent='Bitte gib deinen Code ein.';return;}
-    if(!CODES||!CODES[id]){err.textContent='Für diesen Fahrer gibt es noch keinen Code. Melde dich bei der Ligaleitung.';return;}
-    sha(id+':'+v).then(function(h){if(h===CODES[id]){login(id);toast('<b>Angemeldet.</b> Willkommen, '+esc(id)+'!');return;}
+    err.textContent='Wird geprüft …';
+    rpc('claim_driver',{p_name:id,p_code:v}).then(function(st){ONLINE=true;login(id,st);loadProfiles();toast('<b>Angemeldet.</b> Willkommen, '+esc(id)+'! Dein Spielstand liegt jetzt sicher auf dem GFL-Server.');}).catch(function(e){
+      if(!/Code passt nicht/.test(e.message)){err.textContent='Server nicht erreichbar ('+e.message+'). Bitte gleich nochmal versuchen.';return;}
+      if(!CODES){err.textContent='Der Code passt nicht zu '+id+'.';return;}
       var names=Object.keys(CODES);Promise.all(names.map(function(n){return sha(n+':'+v);})).then(function(hs){var o=null;hs.forEach(function(x,i){if(x===CODES[names[i]])o=names[i];});
         err.textContent=o?'Dieser Code gehört zu '+o+'. Geh zurück und wähle '+o+' aus.':'Der Code passt nicht zu '+id+'. Bitte genau abtippen oder einen neuen Code bei der Ligaleitung holen.';});});return;}
+  if(ME&&a==='send'){var amt=Math.floor(+((document.getElementById('tamt')||{}).value)||0),note=(((document.getElementById('tnote')||{}).value)||'').trim().slice(0,120);
+    if(!ONLINE){toast('Überweisen geht nur mit Server-Verbindung.');return;}
+    if(amt<1000){toast('Mindestens 1.000 €.');return;}if(amt>P.cash){toast('Nicht genug Geld auf dem Konto.');return;}
+    pushNow().then(function(){return rpc('transfer',{p_to:id,p_amount:amt,p_note:note});}).then(function(r){var from=P.cash;P.cash=+r.cash;P.ledger.unshift({l:'Überweisung an '+id+(note?' („'+note+'“)':''),v:-amt,at:Date.now()});save();countTo(from,P.cash);renderMain();toast('<b>Überwiesen:</b> '+eur(amt)+' an '+esc(id)+'.');})
+      .catch(function(e){toast('Überweisung fehlgeschlagen: '+esc(e.message));});return;}
   if(a==='logout'){ME=null;P=null;ls('gfl-bereich-me',null);V.tab='acc';render();return;}
   if(a==='area'){V.tab='acc';V.visit=null;render();scrollTo(0,0);return;}
   if(a==='tab'){V.tab=id;V.visit=null;V.edit=false;render();scrollTo(0,0);return;}
@@ -453,13 +486,17 @@ document.addEventListener('click',function(e){
   var b=e.target.closest('[data-a]');if(!b||b.disabled)return;act(b.dataset.a,b.dataset.id);
 });
 setInterval(function(){var c=document.getElementById('cd');if(c)c.textContent=cd();var sl=Math.floor(Date.now()/TICK);if(sl!==slot){slot=sl;if(V.tab==='mkt')renderMain();hud();}},1000);
+setInterval(pullInbox,60000);window.addEventListener('focus',function(){pullInbox();loadProfiles();});
 
 function start(){
   var bust='?t='+Date.now();
   Promise.all([fetch('daten.json'+bust).then(function(r){return r.json();}),fetch('marktwerte.json'+bust).then(function(r){return r.json();}),fetch('bereich-codes.json'+bust).then(function(r){return r.json();}).catch(function(){return {};})])
   .then(function(res){DATA=res[0];MWD=res[1];CODES=res[2];build();
     var m=ls('gfl-bereich-me');var tab=(location.hash||'').slice(1);if(['acc','hub','home','vault','mkt','shop','bets','drv'].indexOf(tab)>=0)V.tab=tab;
-    if(m&&D(m))login(m);else{render();if(!ls('gfl-bereich-seen')){ls('gfl-bereich-seen',1);ob('who');}}})
+    loadProfiles();
+    if(m&&D(m)){sb('/rest/v1/players?select=state&name=eq.'+encodeURIComponent(m)).then(function(rows){if(rows&&rows.length){ONLINE=true;login(m,rows[0].state);}else{ME=null;ls('gfl-bereich-me',null);render();ob('code',m);var e=document.getElementById('codeerr');if(e)e.textContent='Bitte einmal deinen Code eingeben: Mein Bereich speichert jetzt auf dem GFL-Server. Bist du auf einem anderen Gerät angemeldet, wird dieses dort abgemeldet.';}})
+      .catch(function(){login(m);toast('Server gerade nicht erreichbar, Spielstand nur auf diesem Gerät.');});}
+    else{render();if(!ls('gfl-bereich-seen')){ls('gfl-bereich-seen',1);ob('who');}}})
   .catch(function(e){document.getElementById('main').innerHTML='<div class="panel"><h3>Daten konnten nicht geladen werden</h3><p class="muted">'+esc(e&&e.message)+'</p></div>';});
 }
 start();
