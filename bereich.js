@@ -179,7 +179,8 @@ var EXTRAS=[{id:'rig',n:'Rennsimulator-Rig',p:25000,d:'Drei Monitore, Schalensit
 function payouts(){
   var d=D(ME);if(!d)return;var g=salary(d);
   if(!P.paid.start){P.paid.start=1;if(g.sum)money(g.sum,'Startgeld: Gehalt nach WM-Stand ('+fmtP(g.own+g.half)+' Punkte)');}
-  /* Ab 02.12.2026: Punkte nach jedem Rennen (Strafen/Änderungen werden nachträglich verrechnet), Festgehalt anteilig pro Rennen,
+  /* Weltmeister-Bonus (Nutzer, 02.12.2026): Saison 1 (10 Rennen) 5 Mio., Saison 2 (20 Rennen geplant) 10 Mio.; Konstrukteurs-Weltmeister 1,5 Mio. bzw. 2,5 Mio. pro Fahrer.
+     Ab 02.12.2026: Punkte nach jedem Rennen (Strafen/Änderungen werden nachträglich verrechnet), Festgehalt anteilig pro Rennen,
      am Saisonende die Hälfte der eigenen Punkte als Konstrukteurs-Bonus. Bereits gefahrene Rennen sind mit dem Startgeld abgegolten. */
   if(!P.rp)P.rp={};if(!P.rf)P.rf={};
   var all=sortedRaces(SEA),tn=(T(d.t0)||{}).name||'ohne Team';
@@ -189,7 +190,7 @@ function payouts(){
     else if(p!==o){P.rp[k]=p;money((p-o)*RATE,(p>o?'Punkte nachgetragen ':'Korrektur (Strafe) ')+rn+': '+(p>o?'+':'')+fmtP(p-o)+' Punkte');}
     if(done(r)&&!P.rf[k]){P.rf[k]=1;money(Math.round(fixSal(d).sum/raceCount()),'Festgehalt '+tn+' · '+rn);}});
   settleBets();payDividends();
-  if(all.length&&all.every(done)&&!P.paid[SEA.id]){P.paid[SEA.id]=1;var sp=seasonPts(d);if(sp)money(Math.round(sp/2*RATE),'Konstrukteurs-Bonus '+SEA.name+': Hälfte deiner '+fmtP(sp)+' Punkte');var wdc=driverRows(SEA)[0],wcc=teamRows(SEA)[0];if(wdc&&wdc.id===d.id)money(3e6,'Weltmeister-Bonus '+SEA.name);if(wcc&&wcc.id===d.t0)money(15e5,'Konstrukteurs-Weltmeister '+((T(d.t0)||{}).name||'')+' · '+SEA.name);}
+  if(all.length&&all.every(done)&&!P.paid[SEA.id]){P.paid[SEA.id]=1;var sp=seasonPts(d);if(sp)money(Math.round(sp/2*RATE),'Konstrukteurs-Bonus '+SEA.name+': Hälfte deiner '+fmtP(sp)+' Punkte');var wdc=driverRows(SEA)[0],wcc=teamRows(SEA)[0];var big=raceCount()>=20;if(wdc&&wdc.id===d.id)money(big?1e7:5e6,'Weltmeister-Bonus '+SEA.name);if(wcc&&wcc.id===d.t0)money(big?25e5:15e5,'Konstrukteurs-Weltmeister '+((T(d.t0)||{}).name||'')+' · '+SEA.name);}
   save();
 }
 function login(name,srv){ME=name;ls('gfl-bereich-me',name);
@@ -228,7 +229,7 @@ function vAcc(){
 }
 function vHow(){
   return '<div class="how"><section class="panel"><h3>Anmelden</h3><ul><li>Fahrer auswählen und den Zugangscode der Ligaleitung eingeben.</li><li>Neues Gerät? Einfach wieder mit dem Code anmelden.</li><li>Dein Spielstand liegt sicher auf dem GFL-Server. Meldest du dich auf einem neuen Gerät an, wird das alte abgemeldet.</li></ul></section>'+
-    '<section class="panel"><h3>Geld</h3><ul><li>Nach jedem Rennen: deine Punkte × '+eur(RATE)+'. Ändern Strafen später die Punkte, wird das Konto angepasst (auch ins Minus).</li><li>Festgehalt je nach Team und Fahrerbewertung, anteilig nach jedem Rennen.</li><li>Am Saisonende: die Hälfte deiner Punkte als Konstrukteurs-Bonus. Der Weltmeister bekommt 3 Mio. € extra, jeder Fahrer des Konstrukteurs-Weltmeisters 1,5 Mio. €.</li><li>Zum Start gibt es einmalig ein Startgeld nach dem WM-Stand.</li><li>Nur Spielgeld: nichts einzahlen, nichts auszahlen.</li></ul></section>'+
+    '<section class="panel"><h3>Geld</h3><ul><li>Nach jedem Rennen: deine Punkte × '+eur(RATE)+'. Ändern Strafen später die Punkte, wird das Konto angepasst (auch ins Minus).</li><li>Festgehalt je nach Team und Fahrerbewertung, anteilig nach jedem Rennen.</li><li>Am Saisonende: die Hälfte deiner Punkte als Konstrukteurs-Bonus. Weltmeister-Bonus: 5 Mio. € (ab 20 Rennen pro Saison 10 Mio. €). Konstrukteurs-Weltmeister: 1,5 Mio. € pro Fahrer (ab 20 Rennen 2,5 Mio. €).</li><li>Zum Start gibt es einmalig ein Startgeld nach dem WM-Stand.</li><li>Nur Spielgeld: nichts einzahlen, nichts auszahlen.</li></ul></section>'+
     '<section class="panel"><h3>Ausgeben</h3><ul><li>Börse mit Sponsor-Aktien und dem Formel 1 ETF, neue Kurse alle 2,5 Minuten, Dividenden nach jedem Rennen.</li><li>Villen, Autos und Uhren im Shop.</li><li>Größeres Haus = größerer Trophäenschrank und Garage.</li></ul></section></div>';
 }
 
