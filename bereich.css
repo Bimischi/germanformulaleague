@@ -411,3 +411,19 @@ main{max-width:1240px;margin:0 auto;padding:26px 16px 70px}
 .dmini img{height:64px;width:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
 .lockbox{border:1px dashed #5a4a10;background:#14120a;border-radius:8px;padding:12px}
 @media (max-width:640px){.vroom{height:340px}.bar{width:26px;height:14px}.vr-door{width:130px;height:130px;margin-left:-65px}.vr-door span,.vr-door:before,.vr-door:after{width:80px;margin-left:-40px}.bet-q b{font-size:16px}}
+/* Handy quer (02.12.2026): Kopfzeile in einer Zeile und nicht klebend, damit der Inhalt Platz hat */
+@media (max-height:500px) and (orientation:landscape){
+  header.top{position:relative}
+  .top-in{flex-wrap:nowrap;padding:6px 16px;gap:12px}
+  .brand{flex:none}.brand img{width:34px;height:34px}.brand b{font-size:16px}.brand span{display:none}
+  .tabs.site{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 4px}
+  .tabs.site::-webkit-scrollbar{display:none}
+  .tabs.site a{flex:none;padding:6px 12px;font-size:13px}
+  .pnav button{padding:7px 10px 5px;font-size:13px}
+}
+/* Handy hoch: Logo und Konto/Anmelden in einer Zeile, Kopfzeile dadurch deutlich flacher */
+@media (max-width:640px){
+  .top-in{flex-wrap:nowrap}
+  .brand b{display:none}
+  .hud{width:auto;margin-left:auto;flex:1 1 auto;min-width:0;justify-content:flex-end}
+}

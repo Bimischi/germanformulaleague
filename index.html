@@ -570,6 +570,25 @@ html.gate-on{overflow:hidden}
 @media (max-width:760px){.st-grid,.st-grid.st-g3{grid-template-columns:minmax(0,1fr)}.st-g3 .st-t{font-size:34px}.gate-box{padding:26px 18px 20px}.gate-box h2{font-size:24px}.st-hero h1{font-size:28px}.st-hero img{width:56px;height:56px}.st-tile{min-height:170px;padding:18px}.st-t{font-size:34px}.st-sub{max-width:64%;font-size:14px}}
 .my-menu{margin-left:auto;position:relative;flex:none;order:2}
 .my-area{order:2}.top-in>.tabs{order:3}
+@media (min-width:761px) and (max-width:1050px){.st-g3 .st-t{font-size:30px}.st-g3 .st-sub{max-width:68%;font-size:14px}.st-g3 .st-img{height:42%;max-width:32%}.st-t{font-size:38px}}
+/* Handy: Reiter als eine wischbare Zeile statt mehrerer Reihen */
+@media (max-width:760px),(max-height:500px){
+  .top-in{padding-block:10px;gap:10px 14px}
+  .top-in>.tabs{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;width:100%;padding:3px 10px 5px;margin:0 -10px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 28px),transparent)}
+  .top-in>.tabs::-webkit-scrollbar{display:none}
+  .tabs a{flex:none;padding:7px 14px;font-size:14px}
+}
+/* Handy quer: Logo, Reiter und Profil in einer Zeile, damit oben mehr Platz für den Inhalt bleibt */
+@media (max-height:500px) and (orientation:landscape){
+  .top-in{flex-wrap:nowrap;padding-block:6px}
+  .emblem{width:40px;height:40px}
+  .brand{gap:10px;flex:none}.brand-name b{font-size:16px}.brand-name span{display:none}
+  .top-in>.tabs{order:2;width:auto;flex:1 1 auto;min-width:0;margin:0}
+  .top-in>.my-area,.top-in>.my-menu,.top-in>.my-guest{order:3;margin-left:0}
+  .my-area small{display:none}.my-area{padding:4px 12px 4px 4px}.my-area i{width:26px;height:26px}
+  .nt{font-size:12.5px}.nt-t{padding:4px 0}.nt-l{padding:4px 12px 4px 10px}
+  .st-hero{margin:0 0 14px}.st-hero img{width:56px;height:56px}.st-hero h1{font-size:30px}.st-tile{min-height:170px}
+}
 .my-chip{list-style:none;display:flex;align-items:center;gap:9px;cursor:pointer;padding:4px 12px 4px 4px;border:1px solid rgba(255,204,0,.55);border-radius:999px;background:linear-gradient(135deg,#2a2208,#15171C)}
 .my-chip::-webkit-details-marker{display:none}
 .my-chip:hover,.my-menu[open] .my-chip{border-color:var(--gold)}
@@ -2621,6 +2640,7 @@ function render(anim){
   var g=!isMe()&&!isGuest()&&['impressum','datenschutz','verwaltung'].indexOf(v)<0;
   if(g)document.getElementById('app').insertAdjacentHTML('beforeend',gate());
   document.documentElement.classList.toggle('gate-on',g);
+  var tb=document.querySelector('.top-in>.tabs'),ta=tb&&tb.querySelector('[aria-current]');if(tb&&ta&&tb.scrollWidth>tb.clientWidth)tb.scrollLeft=ta.offsetLeft-tb.clientWidth/2+ta.offsetWidth/2;
   updateSavebar();
   if(ui.rateScroll&&v==="bewertung"){ui.rateScroll=false;setTimeout(function(){var rd=document.getElementById("rate-detail");if(rd)rd.scrollIntoView({behavior:"smooth",block:"start"});},40);}
   if(fid){var el=document.getElementById(fid);if(el)try{el.focus({preventScroll:true});}catch(e){}}
