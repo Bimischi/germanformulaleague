@@ -34,7 +34,7 @@ var WATCHES=[{id:'tag',n:'TAG Heuer Monaco',p:7500},{id:'omg',n:'Omega Speedmast
 var TROMAP=[['Australien','aus'],['Spanien','esp'],['Kanada','can'],['sterreich','aut'],['Monza','mon'],['Belgien','bel'],['Niederlande','ned'],['Emilia','imo'],['Imola','imo'],['Italien','imo'],['Abu Dhabi','abu'],['Brasilien','bra'],['Paulo','bra']];
 var ACCS=[['glas','Glas'],['eiche','Eiche'],['carbon','Carbon'],['gold','Gold']];
 
-var DATA,SEA,MWD,CODES,DRV=[],TEAMS=[],STOCKS=[],WINS=[],HIST={},EV=[],NEWS=[],D0,NDAYS,P=null,ME=null;
+var DATA,SEA,MWD,CODES,BEW={},DRV=[],TEAMS=[],STOCKS=[],WINS=[],HIST={},EV=[],NEWS=[],D0,NDAYS,P=null,ME=null;
 var V={tab:'acc',sel:'F1X',qty:1000,cat:'house',visit:null,edit:false},shown=0,slot=Math.floor(Date.now()/TICK);
 
 /* ---------- Helfer ---------- */
@@ -86,9 +86,12 @@ function build(){
   var winDay={};WINS.forEach(function(w){var i=dIdx(w.date);if(i>=0&&w.t)(winDay[i]=winDay[i]||[]).push(w.t);});
   /* Sponsor-Aktien: eigener Markentrend (fest je Marke) + Teamstärke; Rennsiege bewegen sie nur leicht.
      So laufen z. B. Oracle (Aktie) und Red Bull Racing (Team-Anteil) bewusst unterschiedlich. */
+  /* ab 02.12.2026: am Renntag reagiert jede Sponsor-Aktie auf das Teamergebnis (−1,5 % ohne Punkte bis +3 % für das beste Team des Rennens) */
+  var tper={},rday={};teamRows(s).forEach(function(t){tper[t.id]=t.per||{};});
+  races.forEach(function(rc){var i=dIdx(rc.date);if(i<0)return;var mx=0;TEAMS.forEach(function(t){mx=Math.max(mx,(tper[t.id]||{})[rc.id]||0);});if(mx>0)rday[i]={id:rc.id,mx:mx};});
   TEAMS.forEach(function(t){var r=rng(hash(t.tk)),f0=fair(t),drift=(r()-0.42)*0.006,p=f0*(0.8+0.12*r()),a=[],wave=r()*6.28;
     for(var i=0;i<NDAYS;i++){var f=f0*Math.pow(1+drift,i-NDAYS+1)*(1+0.06*Math.sin(i/9+wave));
-      p+=(f-p)*0.06+p*0.019*t.vol*(r()*2-1);var wd=winDay[i];if(wd){if(wd.indexOf(t.id)>=0)p*=1.015+r()*0.02;else p*=0.998+r()*0.004;}a.push(Math.round(p*100)/100);}
+      p+=(f-p)*0.06+p*0.019*t.vol*(r()*2-1);var rd0=rday[i];if(rd0){var tp=(tper[t.id]||{})[rd0.id]||0;p*=0.985+0.045*(tp/rd0.mx)+r()*0.004;}a.push(Math.round(p*100)/100);}
     HIST[t.tk]=a;});
   var er=rng(hash('F1X')),ep=100,tr0=100,ea=[];for(var j=0;j<NDAYS;j++){tr0*=1.0025;ep+=(tr0-ep)*0.3+ep*0.004*(er()*2-1);ea.push(Math.round(ep*100)/100);}HIST.F1X=ea;
   /* Team-Anteile: Kurs = 20 € + 0,45 € je Konstrukteurspunkt (kumuliert), springt an Renntagen */
@@ -130,7 +133,12 @@ function pushNow(){clearTimeout(pushT);return ONLINE&&ME?rpc('save_state',{p_sta
 function save(){if(!ME)return;ls('gfl-bereich:'+ME,P);if(ONLINE){clearTimeout(pushT);pushT=setTimeout(function(){rpc('save_state',{p_state:P}).catch(function(e){console.warn('Speichern auf dem Server fehlgeschlagen',e);});},700);}}
 function pullInbox(){if(!ONLINE||!ME)return;rpc('claim_inbox').then(function(r){if(!r||!(+r.amount))return;(r.log||[]).forEach(function(x){money(+x.amount,'Überweisung von '+x.from+(x.note?' („'+x.note+'“)':''));});toast('<b>Geld erhalten:</b> '+eur(+r.amount));}).catch(function(){});}
 function loadProfiles(){return fetch(SB_URL+'/rest/v1/profiles?select=*',{headers:{apikey:SB_KEY}}).then(function(r){return r.ok?r.json():[];}).then(function(l){PROFILES={};(l||[]).forEach(function(p){PROFILES[p.name]=p;});if(V.tab==='drv')renderMain();}).catch(function(){});}
-function salary(d){var t=T(d.t0),half=t?t.tp/2:0;return {own:d.pts,half:half,team:t,sum:Math.round((d.pts+half)*RATE)};}
+function salary(d){var t=T(d.t0),half=t?t.tp/2:0;return {own:d.pts,half:half,team:t,sum:Math.round((d.pts+half)*RATE)};} /* nur noch fürs einmalige Startgeld */
+/* Festgehalt pro Saison (ab 02.12.2026): Spanne je Team, Lage nach Ø-Fahrerbewertung (50 → Minimum, 88 → Maximum); ohne Bewertung 500.000 € */
+var SAL={mcl:[2e6,8e6],fer:[2e6,7.5e6],rbr:[2e6,7.5e6],mer:[2e6,7e6],ast:[1.2e6,5e6],wil:[1e6,4.5e6],alp:[8e5,4e6],rb:[8e5,4e6],haa:[5e5,3.5e6],sau:[5e5,3e6]},SAL_NEW=5e5;
+function rating(id){var f=((BEW&&BEW.fahrer)||[]).filter(function(x){return x.id===id;})[0],s=0,n=0;if(f&&f.rennen)f.rennen.forEach(function(r){if(r.tempo!=null){s+=(+r.tempo)+(+r.rv)+(+r.kon)+(+r.sau);n++;}});return n?s/n:null;}
+function fixSal(d){var r=SAL[d.t0],rt=rating(d.id);if(!r||rt==null)return {sum:SAL_NEW,rt:rt,r:r};var f=Math.max(0,Math.min(1,(rt-50)/38));return {sum:Math.round((r[0]+(r[1]-r[0])*f)/1e4)*1e4,rt:rt,f:f,r:r};}
+function seasonPts(d){return sortedRaces(SEA).filter(counted).reduce(function(s,r){return s+pts(SEA,r,d.id);},0);}
 function money(delta,label){var from=P.cash;P.cash+=delta;P.ledger.unshift({l:label,v:delta,at:Date.now()});save();
   var el=document.getElementById('pops');if(el){var p=document.createElement('div');p.className='pop '+(delta>=0?'up':'dn');p.textContent=(delta>=0?'+ ':'− ')+eur(Math.abs(Math.round(delta)));el.appendChild(p);setTimeout(function(){p.remove();},2500);}
   countTo(from,P.cash);renderMain();}
@@ -171,7 +179,17 @@ var EXTRAS=[{id:'rig',n:'Rennsimulator-Rig',p:25000,d:'Drei Monitore, Schalensit
 function payouts(){
   var d=D(ME);if(!d)return;var g=salary(d);
   if(!P.paid.start){P.paid.start=1;if(g.sum)money(g.sum,'Startgeld: Gehalt nach WM-Stand ('+fmtP(g.own+g.half)+' Punkte)');}
-  settleBets();payDividends();var races=sortedRaces(SEA);if(races.length&&races.every(done)&&!P.paid[SEA.id]){P.paid[SEA.id]=1;if(g.sum)money(g.sum,'Gehalt '+SEA.name);}
+  /* Ab 02.12.2026: Punkte nach jedem Rennen (Strafen/Änderungen werden nachträglich verrechnet), Festgehalt anteilig pro Rennen,
+     am Saisonende die Hälfte der eigenen Punkte als Konstrukteurs-Bonus. Bereits gefahrene Rennen sind mit dem Startgeld abgegolten. */
+  if(!P.rp)P.rp={};if(!P.rf)P.rf={};
+  var all=sortedRaces(SEA),tn=(T(d.t0)||{}).name||'ohne Team';
+  if(!P.paid.v2){P.paid.v2=1;all.filter(counted).forEach(function(r){var k=SEA.id+':'+r.id;P.rp[k]=pts(SEA,r,d.id);if(done(r))P.rf[k]=1;});}
+  all.filter(counted).forEach(function(r){var k=SEA.id+':'+r.id,p=pts(SEA,r,d.id),o=P.rp[k],rn=r.short||r.name;
+    if(o==null){P.rp[k]=p;if(p)money(p*RATE,'Punkte '+rn+': '+fmtP(p)+' × '+eur(RATE));}
+    else if(p!==o){P.rp[k]=p;money((p-o)*RATE,(p>o?'Punkte nachgetragen ':'Korrektur (Strafe) ')+rn+': '+(p>o?'+':'')+fmtP(p-o)+' Punkte');}
+    if(done(r)&&!P.rf[k]){P.rf[k]=1;money(Math.round(fixSal(d).sum/raceCount()),'Festgehalt '+tn+' · '+rn);}});
+  settleBets();payDividends();
+  if(all.length&&all.every(done)&&!P.paid[SEA.id]){P.paid[SEA.id]=1;var sp=seasonPts(d);if(sp)money(Math.round(sp/2*RATE),'Konstrukteurs-Bonus '+SEA.name+': Hälfte deiner '+fmtP(sp)+' Punkte');}
   save();
 }
 function login(name,srv){ME=name;ls('gfl-bereich-me',name);
@@ -200,7 +218,8 @@ function vAcc(){
   h+='<section class="panel prof" style="--tc:'+t.color+'"><div class="prof-name"><span class="ava" style="--tc:'+t.color+'">'+ini(d.n)+'</span><div><b>'+esc(d.n)+'</b><span class="muted">'+esc(t.name)+'</span></div></div>'+
     '<dl class="facts"><div class="fact"><dt>Marktwert</dt><dd>'+fmtP(d.w)+' Mio. €</dd></div><div class="fact"><dt>Kontostand</dt><dd class="up">'+eur(Math.round(P.cash))+'</dd></div>'+
     '<div class="fact"><dt>Aktien &amp; Gold</dt><dd>'+eur(Math.round(depot()+goldVal()))+'</dd></div><div class="fact"><dt>Gesamtvermögen</dt><dd>'+eur(Math.round(P.cash+depot()+goldVal()))+'</dd></div></dl>'+
-    '<div class="sal"><div><p class="eyebrow" style="margin:0">Gehalt am Saisonende (Stand jetzt)</p><b class="up">'+eur(g.sum)+'</b></div><p>'+fmtP(g.own)+' eigene WM-Punkte + '+fmtP(g.half)+' (Hälfte von '+fmtP(g.half*2)+' Konstrukteurspunkten'+(g.team?' '+esc(g.team.name):'')+')<br>= '+fmtP(g.own+g.half)+' Punkte × '+eur(RATE)+'</p></div></section>';
+    (function(){var fs=fixSal(d),sp=seasonPts(d);return '<div class="sal"><div><p class="eyebrow" style="margin:0">Festgehalt diese Saison</p><b class="up">'+eur(fs.sum)+'</b></div><p>'+(fs.r&&fs.rt!=null?esc(t.name)+': '+eur(fs.r[0])+' bis '+eur(fs.r[1])+' · deine Ø-Bewertung '+fmtP(Math.round(fs.rt*10)/10)+' → '+Math.round(fs.f*100)+' % der Spanne':'Noch keine Bewertung: Einstiegsgehalt')+'<br>Anteilig nach jedem Rennen ('+eur(Math.round(fs.sum/raceCount()))+' pro Rennen).</p></div>'+
+      '<div class="sal"><div><p class="eyebrow" style="margin:0">Punkte & Konstrukteurs-Bonus</p><b class="up">'+eur(Math.round(sp/2*RATE))+'</b></div><p>Nach jedem Rennen: deine Punkte × '+eur(RATE)+' (bisher '+fmtP(sp)+' Punkte).<br>Am Saisonende: die Hälfte deiner Punkte als Konstrukteurs-Bonus (Stand jetzt).</p></div>';})()+'</section>';
   h+='<section class="panel"><h3>Kontobewegungen</h3>'+(P.ledger.length?'<ul class="ledger">'+P.ledger.map(function(l){return '<li><span>'+esc(l.l)+'</span><b class="'+(l.v>=0?'up':'dn')+'">'+(l.v>=0?'+ ':'− ')+eur(Math.abs(Math.round(l.v)))+'</b></li>';}).join('')+'</ul>':'<p class="muted" style="margin:0">Noch keine Buchungen.</p>')+'</section></div>';
   h+='<div style="display:grid;gap:18px"><section class="panel"><h3>Team für die nächste Saison</h3>'+(nt&&d.t!==d.t0?'<p style="margin:0">Eingeteilt bei <b>'+esc(nt.name)+'</b>.</p>':nt&&DATA.marktZuteilung&&DATA.marktZuteilung[d.n]?'<p style="margin:0">Du bleibst bei <b>'+esc(nt.name)+'</b>.</p>':'<p class="muted" style="margin:0">Noch nicht eingeteilt. Melde dich bei der Ligaleitung.</p>')+
     '<p class="note">Wer sich zuerst meldet, behält den Platz. Bei zu vielen Interessenten entscheidet der Marktwert. <a href="index.html#marktwerte" style="color:var(--gold)">Zu den Marktwerten</a></p></section>'+
@@ -209,7 +228,7 @@ function vAcc(){
 }
 function vHow(){
   return '<div class="how"><section class="panel"><h3>Anmelden</h3><ul><li>Fahrer auswählen und den Zugangscode der Ligaleitung eingeben.</li><li>Neues Gerät? Einfach wieder mit dem Code anmelden.</li><li>Dein Spielstand liegt sicher auf dem GFL-Server. Meldest du dich auf einem neuen Gerät an, wird das alte abgemeldet.</li></ul></section>'+
-    '<section class="panel"><h3>Geld</h3><ul><li>Gehalt am Saisonende: eigene WM-Punkte + Hälfte der Teampunkte, je Punkt '+eur(RATE)+'.</li><li>Zum Start gibt es das Gehalt nach dem aktuellen WM-Stand.</li><li>Nur Spielgeld: nichts einzahlen, nichts auszahlen.</li></ul></section>'+
+    '<section class="panel"><h3>Geld</h3><ul><li>Nach jedem Rennen: deine Punkte × '+eur(RATE)+'. Ändern Strafen später die Punkte, wird das Konto angepasst (auch ins Minus).</li><li>Festgehalt je nach Team und Fahrerbewertung, anteilig nach jedem Rennen.</li><li>Am Saisonende: die Hälfte deiner Punkte als Konstrukteurs-Bonus.</li><li>Zum Start gibt es einmalig ein Startgeld nach dem WM-Stand.</li><li>Nur Spielgeld: nichts einzahlen, nichts auszahlen.</li></ul></section>'+
     '<section class="panel"><h3>Ausgeben</h3><ul><li>Börse mit Sponsor-Aktien und dem Formel 1 ETF, neue Kurse alle 2,5 Minuten, Dividenden nach jedem Rennen.</li><li>Villen, Autos und Uhren im Shop.</li><li>Größeres Haus = größerer Trophäenschrank und Garage.</li></ul></section></div>';
 }
 
@@ -261,7 +280,7 @@ function vDrivers(){
     DRV.map(function(d){var t=T(d.t0)||{color:'#4A505C',name:'ohne Team'};return '<button class="dcard'+(sel&&sel.n===d.n?' on':'')+'" style="--tc:'+t.color+'" data-a="dsel" data-id="'+esc(d.n)+'"><span class="ava" style="--tc:'+t.color+'">'+ini(d.n)+'</span><span><b>'+esc(d.n)+(d.n===ME?' (du)':'')+'</b><small>'+esc(t.name)+' · '+fmtP(d.w)+' Mio. € · '+fmtP(d.pts)+' Pkt.</small></span></button>';}).join('')+'</div>';
   if(sel){var t=T(sel.t0)||{color:'#4A505C',name:'ohne Team'},tro=myTrophies(sel.n),w=tro.filter(function(x){return !x.gold&&!x.medal;}),m=tro.filter(function(x){return x.medal;}),g=salary(sel),nt=T(sel.t);
     h+='<section class="panel prof dprof" id="dprof" style="--tc:'+t.color+'"><div class="prof-name"><span class="ava" style="--tc:'+t.color+'">'+ini(sel.n)+'</span><div><b>'+esc(sel.n)+'</b><span class="muted">'+esc(t.name)+(nt&&sel.t!==sel.t0?' · nächste Saison '+esc(nt.name):'')+'</span></div></div>'+
-      '<div class="dstats"><div><span>Marktwert</span><b>'+fmtP(sel.w)+' Mio. €</b></div><div><span>WM-Punkte</span><b>'+fmtP(sel.pts)+'</b></div><div><span>Siege</span><b>'+w.length+'</b></div><div><span>Medaillen</span><b>'+m.length+'</b></div><div><span>Gehalt (Prognose)</span><b>'+mio(g.sum)+'</b></div></div>'+
+      '<div class="dstats"><div><span>Marktwert</span><b>'+fmtP(sel.w)+' Mio. €</b></div><div><span>WM-Punkte</span><b>'+fmtP(sel.pts)+'</b></div><div><span>Siege</span><b>'+w.length+'</b></div><div><span>Medaillen</span><b>'+m.length+'</b></div><div><span>Festgehalt</span><b>'+mio(fixSal(sel).sum)+'</b></div></div>'+
       (tro.length?'<p class="eyebrow">Trophäen &amp; Medaillen</p><div class="dmini">'+tro.map(function(x){return '<img src="'+img(x.img)+'" alt="" title="'+esc(x.l+' · '+x.sub)+'">';}).join('')+'</div>':'<p class="muted">Noch keine Trophäen.</p>')+
       '<div class="tbtns" style="max-width:520px"><button class="btn" data-a="visit" data-id="'+esc(sel.n)+'">Trophäenschrank ansehen</button>'+(sel.n!==ME?'<button class="btn sec" data-a="tabsel" data-id="'+esc((STOCKS.filter(function(x){return x.team&&x.id===sel.t0;})[0]||STOCKS[0]).tk)+'">'+(T(sel.t0)?'Anteile '+esc(T(sel.t0).name)+' kaufen':'Team-Anteile kaufen')+'</button>':'')+'</div>'+
       (function(){var pr=PROFILES[sel.n],x='',cars=(pr&&pr.cars)||[],wa=(pr&&pr.watches)||[];
@@ -552,8 +571,8 @@ setInterval(pullInbox,60000);window.addEventListener('focus',function(){pullInbo
 
 function start(){
   var bust='?t='+Date.now();
-  Promise.all([fetch('daten.json'+bust).then(function(r){return r.json();}),fetch('marktwerte.json'+bust).then(function(r){return r.json();}),fetch('bereich-codes.json'+bust).then(function(r){return r.json();}).catch(function(){return {};})])
-  .then(function(res){DATA=res[0];MWD=res[1];CODES=res[2];build();
+  Promise.all([fetch('daten.json'+bust).then(function(r){return r.json();}),fetch('marktwerte.json'+bust).then(function(r){return r.json();}),fetch('bereich-codes.json'+bust).then(function(r){return r.json();}).catch(function(){return {};}),fetch('bewertung.json'+bust).then(function(r){return r.json();}).catch(function(){return {};})])
+  .then(function(res){DATA=res[0];MWD=res[1];CODES=res[2];BEW=res[3]||{};build();
     var m=ls('gfl-bereich-me');var tab=(location.hash||'').slice(1);if(['acc','hub','home','vault','mkt','shop','bets','drv'].indexOf(tab)>=0)V.tab=tab;
     loadProfiles();
     if(m&&D(m)){sb('/rest/v1/players?select=state&name=eq.'+encodeURIComponent(m)).then(function(rows){if(rows&&rows.length){ONLINE=true;login(m,rows[0].state);}else{ME=null;ls('gfl-bereich-me',null);render();ob('code',m);var e=document.getElementById('codeerr');if(e)e.textContent='Bitte einmal deinen Code eingeben: Mein Bereich speichert jetzt auf dem GFL-Server. Bist du auf einem anderen Gerät angemeldet, wird dieses dort abgemeldet.';}})
