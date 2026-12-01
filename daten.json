@@ -1523,5 +1523,8 @@
     "grid": 1
    }
   ]
+ },
+ "marktZuteilung": {
+  "Mesota": "mcl"
  }
 }
