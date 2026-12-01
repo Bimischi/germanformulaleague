@@ -25,8 +25,10 @@ var CARS=[{id:'trabi',n:'Trabant 601',p:9000},{id:'golf',n:'VW Golf GTI',p:45000
   {id:'f40',n:'Ferrari F40',p:2800000},{id:'amgone',n:'Mercedes-AMG ONE',p:2900000},{id:'huayra',n:'Pagani Huayra',p:3000000},{id:'f40lw',n:'Ferrari F40 Liberty Walk',p:3200000},
   {id:'valk',n:'Aston Martin Valkyrie',p:3300000},{id:'jesko',n:'Koenigsegg Jesko Absolut',p:3400000},{id:'laf',n:'Ferrari LaFerrari',p:3500000},{id:'bug',n:'Bugatti Chiron Super Sport',p:3800000}];
 /* Team-Anteile (unabhängig von den Sponsor-Aktien): Kurs folgt den GFL-Konstrukteurspunkten */
-var TI={mer:['Silberpfeil Racing','SILB'],fer:['Scuderia Rossa','ROSS'],mcl:['Papaya Racing','PAPA'],rbr:['Bullen Racing','BULL'],rb:['Faenza Junior Team','FAEN'],
-  wil:['Grove Racing','GROV'],haa:['Kannapolis Racing','KANN'],ast:['Silverstone Green','GREN'],alp:['Enstone Bleu','ENST'],sau:['Hinwil Racing','HINW']};
+var TI={mer:['Mercedes','MER'],fer:['Ferrari','FER'],mcl:['McLaren','MCL'],rbr:['Red Bull Racing','RBR'],rb:['Racing Bulls','RB'],
+  wil:['Williams','WIL'],haa:['Haas','HAAS'],ast:['Aston Martin','AMR'],alp:['Alpine','ALP'],sau:['Kick Sauber','SAU']};
+/* alte Kürzel der Team-Anteile (bis 01.12.2026, 21:40) -> neue, damit gekaufte Anteile erhalten bleiben */
+var OLDTK={SILB:'MER',ROSS:'FER',PAPA:'MCL',BULL:'RBR',FAEN:'RB',GROV:'WIL',KANN:'HAAS',GREN:'AMR',ENST:'ALP',HINW:'SAU'};
 var WATCHES=[{id:'tag',n:'TAG Heuer Monaco',p:7500},{id:'omg',n:'Omega Speedmaster',p:8000},{id:'sub',n:'Rolex Submariner',p:12000},{id:'day',n:'Rolex Daytona Gold',p:45000},
   {id:'nau',n:'Patek Philippe Nautilus',p:120000},{id:'rm',n:'Richard Mille RM 011',p:250000}];
 var TROMAP=[['Australien','aus'],['Spanien','esp'],['Kanada','can'],['sterreich','aut'],['Monza','mon'],['Belgien','bel'],['Niederlande','ned'],['Emilia','imo'],['Imola','imo'],['Italien','imo'],['Abu Dhabi','abu'],['Brasilien','bra'],['Paulo','bra']];
@@ -124,7 +126,8 @@ function payouts(){
   var races=sortedRaces(SEA);if(races.length&&races.every(done)&&!P.paid[SEA.id]){P.paid[SEA.id]=1;if(g.sum)money(g.sum,'Gehalt '+SEA.name);}
   save();
 }
-function login(name){ME=name;ls('gfl-bereich-me',name);P=ls('gfl-bereich:'+name)||blank();shown=P.cash;syncShelf();save();ob();render();payouts();}
+function login(name){ME=name;ls('gfl-bereich-me',name);P=ls('gfl-bereich:'+name)||blank();
+  Object.keys(OLDTK).forEach(function(o){var h=P.hold[o];if(h){var n=OLDTK[o],x=P.hold[n]||{n:0,cost:0};x.n+=h.n;x.cost+=h.cost;P.hold[n]=x;delete P.hold[o];}});shown=P.cash;syncShelf();save();ob();render();payouts();}
 
 /* ---------- Kopfzeile ---------- */
 function hud(){
@@ -256,9 +259,9 @@ function vMkt(){
   var grp='';
   h+='<div class="mkt"><div class="stocks">'+STOCKS.map(function(x){var p=price(x.tk),c=p/prev(x.tk)-1,g=x.etf?'Formel 1':x.team?'Teams':'Aktien',hd='';
     if(g!==grp){grp=g;hd='<p class="grp">'+(x.etf?'Formel 1 · die ganze Liga':x.team?'Teams · Kurs folgt den GFL-Punkten':'Aktien · Sponsoren der Teams')+'</p>';}
-    return hd+'<button class="st'+(x.tk===V.sel?' on':'')+'" style="--tc:'+x.color+'" data-a="sel" data-id="'+x.tk+'"><i></i><div><b>'+esc(x.sp)+'<span class="tk">'+x.tk+'</span>'+(x.id===mt&&!x.etf?'<span class="own">−'+Math.round(RABATT*100)+' %</span>':'')+'</b><small>'+(x.etf?'Alle Teams · steigt stetig':x.team?'Team-Anteil · '+esc(x.name):'Sponsor von '+esc(x.name))+'</small></div>'+spark(x.tk,x.color)+'<div class="px" data-px="'+x.tk+'">'+eur(p,2)+'<small class="'+(c>=0?'up':'dn')+'">'+pct(c)+'</small></div></button>';}).join('')+'</div>';
+    return hd+'<button class="st'+(x.tk===V.sel?' on':'')+'" style="--tc:'+x.color+'" data-a="sel" data-id="'+x.tk+'"><i></i><div><b>'+esc(x.sp)+'<span class="tk">'+x.tk+'</span>'+(x.id===mt&&!x.etf?'<span class="own">−'+Math.round(RABATT*100)+' %</span>':'')+'</b><small>'+(x.etf?'Alle Teams · steigt stetig':x.team?'Team-Anteil · '+fmtP((T(x.id)||{}).tp||0)+' Punkte':'Sponsor von '+esc(x.name))+'</small></div>'+spark(x.tk,x.color)+'<div class="px" data-px="'+x.tk+'">'+eur(p,2)+'<small class="'+(c>=0?'up':'dn')+'">'+pct(c)+'</small></div></button>';}).join('')+'</div>';
   var p=price(t.tk),c=p/prev(t.tk)-1,a=HIST[t.tk],c30=p/a[Math.max(0,a.length-31)]-1,hold=P&&P.hold[t.tk]||{n:0,cost:0};
-  h+='<div style="display:grid;gap:18px"><section class="panel" style="--tc:'+t.color+'"><div class="det-head"><div><p class="eyebrow">'+(t.etf?'Index über die ganze Liga':t.team?'Team-Anteil · '+esc(t.name):'Aktie · Sponsor von '+esc(t.name))+'</p><h2>'+esc(t.sp)+' <span class="muted" style="font-size:18px">'+t.tk+'</span></h2></div><div class="det-px"><b data-px2="'+t.tk+'">'+eur(p,2)+'</b><div class="'+(c>=0?'up':'dn')+'" style="font-weight:700">'+pct(c)+' heute · '+pct(c30)+' 30 T.</div></div></div>';
+  h+='<div style="display:grid;gap:18px"><section class="panel" style="--tc:'+t.color+'"><div class="det-head"><div><p class="eyebrow">'+(t.etf?'Index über die ganze Liga':t.team?'Team-Anteil · Kurs folgt den GFL-Punkten':'Aktie · Sponsor von '+esc(t.name))+'</p><h2>'+esc(t.sp)+' <span class="muted" style="font-size:18px">'+t.tk+'</span></h2></div><div class="det-px"><b data-px2="'+t.tk+'">'+eur(p,2)+'</b><div class="'+(c>=0?'up':'dn')+'" style="font-weight:700">'+pct(c)+' heute · '+pct(c30)+' 30 T.</div></div></div>';
   h+=t.etf?'<p class="muted" style="margin:0;font-size:13.5px">Steckt in allen Teams gleichzeitig, wächst langsam, aber stetig und schwankt kaum.</p>':t.team?'<p class="muted" style="margin:0;font-size:13.5px">Direkt ins Team investieren: Der Kurs steigt mit jedem Konstrukteurspunkt, den das Team in der GFL holt ('+fmtP((T(t.id)||{}).tp||0)+' Punkte bisher). Fahrer: '+(DRV.filter(function(d){return d.t0===t.id;}).map(function(d){return esc(d.n);}).join(', ')||'keine')+'.</p>':'<p class="muted" style="margin:0;font-size:13.5px">Fahrer: '+(DRV.filter(function(d){return d.t===t.id;}).map(function(d){return esc(d.n)+' ('+fmtP(d.w)+')';}).join(', ')||'keine')+'. Der Kurs folgt der Teamstärke (Marktwerte) und Rennsiegen.</p>';
   h+='<div class="chart">'+bigChart(t)+'</div>';
   if(ME)h+='<div class="trade"><div><p class="eyebrow">Anzahl Aktien</p><div class="qty"><input id="qty" type="number" min="1" step="1" value="'+V.qty+'" inputmode="numeric"><button data-a="q" data-id="100">100</button><button data-a="q" data-id="1000">1.000</button><button data-a="q" data-id="10000">10.000</button><button data-a="q" data-id="max">Max</button></div><div class="sum" id="sum">'+sumHtml(t)+'</div></div>'+
