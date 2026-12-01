@@ -332,3 +332,22 @@ main{max-width:1240px;margin:0 auto;padding:26px 16px 70px}
 .my-drop button.on{box-shadow:inset 3px 0 0 var(--gold)}
 .my-drop .out{color:var(--muted);border-top:1px solid var(--line);border-radius:0 0 5px 5px;margin-top:4px}
 @media (max-width:640px){.hud .me-chip div,.hud .me-chip .caret{display:none}.hud .me-chip{padding:3px}}
+/* Börse: Gruppen, Medaillen, Dark Mode für den Trophäenschrank */
+.stocks .grp{margin:10px 0 2px;font-family:var(--f-display);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px;color:var(--gold)}
+.stocks .grp:first-child{margin-top:0}
+.cub.med img{max-height:150px}
+.cub.med .cap{background:#2b2e38}
+.mode-tg{align-self:center;border:1px solid #cfd3da;background:#fff;color:#15151E;border-radius:999px;padding:6px 12px;font-family:var(--f-display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+.hub.dark{background:linear-gradient(180deg,#1a1c22 0%,#0f1014 100%);color:#ECEDF0}
+.hub.dark .hub-hd{border-bottom-color:#2A2E38}
+.hub.dark .hub-hd h2,.hub.dark .hub-stats b{color:#fff}
+.hub.dark .hub-hd .meta,.hub.dark .hub-stats span{color:#8E95A2}
+.hub.dark .cub{background:linear-gradient(180deg,#22252d 0%,#16181d 100%);box-shadow:inset 0 10px 18px rgba(0,0,0,.45),0 1px 0 #2a2e38}
+.hub.dark .cub:before{background:radial-gradient(ellipse at 50% 0%,rgba(255,236,190,.28),rgba(255,236,190,0) 70%)}
+.hub.dark .cub img{filter:drop-shadow(0 10px 12px rgba(0,0,0,.7))}
+.hub.dark .cub.empty{background:repeating-linear-gradient(135deg,#1b1d23 0 10px,#191b20 10px 20px)}
+.hub.dark .cub.empty span{color:#4A505C}
+.hub.dark .cub .cap{background:#0b0c0f}
+.hub.dark .cub.med .cap{background:#202329}
+.hub.dark .mode-tg{background:#22252d;border-color:#3a3f4b;color:#fff}
+.hub.dark .hub-ft{background:#0b0c0f;border-top:1px solid #2A2E38}
