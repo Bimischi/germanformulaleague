@@ -457,6 +457,16 @@ tr.wk td{background:var(--panel-2);font-family:var(--f-display);font-weight:700;
 .mw-team b{font-size:16px}.mw-team span{color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums}
 .mw-list{display:grid;gap:4px}
 .mw-row{display:grid;grid-template-columns:34px minmax(0,1.2fr) minmax(0,2fr) 110px;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 12px}
+.mw-row{cursor:pointer}.mw-row:hover{border-color:#3A3F4B}.mw-row.open{background:var(--panel-2);border-bottom-left-radius:0;border-bottom-right-radius:0}
+.mw-detail{margin:-4px 0 4px;background:var(--panel);border:1px solid var(--line);border-top:0;border-radius:0 0 6px 6px;padding:12px 14px;display:grid;gap:8px}
+.mw-dh{margin:0;color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}.mw-dh b{color:var(--fg)}
+.mw-chips{display:flex;flex-wrap:wrap;gap:6px}
+.mw-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:4px;background:var(--panel-2);border:1px solid var(--line);border-left:4px solid var(--tc);font-size:14px;font-weight:600}
+.mw-chip.off{border-left-color:var(--line);color:var(--muted);font-weight:500}.mw-chip small{font-size:12px}
+.mw-at{font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:3px;background:var(--panel-2);border-left:3px solid var(--tc);margin-left:6px;white-space:nowrap}
+.mw-seats{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.mw-seats em{font-style:normal;font-size:12.5px;background:var(--panel-2);border-radius:3px;padding:2px 7px}.mw-seats em.free{color:var(--muted)}
+.mw-team.over{border-color:rgba(255,120,110,.6)}.mw-team .no{color:var(--dnf-fg)}
+.mw-sel{max-width:340px}
 .mw-pos{font-family:var(--f-display);font-weight:800;font-size:20px;color:var(--muted);text-align:center}
 .mw-name{font-weight:700;display:flex;align-items:center;gap:6px;min-width:0;overflow-wrap:anywhere}
 .mw-bar{height:6px;background:var(--panel-2);border-radius:3px;overflow:hidden}.mw-bar i{display:block;height:100%;background:linear-gradient(90deg,#E10600,#FFCC00);border-radius:3px}
@@ -1360,18 +1370,42 @@ function driverCard(s,d,st){
 /* ---------- Marktwerte (marktwerte.json, gepflegt von Claude) ---------- */
 var MW=null;
 function mwFmt(v){return fmtP(v)+' Mio. €';}
+/* Teamverteilung: draft.marktZuteilung {"Fahrername": teamId}, gepflegt von der Liga-Leitung; max. 2 Fahrer pro Team.
+   Ein Fahrer kann für ein Team fahren, wenn sein Marktwert mindestens den Mindestwert erreicht. */
+var MW_SEATS=2;
+function mwAssign(){return draft.marktZuteilung||{};}
 function viewMarktwerte(){
   var h='<div class="sec-head"><div><h2>Marktwerte</h2><p class="meta">'+(MW?esc(MW.saison)+' · Stand: '+esc(MW.stand):'Wird geladen …')+'</p></div></div>';
   if(!MW) return h+emptyBox('Marktwerte werden geladen','Einen Moment bitte.');
-  var s=S(defaultSeason());
+  var s=S(defaultSeason()),A=mwAssign(),owner=!!auth.token;
   function tm(id){return (s&&team(s,id))||{color:'#4A505C'};}
   function nat(id){var d=s&&id?drv(s,id):null;return d&&d.nat?flag(d.nat)+' ':'';}
-  h+='<section class="panel mw-info"><p>Zur neuen Saison werden die Teams neu zusammengestellt. Jeder Fahrer hat einen <b>Marktwert</b>, der aus seinen bisherigen Leistungen in der Liga berechnet wird. Jedes Team hat einen <b>Mindestwert</b>. Bei der Teamwahl wird darauf geachtet, dass diese Mindestwerte erfüllt sind, damit die Teams möglichst ausgeglichen besetzt werden.</p><p class="muted">Die Werte werden nach den Rennwochenenden neu berechnet. Details zur Berechnung und zum Ablauf der Teamverteilung folgen.</p></section>';
-  h+='<h3 class="pen-h">Mindestwerte der Teams</h3><div class="mw-teams">'+MW.teams.map(function(t){
-    return '<div class="mw-team" style="--tc:'+esc(tm(t.id).color)+'"><b>'+esc(t.name)+'</b><span>'+(t.min>0?'ab '+mwFmt(t.min):'kein Mindestwert')+'</span></div>';}).join('')+'</div>';
+  function tname(id){var n='';MW.teams.forEach(function(t){if(t.id===id)n=t.name;});return n;}
+  function inTeam(id){return MW.fahrer.filter(function(f){return A[f.name]===id;});}
+  h+='<section class="panel mw-info"><p>Zur neuen Saison werden die Teams neu zusammengestellt. Jeder Fahrer hat einen <b>Marktwert</b>, der aus seinen bisherigen Leistungen in der Liga berechnet wird. Jedes Team hat einen <b>Mindestwert</b>: Ein Fahrer kann für ein Team fahren, wenn sein Marktwert mindestens so hoch ist. Pro Team gibt es '+MW_SEATS+' Plätze.</p><p class="muted">Fahrer anklicken: Für welche Teams reicht der Marktwert? Die Werte werden nach den Rennwochenenden neu berechnet.'+(owner?' Als Liga-Leitung teilst du die Fahrer beim Aufklappen einem Team zu und speicherst dann wie gewohnt.':'')+'</p></section>';
+  h+='<h3 class="pen-h">Teams und Mindestwerte</h3><div class="mw-teams">'+MW.teams.map(function(t){
+    var ds=inTeam(t.id),full=ds.length>=MW_SEATS;
+    return '<div class="mw-team'+(ds.length>MW_SEATS?' over':'')+'" style="--tc:'+esc(tm(t.id).color)+'"><b>'+esc(t.name)+'</b><span>'+(t.min>0?'ab '+mwFmt(t.min):'kein Mindestwert')+'</span>'+
+      '<div class="mw-seats">'+ds.map(function(f){return '<em>'+esc(f.name)+'</em>';}).join('')+(ds.length<MW_SEATS?'<em class="free">'+(MW_SEATS-ds.length)+' frei</em>':'')+'</div>'+
+      (ds.length>MW_SEATS?'<small class="no">mehr als '+MW_SEATS+' Fahrer</small>':full?'':'')+'</div>';}).join('')+'</div>';
   var max=Math.max.apply(null,MW.fahrer.map(function(f){return f.wert;}))||1;
-  h+='<h3 class="pen-h">Marktwerte der Fahrer</h3><div class="mw-list">'+MW.fahrer.map(function(f,i){
-    return '<div class="mw-row"><span class="mw-pos">'+(i+1)+'</span><span class="mw-name">'+nat(f.id)+esc(f.name)+'</span><span class="mw-bar"><i style="width:'+Math.max(2,Math.round(f.wert/max*100))+'%"></i></span><b class="mw-val">'+mwFmt(f.wert)+'</b></div>';}).join('')+'</div>';
+  h+='<h3 class="pen-h">Marktwerte der Fahrer</h3><p class="ch-hint">Fahrer anklicken: In welche Teams kann er?</p><div class="mw-list">'+MW.fahrer.map(function(f,i){
+    var open=ui.mwOpen===f.name,at=A[f.name],ok=MW.teams.filter(function(t){return f.wert>=t.min;}),no=MW.teams.filter(function(t){return f.wert<t.min;});
+    var r='<div class="mw-row'+(open?' open':'')+'" data-act="mwOpen" data-id="'+esc(f.name)+'" role="button" tabindex="0" aria-expanded="'+open+'"><span class="mw-pos">'+(i+1)+'</span>'+
+      '<span class="mw-name">'+nat(f.id)+esc(f.name)+(at?'<span class="mw-at" style="--tc:'+esc(tm(at).color)+'">'+esc(tname(at))+'</span>':'')+'</span>'+
+      '<span class="mw-bar"><i style="width:'+Math.max(2,Math.round(f.wert/max*100))+'%"></i></span><b class="mw-val">'+mwFmt(f.wert)+'</b></div>';
+    if(open){
+      r+='<div class="mw-detail"><p class="mw-dh">Kann fahren für ('+ok.length+' von '+MW.teams.length+')</p><div class="mw-chips">'+ok.map(function(t){return '<span class="mw-chip" style="--tc:'+esc(tm(t.id).color)+'">'+esc(t.name)+'</span>';}).join('')+'</div>'+
+        (no.length?'<p class="mw-dh">Noch nicht möglich</p><div class="mw-chips">'+no.map(function(t){return '<span class="mw-chip off">'+esc(t.name)+' <small>fehlen '+mwFmt(Math.round((t.min-f.wert)*10)/10)+'</small></span>';}).join('')+'</div>':'');
+      if(owner){
+        r+='<label class="f mw-sel">Team für '+esc(MW.saison)+'<select id="mwt-'+i+'" data-f="mw-team" data-id="'+esc(f.name)+'">'+
+          '<option value="">Noch kein Team</option>'+MW.teams.map(function(t){
+            var n=inTeam(t.id).filter(function(x){return x.name!==f.name;}).length,dis=f.wert<t.min||n>=MW_SEATS;
+            return '<option value="'+esc(t.id)+'"'+(at===t.id?' selected':'')+(dis&&at!==t.id?' disabled':'')+'>'+esc(t.name)+(f.wert<t.min?' (Marktwert zu niedrig)':n>=MW_SEATS?' (voll)':' ('+n+'/'+MW_SEATS+')')+'</option>';}).join('')+'</select></label>';
+      } else if(at) r+='<p class="mw-dh">Eingeteilt: <b>'+esc(tname(at))+'</b></p>';
+      r+='</div>';
+    }
+    return r;}).join('')+'</div>';
   return h;
 }
 
@@ -1902,6 +1936,7 @@ function setRes(s,r,d,patch){
   if(!x.p&&!x.s) r.results=r.results.filter(function(e){return e!==x;});
 }
 function applyField(f,el){
+  if(f==='mw-team'){var za=draft.marktZuteilung=draft.marktZuteilung||{};if(el.value)za[el.dataset.id]=el.value;else delete za[el.dataset.id];if(!Object.keys(za).length)delete draft.marktZuteilung;changed();render();return;}
   if(f.indexOf('imp-')===0){draft.impressum=draft.impressum||{};var ik=f.slice(4),iv=el.value.trim();if(iv)draft.impressum[ik]=iv;else delete draft.impressum[ik];if(!Object.keys(draft.impressum).length)delete draft.impressum;changed();return;}
   var s=S(ui.admSeason);if(!s)return;
   var v=el.type==='checkbox'?el.checked:el.value,id=el.dataset.id,r=null;
@@ -2008,6 +2043,7 @@ function doAction(act,el){
       draft.seasons.unshift(ns);ui.admSeason=ns.id;ui.admRace=null;changed();break;}
     case 'addTeam':s=S(ui.admSeason);if(s){var nt={id:uid(),name:'Neues Team',color:'#8E95A2'};s.teams.push(nt);changed();render();var el1=document.getElementById('tn-'+nt.id);if(el1){el1.focus();el1.select();}return;}break;
     case 'delTeam':s=S(ui.admSeason);if(s&&!usedTeam(s,id)){s.teams=s.teams.filter(function(t){return t.id!==id;});s.drivers.forEach(function(d){if(d.team===id)d.team='';});changed();}break;
+    case 'mwOpen':ui.mwOpen=ui.mwOpen===id?null:id;break;
     case 'penOpen':ui.penOpen=ui.penOpen===id?null:id;break;
     case 'penAdd':{s=S(ui.admSeason);if(!s)break;
       var pd=(document.getElementById('pf-d')||{}).value||'',prr=(document.getElementById('pf-r')||{}).value||'',pp=+((document.getElementById('pf-p')||{}).value)||0,pw=((document.getElementById('pf-why')||{}).value||'').trim(),pl=+((document.getElementById('pf-lap')||{}).value)||0;
