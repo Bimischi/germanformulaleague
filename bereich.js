@@ -139,6 +139,10 @@ function depot(){var v=0;Object.keys(P?P.hold:{}).forEach(function(k){v+=P.hold[
 function myTrophies(n){return WINS.filter(function(w){return w.n===n;});}
 function syncShelf(){var L=P.life;myTrophies(ME).forEach(function(w){if(L.shelf.indexOf(w.key)<0&&L.lager.indexOf(w.key)<0){if(L.shelf.length<cap().n)L.shelf.push(w.key);else L.lager.push(w.key);}});}
 function home(){return P&&P.life.house?byId(HOUSES,P.life.house):null;}
+/* Hauswert: Kaufpreis + 0,5 % pro Woche seit dem Kauf (max. +60 %) + leichte Tages-Schwankung (±1,5 %) */
+function hVal(id){var h=byId(HOUSES,id),L=P.life;if(!L.hb)L.hb={};if(!L.hb[id]){L.hb[id]=Date.now();save();}
+  var wk=(Date.now()-L.hb[id])/6048e5,day=Math.floor(Date.now()/864e5),wave=Math.sin(day*0.7+(h.p/1e5)%7)*0.015;
+  return Math.round(h.p*(1+Math.min(0.6,wk*0.005)+wave)/1000)*1000;}
 /* Runde 3 (02.12.2026): weitere Häuser, Autos, Uhren und Extras (Bilder je 4 pro KI-Bild erzeugt) */
 HOUSES=HOUSES.concat([{id:'rh',n:'Reihenhaus mit Carport',p:250000,rows:2,cols:5,gar:1,d:'Klein, gemütlich, mit Carport und Vorgarten.'},
   {id:'bauer',n:'Bauernhof in Bayern',p:1200000,rows:3,cols:5,gar:3,d:'Holzbalkone, Blumenkästen und die Alpen vor der Tür.'},
@@ -278,7 +282,9 @@ function vHome(){
   var x='<div class="sec-head"><div><p class="eyebrow">Mein Bereich</p><h2>Zuhause &amp; Garage</h2></div></div>';
   x+=h?'<div class="house-hero" style="background-image:url('+img('h_'+h.id+'_ext')+')"><div class="room-tag"><b>'+esc(h.n)+'</b><small>'+esc(h.d)+'</small></div></div>':
     '<div class="panel"><h3>Noch kein Haus</h3><p class="muted" style="margin:0 0 10px">Deine Trophäen stehen im Driver Hub. Mit einer Villa bekommst du einen größeren Schrank und mehr Garagenplätze.</p><button class="btn" data-a="goshop" data-id="house">Villen ansehen</button></div>';
-  if(L.houses.length>1)x+='<div class="chips" style="margin-top:12px">'+L.houses.map(function(id){var hh=byId(HOUSES,id);return '<button class="chip'+(L.house===id?' on':'')+'" data-a="moveto" data-id="'+id+'">'+esc(hh.n)+'</button>';}).join('')+'</div>';
+  if(L.houses.length){var hv=0;x+='<h3 class="pen-h" style="margin-top:22px">Immobilien · '+L.houses.length+(L.houses.length>1?' Häuser':' Haus')+'</h3><div class="bays">'+L.houses.map(function(id){var hh=byId(HOUSES,id),v=hVal(id),g=v-hh.p;hv+=v;
+    return '<div class="bay"><img src="'+img('h_'+id+'_ext')+'" alt="" style="width:100%;height:110px;object-fit:cover;border-radius:6px"><b>'+esc(hh.n)+'</b><small class="muted">Wert '+eur(v)+' · <span class="'+(g>=0?'up':'dn')+'">'+(g>=0?'+':'')+eur(g)+'</span></small><div class="tbtns" style="margin-top:8px">'+(L.house===id?'<span class="owned">Du wohnst hier</span>':'<button class="btn sec" style="padding:4px 10px;font-size:12px" data-a="moveto" data-id="'+id+'">Einziehen</button>')+'<button class="btn sec" style="padding:4px 10px;font-size:12px" data-a="hsell" data-id="'+id+'">Verkaufen ('+eur(Math.round(v*0.95))+')</button></div></div>';}).join('')+'</div>'+
+    '<p class="note">Häuser sind eine Wertanlage: Sie steigen mit der Zeit im Wert (etwa 0,5 % pro Woche, höchstens +60 %) und schwanken leicht. Beim Verkauf gehen 5 % an Makler und Notar.</p>';}
   x+='<p style="margin-top:12px"><button class="btn gold" data-a="tab" data-id="vault">Gold kaufen · zum Tresor</button></p>';
   x+='<h3 class="pen-h" style="margin-top:22px">Garage · '+L.cars.length+' von '+c.gar+' Plätzen</h3><div class="garage"><div class="bays">'+bays+'</div></div><p style="margin-top:14px"><button class="btn" data-a="goshop" data-id="car">Zum Autohaus</button></p>';var ex=L.extras||[];x+='<h3 class="pen-h" style="margin-top:22px">Extras</h3>'+(ex.length?'<div class="bays">'+ex.map(function(id){var e=byId(EXTRAS,id);return '<div class="bay"><img src="'+img('x_'+e.id)+'" alt=""><b>'+esc(e.n)+'</b><button class="btn sec" style="margin-top:8px;padding:4px 10px;font-size:12px" data-a="sell" data-id="x:'+e.id+'">Verkaufen ('+eur(Math.round(e.p*0.8))+')</button></div>';}).join('')+'</div>':'<p class="muted">Noch keine Extras. Rennsimulator, Hubschrauber, Yacht oder Privatjet gibt es im Shop.</p>')+'<p style="margin-top:14px"><button class="btn" data-a="goshop" data-id="extra">Extras ansehen</button></p>';
   return x;
@@ -507,8 +513,17 @@ function act(a,id){
   if(a==='buy'){var p2=id.split(':'),cat=p2[0],x=byId(cat==='house'?HOUSES:cat==='car'?CARS:cat==='extra'?EXTRAS:WATCHES,p2[1]);if(!L.extras)L.extras=[];
     if(P.cash<x.p){toast('Zu wenig Geld auf dem Konto.');return;}
     if(cat==='car'&&L.cars.length>=c.gar){toast('Kein freier Garagenplatz. Kauf eine Villa mit größerer Garage oder verkauf ein Auto.');return;}
-    if(cat==='house'){L.houses.push(x.id);L.house=x.id;}else if(cat==='car')L.cars.push(x.id);else if(cat==='extra')L.extras.push(x.id);else L.watches.push(x.id);
+    if(cat==='house'){L.houses.push(x.id);L.house=x.id;if(!L.hb)L.hb={};L.hb[x.id]=Date.now();}else if(cat==='car')L.cars.push(x.id);else if(cat==='extra')L.extras.push(x.id);else L.watches.push(x.id);
     save();render();money(-x.p,'Kauf: '+x.n);toast('<b>Gekauft:</b> '+esc(x.n)+(cat==='house'?'. Du bist eingezogen, dein Schrank ist jetzt größer.':cat==='car'?'. Steht in deiner Garage.':cat==='extra'?'. Gehört jetzt dir, zu sehen unter Zuhause.':'. Liegt im Tresor.'));renderMain();return;}
+  if(a==='hsell'){var hs=byId(HOUSES,id),rest=L.houses.filter(function(k){return k!==id;}),nh=L.house;
+    if(L.house===id){nh=null;rest.forEach(function(k){var o=byId(HOUSES,k);if(!nh||o.p>byId(HOUSES,nh).p)nh=k;});}
+    var nc=nh?byId(HOUSES,nh):BASE;
+    if(L.cars.length>nc.gar){toast('Danach wäre'+(nc.gar===1?' nur 1 Garagenplatz':'n nur '+nc.gar+' Garagenplätze')+' da, du hast '+L.cars.length+' Autos. Verkauf erst Autos oder kauf vorher ein größeres Haus.');return;}
+    var sv=Math.round(hVal(id)*0.95);
+    if(!confirm(hs.n+' für '+eur(sv)+' verkaufen?'))return;
+    L.houses=rest;if(L.house===id)L.house=nh;if(L.hb)delete L.hb[id];
+    var n2=nc.rows*nc.cols;L.shelf.slice(n2).forEach(function(k){if(k.indexOf('w:')!==0&&L.lager.indexOf(k)<0)L.lager.push(k);});L.shelf=L.shelf.slice(0,n2);
+    save();render();money(sv,'Verkauf: '+hs.n);toast('<b>Verkauft:</b> '+esc(hs.n)+' für '+eur(sv)+'.'+(L.house?' Du wohnst jetzt in: '+esc(byId(HOUSES,L.house).n)+'.':''));renderMain();return;}
   if(a==='sell'&&id.indexOf('x:')===0){var ex=byId(EXTRAS,id.slice(2));L.extras=(L.extras||[]).filter(function(k){return k!==ex.id;});save();render();money(Math.round(ex.p*0.8),'Verkauf: '+ex.n);renderMain();return;}
   if(a==='sell'){var p3=id.split(':'),isCar=p3[0]==='c',y=byId(isCar?CARS:WATCHES,p3[1]);
     if(isCar)L.cars=L.cars.filter(function(k){return k!==y.id;});else{L.watches=L.watches.filter(function(k){return k!==y.id;});L.shelf=L.shelf.filter(function(k){return k!=='w:'+y.id;});}
