@@ -2546,10 +2546,30 @@ function newsFor(s,r){
     (e.neg||[]).forEach(function(t){if(KW.test(t))sc.push({n:nm,t:t,w:(/Runde \d+/.test(t)?2:0)+(/Mauer|Crash|Kollision|Unfall|Barriere|Totalschaden|abgeschossen/i.test(t)?2:0)});});
     if((f.id===w.d||f.id===r.dotd)&&e.pos&&e.pos[0]&&(!hero||f.id===w.d))hero={n:nm,t:e.pos[0]};});});
   sc.sort(function(a,b){return b.w-a.w;});var cnt={};sc=sc.filter(function(x){cnt[x.n]=(cnt[x.n]||0)+1;return cnt[x.n]<=2;});
+  /* Mehr Rennlogik aus den Fahrer-Fakten (bewertung.json): Quali, Startplatz, Aufholjagd, Pech, Überholmanöver mit Runden, Teamduelle */
+  var F={},RF=(RATE&&RATE.fahrer)||[];RF.forEach(function(f){(f.rennen||[]).forEach(function(e){if(e.s===s.id&&e.r===r.id)F[f.id]=e;});});
+  var stP=function(id){var e=F[id],m=e&&e.fakten&&String(e.fakten.start||'').match(/P(\d+)/);return m?+m[1]:null;};
+  var avgR=function(id){var f=RF.filter(function(z){return z.id===id;})[0],t=0,c=0;((f&&f.rennen)||[]).forEach(function(e){if(e.tempo!=null){t+=(+e.tempo)+(+e.rv)+(+e.kon)+(+e.sau);c++;}});return c?t/c:0;};
+  var gain=null,loss=null,QP=[];
+  ord.forEach(function(x){var st=stP(x.d);if(st==null)return;var fp=!x.s&&x.p?x.p:null;
+    if(fp){var g=st-fp;if(g>=3&&(!gain||g>gain.g))gain={d:x.d,g:g,st:st,fp:fp};if(-g>=3&&st<=6&&(!loss||-g>loss.g))loss={d:x.d,g:-g,st:st,fp:fp};}
+    else if(x.s==='DNF'&&st<=6&&(!loss||loss.fp))loss={d:x.d,g:99,st:st,fp:null};});
+  var qflop=ord.filter(function(x){var st=stP(x.d);return st!=null&&st>=8&&avgR(x.d)>=72;});
+  if(r.pole){var pw=resOf(r,r.pole);QP.push('Im Qualifying sicherte sich '+nName(s,r.pole)+' die Pole'+(r.poleTime?' ('+r.poleTime+')':'')+(pw&&!pw.s&&pw.p===1?' und machte daraus auch den Sieg.':pw&&!pw.s&&pw.p?', im Rennen wurde es am Ende Platz '+pw.p+'.':pw&&pw.s?', sah im Rennen aber die Zielflagge nicht.':'.'));}
+  qflop.forEach(function(x){var st=stP(x.d);QP.push(dName(s,x.d)+' verpatzte das Qualifying und musste von P'+st+' starten'+(!x.s&&x.p?(x.p<st?', kämpfte sich im Rennen aber noch auf Platz '+x.p+' nach vorn.':', im Rennen blieb es bei Platz '+x.p+'.'):'.'));});
+  if(gain&&!qflop.some(function(x){return x.d===gain.d;}))QP.push('Aufholjagd des Tages: '+dName(s,gain.d)+' startete von P'+gain.st+' und kam als '+gain.fp+'. ins Ziel, '+gain.g+' Plätze gutgemacht.');
+  if(loss)QP.push(loss.fp?'Bitter für '+dName(s,loss.d)+': von P'+loss.st+' gestartet, am Ende nur Platz '+loss.fp+'.':'Ein Albtraum für '+dName(s,loss.d)+': von P'+loss.st+' gestartet, aber ausgefallen.');
+  ord.filter(function(x){return x.s==='DNS'&&F[x.d];}).forEach(function(x){QP.push(dName(s,x.d)+' war vor Ort, konnte das Rennen aber nicht starten.');});
+  var OT=/vorbei|überhol|Überhol|Manöver|DRS|Führung|erste Runde|Start/,ov=[];
+  Object.keys(F).forEach(function(id){(F[id].pos||[]).forEach(function(t){if(OT.test(t))ov.push({n:dName(s,id),t:t,w:(/Runde \d+/.test(t)?2:0)+(/Führung|P1/.test(t)?1:0)+(id===w.d?1:0)});});});
+  ov.sort(function(a,b){return b.w-a.w;});var c2={};ov=ov.filter(function(x){c2[x.n]=(c2[x.n]||0)+1;return c2[x.n]<=1;}).slice(0,5);
+  var duo=[];(s.teams||[]).forEach(function(t){var two=ord.filter(function(x){return x.t===t.id&&!x.s&&x.p;});if(two.length>=2)duo.push(t.name+': '+dName(s,two[0].d)+' vor '+dName(s,two[1].d)+' (P'+two[0].p+' gegen P'+two[1].p+')');});
+  if(duo.length)P.push('Teamduelle: '+duo.join(' · ')+'.');
+  var ana=F[w.d]&&F[w.d].kurz?{n:wn,t:F[w.d].kurz}:null;
   var left=sortedRaces(s).filter(function(x){return !done(x);}).length,fz=lead?(dName(s,lead.id)+' führt nach '+(r.short||place)+' mit '+fmtP(lead.total)+' Punkten'+(now[1]?', '+fmtP(lead.total-now[1].total)+' vor '+dName(s,now[1].id):'')+'. '+(left?'Noch '+left+' Rennen, bis zu '+(left*26)+' Punkte sind zu holen. '+(now[1]&&lead.total-now[1].total<=left*26?'Der Titelkampf bleibt offen!':'Die Entscheidung naht!'):'Die Saison ist entschieden!')):'';
   var chaos=ord.filter(function(x){return x.s==='DNF'||x.s==='DSQ';}).length+pens.length>=4;
   var ha=chaos?'CHAOS IN':winsBefore===0?wn.toUpperCase()+' HOLT ERSTEN SIEG IN':wn.toUpperCase()+' SIEGT IN',hb=place.toUpperCase()+'!';
-  return {id:r.id,no:no,r:r,h:h,ha:ha,hb:hb,sub:(chaos?wn+' gewinnt das Chaos-Rennen · ':'')+sub,P:P,pens:pens,sc:sc.slice(0,5),hero:hero,fz:fz,place:place,podium:[w,p2,p3],top:ord.slice(0,10),now:now.slice(0,5),date:r.dateLabel||r.date||''};
+  return {id:r.id,no:no,r:r,h:h,ha:ha,hb:hb,sub:(chaos?wn+' gewinnt das Chaos-Rennen · ':'')+sub,P:P,pens:pens,sc:sc.slice(0,5),hero:hero,qp:QP,ov:ov,ana:ana,fz:fz,place:place,podium:[w,p2,p3],top:ord.slice(0,10),now:now.slice(0,5),date:r.dateLabel||r.date||''};
 }
 function troKey(r){var n=r.name||'',M=[['Australien','aus'],['Spanien','esp'],['Kanada','can'],['sterreich','aut'],['Monza','mon'],['Belgien','bel'],['Niederlande','ned'],['Emilia','imo'],['Imola','imo'],['Italien','imo'],['Abu Dhabi','abu'],['Brasilien','bra'],['Paulo','bra']],k='bel';M.some(function(m){if(n.indexOf(m[0])>=0){k=m[1];return true;}return false;});return k;}
 function allNews(){var s=S(defaultSeason());if(!s)return [];return sortedRaces(s).map(function(r){return newsFor(s,r);}).filter(Boolean).reverse();}
@@ -2583,8 +2603,10 @@ function newsArticle(n){
     '<h1 class="np-hl">'+esc(n.ha)+' <span>'+esc(n.hb)+'</span></h1><p class="np-dek">'+esc(n.sub)+'</p>'+
     '<div class="np-podium">'+pod+'</div>'+
     '<div class="np-cols"><div class="np-body">'+sec('Das Rennen')+n.P.map(function(p,i){return '<p'+(i===0?' class="np-first"':'')+'>'+esc(p)+'</p>';}).join('')+
-      (n.sc.length?sec('Szenen aus den Onboards')+'<ul class="np-sc">'+n.sc.map(function(x){return '<li><b>'+esc(x.n)+':</b> '+esc(x.t)+'</li>';}).join('')+'</ul>':'')+
-      (n.hero?sec('Held des Tages')+'<p><b>'+esc(n.hero.n)+':</b> '+esc(n.hero.t)+'</p>':'')+'</div>'+
+      (n.qp&&n.qp.length?sec('Qualifying, Aufholjagd und Pech')+n.qp.map(function(p){return '<p>'+esc(p)+'</p>';}).join(''):'')+
+      (n.ov&&n.ov.length?sec('Die besten Szenen')+'<ul class="np-sc">'+n.ov.map(function(x){return '<li><b>'+esc(x.n)+':</b> '+esc(x.t)+'</li>';}).join('')+'</ul>':'')+
+      (n.sc.length?sec('Drama und Fehler')+'<ul class="np-sc">'+n.sc.map(function(x){return '<li><b>'+esc(x.n)+':</b> '+esc(x.t)+'</li>';}).join('')+'</ul>':'')+
+      (n.ana?sec('Analyse: '+n.ana.n)+'<p>'+esc(n.ana.t)+'</p>':n.hero?sec('Held des Tages')+'<p><b>'+esc(n.hero.n)+':</b> '+esc(n.hero.t)+'</p>':'')+'</div>'+
     '<aside><div class="np-box">'+sec('Ergebnis '+(n.r.short||''))+res+'</div><div class="np-box">'+sec('Fahrer-WM')+wm+'</div>'+pen+'</aside></div>'+
     (n.fz?'<div class="np-fazit"><b>FAZIT:</b><span>'+esc(n.fz)+'</span></div>':'')+
     '<footer class="np-foot">GFL Racing News · aus den offiziellen Ergebnissen und den Onboard-Videos der Fahrer · germanformulaleague.com</footer></article>';
