@@ -1,5 +1,5 @@
 {
-  "hinweis": "GFL Boxenfunk: alle 5 Tage eine Ausgabe (ab 02.12.2026). Eine Ausgabe erscheint auf der Seite erst ab ihrem Datum. Geschrieben von Claude.",
+  "hinweis": "GFL Paddock Magazin: alle 5 Tage eine Ausgabe (ab 02.12.2026). Eine Ausgabe erscheint auf der Seite erst ab ihrem Datum. Geschrieben von Claude.",
   "takt": 5,
   "ausgaben": [
     {
@@ -9,7 +9,7 @@
       "ha": "MERCEDES-DUO ZIEHT GEMEINSAM",
       "hb": "ZU McLAREN!",
       "sub": "Joker steigt zu Red Bull auf, Mehlone übernimmt bei den Racing Bulls. Und zwei Rennen vor Schluss ist die WM so offen wie nie.",
-      "intro": "Willkommen zur ersten Ausgabe des GFL Boxenfunks. Ab jetzt gibt es hier alle fünf Tage alles, was im Fahrerlager geflüstert wird: Wechsel, Gerüchte, Theorien und neue Strecken. Und diesmal ist richtig viel los. Die Teamverteilung für Saison 2 steht in großen Teilen, und sie hat es in sich.",
+      "intro": "Willkommen zur ersten Ausgabe des GFL Paddock Magazins. Ab jetzt gibt es hier alle fünf Tage alles, was im Fahrerlager geflüstert wird: Wechsel, Gerüchte, Theorien und neue Strecken. Und diesmal ist richtig viel los. Die Teamverteilung für Saison 2 steht in großen Teilen, und sie hat es in sich.",
       "items": [
         {"tag": "BESTÄTIGT", "h": "The_White_Epic und Mesota wechseln zu McLaren", "t": "Laut Teamverteilung der Ligaleitung fahren die beiden Mercedes-Piloten nächste Saison gemeinsam in Papaya. Das Duo, das Mercedes mit 309 Punkten an die Spitze der Konstrukteurs-WM gefahren hat, bleibt also zusammen, nur die Farbe ändert sich. Im Fahrerlager fragt man sich schon jetzt, ob McLaren sich gerade das stärkste Fahrerpaar der Liga gesichert hat."},
         {"tag": "BESTÄTIGT", "h": "JokerFinn06 steigt zu Red Bull auf", "t": "Vier Siege in Melbourne, Spielberg, Spa und Imola, und das im Racing-Bulls-Auto: Der Aufstieg ins A-Team war nur eine Frage der Zeit. Wer in Saison 2 neben ihm in der Red-Bull-Garage sitzt, ist noch offen."},
@@ -31,7 +31,7 @@
         {"tag": "THEORIE", "n": "Silverstone, Großbritannien", "t": "Maggotts, Becketts und Chapel: eine der schnellsten Kurvenkombinationen der Welt. Wer hier sauber durchkommt, hat das Auto im Griff."},
         {"tag": "THEORIE", "n": "Las Vegas, USA", "t": "Nachtrennen über den Strip mit einer fast 2 km langen Geraden. Windschatten ohne Ende, aber kalter Asphalt und wenig Grip."}
       ],
-      "fz": "Zwei Rennen, drei echte Titelkandidaten und ein halbes Fahrerlager auf Jobsuche. Der nächste Boxenfunk kommt am 07.12., dann mit allen Folgen des Finales."
+      "fz": "Zwei Rennen, drei echte Titelkandidaten und ein halbes Fahrerlager auf Jobsuche. Das nächste Paddock Magazin kommt am 07.12., dann mit allen Folgen des Finales."
     }
   ]
 }

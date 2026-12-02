@@ -475,3 +475,7 @@ svg.ico{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
 @media (max-width:1050px){.cb-grid{grid-template-columns:1fr 1fr}.cb-grid>.depot{grid-column:1/-1;order:-1}}
 @media (max-width:900px){.cb{grid-template-columns:1fr}.cb-drv{min-height:0}.cb-tele{grid-template-columns:1fr 1fr}.cb-c:nth-child(-n+3){border-top:1px solid var(--line)}.cb-c:nth-child(-n+2){border-top:0}.cb-c:nth-child(odd){border-left:0}.cb-c b{font-size:25px}.cb-quick{grid-template-columns:repeat(3,1fr)}.cb-grid{grid-template-columns:1fr}.cb-drv h1{font-size:38px}.cb-num{font-size:100px}}
 @media (max-width:420px){.cb-c{padding:14px}.cb-c b{font-size:22px}.cb-q{font-size:13px;padding:12px 4px}}
+/* Garage: mit dem eigenen Auto auf die Rennstrecke (02.12.2026) */
+.bay .bay-race{display:inline-flex;align-items:center;gap:7px;margin:12px 4px 0;padding:8px 14px;background:var(--red,#e10600);color:#fff;border:0;border-radius:9px;font-weight:700;font-size:13.5px;text-decoration:none;text-transform:uppercase;letter-spacing:.04em}
+.bay .bay-race:hover{filter:brightness(1.12)}
+.bay .bay-race svg.ico{width:16px;height:16px}
