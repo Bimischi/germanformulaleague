@@ -527,6 +527,19 @@ tr.wk td{background:var(--panel-2);font-family:var(--f-display);font-weight:700;
 .np-fazit span{font-family:var(--f-display);font-weight:700;font-style:italic;font-size:16px;line-height:1.3}
 .np-foot{margin-top:10px;padding-top:6px;font-size:12px;color:#6b6556;text-align:center;font-style:italic}
 @media (max-width:760px){.np{padding:14px 12px}.np-mast img{width:44px;height:44px}.np-mast b{font-size:28px}.np-mast em{font-size:11px;padding:4px 8px}.np h1.np-hl{font-size:36px}.np-dek{font-size:16px}.np-cols{grid-template-columns:minmax(0,1fr)}.np-card.first .np-hl{font-size:32px}.np-hl{font-size:26px}.np-pod img{height:70px}.np-pod.p1 img{height:100px}.np-pod b{font-size:14px}.np-pn{font-size:26px}.np-fazit{flex-direction:column;align-items:flex-start}.np-fazit b{margin-left:44px}.np-bar{font-size:11px}}
+/* GFL Boxenfunk (Gerüchte) */
+.bf-tag{display:inline-block;font-family:var(--f-display);font-weight:800;font-style:italic;letter-spacing:.1em;text-transform:uppercase;font-size:11px;line-height:1;padding:4px 7px;border-radius:2px;color:#fff;vertical-align:middle;margin-right:8px}
+.bf-ok{background:#1f8a4c}.bf-ru{background:#d9731a}.bf-hot{background:#c8102e}.bf-th{background:#2f5fa8}
+.bf-it{padding:10px 0 12px;border-bottom:1px solid rgba(0,0,0,.14)}.bf-it:last-child{border-bottom:0}
+.bf-it>b{font-family:var(--f-display);font-weight:800;font-size:19px;line-height:1.15;vertical-align:middle}
+.bf-it>p{margin:6px 0 0}
+.np-box .bf-tag{font-size:10px;padding:3px 6px}
+.bf-t td:nth-child(3){color:#999;text-align:center}
+.bf-stamp{position:absolute;right:16px;bottom:44px;transform:rotate(-12deg);border:3px solid #c8102e;color:#c8102e;font-family:var(--f-display);font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:.08em;font-size:22px;padding:6px 12px;border-radius:4px;opacity:.85;max-width:160px;text-align:center;line-height:1}
+.np-card.first .bf-stamp{font-size:34px;right:28px;bottom:60px;max-width:none}
+.bf-card:not(.first) .np-hl,.bf-card:not(.first) .np-sub{max-width:64%}
+.np-card.first.bf-card .np-hl,.np-card.first.bf-card .np-sub{max-width:72%}
+@media (max-width:760px){.np-card.first .bf-stamp{font-size:20px;right:12px;bottom:40px}.np-card.first.bf-card .np-hl,.np-card.first.bf-card .np-sub{max-width:none}.bf-card .bf-stamp{position:static;align-self:flex-end;margin-top:4px}.bf-card:not(.first) .np-hl,.bf-card:not(.first) .np-sub{max-width:none}}
 @media print{body{background:#fff!important}#ticker,header.top,footer,.np-back,#savebar-slot{display:none!important}main.wrap{padding:0!important;max-width:none!important}.np{box-shadow:none;max-width:none;padding:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 /* Startseite */
 .st-hero{display:flex;align-items:center;gap:18px;margin:6px 0 22px}
@@ -2596,8 +2609,36 @@ function newsFor(s,r){
 }
 function troKey(r){var n=r.name||'',M=[['Australien','aus'],['Spanien','esp'],['Kanada','can'],['sterreich','aut'],['Monza','mon'],['Belgien','bel'],['Niederlande','ned'],['Emilia','imo'],['Imola','imo'],['Italien','imo'],['Abu Dhabi','abu'],['Brasilien','bra'],['Paulo','bra']],k='bel';M.some(function(m){if(n.indexOf(m[0])>=0){k=m[1];return true;}return false;});return k;}
 function allNews(){var s=S(defaultSeason());if(!s)return [];return sortedRaces(s).map(function(r){return newsFor(s,r);}).filter(Boolean).reverse();}
+/* GFL Boxenfunk (geruechte.json): alle BFT Tage Gerüchte, Wechsel und Strecken. Eine Ausgabe erscheint erst ab ihrem Datum. */
+var BF=[],BFT=5;
+function isoToday(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+function deDate(iso){var p=String(iso||'').split('-');return p.length===3?p[2]+'.'+p[1]+'.'+p[0]:iso;}
+function bfList(){var t=isoToday();return BF.filter(function(b){return b&&b.date&&b.date<=t;}).sort(function(a,b){return a.date<b.date?1:-1;});}
+function bfNext(b){var d=new Date(b.date+'T12:00:00');d.setDate(d.getDate()+BFT);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+var BF_TAG={'BESTÄTIGT':'ok','GERÜCHT':'ru','HEISS':'hot','THEORIE':'th','FINALE':'hot','SAISON 2':'ok'};
+function bfTag(t){return '<span class="bf-tag bf-'+(BF_TAG[t]||'th')+'">'+esc(t)+'</span>';}
+function bfCard(b,first){return '<a class="np-card bf-card'+(first?' first':'')+'" href="#news" data-act="newsOpen" data-id="'+esc(b.id)+'"><span class="np-mini"><img src="logo.png" alt=""><b>GFL BOXENFUNK</b><em>Ausgabe '+esc(b.no)+'</em></span><span class="np-kick">Gerüchte · Wechsel · Strecken · '+esc(deDate(b.date))+'</span><b class="np-hl">'+esc(b.ha)+' <span>'+esc(b.hb)+'</span></b><span class="np-sub">'+esc(b.sub)+'</span><span class="bf-stamp">Gerüchte&shy;küche</span><span class="np-more">Boxenfunk lesen ›</span></a>';}
+function bfArticle(b){
+  var s=S(defaultSeason()),sec=function(t){return '<h3 class="np-sh"><span>'+esc(t)+'</span></h3>';};
+  var zu=draft.marktZuteilung||{},tr=Object.keys(zu).map(function(n){var d=null;(s?s.drivers:[]).forEach(function(x){if(x.name===n)d=x;});var a=d&&team(s,d.team),z=team(s,zu[n]);return z?'<tr><td>'+esc(n)+'</td><td>'+esc(a?a.name:'–')+'</td><td>›</td><td><b>'+esc(z.name)+'</b></td></tr>':'';}).join('');
+  var wm=s?'<table class="np-t"><tbody>'+driverRows(s).slice(0,5).map(function(x){return '<tr><td>'+x.pos+'.</td><td>'+esc(dName(s,x.id))+'</td><td>'+fmtP(x.total)+'</td></tr>';}).join('')+'</tbody></table>':'';
+  var it=function(x){return '<div class="bf-it">'+bfTag(x.tag)+'<b>'+esc(x.h||x.n)+'</b><p>'+esc(x.t)+'</p></div>';};
+  return '<p class="np-back"><a href="#news" data-act="newsOpen" data-id="">‹ Alle Ausgaben</a> · <button type="button" class="np-print" onclick="window.print()">Zeitung drucken</button></p>'+
+    '<article class="np bf"><header class="np-mast"><img src="logo.png" alt=""><div><b>GFL BOXENFUNK</b><span>Gerüchte aus dem Fahrerlager</span></div><em>Saison 1<br>Ausgabe '+esc(b.no)+'</em></header>'+
+    '<div class="np-bar"><span>Gerüchte · Wechsel · Strecken</span><i></i><span>'+esc(deDate(b.date))+'</span></div>'+
+    '<h1 class="np-hl">'+esc(b.ha)+' <span>'+esc(b.hb)+'</span></h1><p class="np-dek">'+esc(b.sub)+'</p>'+
+    '<div class="np-cols"><div class="np-body">'+(b.intro?'<p class="np-first">'+esc(b.intro)+'</p>':'')+
+      sec('Wechsel und Gerüchte')+(b.items||[]).map(it).join('')+
+      ((b.strecken||[]).length?sec('Strecken: Finale und Saison 2')+b.strecken.map(it).join(''):'')+'</div>'+
+    '<aside>'+(tr?'<div class="np-box">'+sec('Bestätigt für Saison 2')+'<table class="np-t bf-t"><tbody>'+tr+'</tbody></table></div>':'')+
+      (wm?'<div class="np-box">'+sec('Fahrer-WM')+wm+'</div>':'')+
+      '<div class="np-box">'+sec('So lesen')+'<p>'+bfTag('BESTÄTIGT')+' offiziell von der Ligaleitung</p><p>'+bfTag('GERÜCHT')+' wird im Fahrerlager erzählt</p><p>'+bfTag('THEORIE')+' Spekulation der Redaktion</p><p>'+bfTag('HEISS')+' gerade das große Thema</p></div></aside></div>'+
+    (b.fz?'<div class="np-fazit"><b>FAZIT:</b><span>'+esc(b.fz)+'</span></div>':'')+
+    '<footer class="np-foot">GFL Boxenfunk · erscheint alle '+BFT+' Tage · nächste Ausgabe am '+esc(deDate(bfNext(b)))+' · Gerüchte und Theorien sind augenzwinkernde Spekulation, nur „Bestätigt“ ist offiziell</footer></article>';
+}
 function newsTicker(){
   var s=S(defaultSeason()),items=[];if(!s)return '';
+  var b0=bfList()[0];if(b0)(b0.items||[]).filter(function(x){return x.tag==='GERÜCHT'||x.tag==='HEISS';}).slice(0,2).forEach(function(x){items.push('<a href="#news" data-act="newsOpen" data-id="'+esc(b0.id)+'"><b>'+esc(x.tag)+' </b>'+esc(x.h)+'</a>');});
   allNews().slice(0,6).forEach(function(n){items.push('<a href="#news" data-act="newsOpen" data-id="'+esc(n.id)+'"><b>'+esc((n.r.short||'')+' ')+'</b>'+esc(n.h)+'</a>');});
   var pens=(s.penalties||[]).slice(-3).reverse();pens.forEach(function(p){items.push('<a href="#strafen"><b>STRAFE </b>'+esc(dName(s,p.d))+': '+esc(p.why||'Entscheidung der Rennleitung')+'</a>');});
   var zu=draft.marktZuteilung||{};Object.keys(zu).slice(0,4).forEach(function(n){var t=team(s,zu[n]);if(t)items.push('<a href="#marktwerte"><b>TRANSFER </b>'+esc(n)+' fährt nächste Saison für '+esc(t.name)+'</a>');});
@@ -2606,11 +2647,12 @@ function newsTicker(){
   return '<div class="nt"><span class="nt-l">News</span><div class="nt-w"><div class="nt-t" style="animation-duration:'+Math.max(30,items.length*9)+'s">'+row+'<i>◆</i>'+row+'<i>◆</i></div></div></div>';
 }
 function viewNews(){
-  var L=allNews();
-  if(ui.newsId){var n=null;L.forEach(function(x){if(x.id===ui.newsId)n=x;});if(n)return newsArticle(n);}
-  var h='<div class="sec-head"><div><h2>News</h2><p class="meta">GFL Racing News · nach jedem Rennen eine neue Ausgabe</p></div></div>';
-  if(!L.length)return h+emptyBox('Noch keine Ausgabe','Nach dem ersten Rennen erscheint hier der erste Bericht.');
-  return h+'<div class="np-list">'+L.map(function(n,i){var k=troKey(n.r);return '<a class="np-card'+(i===0?' first':'')+'" href="#news" data-act="newsOpen" data-id="'+esc(n.id)+'"><span class="np-mini"><img src="logo.png" alt=""><b>GFL RACING NEWS</b><em>Ausgabe '+n.no+'</em></span><span class="np-kick">'+esc(n.place.toUpperCase())+' | Rennbericht · '+esc(n.date)+'</span><b class="np-hl">'+esc(n.ha)+' <span>'+esc(n.hb)+'</span></b><span class="np-sub">'+esc(n.sub)+'</span><img class="np-tro" src="bereich-img/t_'+k+'.webp" alt="" loading="lazy"><span class="np-more">Zeitung lesen ›</span></a>';}).join('')+'</div>';
+  var L=allNews(),B=bfList();
+  if(ui.newsId){var n=null;L.forEach(function(x){if(x.id===ui.newsId)n=x;});if(n)return newsArticle(n);var bb=null;B.forEach(function(x){if(x.id===ui.newsId)bb=x;});if(bb)return bfArticle(bb);}
+  var h='<div class="sec-head"><div><h2>News</h2><p class="meta">GFL Racing News nach jedem Rennen · GFL Boxenfunk mit Gerüchten und Wechseln alle '+BFT+' Tage</p></div></div>';
+  if(!L.length&&!B.length)return h+emptyBox('Noch keine Ausgabe','Nach dem ersten Rennen erscheint hier der erste Bericht.');
+  var M=L.map(function(n){return {k:'r',d:n.r.date||'',n:n};}).concat(B.map(function(b){return {k:'b',d:b.date,n:b};})).sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:a.k===b.k?0:(a.k==='b'?-1:1);});
+  return h+'<div class="np-list">'+M.map(function(m,i){if(m.k==='b')return bfCard(m.n,i===0);var n=m.n,k=troKey(n.r);return '<a class="np-card'+(i===0?' first':'')+'" href="#news" data-act="newsOpen" data-id="'+esc(n.id)+'"><span class="np-mini"><img src="logo.png" alt=""><b>GFL RACING NEWS</b><em>Ausgabe '+n.no+'</em></span><span class="np-kick">'+esc(n.place.toUpperCase())+' | Rennbericht · '+esc(n.date)+'</span><b class="np-hl">'+esc(n.ha)+' <span>'+esc(n.hb)+'</span></b><span class="np-sub">'+esc(n.sub)+'</span><img class="np-tro" src="bereich-img/t_'+k+'.webp" alt="" loading="lazy"><span class="np-more">Zeitung lesen ›</span></a>';}).join('')+'</div>';
 }
 function newsArticle(n){
   var s=S(defaultSeason());
@@ -2701,6 +2743,7 @@ function load(){
     ui.season=defaultSeason();ui.admSeason=ui.season;
     readHash();render();showNotice();
     fetch("marktwerte.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(m){if(m&&m.fahrer){MW=m;if(ui.view==="marktwerte")render();}}).catch(function(){});
+    fetch("geruechte.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(g){if(g&&Array.isArray(g.ausgaben)){BF=g.ausgaben;BFT=g.takt||5;render();}}).catch(function(){});
     fetch("bewertung.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(b){if(b&&b.fahrer){RATE=b;if(ui.view!=="verwaltung")render();}}).catch(function(){});
     var tok=storedToken();
     if(tok){var remember=false;try{remember=!!localStorage.getItem('gfl-token');}catch(e){}login(tok,remember,true);}
