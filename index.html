@@ -784,6 +784,23 @@ header.top{background:#0a0b0e;border-bottom:3px solid var(--red)}
 .sc-cd small{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
 @media (max-width:900px){.sc-board{grid-template-columns:repeat(3,minmax(0,1fr))}.sc-race{grid-column:1/-1;border-bottom:1px solid var(--line)}.sc-c:nth-child(2){border-left:0}}
 @media (max-width:520px){.sc-board{grid-template-columns:1fr 1fr}.sc-c{padding:12px 14px}.sc-c>b{font-size:20px}.sc-c:nth-child(4){border-left:0;grid-column:1/-1;border-top:1px solid var(--line)}}
+/* Verwaltung · Nutzerverhalten */
+.u-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.u-kpi>div{background:#0f1116;border:1px solid var(--line);border-top:3px solid var(--red);border-radius:6px;padding:12px}
+.u-kpi b{display:block;font-size:28px;line-height:1.1}
+.u-kpi span{font-size:13px;opacity:.75}
+.u-tbl{overflow-x:auto}
+.u-tbl table{width:100%;border-collapse:collapse;font-size:14px}
+.u-tbl th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;opacity:.7;padding:6px 8px;border-bottom:1px solid var(--line)}
+.u-tbl td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.u-barc{width:28%;min-width:90px}
+.u-bar{display:block;height:8px;border-radius:4px;background:var(--red);min-width:2px}
+.u-warn{color:#ff6b6b}.u-ok{color:#5fd68a}
+.u-chips{display:flex;flex-wrap:wrap;gap:6px}
+.u-chips span{background:#0f1116;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px}
+.u-row{cursor:pointer}.u-row:hover td,.u-row.on td{background:rgba(255,255,255,.04)}
+.u-det td{background:#0c0d11}
+.u-det-in p{margin:4px 0}.u-det-in ul{margin:4px 0 0 18px;padding:0;font-size:13px}
 </style>
 </head>
 <body>
@@ -1974,7 +1991,7 @@ function viewDatenschutz(){
     (gmail?'<p>Unser E-Mail-Postfach wird bei Google Gmail geführt (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Dabei kann es zu einer Übermittlung an die Google LLC in den USA kommen; Google ist nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO). Weitere Informationen: <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener">Datenschutzerklärung von Google</a>.</p>':'')+
     '<p>Für Nachrichten über Discord gilt zusätzlich die Datenschutzerklärung von Discord Inc. Die Daten werden gelöscht, sobald die Anfrage erledigt ist und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>';
   b+='<h3>10. Externe Links</h3><p>Links zu Discord, YouTube, Twitch, TikTok und anderen Diensten sind einfache Verweise; es werden keine Inhalte dieser Dienste eingebettet. Erst wenn Sie einen solchen Link anklicken, werden Daten an den jeweiligen Anbieter übertragen. Dann gilt dessen Datenschutzerklärung.</p>';
-  b+='<h3>11. „Mein Bereich“ (Spielgeld) und GFL-Server</h3><p>In „Mein Bereich“ können sich Ligafahrer mit einem Zugangscode der Liga-Leitung anmelden. Dafür legt die Seite eine anonyme Anmeldung ohne E-Mail und ohne Passwort bei unserem Datenbank-Dienstleister Supabase Inc. (970 Toa Payoh North #07-04, Singapur 318992) an; die Datenbank liegt in einem Rechenzentrum in Frankfurt am Main (EU). Gespeichert werden der Fahrername, eine zufällige Geräte-Kennung, der Spielstand (Spielgeld, Kontobewegungen, Aktien, Gold, gekaufte virtuelle Häuser, Autos, Uhren und Extras, Wetten, Zähler, wie oft welche Bereiche und Funktionen genutzt wurden, damit wir selten genutzte Funktionen erkennen und entfernen können) sowie Überweisungen zwischen Fahrern mit optionaler Nachricht. Gehälter und Prämien im Spiel werden aus den öffentlichen Ligaergebnissen und Fahrerbewertungen berechnet. Häuser, Autos, Uhren, Extras und Goldbestand sind für andere Besucher sichtbar, Kontostand und Kontobewegungen nicht. Es handelt sich ausschließlich um Spielgeld ohne echten Wert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Nutzung des Angebots auf Wunsch des Fahrers). Supabase verarbeitet die Daten in unserem Auftrag auf Grundlage eines Auftragsverarbeitungsvertrags (Art. 28 DSGVO). Soweit Supabase oder dessen Unterauftragnehmer (zum Beispiel Amazon Web Services) im Einzelfall aus einem Land außerhalb der EU auf die Daten zugreifen, erfolgt das auf Grundlage der EU-Standardvertragsklauseln (Art. 46 Abs. 2 lit. c DSGVO) bzw. des EU-US Data Privacy Framework (Art. 45 DSGVO). Zusätzlich speichert Ihr Browser eine Kopie des Spielstands und die Anmeldedaten im lokalen Speicher (Einträge „gfl-bereich…“, „gfl-sb“ und für die Rennstrecke „gfl-tt…“ mit Einstellungen und Rundenzeiten); das ist für die Funktion erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Auf Wunsch löschen wir Ihren Spielstand vollständig.</p>';
+  b+='<h3>11. „Mein Bereich“ (Spielgeld) und GFL-Server</h3><p>In „Mein Bereich“ können sich Ligafahrer mit einem Zugangscode der Liga-Leitung anmelden. Dafür legt die Seite eine anonyme Anmeldung ohne E-Mail und ohne Passwort bei unserem Datenbank-Dienstleister Supabase Inc. (970 Toa Payoh North #07-04, Singapur 318992) an; die Datenbank liegt in einem Rechenzentrum in Frankfurt am Main (EU). Gespeichert werden der Fahrername, eine zufällige Geräte-Kennung, der Spielstand (Spielgeld, Kontobewegungen, Aktien, Gold, gekaufte virtuelle Häuser, Autos, Uhren und Extras, Wetten, Zähler, wie oft welche Bereiche und Funktionen genutzt wurden, damit wir selten genutzte Funktionen erkennen und entfernen können) sowie Überweisungen zwischen Fahrern mit optionaler Nachricht. Die Liga-Leitung kann diese Spielstände und Zähler je Fahrer in einer geschützten Auswertung einsehen (wer angemeldet ist, was gekauft wurde, welche Bereiche genutzt werden). Dafür lädt der Rechner der Liga-Leitung sie verschlüsselt (AES-256) in die Datei nutzung.dat auf GitHub; lesbar sind sie nur mit dem Schlüssel der Liga-Leitung. Gehälter und Prämien im Spiel werden aus den öffentlichen Ligaergebnissen und Fahrerbewertungen berechnet. Häuser, Autos, Uhren, Extras und Goldbestand sind für andere Besucher sichtbar, Kontostand und Kontobewegungen nicht. Es handelt sich ausschließlich um Spielgeld ohne echten Wert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Nutzung des Angebots auf Wunsch des Fahrers). Supabase verarbeitet die Daten in unserem Auftrag auf Grundlage eines Auftragsverarbeitungsvertrags (Art. 28 DSGVO). Soweit Supabase oder dessen Unterauftragnehmer (zum Beispiel Amazon Web Services) im Einzelfall aus einem Land außerhalb der EU auf die Daten zugreifen, erfolgt das auf Grundlage der EU-Standardvertragsklauseln (Art. 46 Abs. 2 lit. c DSGVO) bzw. des EU-US Data Privacy Framework (Art. 45 DSGVO). Zusätzlich speichert Ihr Browser eine Kopie des Spielstands und die Anmeldedaten im lokalen Speicher (Einträge „gfl-bereich…“, „gfl-sb“ und für die Rennstrecke „gfl-tt…“ mit Einstellungen und Rundenzeiten); das ist für die Funktion erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Auf Wunsch löschen wir Ihren Spielstand vollständig.</p>';
   b+='<h3>12. Empfänger und Übermittlung in Drittländer</h3><p>Empfänger personenbezogener Daten sind nur die oben genannten technischen Dienstleister: GitHub (Hosting), Supabase (Datenbank für „Mein Bereich“, Frankfurt)'+(gmail?', Google (E-Mail)':'')+' sowie Discord, wenn Sie uns dort schreiben. Eine Übermittlung in die USA erfolgt nur an Anbieter, die nach dem EU-US Data Privacy Framework zertifiziert sind. Wir verkaufen keine Daten und geben sie nicht zu Werbezwecken weiter.</p>';
   b+='<h3>13. Speicherdauer</h3><p>Wir speichern personenbezogene Daten nur so lange, wie es für den jeweiligen Zweck nötig ist. Ergebnisse, Bewertungen und Strafen bleiben als Ligaarchiv erhalten, solange die Liga besteht oder bis ein Fahrer der Veröffentlichung wirksam widerspricht. Strafpunkte gelten nach dem Regelwerk saisonübergreifend. Wie lange GitHub die Server-Logfiles speichert, legt GitHub in seiner Datenschutzerklärung fest.</p>';
   b+='<h3>14. Keine Pflicht zur Bereitstellung, keine automatisierte Entscheidung</h3><p>Sie sind nicht verpflichtet, uns personenbezogene Daten bereitzustellen; diese Seite können Sie ohne Angabe von Daten nutzen. Eine automatisierte Entscheidungsfindung einschließlich Profiling nach Art. 22 DSGVO findet nicht statt. Strafen und Bewertungen legt die Liga-Leitung persönlich fest; die Seite berechnet nur die im Regelwerk festgelegten Folgen von Strafpunkten.</p>';
@@ -2020,13 +2037,89 @@ function viewLogin(){
     '<li>Bei „Expiration“ ein Ablaufdatum wählen, ganz unten auf <strong>Generate token</strong> klicken und den ganzen Text, der mit <code>ghp_</code> beginnt, mit dem Kopier-Symbol kopieren.</li>'+
     '<li>Den Schlüssel oben einfügen und anmelden. Gib ihn niemandem weiter. Er bleibt nur in deinem Browser gespeichert.</li></ol></section>';
 }
+
+/* ---------- Verwaltung · Nutzerverhalten (02.12.2026) ----------
+   Der PC liest alle 30 Min. die Spielstände (geheimer Schlüssel bleibt auf dem PC) und legt sie verschlüsselt als nutzung.dat ab.
+   Entschlüsselt wird nur hier im Browser mit dem Schlüssel aus F:\Claude\Server\Nutzung (AES-256 + HMAC, PBKDF2). */
+var USG={data:null,err:'',busy:false,open:null};
+var USG_TAB={acc:'Übersicht',hub:'Trophäen',mkt:'Börse',bets:'Wetten',drv:'Fahrer',home:'Zuhause',vault:'Tresor & Gold',shop:'Shop'};
+var USG_ACT={bplace:'Wette abgegeben',buy:'Im Shop gekauft',buyS:'Aktie gekauft',sellS:'Aktie verkauft',sell:'Shop-Artikel verkauft',gbuy:'Gold gekauft',gsell:'Gold verkauft',send:'Überweisung',visit:'Fahrer besucht',tabsel:'Aktie aus dem Depot geöffnet',sel:'Aktie angesehen',shelf:'Pokal ins Regal',unshelf:'Pokal aus dem Regal',cat:'Shop-Kategorie gewechselt',hsell:'Haus verkauft',moveto:'Umgezogen',goshop:'Zum Shop',dsel:'Fahrer ausgewählt',logout:'Abgemeldet',bstake:'Wetteinsatz geändert',gq:'Goldmenge gewählt',q:'Stückzahl gewählt'};
+function u8(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+function usageLoad(pass,remember){
+  if(!window.crypto||!crypto.subtle){USG.err='Dieser Browser kann die Daten nicht entschlüsseln.';render();return;}
+  USG.busy=true;USG.err='';render();var cs=crypto.subtle,f,iv,ct;
+  fetch('nutzung.dat?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('Noch keine Daten vom PC hochgeladen.');return r.json();})
+  .then(function(j){f=j;iv=u8(f.i);ct=u8(f.c);return cs.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveBits']);})
+  .then(function(k){return cs.deriveBits({name:'PBKDF2',salt:u8(f.s),iterations:f.n||150000,hash:'SHA-256'},k,512);})
+  .then(function(bits){var b=new Uint8Array(bits),msg=new Uint8Array(iv.length+ct.length);msg.set(iv);msg.set(ct,iv.length);
+    return cs.importKey('raw',b.slice(32),{name:'HMAC',hash:'SHA-256'},false,['verify']).then(function(hk){return cs.verify('HMAC',hk,u8(f.m),msg);})
+      .then(function(ok){if(!ok)throw new Error('key');return cs.importKey('raw',b.slice(0,32),{name:'AES-CBC'},false,['decrypt']);});})
+  .then(function(ak){return cs.decrypt({name:'AES-CBC',iv:iv},ak,ct);})
+  .then(function(pt){USG.data=JSON.parse(new TextDecoder().decode(pt));USG.busy=false;if(remember){try{localStorage.setItem('gfl-nutzung-key',pass);}catch(e){}}render();})
+  .catch(function(e){USG.busy=false;USG.data=null;USG.err=e&&e.message==='key'?'Der Schlüssel passt nicht.':(e&&e.message)||'Fehler beim Laden.';if(e&&e.message==='key'){try{localStorage.removeItem('gfl-nutzung-key');}catch(x){}}render();});
+}
+function usageKey(){try{return localStorage.getItem('gfl-nutzung-key')||'';}catch(e){return '';}}
+function uDate(v){if(!v)return '–';var d=new Date(typeof v==='number'?v:Date.parse(v));if(isNaN(d))return '–';var p=function(n){return (n<10?'0':'')+n;};return p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
+function uAgo(v){if(!v)return '';var t=typeof v==='number'?v:Date.parse(v),m=Math.round((Date.now()-t)/6e4);if(m<60)return 'vor '+Math.max(1,m)+' Min.';var h=Math.round(m/60);if(h<48)return 'vor '+h+' Std.';return 'vor '+Math.round(h/24)+' Tagen';}
+function uEur(v){return (v<0?'− ':'')+'€ '+Math.abs(Math.round(v||0)).toLocaleString('de-DE');}
+function uLast(d){var a=d.use&&d.use.last||0,b=d.upd?Date.parse(d.upd):0;return Math.max(a||0,b||0)||null;}
+function uClicks(d){var n=0,u=d.use;if(!u)return 0;[u.t,u.a].forEach(function(o){if(o)for(var k in o)n+=+o[k]||0;});return n;}
+function uFav(d){var u=d.use&&d.use.t,b=null;if(u)for(var k in u)if(!b||u[k]>u[b])b=k;return b?USG_TAB[b]||b:'–';}
+function viewUsage(){
+  var h='<section class="panel"><h3>'+ico('users')+' Nutzerverhalten</h3>';
+  if(!USG.data){
+    var k=usageKey();if(k&&!USG.busy&&!USG.err){setTimeout(function(){usageLoad(k,false);},0);return h+'<p class="muted">Daten werden entschlüsselt …</p></section>';}
+    return h+'<p class="muted">Wer ist angemeldet, wer kauft was, welche Bereiche werden genutzt. Die Daten kommen alle 30 Minuten verschlüsselt von deinem PC. Zum Öffnen brauchst du den Schlüssel: Doppelklick auf <b>F:\\Claude\\Server\\Nutzung\\Schlüssel kopieren.cmd</b>, dann hier einfügen.</p>'+
+      '<div class="fgrid"><label class="f">Schlüssel<input type="password" id="usage-key" autocomplete="off" placeholder="Schlüssel einfügen"></label></div>'+
+      '<label class="f" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="usage-rem" checked style="width:auto"> Auf diesem Gerät merken</label>'+
+      '<p style="margin-top:12px"><button class="btn primary" data-act="usageUnlock"'+(USG.busy?' disabled':'')+'>'+(USG.busy?'Entschlüssele …':'Öffnen')+'</button></p>'+(USG.err?'<p class="banner warn">'+esc(USG.err)+'</p>':'')+'</section>';}
+  var D=USG.data,dr=D.drivers||[],now=Date.now(),inn=dr.filter(function(d){return d.login;}),out=dr.filter(function(d){return !d.login;});
+  var a7=inn.filter(function(d){var l=uLast(d);return l&&now-l<7*864e5;}).length,a1=inn.filter(function(d){var l=uLast(d);return l&&now-l<864e5;}).length;
+  h+='<p class="meta">Stand: '+uDate(D.t)+' ('+uAgo(D.t)+') · kommt alle 30 Minuten vom PC, solange er läuft. <button class="btn small" data-act="usageReload">Neu laden</button> <button class="btn small" data-act="usageForget">Schlüssel vergessen</button></p>';
+  h+='<div class="u-kpi"><div><b>'+dr.length+'</b><span>Fahrer gesamt</span></div><div><b>'+inn.length+'</b><span>angemeldet</span></div><div><b>'+out.length+'</b><span>nie angemeldet</span></div><div><b>'+a7+'</b><span>aktiv in 7 Tagen</span></div><div><b>'+a1+'</b><span>aktiv heute</span></div></div></section>';
+  // Bereiche
+  var tc={},tu={},ac={},au={},withUse=0;inn.forEach(function(d){var u=d.use;if(!u)return;withUse++;for(var k in (u.t||{})){tc[k]=(tc[k]||0)+u.t[k];tu[k]=(tu[k]||0)+1;}for(k in (u.a||{})){ac[k]=(ac[k]||0)+u.a[k];au[k]=(au[k]||0)+1;}});
+  var mx=1;for(var k in tc)mx=Math.max(mx,tc[k]);
+  h+='<section class="panel"><h3>'+ico('gauge')+' Bereiche in „Mein Bereich“</h3><p class="meta">Gezählt seit 02.12.2026 · '+withUse+' Fahrer mit Zählern. Was kaum jemand öffnet, ist ein Kandidat zum Entfernen.</p><div class="u-tbl"><table><thead><tr><th>Bereich</th><th>Aufrufe</th><th>Fahrer</th><th class="u-barc"></th><th>Einschätzung</th></tr></thead><tbody>'+
+    Object.keys(USG_TAB).map(function(t){var c=tc[t]||0,n=tu[t]||0,e=withUse<3?'<span class="muted">noch zu wenig Daten</span>':n<=Math.max(1,Math.floor(withUse*.15))?'<span class="u-warn">kaum genutzt</span>':'<span class="u-ok">wird genutzt</span>';
+      return '<tr><td>'+esc(USG_TAB[t])+'</td><td>'+c+'</td><td>'+n+'</td><td class="u-barc"><i class="u-bar" style="width:'+Math.round(100*c/mx)+'%"></i></td><td>'+e+'</td></tr>';}).join('')+'</tbody></table></div>';
+  var acts=Object.keys(ac).filter(function(k){return k!=='tab';}).sort(function(a,b){return ac[b]-ac[a];});
+  if(acts.length)h+='<div class="u-chips">'+acts.map(function(k){return '<span>'+esc(USG_ACT[k]||k)+' <b>'+ac[k]+'</b> <small>('+au[k]+' Fahrer)</small></span>';}).join('')+'</div>';
+  h+='</section>';
+  // Fahrer
+  var L=inn.slice().sort(function(a,b){return (uLast(b)||0)-(uLast(a)||0);});
+  h+='<section class="panel"><h3>'+ico('list-ordered')+' Fahrer</h3><p class="meta">Auf eine Zeile tippen für Details: Besitz, Depot, genutzte Bereiche und letzte Buchungen.</p><div class="u-tbl"><table><thead><tr><th>Fahrer</th><th>Zuletzt aktiv</th><th>Konto</th><th>Klicks</th><th>Am meisten</th><th>Besitz</th><th>Wetten</th></tr></thead><tbody>'+
+    L.map(function(d){var own=[(d.houses||[]).length+' Häuser',(d.cars||[]).length+' Autos',(d.watches||[]).length+' Uhren',(d.hold||[]).length+' Aktien'+(d.gold?' · '+d.gold+' Gold':'')].join(' · '),op=USG.open===d.n;
+      var r='<tr class="u-row'+(op?' on':'')+'" data-act="usageOpen" data-id="'+esc(d.n)+'"><td><b>'+esc(d.n)+'</b></td><td>'+uDate(uLast(d))+'<br><small class="muted">'+uAgo(uLast(d))+'</small></td><td>'+uEur(d.cash)+'</td><td>'+uClicks(d)+'</td><td>'+esc(uFav(d))+'</td><td><small>'+esc(own)+'</small></td><td>'+(d.bets||0)+(d.betsOpen?' <small class="muted">('+d.betsOpen+' offen)</small>':'')+'</td></tr>';
+      if(op)r+='<tr class="u-det"><td colspan="7">'+usageDetail(d)+'</td></tr>';return r;}).join('')+'</tbody></table></div></section>';
+  // Aktivitäten
+  var F=(D.feed||[]).slice(0,40);
+  h+='<section class="panel"><h3>'+ico('receipt')+' Letzte Käufe und Buchungen</h3>'+(F.length?'<div class="u-tbl"><table><tbody>'+F.map(function(x){return '<tr><td><small class="muted">'+uDate(x.at)+'</small></td><td><b>'+esc(x.n)+'</b></td><td>'+esc(x.l)+'</td><td class="'+(x.v>=0?'u-ok':'u-warn')+'" style="text-align:right;white-space:nowrap">'+(x.v>=0?'+ ':'')+uEur(x.v)+'</td></tr>';}).join('')+'</tbody></table></div>':'<p class="muted">Noch keine Buchungen.</p>');
+  if((D.transfers||[]).length)h+='<h4 style="margin:18px 0 6px">Überweisungen</h4><div class="u-tbl"><table><tbody>'+D.transfers.map(function(x){return '<tr><td><small class="muted">'+uDate(x.at)+'</small></td><td>'+esc(x.f)+' → '+esc(x.t)+'</td><td style="text-align:right">'+uEur(x.v)+'</td></tr>';}).join('')+'</tbody></table></div>';
+  h+='</section>';
+  h+='<section class="panel"><h3>'+ico('lock')+' Noch nie angemeldet ('+out.length+')</h3>'+(out.length?'<div class="u-chips">'+out.map(function(d){return '<span>'+esc(d.n)+'</span>';}).join('')+'</div>':'<p class="muted">Alle Fahrer haben sich schon angemeldet.</p>')+'</section>';
+  return h;
+}
+function usageDetail(d){var u=d.use||{},t=u.t||{},a=u.a||{},g=u.g;
+  var li=function(lb,arr){return arr&&arr.length?'<p><b>'+lb+':</b> '+arr.map(esc).join(', ')+'</p>':'';};
+  var h='<div class="u-det-in">'+li('Häuser',d.houses)+li('Autos',d.cars)+li('Uhren',d.watches)+li('Extras',d.extras)+
+    ((d.hold||[]).length?'<p><b>Depot:</b> '+d.hold.map(function(x){return esc(x.tk)+' ('+x.n+')';}).join(', ')+'</p>':'')+(d.gold?'<p><b>Gold:</b> '+d.gold+' Barren</p>':'')+
+    (g?'<p><b>Rennstrecke:</b> '+(g.starts||0)+'× gestartet, '+(g.laps||0)+' gültige Runden</p>':'');
+  var tk=Object.keys(t).sort(function(x,y){return t[y]-t[x];}),ak=Object.keys(a).filter(function(k){return k!=='tab';}).sort(function(x,y){return a[y]-a[x];});
+  h+=tk.length?'<p><b>Bereiche:</b> '+tk.map(function(k){return esc(USG_TAB[k]||k)+' '+t[k]+'×';}).join(' · ')+'</p>':'<p class="muted">Noch keine Zähler (seit 02.12.2026 nicht mehr eingeloggt gewesen).</p>';
+  if(ak.length)h+='<p><b>Aktionen:</b> '+ak.map(function(k){return esc(USG_ACT[k]||k)+' '+a[k]+'×';}).join(' · ')+'</p>';
+  if((d.led||[]).length)h+='<p><b>Letzte Buchungen:</b></p><ul>'+d.led.map(function(x){return '<li>'+uDate(x.at)+' · '+esc(x.l)+' · '+uEur(x.v)+'</li>';}).join('')+'</ul>';
+  return h+'</div>';}
+
 function viewAdmin(){
   if(!auth.token) return viewLogin();
   var h='<div class="sec-head"><div><h2>Verwaltung</h2><p class="meta">Änderungen sind erst ein Entwurf. Mit „Speichern &amp; veröffentlichen“ landen sie im GitHub-Projekt, etwa eine Minute später sehen sie alle.</p></div>'+
     '<div class="who">Angemeldet'+(auth.user?' als <strong>'+esc(auth.user)+'</strong>':'')+' <button class="btn small" data-act="logout">Abmelden</button></div></div>';
   if(ui.stash) h+='<p class="banner info">Es gibt einen nicht veröffentlichten Entwurf aus deiner letzten Sitzung. <button class="btn small primary" data-act="restore">Entwurf wiederherstellen</button><button class="btn small" data-act="dropStash">Verwerfen</button></p>';
   var s=S(ui.admSeason)||draft.seasons[0];
-  h+='<section class="filters"><div class="frow"><span class="flab">Saison</span><div class="chips">'+(s?seasonChips('admSeason',s.id):'')+'<button class="chip add" data-act="newSeason">+ Neue Saison</button></div></div></section>';
+  h+='<section class="filters"><div class="frow"><span class="flab">Saison</span><div class="chips">'+(s?seasonChips('admSeason',ui.admUsage?null:s.id):'')+'<button class="chip add" data-act="newSeason">+ Neue Saison</button></div></div>'+
+    '<div class="frow"><span class="flab">Auswertung</span><div class="chips"><button class="chip" data-act="admUsage" aria-pressed="'+!!ui.admUsage+'">'+ico('users')+' Nutzerverhalten</button></div></div></section>';
+  if(ui.admUsage) return h+viewUsage();
   if(!s) return h+emptyBox('Noch keine Saison','Lege mit „+ Neue Saison“ die erste an.');
   ui.admSeason=s.id;
   var er=null;s.races.forEach(function(x){if(x.id===ui.admRace)er=x;});
@@ -2353,7 +2446,12 @@ function doAction(act,el){
     case 'rateRace':ui.rSeason=el.dataset.season;ui.rRace=id;ui.rateScroll=true;break;
     case 'rateGo':ui.rate=id;ui.rSeason=el.dataset.season||'all';ui.rRace=el.dataset.race||'all';ui.rateScroll=true;go('bewertung');return;
     case 'openRace':if(el.dataset.season)ui.season=el.dataset.season;ui.race=id;go('tabelle');return;
-    case 'admSeason':ui.admSeason=id;ui.admRace=null;ui.confirm=null;break;
+    case 'admSeason':ui.admSeason=id;ui.admRace=null;ui.confirm=null;ui.admUsage=false;break;
+    case 'admUsage':ui.admUsage=true;ui.admRace=null;ui.confirm=null;break;
+    case 'usageUnlock':{var uk=document.getElementById('usage-key'),ur=document.getElementById('usage-rem');var kv=uk?uk.value.trim():'';if(!kv){USG.err='Bitte den Schlüssel einfügen.';break;}usageLoad(kv,ur?ur.checked:true);return;}
+    case 'usageReload':{var k2=usageKey();USG.data=null;USG.err='';if(k2){usageLoad(k2,false);return;}break;}
+    case 'usageForget':try{localStorage.removeItem('gfl-nutzung-key');}catch(e){}USG.data=null;USG.err='';break;
+    case 'usageOpen':USG.open=USG.open===id?null:id;break;
     case 'newSeason':{
       var base=S(ui.admSeason)||draft.seasons[0];
       var ns={id:uid(),name:'Saison '+(draft.seasons.filter(function(x){return !x.demo;}).length+1),game:base?base.game:'F1 26',demo:false,
@@ -2441,7 +2539,7 @@ function doAction(act,el){
   }
   if(NAV[act])navRender();else render();
 }
-var NAV={editRace:1,closeRace:1,champ:1,season:1,cat:1,race:1,sess:1,rec:1,admSeason:1,rSeason:1,rRace:1,rateRace:1};
+var NAV={editRace:1,closeRace:1,champ:1,season:1,cat:1,race:1,sess:1,rec:1,admSeason:1,admUsage:1,rSeason:1,rRace:1,rateRace:1};
 
 /* ---------- GitHub: Login und Speichern ----------
    Die Owner melden sich mit einem eigenen GitHub-Zugangsschlüssel an. Der Schlüssel bleibt in ihrem Browser;
