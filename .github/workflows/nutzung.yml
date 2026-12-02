@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write
 concurrency:
   group: nutzung
   cancel-in-progress: false
@@ -22,6 +23,7 @@ jobs:
           NUTZUNG_KEY: ${{ secrets.NUTZUNG_KEY }}
         run: ./.github/nutzung-export.ps1
       - name: Hochladen, falls geändert
+        id: push
         run: |
           if git diff --quiet -- nutzung.dat; then echo "Keine Änderung."; exit 0; fi
           git config user.name "github-actions[bot]"
@@ -30,3 +32,9 @@ jobs:
           git commit -m "Nutzerverhalten aktualisiert (verschlüsselt)"
           git pull --rebase
           git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Website neu veröffentlichen
+        if: steps.push.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Neubau läuft schon automatisch."
