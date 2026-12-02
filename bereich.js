@@ -234,20 +234,31 @@ function hud(){
 }
 
 /* ---------- Übersicht ---------- */
+function cbcd(t){var s=Math.max(0,Math.floor((t-Date.now())/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);function c(v,l){return '<div><b>'+('0'+v).slice(-2)+'</b><small>'+l+'</small></div>';}return c(d,'Tage')+c(h,'Std')+c(m,'Min');}
 function vAcc(){
   if(!ME)return '<div class="panel"><h3>Willkommen in Mein Bereich</h3><p class="muted">Hier haben alle GFL-Fahrer ihr Konto, ihren Trophäenschrank, ihre Häuser, Autos und Uhren und können an der Börse handeln. Melde dich mit deinem Zugangscode von der Ligaleitung an.</p><button class="btn" data-a="who">Anmelden</button></div>'+vHow();
   var d=D(ME)||{n:ME,w:0,pts:0,t0:'',t:''},t=T(d.t0)||{color:'#4A505C',name:'ohne Team'},g=salary(d),nt=T(d.t);
-  var h='<div class="sec-head"><div><p class="eyebrow">Mein Bereich · '+esc(SEA.name)+'</p><h2>Übersicht</h2></div><button class="btn sec" data-a="logout">Abmelden</button></div><div class="grid2"><div style="display:grid;gap:18px">';
-  h+='<section class="panel prof" style="--tc:'+t.color+'"><div class="prof-name"><span class="ava" style="--tc:'+t.color+'">'+ini(d.n)+'</span><div><b>'+esc(d.n)+'</b><span class="muted">'+esc(t.name)+'</span></div></div>'+
-    '<dl class="facts"><div class="fact"><dt>Marktwert</dt><dd>'+fmtP(d.w)+' Mio. €</dd></div><div class="fact"><dt>Kontostand</dt><dd class="up">'+eur(Math.round(P.cash))+'</dd></div>'+
-    '<div class="fact"><dt>Aktien &amp; Gold</dt><dd>'+eur(Math.round(depot()+goldVal()))+'</dd></div><div class="fact"><dt>Gesamtvermögen</dt><dd>'+eur(Math.round(P.cash+depot()+goldVal()))+'</dd></div></dl>'+
-    (function(){var fs=fixSal(d),sp=seasonPts(d);return '<div class="sal"><div><p class="eyebrow" style="margin:0">Festgehalt diese Saison</p><b class="up">'+eur(fs.sum)+'</b></div><p>'+(fs.r&&fs.rt!=null?esc(t.name)+': '+eur(fs.r[0])+' bis '+eur(fs.r[1])+' · deine Ø-Bewertung '+fmtP(Math.round(fs.rt*10)/10)+' → '+Math.round(fs.f*100)+' % der Spanne':'Noch keine Bewertung: Einstiegsgehalt')+'<br>Anteilig nach jedem Rennen ('+eur(Math.round(fs.sum/raceCount()))+' pro Rennen).</p></div>'+
-      '<div class="sal"><div><p class="eyebrow" style="margin:0">Punkte & Konstrukteurs-Bonus</p><b class="up">'+eur(Math.round(sp/2*RATE))+'</b></div><p>Nach jedem Rennen: deine Punkte × '+eur(RATE)+' (bisher '+fmtP(sp)+' Punkte).<br>Am Saisonende: die Hälfte deiner Punkte als Konstrukteurs-Bonus (Stand jetzt).</p></div>';})()+'</section>';
-  h+='</div>';
-  h+='<div style="display:grid;gap:18px"><section class="panel"><h3>Team für die nächste Saison</h3>'+(nt&&d.t!==d.t0?'<p style="margin:0">Eingeteilt bei <b>'+esc(nt.name)+'</b>.</p>':nt&&DATA.marktZuteilung&&DATA.marktZuteilung[d.n]?'<p style="margin:0">Du bleibst bei <b>'+esc(nt.name)+'</b>.</p>':'<p class="muted" style="margin:0">Noch nicht eingeteilt. Melde dich bei der Ligaleitung.</p>')+
-    '<p class="note">Wer sich zuerst meldet, behält den Platz. Bei zu vielen Interessenten entscheidet der Marktwert. <a href="index.html#marktwerte" style="color:var(--gold)">Zu den Marktwerten</a></p></section>'+
-    '<section class="panel"><h3>Schnellzugriff</h3><div class="chips"><button class="chip" data-a="tab" data-id="hub">Trophäenschrank</button><button class="chip" data-a="tab" data-id="mkt">Börse</button><button class="chip" data-a="tab" data-id="home">Zuhause &amp; Garage</button><button class="chip" data-a="tab" data-id="shop">Shop</button></div></section>'+
-    '<section class="panel depot"><h3>Mein Depot</h3>'+depotTable(true)+'</section></div></div>'+
+  var me=null;driverRows(SEA).forEach(function(r){if(r.id===d.id)me=r;});
+  var nr=nextRace(),fs=fixSal(d),sp=seasonPts(d),dep=depot(),gv=goldVal(),tot=P.cash+dep+gv;
+  var gain=Object.keys(P.hold).reduce(function(s,k){var o=P.hold[k];return o.n>0&&byTk(k)?s+o.n*price(k)-o.cost:s;},0);
+  var mio=function(v){return (v<0?'− ':'')+'€ '+fmtP(Math.round(Math.abs(v)/1e4)/100)+' Mio.';};
+  var h='<div class="sec-head"><div><p class="eyebrow">Mein Bereich · '+esc(SEA.name)+'</p><h2>Übersicht</h2></div><button class="btn sec" data-a="logout">'+ico('log-out')+' Abmelden</button></div>';
+  h+='<section class="cb" style="--tc:'+t.color+'"><div class="cb-drv"><span class="cb-num">'+(me?me.pos:'')+'</span><p class="eyebrow">'+esc(SEA.name)+' · Fahrer</p><h1>'+esc(d.n)+'</h1><div class="cb-team">'+ico('shirt')+esc(t.name)+'</div>'+
+    '<span class="cb-pill">'+ico('medal')+'P'+(me?me.pos:'–')+' · '+fmtP(me?me.total:0)+' Pkt</span><span class="cb-pill">'+ico('arrow-right')+'Nächste Saison: '+(nt?esc(nt.name):'offen')+'</span></div>';
+  var cell=function(ic,lb,v,sub,cls,tip){return '<div class="cb-c"'+(tip?' title="'+esc(tip)+'"':'')+'><span class="cb-l">'+ico(ic)+lb+'</span><b class="'+(cls||'')+'">'+v+'</b><small>'+sub+'</small></div>';};
+  h+='<div class="cb-tele">'+cell('landmark','Gesamtvermögen',mio(tot),eur(Math.round(tot)))+cell('wallet','Kontostand',mio(P.cash),'frei verfügbar','up')+
+    cell('chart-candlestick','Aktien &amp; Gold',mio(dep+gv),'<span class="'+(gain>=0?'up':'dn')+'">'+(gain>=0?'+ ':'− ')+eur(Math.abs(Math.round(gain)))+'</span> Gewinn/Verlust')+
+    cell('badge-euro','Marktwert',fmtP(d.w)+' Mio. €','Fahrer-Marktwert')+
+    cell('banknote','Festgehalt',mio(fs.sum),eur(Math.round(fs.sum/raceCount()))+' pro Rennen','',fs.r&&fs.rt!=null?t.name+': '+eur(fs.r[0])+' bis '+eur(fs.r[1])+', Ø-Bewertung '+fmtP(Math.round(fs.rt*10)/10):'Noch keine Bewertung: Einstiegsgehalt')+
+    cell('star','Punkte-Bonus',mio(sp/2*RATE),'am Saisonende ('+fmtP(sp)+' Pkt)')+'</div></section>';
+  var q=function(tab,ic,lb,c){return '<button class="cb-q" data-a="tab" data-id="'+tab+'"><span class="cb-qi '+c+'">'+ico(ic)+'</span>'+lb+'</button>';};
+  h+='<div class="cb-quick">'+q('mkt','chart-candlestick','Börse','blue')+q('hub','trophy','Trophäen','gold')+q('bets','dices','Wetten','red')+q('home','house','Zuhause','violet')+q('shop','shopping-bag','Shop','ok')+q('drv','send','Überweisen','')+'</div>';
+  var lic=function(l){return /Punkte|Bonus|Weltmeister/.test(l)?['medal','gold']:/Gehalt|Startgeld/.test(l)?['banknote','ok']:/Kauf|Verkauf|Aktie/.test(l)?['trending-up','blue']:/Dividende/.test(l)?['coins','violet']:/berweis/.test(l)?['send','']:['receipt',''];};
+  var rt=nr&&nr.date?new Date(nr.date+'T'+(nr.time||'20:00')+':00').getTime():0;
+  h+='<div class="cb-grid"><section class="panel cb-card" style="--c:var(--red)"><h3>'+ico('timer')+'Nächstes Rennen</h3>'+(nr?'<div class="cb-race">'+esc(nr.name)+'</div><div class="muted" style="font-size:14px">'+esc(nr.dateLabel||nr.date||'')+'</div><div class="cb-cd" id="cbcd" data-t="'+rt+'">'+cbcd(rt)+'</div>':'<p class="muted" style="margin:0">Die Saison ist vorbei.</p>')+'</section>'+
+    '<section class="panel depot cb-card" style="--c:#7aa2ff"><h3>'+ico('chart-candlestick')+'Mein Depot</h3>'+depotTable(true)+'</section>'+
+    '<section class="panel cb-card" style="--c:var(--ok)"><h3>'+ico('receipt')+'Letzte Buchungen</h3>'+(P.ledger.length?P.ledger.slice(0,4).map(function(l){var c=lic(l.l);return '<div class="cb-ln"><span class="cb-qi sm '+c[1]+'">'+ico(c[0])+'</span><span class="t">'+esc(l.l)+'</span><b class="'+(l.v>=0?'up':'dn')+'">'+(l.v>=0?'+ ':'− ')+eur(Math.abs(Math.round(l.v)))+'</b></div>';}).join(''):'<p class="muted" style="margin:0">Noch keine Buchungen.</p>')+'</section></div>';
+  h+=
     '<section class="panel" style="margin-top:18px"><h3>Konto</h3><div class="grid2 acc-split"><div><p class="eyebrow">Kontobewegungen</p>'+(P.ledger.length?'<ul class="ledger" style="max-height:420px;overflow:auto">'+P.ledger.map(function(l){return '<li><span>'+esc(l.l)+'</span><b class="'+(l.v>=0?'up':'dn')+'">'+(l.v>=0?'+ ':'− ')+eur(Math.abs(Math.round(l.v)))+'</b></li>';}).join('')+'</ul>':'<p class="muted" style="margin:0">Noch keine Buchungen.</p>')+'</div><div><p class="eyebrow">Kontostand im Verlauf</p>'+cashChart()+'</div></div></section>'+vHow();
   return h;
 }
@@ -615,7 +626,7 @@ document.addEventListener('click',function(e){
   var tb=e.target.closest('#pnav button');if(tb){act('tab',tb.dataset.tab);return;}
   var b=e.target.closest('[data-a]');if(!b||b.disabled)return;act(b.dataset.a,b.dataset.id);
 });
-setInterval(function(){var c=document.getElementById('cd');if(c)c.textContent=cd();var gc=document.getElementById('gcd');if(gc)gc.textContent=gcd();var sl=Math.floor(Date.now()/TICK);if(sl!==slot){slot=sl;if(V.tab==='mkt')renderMain();hud();}var gs=Math.floor(Date.now()/GTICK);if(gs!==gslot){gslot=gs;var ae=document.activeElement;if(V.tab==='vault'&&!(ae&&ae.tagName==='INPUT'))renderMain();}},1000);
+setInterval(function(){var cbc=document.getElementById('cbcd');if(cbc)cbc.innerHTML=cbcd(+cbc.dataset.t);var c=document.getElementById('cd');if(c)c.textContent=cd();var gc=document.getElementById('gcd');if(gc)gc.textContent=gcd();var sl=Math.floor(Date.now()/TICK);if(sl!==slot){slot=sl;if(V.tab==='mkt')renderMain();hud();}var gs=Math.floor(Date.now()/GTICK);if(gs!==gslot){gslot=gs;var ae=document.activeElement;if(V.tab==='vault'&&!(ae&&ae.tagName==='INPUT'))renderMain();}},1000);
 setInterval(pullInbox,60000);window.addEventListener('focus',function(){pullInbox();loadProfiles();});
 
 function start(){
