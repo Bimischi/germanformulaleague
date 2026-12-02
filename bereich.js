@@ -535,7 +535,8 @@ function ob(step,who){
 }
 
 /* ---------- Aktionen ---------- */
-function act(a,id){
+function track(a,id){if(!ME||!P)return;var u=P.use||(P.use={t:{},a:{},d:{}});if(a==='tab')u.t[id]=(u.t[id]||0)+1;else u.a[a]=(u.a[a]||0)+1;var dk=new Date().toISOString().slice(0,10);u.d[dk]=(u.d[dk]||0)+1;var ks=Object.keys(u.d).sort();while(ks.length>90)delete u.d[ks.shift()];u.last=Date.now();save();}
+function act(a,id){track(a,id);
   if(a==='who'){ob('who');return;}
   if(a==='guest'){ob('guest');return;}
   if(a==='close'){ob();return;}

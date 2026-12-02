@@ -754,11 +754,42 @@ button.rli{cursor:pointer}button.rli:hover{border-color:var(--muted)}
 .legal-foot{margin-top:18px!important;font-size:13px;color:var(--muted)!important}
 .legal-box{margin-top:18px;padding:4px 16px 14px;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:6px;background:var(--panel-2)}
 .missing{color:#FFB27A;font-style:italic;font-weight:500}
+/* ---------- Stil C „Renn-Cockpit“ (02.12.2026): Symbole, rote Kante, Kennzahlen-Leiste ---------- */
+svg.ico{width:1.05em;height:1.05em;flex:none;vertical-align:-.15em}
+.top{background:#0a0b0e;border-bottom:3px solid var(--red)}
+.tabs a{background:#16181d;color:#bfc4ce}
+.tabs a>span{display:inline-flex;align-items:center;gap:7px}
+.tabs a:hover{background:#20232a;color:#fff}
+.tabs a svg.ico{color:var(--gold)}
+.tabs a[aria-current="page"] svg.ico{color:#fff}
+.sec-head h2{display:flex;align-items:center;gap:12px}
+.sec-head h2>svg.ico{color:var(--gold);width:.8em;height:.8em}
+.st-kick{display:inline-flex;align-items:center;gap:8px}
+.st-kick svg.ico{width:17px;height:17px}
+.st-tile{border-top:3px solid var(--tc)}
+.my-area i svg.ico{width:17px;height:17px}
+.my-drop a{display:flex;align-items:center;gap:10px}
+.my-drop a svg.ico{color:var(--gold);width:17px;height:17px}
+.sc-board{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#111317;margin:0 0 18px}
+.sc-c{padding:16px 20px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:4px;min-width:0}
+.sc-c:first-child{border-left:0}
+.sc-race{background:linear-gradient(160deg,color-mix(in srgb,var(--red) 28%,#15171c) 0%,#111317 100%)}
+.sc-l{display:flex;align-items:center;gap:8px;font:700 12.5px var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sc-l svg.ico{color:var(--gold);width:16px;height:16px}
+.sc-c>b{font:800 26px/1.1 var(--f-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-c>small{color:var(--muted);font-size:13.5px}
+.sc-cd{display:flex;gap:8px;margin-top:8px}
+.sc-cd div{flex:1;background:#0b0c0f;border-radius:9px;text-align:center;padding:7px 2px}
+.sc-cd b{display:block;font:800 24px/1 var(--f-display)}
+.sc-cd small{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+@media (max-width:900px){.sc-board{grid-template-columns:repeat(3,minmax(0,1fr))}.sc-race{grid-column:1/-1;border-bottom:1px solid var(--line)}.sc-c:nth-child(2){border-left:0}}
+@media (max-width:520px){.sc-board{grid-template-columns:1fr 1fr}.sc-c{padding:12px 14px}.sc-c>b{font-size:20px}.sc-c:nth-child(4){border-left:0;grid-column:1/-1;border-top:1px solid var(--line)}}
 </style>
 </head>
 <body>
 <div id="ticker"></div>
 <div id="app"><p class="loading">Ergebnisse werden geladen …</p></div>
+<script src="bereich-icons.js?v=202612021800"></script>
 <script>
 (function(){
 'use strict';
@@ -1164,23 +1195,24 @@ function viewSocials(){
 }
 
 function header(){
+  var TICO=window.GFL_TICO={start:'house',news:'newspaper',verwaltung:'lock',championship:'flag',tabelle:'list-ordered',kalender:'calendar-days',fahrer:'users',marktwerte:'badge-euro',bewertung:'clipboard-list',strafen:'gavel',rekorde:'zap',socials:'share-2'};
   var tabs=[['championship','Championship'],['tabelle','Tabelle'],['kalender','Kalender'],['fahrer','Fahrer'],['marktwerte','Marktwerte'],['bewertung','Bewertung'],['strafen','Strafen'],['rekorde','Rekorde'],['socials','Socials']];
   /* Verwaltung: über die Startseite (Kachel für die Liga-Leitung) */
   var dirty=isDirty()&&!!auth.token;
   return '<header class="top"><div class="top-in"><a class="brand" href="#start" title="Zur Startseite"><img class="emblem" src="logo.png" width="58" height="58" alt=""><span class="brand-name"><b>German Formula League</b><span>Standings</span></span></a><nav class="tabs" aria-label="Bereiche">'+
-    tabs.map(function(t){return '<a href="#'+t[0]+'"'+(ui.view===t[0]?' aria-current="page"':'')+'><span>'+t[1]+'</span>'+(t[0]==='verwaltung'&&dirty?'<i class="dot" title="Unveröffentlichte Änderungen"></i>':'')+'</a>';}).join('')+
+    tabs.map(function(t){return '<a href="#'+t[0]+'"'+(ui.view===t[0]?' aria-current="page"':'')+'><span>'+ico(TICO[t[0]])+t[1]+'</span>'+(t[0]==='verwaltung'&&dirty?'<i class="dot" title="Unveröffentlichte Änderungen"></i>':'')+'</a>';}).join('')+
     '</nav>'+myArea()+'</div></header>';
 }
 /* Profil oben rechts: angemeldet in „Mein Bereich“ (bereich.html, localStorage gfl-bereich-me) -> Icon mit Name und Menü */
 function myArea(){
   var me=null,cash=null;try{me=JSON.parse(localStorage.getItem('gfl-bereich-me'));var st=me&&JSON.parse(localStorage.getItem('gfl-bereich:'+me));if(st)cash=st.cash;}catch(e){}
   if(!me&&isGuest())return '<a class="my-guest" href="bereich.html" title="Als GFL-Fahrer mit Zugangscode anmelden">Anmelden</a>';
-  if(!me)return '<a class="my-area" href="bereich.html" title="Konto, Trophäenschrank, Börse, Villen, Autos und Uhren"><i aria-hidden="true">★</i><span><small>Fahrer</small>Mein Bereich</span></a>';
+  if(!me)return '<a class="my-area" href="bereich.html" title="Konto, Trophäenschrank, Börse, Villen, Autos und Uhren"><i aria-hidden="true">'+ico('gauge')+'</i><span><small>Fahrer</small>Mein Bereich</span></a>';
   var s=S(defaultSeason()),col='#4A505C';if(s)s.drivers.forEach(function(d){if(d.name===me){var t=team(s,d.team);if(t)col=t.color;}});
   var ini=me.replace(/[^A-Za-z]/g,'').slice(0,2).toUpperCase(),L=[['acc','Übersicht'],['hub','Trophäen'],['mkt','Börse'],['bets','Wetten'],['drv','Fahrer'],['home','Zuhause & Garage'],['vault','Tresor & Gold'],['shop','Shop']];
   return '<details class="my-menu"><summary class="my-chip" title="Mein Bereich"><span class="my-ava" style="--tc:'+esc(col)+'">'+esc(ini)+'</span><span class="my-nm"><small>Mein Bereich</small>'+esc(me)+'</span><b aria-hidden="true">▾</b></summary>'+
     '<div class="my-drop"><div class="my-hd"><b>'+esc(me)+'</b>'+(cash!==null?'<span>Konto € '+Math.round(cash).toLocaleString('de-DE')+'</span>':'')+'</div>'+
-    L.map(function(l){return '<a href="bereich.html#'+l[0]+'">'+esc(l[1])+'</a>';}).join('')+'<button type="button" data-act="myLogout">Abmelden</button></div></details>';
+    L.map(function(l){return '<a href="bereich.html#'+l[0]+'">'+ico({acc:'gauge',hub:'trophy',mkt:'chart-candlestick',bets:'dices',drv:'users',home:'house',vault:'coins',shop:'shopping-bag'}[l[0]])+esc(l[1])+'</a>';}).join('')+'<button type="button" data-act="myLogout">Abmelden</button></div></details>';
 }
 /* Gast: „Überspringen“ in der Willkommens-Abfrage -> nur Championship, News und Fahrer auf der Startseite */
 function isGuest(){try{return localStorage.getItem('gfl-gast')==='1';}catch(e){return true;}}
@@ -1942,7 +1974,7 @@ function viewDatenschutz(){
     (gmail?'<p>Unser E-Mail-Postfach wird bei Google Gmail geführt (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Dabei kann es zu einer Übermittlung an die Google LLC in den USA kommen; Google ist nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO). Weitere Informationen: <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener">Datenschutzerklärung von Google</a>.</p>':'')+
     '<p>Für Nachrichten über Discord gilt zusätzlich die Datenschutzerklärung von Discord Inc. Die Daten werden gelöscht, sobald die Anfrage erledigt ist und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>';
   b+='<h3>10. Externe Links</h3><p>Links zu Discord, YouTube, Twitch, TikTok und anderen Diensten sind einfache Verweise; es werden keine Inhalte dieser Dienste eingebettet. Erst wenn Sie einen solchen Link anklicken, werden Daten an den jeweiligen Anbieter übertragen. Dann gilt dessen Datenschutzerklärung.</p>';
-  b+='<h3>11. „Mein Bereich“ (Spielgeld) und GFL-Server</h3><p>In „Mein Bereich“ können sich Ligafahrer mit einem Zugangscode der Liga-Leitung anmelden. Dafür legt die Seite eine anonyme Anmeldung ohne E-Mail und ohne Passwort bei unserem Datenbank-Dienstleister Supabase Inc. (970 Toa Payoh North #07-04, Singapur 318992) an; die Datenbank liegt in einem Rechenzentrum in Frankfurt am Main (EU). Gespeichert werden der Fahrername, eine zufällige Geräte-Kennung, der Spielstand (Spielgeld, Kontobewegungen, Aktien, Gold, gekaufte virtuelle Häuser, Autos, Uhren und Extras, Wetten) sowie Überweisungen zwischen Fahrern mit optionaler Nachricht. Gehälter und Prämien im Spiel werden aus den öffentlichen Ligaergebnissen und Fahrerbewertungen berechnet. Häuser, Autos, Uhren, Extras und Goldbestand sind für andere Besucher sichtbar, Kontostand und Kontobewegungen nicht. Es handelt sich ausschließlich um Spielgeld ohne echten Wert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Nutzung des Angebots auf Wunsch des Fahrers). Supabase verarbeitet die Daten in unserem Auftrag auf Grundlage eines Auftragsverarbeitungsvertrags (Art. 28 DSGVO). Soweit Supabase oder dessen Unterauftragnehmer (zum Beispiel Amazon Web Services) im Einzelfall aus einem Land außerhalb der EU auf die Daten zugreifen, erfolgt das auf Grundlage der EU-Standardvertragsklauseln (Art. 46 Abs. 2 lit. c DSGVO) bzw. des EU-US Data Privacy Framework (Art. 45 DSGVO). Zusätzlich speichert Ihr Browser eine Kopie des Spielstands und die Anmeldedaten im lokalen Speicher (Einträge „gfl-bereich…“ und „gfl-sb“); das ist für die Funktion erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Auf Wunsch löschen wir Ihren Spielstand vollständig.</p>';
+  b+='<h3>11. „Mein Bereich“ (Spielgeld) und GFL-Server</h3><p>In „Mein Bereich“ können sich Ligafahrer mit einem Zugangscode der Liga-Leitung anmelden. Dafür legt die Seite eine anonyme Anmeldung ohne E-Mail und ohne Passwort bei unserem Datenbank-Dienstleister Supabase Inc. (970 Toa Payoh North #07-04, Singapur 318992) an; die Datenbank liegt in einem Rechenzentrum in Frankfurt am Main (EU). Gespeichert werden der Fahrername, eine zufällige Geräte-Kennung, der Spielstand (Spielgeld, Kontobewegungen, Aktien, Gold, gekaufte virtuelle Häuser, Autos, Uhren und Extras, Wetten, Zähler, wie oft welche Bereiche und Funktionen genutzt wurden, damit wir selten genutzte Funktionen erkennen und entfernen können) sowie Überweisungen zwischen Fahrern mit optionaler Nachricht. Gehälter und Prämien im Spiel werden aus den öffentlichen Ligaergebnissen und Fahrerbewertungen berechnet. Häuser, Autos, Uhren, Extras und Goldbestand sind für andere Besucher sichtbar, Kontostand und Kontobewegungen nicht. Es handelt sich ausschließlich um Spielgeld ohne echten Wert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Nutzung des Angebots auf Wunsch des Fahrers). Supabase verarbeitet die Daten in unserem Auftrag auf Grundlage eines Auftragsverarbeitungsvertrags (Art. 28 DSGVO). Soweit Supabase oder dessen Unterauftragnehmer (zum Beispiel Amazon Web Services) im Einzelfall aus einem Land außerhalb der EU auf die Daten zugreifen, erfolgt das auf Grundlage der EU-Standardvertragsklauseln (Art. 46 Abs. 2 lit. c DSGVO) bzw. des EU-US Data Privacy Framework (Art. 45 DSGVO). Zusätzlich speichert Ihr Browser eine Kopie des Spielstands und die Anmeldedaten im lokalen Speicher (Einträge „gfl-bereich…“ und „gfl-sb“); das ist für die Funktion erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Auf Wunsch löschen wir Ihren Spielstand vollständig.</p>';
   b+='<h3>12. Empfänger und Übermittlung in Drittländer</h3><p>Empfänger personenbezogener Daten sind nur die oben genannten technischen Dienstleister: GitHub (Hosting), Supabase (Datenbank für „Mein Bereich“, Frankfurt)'+(gmail?', Google (E-Mail)':'')+' sowie Discord, wenn Sie uns dort schreiben. Eine Übermittlung in die USA erfolgt nur an Anbieter, die nach dem EU-US Data Privacy Framework zertifiziert sind. Wir verkaufen keine Daten und geben sie nicht zu Werbezwecken weiter.</p>';
   b+='<h3>13. Speicherdauer</h3><p>Wir speichern personenbezogene Daten nur so lange, wie es für den jeweiligen Zweck nötig ist. Ergebnisse, Bewertungen und Strafen bleiben als Ligaarchiv erhalten, solange die Liga besteht oder bis ein Fahrer der Veröffentlichung wirksam widerspricht. Strafpunkte gelten nach dem Regelwerk saisonübergreifend. Wie lange GitHub die Server-Logfiles speichert, legt GitHub in seiner Datenschutzerklärung fest.</p>';
   b+='<h3>14. Keine Pflicht zur Bereitstellung, keine automatisierte Entscheidung</h3><p>Sie sind nicht verpflichtet, uns personenbezogene Daten bereitzustellen; diese Seite können Sie ohne Angabe von Daten nutzen. Eine automatisierte Entscheidungsfindung einschließlich Profiling nach Art. 22 DSGVO findet nicht statt. Strafen und Bewertungen legt die Liga-Leitung persönlich fest; die Seite berechnet nur die im Regelwerk festgelegten Folgen von Strafpunkten.</p>';
@@ -2531,17 +2563,27 @@ function footer(){
   return '<footer class="foot"><div class="foot-in"><span>German Formula League · <a href="#verwaltung">'+(auth.token?'Verwaltung'+(auth.user?' ('+esc(auth.user)+')':''):'Login Liga-Leitung')+'</a> · <a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a>'+footSocials()+'</span>'+(s?'<span>Punkte '+esc(s.name)+': '+esc(pointsText(s))+'</span>':'')+'</div></footer>';
 }
 /* ---------- Startseite: 4 große Felder (Championship, News, Fahrer, Mein Bereich) + Verwaltung für die Liga-Leitung ---------- */
+function stCd(t){var d=Math.max(0,t-Date.now()),p=function(n){return (n<10?'0':'')+n;};return '<div><b>'+p(Math.floor(d/864e5))+'</b><small>Tage</small></div><div><b>'+p(Math.floor(d/36e5)%24)+'</b><small>Std</small></div><div><b>'+p(Math.floor(d/6e4)%60)+'</b><small>Min</small></div>';}
+setInterval(function(){var e=document.getElementById('stcd');if(e)e.innerHTML=stCd(+e.dataset.t);},20000);
 function viewStart(){
   var s=S(defaultSeason()),dr=s?driverRows(s):[],L=allNews(),n=L[0],me=null,cash=null;
   try{me=JSON.parse(localStorage.getItem('gfl-bereich-me'));var st=me&&JSON.parse(localStorage.getItem('gfl-bereich:'+me));if(st)cash=st.cash;}catch(e){}
   var rs=s?sortedRaces(s):[],dn=rs.filter(done).length,nx=rs.filter(function(r){return !done(r);})[0];
   var lead=dr[0],sec=dr[1],act=s?s.drivers.filter(function(d){return d.active!==false;}).length:0;
-  function tile(cls,href,kick,title,sub,img,extra){return '<a class="st-tile '+cls+'" href="'+href+'"><span class="st-kick">'+kick+'</span><b class="st-t">'+title+'</b><span class="st-sub">'+sub+'</span>'+(extra||'')+(img?'<img class="st-img" src="'+img+'" alt="" loading="lazy">':'')+'<span class="st-go">›</span></a>';}
+  function tile(cls,href,kick,title,sub,img,extra){return '<a class="st-tile '+cls+'" href="'+href+'"><span class="st-kick">'+ico({'t-ch':'flag','t-nw':'newspaper','t-dr':'users','t-me':'gauge'}[cls])+kick+'</span><b class="st-t">'+title+'</b><span class="st-sub">'+sub+'</span>'+(extra||'')+(img?'<img class="st-img" src="'+img+'" alt="" loading="lazy">':'')+'<span class="st-go">›</span></a>';}
   var h='<section class="st-hero"><img src="logo.png" alt=""><div><h1>German Formula League</h1><p>'+(s?esc(s.name)+' · F1 25 · '+dn+' von '+rs.length+' Rennen'+(nx?' · Nächstes: '+esc(nx.name)+(nx.dateLabel?' ('+esc(nx.dateLabel)+')':''):''):'')+'</p></div></section><div class="st-grid">';
   h+=tile('t-ch','#championship','Fahrer- &amp; Konstrukteurs-WM','Championship',lead?esc(dName(s,lead.id))+' führt mit '+fmtP(lead.total)+' Punkten'+(sec?' · '+fmtP(lead.total-sec.total)+' vor '+esc(dName(s,sec.id)):''):'Tabelle, Kalender und Ergebnisse','bereich-img/t_wdc.webp');
   h+=tile('t-nw','#news','GFL Racing News','News',n?esc(n.ha+' '+n.hb):'Nach jedem Rennen eine neue Ausgabe',n?'bereich-img/t_'+troKey(n.r)+'.webp':'');
   h+=tile('t-dr','#fahrer','Alle Fahrer im Überblick','Fahrer',act+' Fahrer · Profile, Marktwerte, Bewertungen und Strafen','bereich-img/m_wcc_1.webp');
   var guest=!me&&isGuest();if(guest)h=h.replace('<div class="st-grid">','<div class="st-grid st-g3">');
+  /* Renn-Cockpit (Stil C): Kennzahlen-Leiste mit Countdown zum nächsten Rennen */
+  var nxT=nx&&nx.date?new Date(nx.date+'T'+(nx.time||'20:00')+':00').getTime():0;
+  var cc=function(ic,lb,v,sub,id){return '<div class="sc-c"><span class="sc-l">'+ico(ic)+lb+'</span><b'+(id?' id="'+id+'" data-t="'+nxT+'"':'')+'>'+v+'</b><small>'+sub+'</small></div>';};
+  var board='<section class="sc-board"><div class="sc-c sc-race"><span class="sc-l">'+ico('timer')+'Nächstes Rennen</span><b>'+(nx?esc(nx.name):'Saison beendet')+'</b><small>'+(nx?esc(nx.dateLabel||nx.date||'')+(nx.time?' · '+esc(nx.time)+' Uhr':''):'Alle Rennen gefahren')+'</small>'+(nxT?'<div class="sc-cd" id="stcd" data-t="'+nxT+'">'+stCd(nxT)+'</div>':'')+'</div>'+
+    cc('trophy','WM-Führender',lead?esc(dName(s,lead.id)):'–',lead?fmtP(lead.total)+' Punkte':'')+
+    cc('flag','Rennen',dn+' / '+rs.length,'gefahren')+
+    cc('users','Fahrer',String(act),'aktiv in der Saison')+'</section>';
+  h=h.replace(/<div class="st-grid( st-g3)?">/,function(m){return board+m;});
   if(!guest)h+=tile('t-me','bereich.html','Konto · Börse · Trophäen · Villen','Mein Bereich',me?esc(me)+(cash!=null?' · Konto € '+Math.round(cash).toLocaleString('de-DE'):''):'Mit deinem Zugangscode anmelden und loslegen','bereich-img/h_dub_ext.webp');
   h+='</div>';
   if(auth.token)h+='<a class="st-admin" href="#verwaltung"><b>Verwaltung</b><span>Ergebnisse, Fahrer, Strafen und Marktwert-Teams pflegen</span><span class="st-go">›</span></a>';
@@ -2682,7 +2724,7 @@ function render(anim){
   var v=ui.view;
   var tk=document.getElementById('ticker');if(tk){var th=newsTicker();if(tk.getAttribute('data-h')!==String(th.length)+th.slice(-80)){tk.innerHTML=th;tk.setAttribute('data-h',String(th.length)+th.slice(-80));}}
   var body=v==='start'?viewStart():v==='news'?viewNews():v==='championship'?viewChampionship():v==='kalender'?viewKalender():v==='bewertung'?viewBewertung():v==='rekorde'?viewRekorde():v==='strafen'?viewStrafen():v==='socials'?viewSocials():v==='fahrer'?viewFahrer():v==='marktwerte'?viewMarktwerte():v==='verwaltung'?viewAdmin():v==='impressum'?viewImpressum():v==='datenschutz'?viewDatenschutz():viewTabelle();
-  document.getElementById('app').innerHTML=header()+'<main class="wrap'+(anim?' enter':'')+'">'+body+'</main>'+footer()+'<div id="savebar-slot"></div>';
+  document.getElementById('app').innerHTML=header()+'<main class="wrap'+(anim?' enter':'')+'">'+body+'</main>'+footer()+'<div id="savebar-slot"></div>';var hh0=document.querySelector('#app main .sec-head h2');if(hh0&&window.GFL_TICO&&GFL_TICO[ui.view]&&!hh0.querySelector('svg'))hh0.insertAdjacentHTML('afterbegin',ico(GFL_TICO[ui.view]));
   var g=!isMe()&&!isGuest()&&['impressum','datenschutz','verwaltung'].indexOf(v)<0;
   if(g)document.getElementById('app').insertAdjacentHTML('beforeend',gate());
   document.documentElement.classList.toggle('gate-on',g);
