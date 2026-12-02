@@ -4427,16 +4427,18 @@
                    {
                        "id":  "x0ts2jvy",
                        "gesamt":  {
-                                      "kritik":  "Max ist ein solider Mittelfeldfahrer mit vielen Überholmanövern: Sprintsieg in Kanada, P4 in Österreich, P5 in Spa, in Zandvoort kurz in Führung und in Imola die meisten Überholmanöver. Abzüge gibt es vor allem für vermeidbare Strafen: In Zandvoort und Imola zusammen vier Zeitstrafen an der Boxengasse, dazu Track Limits.",
+                                      "kritik":  "Max ist ein schneller Mittelfeldfahrer mit vielen Überholmanövern: Sprintsieg in Kanada, P4 in Österreich, P5 in Spa, in Zandvoort kurz in Führung und in Imola die meisten Überholmanöver. Sein Fahrstil ist aber aggressiv, unruhig und am Limit oft unsicher: Kontakte in der ersten Runde in Kanada, Österreich und Zandvoort, dazu Ausritte, Rutscher und Track Limits. Hinzu kommen vermeidbare Strafen, allein in Zandvoort und Imola vier Zeitstrafen an der Boxengasse. Deshalb liegt er in Sauberkeit und Konstanz klar hinter den Top-Fahrern.",
                                       "staerken":  [
                                                        "Starts und Überholmanöver",
                                                        "Rennpace im Mittelfeld"
                                                    ],
                                       "schwaechen":  [
+                                                         "Aggressiver, unruhiger Fahrstil mit wenig Reserve",
                                                          "Wiederholte Strafen an der Boxeneinfahrt",
                                                          "Track Limits und Abkürzen"
                                                      ],
                                       "fokus":  [
+                                                    "In Zweikämpfen mehr Platz lassen",
                                                     "Boxeneinfahrt in Ruhe üben",
                                                     "Strafen beim nächsten Stopp absitzen"
                                                 ]
@@ -4447,8 +4449,8 @@
                                           "r":  "r03",
                                           "tempo":  30,
                                           "rv":  18,
-                                          "kon":  13,
-                                          "sau":  10,
+                                          "kon":  12,
+                                          "sau":  8,
                                           "kurz":  "Sprintsieg im ersten Einsatz, im Hauptrennen aber mit Kontakt, Boxengassen-Strafe und drei Stopps nur P6.",
                                           "quelle":  "Kein eigenes Video. Bewertet aus den Sichten von Mesota, The_White_Epic, Mehlone, Crashturtle2000 und DON-FUCHSER88 sowie Ereignis- und Boxenstopp-Reiter. Gamertag im Spiel: walthermaximilian18. Die Gastfahrer sind herausgerechnet.",
                                           "fakten":  {
@@ -4462,8 +4464,8 @@
                                           "noten":  {
                                                         "tempo":  "Quali P5 und eine Rennrunde nah an der Spitze, im Sprint vorne gehalten.",
                                                         "rv":  "Sprintsieg von Startplatz 2, im Hauptrennen aber von P5 nur auf P6.",
-                                                        "kon":  "Im Hauptrennen drei Stopps und eine Strafe, der Rhythmus riss ab.",
-                                                        "sau":  "Kontakte in Sprint und Rennen und 10 s für Rasen in der Boxengasse."
+                                                        "kon":  "Im Hauptrennen drei Stopps und eine Strafe, der Rhythmus riss ab. Dazu kommt ein insgesamt unruhiger, unsicherer Fahrstil am Limit.",
+                                                        "sau":  "Kontakte in Sprint und Rennen und 10 s für Rasen in der Boxengasse. Insgesamt fährt er aggressiv und mit wenig Reserve in Zweikämpfen, das kostet zusätzlich."
                                                     },
                                           "pos":  [
                                                       "Sprintsieg von Startplatz 2 im ersten Einsatz.",
@@ -4473,11 +4475,13 @@
                                           "neg":  [
                                                       "Kontakt mit Danolo Frenzi im Sprint (beide verwarnt) und mit Crashturtle2000 in Runde 1 des Rennens (Verwarnung für Max).",
                                                       "10 s Strafe für Rasen in der Boxengasse in Runde 27.",
-                                                      "Drei Stopps im Hauptrennen kosteten Plätze."
+                                                      "Drei Stopps im Hauptrennen kosteten Plätze.",
+                                                      "Insgesamt aggressiver, unruhiger Fahrstil mit wenig Reserve in Zweikämpfen."
                                                   ],
                                           "besser":  [
                                                          "Boxeneinfahrt sauber treffen.",
-                                                         "Im Hauptrennen eine ruhigere Strategie mit weniger Stopps planen."
+                                                         "Im Hauptrennen eine ruhigere Strategie mit weniger Stopps planen.",
+                                                         "In Zweikämpfen mehr Platz lassen und lieber eine Runde länger hinterherfahren."
                                                      ],
                                           "analyse":  [
                                                           {
@@ -4509,6 +4513,10 @@
                                                               "x":  "10 s für Rasen in der Boxengasse und zwei Kollisionswarnungen."
                                                           },
                                                           {
+                                                              "t":  "Fahrstil",
+                                                              "x":  "Schon im ersten Einsatz zeigte sich ein sehr aggressiver Fahrstil. Im Sprint gab es einen Kontakt mit Danolo Frenzi, im Hauptrennen in Runde 1 einen Kontakt mit Crashturtle2000, für den Max verwarnt wurde. In Crashturtles Onboard sieht man, wie dicht Max in der ersten Runde mit gut 0,3 s hinter ihm hing, als es vorne eng wurde. Das wirkt nicht kontrolliert und kostet Sauberkeit."
+                                                          },
+                                                          {
                                                               "t":  "Fazit",
                                                               "x":  "Ein vielversprechendes erstes Wochenende mit Sprintsieg. Im Hauptrennen hat er sich mit Strafe und Strategie selbst gebremst. Die Datenlage ist dünn, weil es kein eigenes Video gibt."
                                                           }
@@ -4519,8 +4527,8 @@
                                           "r":  "r04",
                                           "tempo":  30,
                                           "rv":  20,
-                                          "kon":  16,
-                                          "sau":  11,
+                                          "kon":  15,
+                                          "sau":  9,
                                           "kurz":  "Von Startplatz 7 auf P4, aber mit einem Kontakt gegen Mesota in Runde 1.",
                                           "quelle":  "Kein eigenes Video. Bewertet aus den Sichten von Mesota, Mehlone, The_White_Epic, Italian Gamer und DON-FUCHSER88 sowie Ereignis- und Boxenstopp-Reiter. Gamertag im Spiel: walthermaximilian18.",
                                           "fakten":  {
@@ -4534,8 +4542,8 @@
                                           "noten":  {
                                                         "tempo":  "Quali P7, Rennrunde im oberen Mittelfeld.",
                                                         "rv":  "Drei Plätze gewonnen, auch durch die Unfälle in Runde 1.",
-                                                        "kon":  "Keine Fehler nach Runde 1, zwei saubere Stopps.",
-                                                        "sau":  "In Runde 1 außen eingelenkt und Mesota berührt, Verwarnung."
+                                                        "kon":  "Keine Fehler nach Runde 1, zwei saubere Stopps. Dazu kommt ein insgesamt unruhiger, unsicherer Fahrstil am Limit.",
+                                                        "sau":  "In Runde 1 außen eingelenkt und Mesota berührt, Verwarnung. Insgesamt fährt er aggressiv und mit wenig Reserve in Zweikämpfen, das kostet zusätzlich."
                                                     },
                                           "pos":  [
                                                       "Von P7 auf P4.",
@@ -4544,11 +4552,13 @@
                                                   ],
                                           "neg":  [
                                                       "Kontakt mit Mesota in Kurve 3 in Runde 1, Verwarnung.",
-                                                      "Am Ende 24 s hinter der Spitze."
+                                                      "Am Ende 24 s hinter der Spitze.",
+                                                      "Insgesamt aggressiver, unruhiger Fahrstil mit wenig Reserve in Zweikämpfen."
                                                   ],
                                           "besser":  [
                                                          "In Runde 1 beim Einlenken mehr Platz lassen.",
-                                                         "Quali-Tempo verbessern."
+                                                         "Quali-Tempo verbessern.",
+                                                         "In Zweikämpfen mehr Platz lassen und lieber eine Runde länger hinterherfahren."
                                                      ],
                                           "analyse":  [
                                                           {
@@ -4576,6 +4586,10 @@
                                                               "x":  "Eine Kollisionswarnung, keine Zeitstrafe."
                                                           },
                                                           {
+                                                              "t":  "Fahrstil",
+                                                              "x":  "Der Kontakt mit Mesota in Kurve 3 der ersten Runde passt ins Bild: Max geht in Zweikämpfe oft mit wenig Reserve. Das Spiel gab dafür nur eine Verwarnung, das Manöver war aber unnötig eng. Dieses Muster wiederholt sich über die Saison, deshalb fällt die Sauberkeit etwas strenger aus."
+                                                          },
+                                                          {
                                                               "t":  "Fazit",
                                                               "x":  "Ein solides Rennen mit gutem Ergebnis, das auch von den Unfällen in Runde 1 profitierte. Unsicherheit: kein eigenes Video."
                                                           }
@@ -4586,8 +4600,8 @@
                                           "r":  "r05",
                                           "tempo":  22,
                                           "rv":  17,
-                                          "kon":  14,
-                                          "sau":  11,
+                                          "kon":  13,
+                                          "sau":  9,
                                           "kurz":  "Von Startplatz 6 mit einer Ein-Stopp-Strategie auf P5. Klar das langsamste Auto im Feld, profitierte vom Chaos in Runde 1 und Crashturtle2000s Fehler in der letzten Runde.",
                                           "quelle":  "Kein eigenes Video. Bewertet aus den Videos von Crashturtle2000, Mehlone, The_White_Epic, Mesota und JokerFinn06 sowie Ergebnis-, Ereignis- und Boxenstopp-Reiter.",
                                           "fakten":  {
@@ -4601,8 +4615,8 @@
                                           "noten":  {
                                                         "tempo":  "Fast 2,7 s Rückstand im Quali und die langsamste beste Rennrunde im Feld.",
                                                         "rv":  "Gute erste Runde und eine kluge Ein-Stopp-Strategie, die ihn zeitweise auf P2 brachte; am Ende von Mesota, White und kurz Crashturtle2000 überholt.",
-                                                        "kon":  "Keine großen Fehler sichtbar, aber auf alten Medium am Ende deutlich nachlassend.",
-                                                        "sau":  "Kontakt mit Mehlone in Runde 1 (Rennunfall), bei Crashturtle2000 Opfer; eine Warnung für Abkürzen in der letzten Runde."
+                                                        "kon":  "Keine großen Fehler sichtbar, aber auf alten Medium am Ende deutlich nachlassend. Dazu kommt ein insgesamt unruhiger, unsicherer Fahrstil am Limit.",
+                                                        "sau":  "Kontakt mit Mehlone in Runde 1 (Rennunfall), bei Crashturtle2000 Opfer; eine Warnung für Abkürzen in der letzten Runde. Insgesamt fährt er aggressiv und mit wenig Reserve in Zweikämpfen, das kostet zusätzlich."
                                                     },
                                           "pos":  [
                                                       "Aus Runde 1 von P6 auf P4.",
@@ -4613,11 +4627,13 @@
                                           "neg":  [
                                                       "Fast 2,7 s Rückstand im Quali.",
                                                       "Langsamste beste Rennrunde im Feld.",
-                                                      "Am Ende auf alten Medium von Mesota, White und Crashturtle2000 überholt; P5 kam durch Crashturtle2000s Abflug zurück."
+                                                      "Am Ende auf alten Medium von Mesota, White und Crashturtle2000 überholt; P5 kam durch Crashturtle2000s Abflug zurück.",
+                                                      "Insgesamt aggressiver, unruhiger Fahrstil mit wenig Reserve in Zweikämpfen."
                                                   ],
                                           "besser":  [
                                                          "Im Quali am Grundtempo arbeiten, vor allem auf den langen Geraden und in den Schikanen.",
-                                                         "In Runde 1 in der Schikane mehr Platz lassen."
+                                                         "In Runde 1 in der Schikane mehr Platz lassen.",
+                                                         "In Zweikämpfen mehr Platz lassen und lieber eine Runde länger hinterherfahren."
                                                      ],
                                           "analyse":  [
                                                           {
@@ -4645,6 +4661,10 @@
                                                               "x":  "Keine großen Fehler sichtbar. Eine Warnung für Abkürzen in der letzten Runde."
                                                           },
                                                           {
+                                                              "t":  "Fahrstil",
+                                                              "x":  "In Crashturtles Onboard steckt Max in der ersten Runde mitten im engen Pulk der ersten Schikanen, danach gab es den Kontakt mit Crashturtle2000. Die Verwarnung bekam Crash, die Hauptschuld liegt also nicht bei Max. Trotzdem fuhr er auch hier im Getümmel ohne viel Abstand. Über die Saison ist sein Fahrstil unruhig und aggressiv, das fließt leicht in Konstanz und Sauberkeit ein."
+                                                          },
+                                                          {
                                                               "t":  "Fazit",
                                                               "x":  "P5 war ein ordentliches Ergebnis für das langsamste Auto im Feld, getragen von einer guten ersten Runde, der richtigen Strategie und dem Fehler von Crashturtle2000. Die Bewertung ist unsicherer, weil es kein eigenes Video gibt."
                                                           }
@@ -4655,8 +4675,8 @@
                                           "r":  "r06",
                                           "tempo":  26,
                                           "rv":  19,
-                                          "kon":  14,
-                                          "sau":  11,
+                                          "kon":  13,
+                                          "sau":  9,
                                           "kurz":  "Meiste Überholmanöver und P5. Kurz auf P3 nach dem Neustart, dann ein Ausritt in Runde 9 und eine 3-s-Strafe für Track Limits.",
                                           "quelle":  "Kein eigenes Video. Bewertet aus den Sichten von JokerFinn06, The_White_Epic, Mesota, Mehlone und Italian Gamer sowie Ereignis- und Boxenstopp-Reiter. Gamertag im Spiel: walthermaximilian18.",
                                           "fakten":  {
@@ -4670,8 +4690,8 @@
                                           "noten":  {
                                                         "tempo":  "Quali P4, im Rennen aber 2,5 s pro Runde langsamer als die Spitze, auf dem Niveau von Mehlone.",
                                                         "rv":  "Meiste Überholmanöver des Rennens, beim Neustart auf P3 und am Ende sauber an Mehlone vorbei.",
-                                                        "kon":  "Ausritt in La Source in Runde 9 und mehrere Track-Limit-Warnungen.",
-                                                        "sau":  "3 s für Track Limits. Die Szene in Les Combes in Runde 10 mit Mehlone und Italian Gamer ist nicht eindeutig."
+                                                        "kon":  "Ausritt in La Source in Runde 9 und mehrere Track-Limit-Warnungen. Dazu kommt ein insgesamt unruhiger, unsicherer Fahrstil am Limit.",
+                                                        "sau":  "3 s für Track Limits. Die Szene in Les Combes in Runde 10 mit Mehlone und Italian Gamer ist nicht eindeutig. Insgesamt fährt er aggressiv und mit wenig Reserve in Zweikämpfen, das kostet zusätzlich."
                                                     },
                                           "pos":  [
                                                       "Quali P4 mit 1:52.220.",
@@ -4682,11 +4702,13 @@
                                           "neg":  [
                                                       "Ausritt ins Kiesbett in La Source in Runde 9, P3 verloren.",
                                                       "3 s Strafe für mehrere Track-Limit-Warnungen in Runde 25.",
-                                                      "Im Ziel über eine Minute hinter dem Sieger."
+                                                      "Im Ziel über eine Minute hinter dem Sieger.",
+                                                      "Insgesamt aggressiver, unruhiger Fahrstil mit wenig Reserve in Zweikämpfen."
                                                   ],
                                           "besser":  [
                                                          "In La Source sicherer bremsen.",
-                                                         "Track Limits sauberer einhalten, um Strafen zu vermeiden."
+                                                         "Track Limits sauberer einhalten, um Strafen zu vermeiden.",
+                                                         "In Zweikämpfen mehr Platz lassen und lieber eine Runde länger hinterherfahren."
                                                      ],
                                           "analyse":  [
                                                           {
@@ -4714,6 +4736,10 @@
                                                               "x":  "Ausritt in Runde 9, Track-Limit-Warnungen in Runde 10 und 25 und dafür 3 s Strafe."
                                                           },
                                                           {
+                                                              "t":  "Fahrstil",
+                                                              "x":  "Der Ausritt in La Source in Runde 9 und die Strafe für Track Limits zeigen, dass Max am Limit oft unsicher wirkt. Er überholte zwar am meisten, aber mit wenig Reserve und häufig über die Randsteine hinaus. Dieses Muster zieht sich durch die Saison und kostet etwas Sauberkeit und Konstanz."
+                                                          },
+                                                          {
                                                               "t":  "Fazit",
                                                               "x":  "Ein ordentliches Rennen auf P5 mit vielen Überholmanövern. Mit weniger Ausrutschern wäre er länger vorne geblieben. Unsicherheit: kein eigenes Video."
                                                           }
@@ -4724,8 +4750,8 @@
                                           "r":  "r07",
                                           "tempo":  28,
                                           "rv":  16,
-                                          "kon":  10,
-                                          "sau":  10,
+                                          "kon":  9,
+                                          "sau":  8,
                                           "kurz":  "Von Startplatz 2 im Sprint auf P7 durch eine 10-s-Strafe, im Rennen zwischenzeitlich Führender und am Ende P5. Zweimal 10 s für Fahren über den Rasen in der Boxengasse kosteten ihn ein Podium.",
                                           "quelle":  "Kein eigenes Video. Bewertet aus den Sichten von The_White_Epic, Mehlone, DON-FUCHSER88, Mesota und JokerFinn06 sowie aus Ergebnis-, Ereignis- und Boxenstopp-Reiter. Gamertag im Spiel: walthermaximilian18.",
                                           "fakten":  {
@@ -4739,8 +4765,8 @@
                                           "noten":  {
                                                         "tempo":  "Startplatz 2 im Sprint und gute Rennrunden um 1:13.8, im Zandvoort-Quali aber 3,1 s zurück.",
                                                         "rv":  "Im Sprint gut vorne mitgefahren, im Rennen bis an die Spitze gekommen. Platz 3 im Sprint verteidigte White gegen ihn, im Rennen kosteten die Strafen ein mögliches Podium.",
-                                                        "kon":  "Derselbe Fehler an der Boxeneinfahrt zweimal im selben Rennen.",
-                                                        "sau":  "Keine unfairen Zweikämpfe, aber drei Zeitstrafen am Wochenende und zwei Verwarnungen."
+                                                        "kon":  "Derselbe Fehler an der Boxeneinfahrt zweimal im selben Rennen. Dazu kommt ein insgesamt unruhiger, unsicherer Fahrstil am Limit.",
+                                                        "sau":  "Keine unfairen Zweikämpfe, aber drei Zeitstrafen am Wochenende und zwei Verwarnungen. Insgesamt fährt er aggressiv und mit wenig Reserve in Zweikämpfen, das kostet zusätzlich."
                                                     },
                                           "pos":  [
                                                       "Sprint von Startplatz 2, in den ersten Runden vorne dabei.",
@@ -4752,12 +4778,14 @@
                                                       "Zweimal 10 s für Fahren über den Rasen in der Boxengasse (Runde 12 und 25), dazu eine Verwarnung an der Boxenausfahrt.",
                                                       "Im Sprint 10 s Strafe, von P5 auf der Strecke auf P7 zurück.",
                                                       "In der letzten Sprintrunde von Mehlone mit DRS überholt.",
-                                                      "Kontakt mit David in Runde 1 (beide verwarnt)."
+                                                      "Kontakt mit David in Runde 1 (beide verwarnt).",
+                                                      "Insgesamt aggressiver, unruhiger Fahrstil mit wenig Reserve in Zweikämpfen."
                                                   ],
                                           "besser":  [
                                                          "Boxeneinfahrt und -ausfahrt in Zandvoort üben, die Linien genau treffen.",
                                                          "In der Verteidigung die DRS-Zone im Blick haben.",
-                                                         "Im Quali auf abtrocknender Strecke zum richtigen Zeitpunkt die letzte Runde setzen."
+                                                         "Im Quali auf abtrocknender Strecke zum richtigen Zeitpunkt die letzte Runde setzen.",
+                                                         "In Zweikämpfen mehr Platz lassen und lieber eine Runde länger hinterherfahren."
                                                      ],
                                           "analyse":  [
                                                           {
@@ -4789,6 +4817,10 @@
                                                               "x":  "Drei Zeitstrafen am Wochenende: 10 s im Sprint (Grund nicht zu sehen) und zweimal 10 s im Rennen für denselben Fehler an der Boxeneinfahrt. Dazu zwei Verwarnungen. Fahrfehler wie Dreher oder Abflüge sind nicht bekannt."
                                                           },
                                                           {
+                                                              "t":  "Fahrstil",
+                                                              "x":  "Kontakt mit David in Runde 1, eine 10-s-Strafe im Sprint und zwei Strafen an der Boxengasse: In Zandvoort war Max\u0027 Fahrstil besonders unruhig. Er sucht früh die Lücke, auch wenn sie nicht ganz da ist, und macht dabei vermeidbare Fehler. Deshalb fällt die Bewertung in Sauberkeit und Konstanz etwas strenger aus."
+                                                          },
+                                                          {
                                                               "t":  "Fazit",
                                                               "x":  "Max hatte an diesem Wochenende das Tempo für einen Platz vorne, im Rennen führte er sogar. Vermeidbare Strafen an der Boxengasse und im Sprint kosteten ihn aber deutlich mehr als jeder Zweikampf. Saubere Boxeneinfahrten sind die einfachste Verbesserung."
                                                           }
@@ -4799,8 +4831,8 @@
                                           "r":  "r08",
                                           "tempo":  25,
                                           "rv":  15,
-                                          "kon":  10,
-                                          "sau":  9,
+                                          "kon":  9,
+                                          "sau":  7,
                                           "kurz":  "Die meisten Überholmanöver im Feld und kurz P2 während der Stopps, aber wieder Strafen an der Boxengasse: 10 s für Rasen in der Boxengasse und noch einmal 10 s, weil die Strafe nicht abgesessen wurde. Am Ende P8.",
                                           "quelle":  "Kein eigenes Video. Bewertet aus den Sichten von Mehlone, Crashturtle2000, Mesota, JokerFinn06 und DON-FUCHSER88 sowie aus Ergebnis-, Ereignis- und Boxenstopp-Reiter. Gamertag im Spiel: walthermaximilian18.",
                                           "fakten":  {
@@ -4814,8 +4846,8 @@
                                           "noten":  {
                                                         "tempo":  "Quali P7 mit 1,7 s Rückstand und eine Rennrunde von 1:20.892, im Mittelfeld.",
                                                         "rv":  "Die meisten Überholmanöver im Feld und kurz P2 durch die Strategie, aber durch Strafen und den frühen Full-Wet-Stopp zurückgefallen.",
-                                                        "kon":  "Rutscher in Runde 1, derselbe Boxengassen-Fehler wie in Zandvoort und zwei weitere Verwarnungen.",
-                                                        "sau":  "Zwei Zeitstrafen und zwei Verwarnungen. In Runde 10 war er Opfer von Mehlones unsicherem Zurückkommen auf die Strecke."
+                                                        "kon":  "Rutscher in Runde 1, derselbe Boxengassen-Fehler wie in Zandvoort und zwei weitere Verwarnungen. Dazu kommt ein insgesamt unruhiger, unsicherer Fahrstil am Limit.",
+                                                        "sau":  "Zwei Zeitstrafen und zwei Verwarnungen. In Runde 10 war er Opfer von Mehlones unsicherem Zurückkommen auf die Strecke. Insgesamt fährt er aggressiv und mit wenig Reserve in Zweikämpfen, das kostet zusätzlich."
                                                     },
                                           "pos":  [
                                                       "Die meisten Überholmanöver im Feld.",
@@ -4826,12 +4858,14 @@
                                                       "Runde 18: 10 s für Fahren über den Rasen in der Boxengasse, wie schon zweimal in Zandvoort.",
                                                       "Die Strafe nicht abgesessen, deshalb weitere 10 s.",
                                                       "Rutscher am Tamburello in Runde 1.",
-                                                      "Verwarnungen für Abkürzen und Track Limits."
+                                                      "Verwarnungen für Abkürzen und Track Limits.",
+                                                      "Insgesamt aggressiver, unruhiger Fahrstil mit wenig Reserve in Zweikämpfen."
                                                   ],
                                           "besser":  [
                                                          "Boxeneinfahrt in Ruhe üben, die Linie zwischen Strecke und Boxengasse genau treffen.",
                                                          "Zeitstrafen beim nächsten Stopp absitzen.",
-                                                         "Track Limits einhalten."
+                                                         "Track Limits einhalten.",
+                                                         "In Zweikämpfen mehr Platz lassen und lieber eine Runde länger hinterherfahren."
                                                      ],
                                           "analyse":  [
                                                           {
@@ -4857,6 +4891,10 @@
                                                           {
                                                               "t":  "Fehler und Strafen",
                                                               "x":  "Zweimal 10 s Zeitstrafe, beide aus demselben Fehler an der Boxengasse, der ihn schon in Zandvoort zwei Strafen gekostet hatte. Dazu Verwarnungen für Abkürzen in Runde 11 und Track Limits in Runde 30 und der Rutscher in Runde 1."
+                                                          },
+                                                          {
+                                                              "t":  "Fahrstil",
+                                                              "x":  "Der Rutscher am Tamburello-Ausgang in Runde 1 zwang Mehlone, außen ins Kies auszuweichen. Dazu kamen Verwarnungen für Abkürzen und Track Limits und erneut die Strafe an der Boxengasse. In Crashturtles Onboard hängt Max in Runde 1 mit 0,4 s dicht dahinter, eine Runde später ist er hinter Danolo Frenzi auf P8 zurückgefallen. Auch in Imola wirkte er am Limit unruhig und unsicher."
                                                           },
                                                           {
                                                               "t":  "Fazit",
