@@ -2791,6 +2791,20 @@ function bfArticle(b){
     (b.fz?'<div class="np-fazit"><b>FAZIT:</b><span>'+esc(b.fz)+'</span></div>':'')+
     '<footer class="np-foot">GFL Paddock Magazin · erscheint alle '+BFT+' Tage · nächste Ausgabe am '+esc(deDate(bfNext(b)))+' · Gerüchte und Theorien sind augenzwinkernde Spekulation, nur „Bestätigt“ ist offiziell</footer></article>';
 }
+/* GFL Racing News vom TikTok-Kanal (zeitungen.json): Zeitungen von JokerFinn06, als Artikel übernommen */
+var TZ=[];
+function tzList(){var t=isoToday();return TZ.filter(function(z){return z&&z.date&&z.date<=t;}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:(a.id<b.id?1:-1);});}
+function tzCard(z,first){return '<a class="np-card tz-card'+(first?' first':'')+'" href="#news" data-act="newsOpen" data-id="'+esc(z.id)+'"><span class="np-mini"><img src="logo.png" alt=""><b>GFL RACING NEWS</b><em>TikTok</em></span><span class="np-kick">'+esc(z.kind)+' · '+esc(deDate(z.date))+'</span><b class="np-hl">'+esc(z.ha)+' <span>'+esc(z.hb)+'</span></b><span class="np-sub">'+esc(z.sub)+'</span><span class="np-more">Zeitung lesen ›</span></a>';}
+function tzArticle(z){
+  var sec=function(t){return '<h3 class="np-sh"><span>'+esc(t)+'</span></h3>';};
+  return '<p class="np-back"><a href="#news" data-act="newsOpen" data-id="">‹ Alle Ausgaben</a> · <button type="button" class="np-print" onclick="window.print()">Zeitung drucken</button>'+(z.tiktok?' · <a href="'+esc(z.tiktok)+'" target="_blank" rel="noopener">Original auf TikTok ›</a>':'')+'</p>'+
+    '<article class="np tz"><header class="np-mast"><img src="logo.png" alt=""><div><b>GFL RACING NEWS</b><span>vom offiziellen TikTok-Kanal</span></div><em>Saison 1<br>'+esc(z.kind)+'</em></header>'+
+    '<div class="np-bar"><span>'+esc(z.kind)+'</span><i></i><span>'+esc(deDate(z.date))+'</span></div>'+
+    '<h1 class="np-hl">'+esc(z.ha)+' <span>'+esc(z.hb)+'</span></h1><p class="np-dek">'+esc(z.sub)+'</p>'+
+    '<div class="np-body tz-body">'+(z.abschnitte||[]).map(function(a,i){return sec(a.h)+'<p'+(i===0?' class="np-first"':'')+'>'+esc(a.t)+'</p>';}).join('')+'</div>'+
+    (z.fz?'<div class="np-fazit"><b>FAZIT:</b><span>'+esc(z.fz)+'</span></div>':'')+
+    '<footer class="np-foot">GFL Racing News · Zeitung vom offiziellen TikTok-Kanal @germanformulaleague0 · gestaltet von JokerFinn06</footer></article>';
+}
 function newsTicker(){
   var s=S(defaultSeason()),items=[];if(!s)return '';
   var b0=bfList()[0];if(b0)(b0.items||[]).filter(function(x){return x.tag==='GERÜCHT'||x.tag==='HEISS';}).slice(0,2).forEach(function(x){items.push('<a href="#news" data-act="newsOpen" data-id="'+esc(b0.id)+'"><b>'+esc(x.tag)+' </b>'+esc(x.h)+'</a>');});
@@ -2802,12 +2816,12 @@ function newsTicker(){
   return '<div class="nt"><span class="nt-l">News</span><div class="nt-w"><div class="nt-t" style="animation-duration:'+Math.max(30,items.length*9)+'s">'+row+'<i>◆</i>'+row+'<i>◆</i></div></div></div>';
 }
 function viewNews(){
-  var L=allNews(),B=bfList();
-  if(ui.newsId){var n=null;L.forEach(function(x){if(x.id===ui.newsId)n=x;});if(n)return newsArticle(n);var bb=null;B.forEach(function(x){if(x.id===ui.newsId)bb=x;});if(bb)return bfArticle(bb);}
-  var h='<div class="sec-head"><div><h2>News</h2><p class="meta">GFL Racing News nach jedem Rennen · GFL Paddock Magazin mit Gerüchten und Wechseln alle '+BFT+' Tage</p></div></div>';
-  if(!L.length&&!B.length)return h+emptyBox('Noch keine Ausgabe','Nach dem ersten Rennen erscheint hier der erste Bericht.');
-  var M=L.map(function(n){return {k:'r',d:n.r.date||'',n:n};}).concat(B.map(function(b){return {k:'b',d:b.date,n:b};})).sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:a.k===b.k?0:(a.k==='b'?-1:1);});
-  return h+'<div class="np-list">'+M.map(function(m,i){if(m.k==='b')return bfCard(m.n,i===0);var n=m.n,k=troKey(n.r);return '<a class="np-card'+(i===0?' first':'')+'" href="#news" data-act="newsOpen" data-id="'+esc(n.id)+'"><span class="np-mini"><img src="logo.png" alt=""><b>GFL RACING NEWS</b><em>Ausgabe '+n.no+'</em></span><span class="np-kick">'+esc(n.place.toUpperCase())+' | Rennbericht · '+esc(n.date)+'</span><b class="np-hl">'+esc(n.ha)+' <span>'+esc(n.hb)+'</span></b><span class="np-sub">'+esc(n.sub)+'</span><img class="np-tro" src="bereich-img/t_'+k+'.webp" alt="" loading="lazy"><span class="np-more">Zeitung lesen ›</span></a>';}).join('')+'</div>';
+  var L=allNews(),B=bfList(),Z=tzList();
+  if(ui.newsId){var n=null;L.forEach(function(x){if(x.id===ui.newsId)n=x;});if(n)return newsArticle(n);var bb=null;B.forEach(function(x){if(x.id===ui.newsId)bb=x;});if(bb)return bfArticle(bb);var zz=null;Z.forEach(function(x){if(x.id===ui.newsId)zz=x;});if(zz)return tzArticle(zz);}
+  var h='<div class="sec-head"><div><h2>News</h2><p class="meta">GFL Racing News nach jedem Rennen und vom TikTok-Kanal · GFL Paddock Magazin mit Gerüchten und Wechseln alle '+BFT+' Tage</p></div></div>';
+  if(!L.length&&!B.length&&!Z.length)return h+emptyBox('Noch keine Ausgabe','Nach dem ersten Rennen erscheint hier der erste Bericht.');
+  var M=L.map(function(n){return {k:'r',d:n.r.date||'',n:n};}).concat(B.map(function(b){return {k:'b',d:b.date,n:b};})).concat(Z.map(function(z){return {k:'t',d:z.date,n:z};})).sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:a.k===b.k?0:(a.k==='b'?-1:1);});
+  return h+'<div class="np-list">'+M.map(function(m,i){if(m.k==='b')return bfCard(m.n,i===0);if(m.k==='t')return tzCard(m.n,i===0);var n=m.n,k=troKey(n.r);return '<a class="np-card'+(i===0?' first':'')+'" href="#news" data-act="newsOpen" data-id="'+esc(n.id)+'"><span class="np-mini"><img src="logo.png" alt=""><b>GFL RACING NEWS</b><em>Ausgabe '+n.no+'</em></span><span class="np-kick">'+esc(n.place.toUpperCase())+' | Rennbericht · '+esc(n.date)+'</span><b class="np-hl">'+esc(n.ha)+' <span>'+esc(n.hb)+'</span></b><span class="np-sub">'+esc(n.sub)+'</span><img class="np-tro" src="bereich-img/t_'+k+'.webp" alt="" loading="lazy"><span class="np-more">Zeitung lesen ›</span></a>';}).join('')+'</div>';
 }
 function newsArticle(n){
   var s=S(defaultSeason());
@@ -2898,6 +2912,7 @@ function load(){
     ui.season=defaultSeason();ui.admSeason=ui.season;
     readHash();render();showNotice();
     fetch("marktwerte.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(m){if(m&&m.fahrer){MW=m;if(ui.view==="marktwerte")render();}}).catch(function(){});
+    fetch("zeitungen.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(g){if(g&&Array.isArray(g.ausgaben)){TZ=g.ausgaben;render();}}).catch(function(){});
     fetch("geruechte.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(g){if(g&&Array.isArray(g.ausgaben)){BF=g.ausgaben;BFT=g.takt||5;render();}}).catch(function(){});
     fetch("bewertung.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(b){if(b&&b.fahrer){RATE=b;if(ui.view!=="verwaltung")render();}}).catch(function(){});
     var tok=storedToken();
