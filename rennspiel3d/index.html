@@ -750,16 +750,18 @@ function carMesh(M,col,col2,ghost){var g=new THREE.Group(),gm=ghost?new THREE.Me
   var bb=new THREE.Box3().setFromObject(g),res={g:g,fw:fw,tl:tl,top:bb.max.y},proc=g.children.slice();
   // echtes 3D-Modell (aus dem Shop-Foto erzeugt) ersetzt den Platzhalter, sobald es geladen ist
   if(!M.f1&&M.id)loadModel(M.id,function(geo){proc.forEach(function(o){g.remove(o);});fw.length=0;tl.length=0;
-    var paint=gm||new THREE.MeshPhysicalMaterial({vertexColors:true,metalness:.15,roughness:.45,clearcoat:.5,clearcoatRoughness:.15,envMapIntensity:.7}),lm=paint;
+    var tx=geo.userData.tex,paint=gm||(tx?new THREE.MeshPhysicalMaterial({map:tx.c,normalMap:tx.n,normalMapType:THREE.ObjectSpaceNormalMap,metalness:.2,roughness:.38,clearcoat:.6,clearcoatRoughness:.12,envMapIntensity:.8})
+      :new THREE.MeshPhysicalMaterial({vertexColors:true,metalness:.15,roughness:.45,clearcoat:.5,clearcoatRoughness:.15,envMapIntensity:.7})),lm=paint;
     if(!gm){lm=new THREE.MeshStandardMaterial({vertexColors:true,emissive:0x330000,roughness:.3});tl.push(lm);}
     var mm=new THREE.Mesh(geo,[paint,lm]);mm.castShadow=!ghost;g.add(mm);geo.computeBoundingBox();res.top=geo.boundingBox.max.y;});
   return res;}
 /* geladene Automodelle: Kopf GFM1, Anzahl Punkte/Indizes, Bereich; Punkte 16 bit, Farben 8 bit sRGB, Dreiecke */
-var MODELS={},MODELQ={};
+var MODELS={},MODELQ={},MODELV='20261202';
 function loadModel(id,cb){if(MODELS[id])return cb(MODELS[id]);if(MODELS[id]===null)return;var q=MODELQ[id]=MODELQ[id]||[];q.push(cb);if(q.length>1)return;
-  fetch('autos/'+id+'.bin?v=20261202').then(function(r){return r.ok?r.arrayBuffer():Promise.reject(r.status);}).then(function(b){
-    var dv=new DataView(b),nv=dv.getUint32(4,true),ni=dv.getUint32(8,true),lo=[],ex=[],i;for(i=0;i<3;i++){lo[i]=dv.getFloat32(12+4*i,true);ex[i]=dv.getFloat32(24+4*i,true);}
-    var o=36,qp=new Uint16Array(b,o,nv*3);o+=Math.ceil(nv*6/4)*4;var c=new Uint8Array(b,o,nv*3);o+=Math.ceil(nv*3/4)*4;var ix=nv>65535?new Uint32Array(b,o,ni):new Uint16Array(b,o,ni);
+  fetch('autos/'+id+'.bin?v='+MODELV).then(function(r){return r.ok?r.arrayBuffer():Promise.reject(r.status);}).then(function(b){
+    var dv=new DataView(b),v2=dv.getUint8(3)===50,nv=dv.getUint32(4,true),ni=dv.getUint32(8,true),lo=[],ex=[],i;for(i=0;i<3;i++){lo[i]=dv.getFloat32(12+4*i,true);ex[i]=dv.getFloat32(24+4*i,true);}
+    var o=36,qp=new Uint16Array(b,o,nv*3);o+=Math.ceil(nv*6/4)*4;var c=new Uint8Array(b,o,nv*3);o+=Math.ceil(nv*3/4)*4;
+    var uq=v2?new Uint16Array(b,o,nv*2):null;if(v2)o+=nv*4;var ix=nv>65535?new Uint32Array(b,o,ni):new Uint16Array(b,o,ni);
     var pos=new Float32Array(nv*3),col=new Float32Array(nv*3),lut=new Float32Array(256);for(i=0;i<256;i++)lut[i]=Math.pow(i/255,2.2);
     for(i=0;i<nv*3;i++){var a=i%3;pos[i]=lo[a]+qp[i]/65535*ex[a];col[i]=lut[c[i]];}
     // Rücklichter: rote Dreiecke am Heck bekommen ein eigenes, beim Bremsen leuchtendes Material (nicht bei roten Autos)
@@ -770,7 +772,12 @@ function loadModel(id,cb){if(MODELS[id])return cb(MODELS[id]);if(MODELS[id]===nu
     var I2=nv>65535?new Uint32Array(ni):new Uint16Array(ni);I2.set(A);I2.set(B,A.length);
     var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));g.setIndex(new THREE.BufferAttribute(I2,1));g.computeVertexNormals();
     g.addGroup(0,A.length,0);if(B.length)g.addGroup(A.length,B.length,1);
-    MODELS[id]=g;q.forEach(function(f){f(g);});}).catch(function(){MODELS[id]=null;});}
+    var done=function(){MODELS[id]=g;q.forEach(function(f){f(g);});};
+    if(!v2)return done();
+    // GFM2: Texturkoordinaten + Farb- und Normalenkarte (Objektraum)
+    var uv=new Float32Array(nv*2);for(i=0;i<nv*2;i++)uv[i]=uq[i]/65535;g.setAttribute('uv',new THREE.BufferAttribute(uv,2));
+    var TL=new THREE.TextureLoader(),tex=function(s,srgb){return new Promise(function(ok,no){TL.load('autos/'+id+s+'.webp?v='+MODELV,function(t){t.flipY=false;t.anisotropy=MAXA;if(srgb)t.encoding=THREE.sRGBEncoding;t.needsUpdate=true;ok(t);},null,no);});};
+    return Promise.all([tex('_c',1),tex('_n',0)]).then(function(T){g.userData.tex={c:T[0],n:T[1]};done();});}).catch(function(){MODELS[id]=null;});}
 var CAR3=null,GH3=null,CARKEY='';
 function ensureCar(){buildLine();var M=CARS[st.car],T=TEAMS[st.team]||TEAMS[0],k=st.car+'|'+st.team;if(k===CARKEY)return;CARKEY=k;
   if(CAR3)SC.remove(CAR3.g);if(GH3)SC.remove(GH3.g);CAR3=carMesh(M,colOf(M),T[2],false);GH3=carMesh(M,'#fff','#fff',true);SC.add(CAR3.g);SC.add(GH3.g);}
@@ -1053,7 +1060,8 @@ var MP=(function(){
     if(!vis){if(p.mesh)p.mesh.g.visible=false;if(p.au)p.au.g.gain.value=0;return;}
     if(!p.mesh){var M=prep(CARS[p.c]),T=TEAMS[p.tm]||TEAMS[0];p.mesh=carMesh(M,M.f1?T[1]:M.col,T[2],false);p.mk=p.c+'|'+p.tm;p.mesh.g.add(label(p.n||'Fahrer'));SC.add(p.mesh.g);p.d=null;}
     var e=Math.min(.25,(now-p.t)/1000),x=a[0]+a[3]*e,y=a[1]+a[4]*e,h=a[2]+a[5]*e;
-    if(!p.d||Math.hypot(x-p.d.x,y-p.d.y)>15)p.d={x:x,y:y,h:h};else{p.d.x+=(x-p.d.x)*.35;p.d.y+=(y-p.d.y)*.35;p.d.h+=adiff(h,p.d.h)*.35;}
+    var dtt=Math.min(.1,(now-(p.ld||now))/1000),kk=1-Math.exp(-dtt*12);p.ld=now;   // zeitbasiert glätten, unabhängig von der Bildrate
+    if(!p.d||Math.hypot(x-p.d.x,y-p.d.y)>15)p.d={x:x,y:y,h:h};else{p.d.x+=(x-p.d.x)*kk;p.d.y+=(y-p.d.y)*kk;p.d.h+=adiff(h,p.d.h)*kk;}
     var g=p.mesh.g;g.visible=true;g.position.set(p.d.x,0,p.d.y);g.rotation.y=-p.d.h;p.mesh.fw.forEach(function(w){w.rotation.y=-a[6]*.42;});p.mesh.tl.forEach(function(m){m.emissive.setHex(a[7]>.05?0xff1a10:0x330000);});
     remoteSound(p,a);});}
   // Motor der anderen: einfacher Klang nach Drehzahl, leiser mit Abstand, links/rechts verteilt
@@ -1086,11 +1094,17 @@ var MP=(function(){
 
 /* ---------- Schleife ---------- */
 newRun();buildMenu();
-var acc=0,last=performance.now();
+var acc=0,last=performance.now(),IP={car:null,x:0,y:0,h:0};
+// Bild zwischen den letzten beiden Physikschritten zeichnen (sonst springt das Auto je nach 7 oder 9 Schritten pro Bild)
+function ipSave(){IP.car=car;IP.x=car.x;IP.y=car.y;IP.h=car.h;}
+function ipDraw(dt){MP.tick(dt);   // Mehrspieler (kann das eigene Auto verschieben) vor dem Zwischenschritt
+  var a=IP.car===car&&!paused?Math.min(1,acc/DT):1,sx=car.x,sy=car.y,sh=car.h;
+  if(a<1&&Math.hypot(sx-IP.x,sy-IP.y)<2){car.x=IP.x+(sx-IP.x)*a;car.y=IP.y+(sy-IP.y)*a;car.h=IP.h+adiff(sh,IP.h)*a;}
+  try{camUpd(dt);draw();hud();}finally{car.x=sx;car.y=sy;car.h=sh;}}
 function frame(now){var dt=Math.min(.1,(now-last)/1000);last=now;
-  if(!paused){acc+=dt;var inp=MP.inp(input());while(acc>=DT){var ps=car.s;step(inp);MP.post();run.t+=DT;timing(ps);MP.cross(ps);acc-=DT;}
+  if(!paused){acc+=dt;var inp=MP.inp(input());while(acc>=DT){var ps=car.s;ipSave();step(inp);MP.post();run.t+=DT;timing(ps);MP.cross(ps);acc-=DT;}
     if(msgT>0){msgT-=dt;if(msgT<=0)document.getElementById('msg').classList.remove('on');}}
-  MP.tick(dt);camUpd(dt);draw();hud();requestAnimationFrame(frame);}
+  ipDraw(dt);requestAnimationFrame(frame);}
 requestAnimationFrame(frame);
 window.__tt={models:MODELS,car3:function(){return CAR3;},st:function(){return st;},sim:function(sec,ctrl){for(var n=0;n<sec/DT;n++){var ps=car.s;step(ctrl());run.t+=DT;timing(ps);}},render:function(){camUpd(1/60);draw();hud();},start:function(){prep(CARS[st.car]);newRun();paused=false;$('menu').classList.add('hide');},
   put:function(s,cm,v){var i=idxAt(s);car.x=C[i][0];car.y=C[i][1];car.h=H[i];car.vx=Math.cos(H[i])*(v||0);car.vy=Math.sin(H[i])*(v||0);car.yr=0;if(cm!=null)st.camM=cm;cam.init=false;camUpd(1/60);draw();hud();},
