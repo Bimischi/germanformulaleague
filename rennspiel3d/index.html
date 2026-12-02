@@ -43,6 +43,8 @@ canvas{display:block}
 .eyebrow{font:700 11px system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
 label{display:block;font-size:12px;color:var(--muted);margin:12px 0 5px;text-transform:uppercase;letter-spacing:.08em}
 input,select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:#0b0d12;color:var(--txt);font-size:15px}
+.hq{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:8px;font-size:13px;color:var(--muted)}.hq:empty{display:none}
+.hq button{padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#1a2030;color:var(--txt);font:600 13px system-ui;cursor:pointer}.hq button:disabled{opacity:.6;cursor:wait}
 .spec{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#0b0d12}
 .spec canvas{width:150px;height:70px}
 .spec dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:12.5px}.spec dt{color:var(--muted)}.spec dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
@@ -118,6 +120,7 @@ tr.me td{color:var(--gold)}
       <label for="nm">Fahrername</label><input id="nm" maxlength="20" placeholder="z. B. Mesota">
       <label for="car">Auto</label><select id="car"></select>
       <div class="spec" id="spec"><canvas id="pv" width="300" height="140"></canvas><dl id="specT"></dl><p class="nt" id="specN"></p></div>
+      <div class="hq" id="hqBox"></div>
       <div id="tmBox"><label for="tm">Teamfarbe</label><select id="tm"></select></div>
       <button class="go" id="go">Losfahren</button>
       <div class="mp">
@@ -138,7 +141,7 @@ tr.me td{color:var(--gold)}
       <p class="eyebrow">Rangliste Melbourne (dieser PC)</p>
       <table><tbody id="lb"></tbody></table>
       <p class="small" style="margin-top:10px">Die Rangliste ist vorerst nur auf diesem Gerät gespeichert. Später kommt sie online auf die GFL-Website.</p>
-      <p class="small">Streckendaten: bacinger/f1-circuits (MIT-Lizenz). Texturen und Himmel: Poly Haven (CC0). Motorklang: eigener Synthesizer.</p>
+      <p class="small">Streckendaten: bacinger/f1-circuits (MIT-Lizenz). Texturen und Himmel: Poly Haven (CC0). Motorklang: eigener Synthesizer. Hochwertige Automodelle: lokal mit TRELLIS.2 (Microsoft, MIT-Lizenz) erzeugt.</p>
     </div>
   </div>
 </div>
@@ -747,37 +750,57 @@ function carMesh(M,col,col2,ghost){var g=new THREE.Group(),gm=ghost?new THREE.Me
     if(X.indexOf('p')>=0){var sp=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.24,16),mt('#141414'));sp.rotation.z=Math.PI/2;sp.position.set(-L/2-.12,cl+hb*.6,0);g.add(sp);}
   }
   if(!ghost)g.traverse(function(o){if(o.isMesh)o.castShadow=true;});
-  var bb=new THREE.Box3().setFromObject(g),res={g:g,fw:fw,tl:tl,top:bb.max.y},proc=g.children.slice();
+  var bb=new THREE.Box3().setFromObject(g),res={g:g,fw:fw,tl:tl,top:bb.max.y,sp:[],wr:.33,sa:0},proc=g.children.slice();
   // echtes 3D-Modell (aus dem Shop-Foto erzeugt) ersetzt den Platzhalter, sobald es geladen ist
   if(!M.f1&&M.id)loadModel(M.id,function(geo){proc.forEach(function(o){g.remove(o);});fw.length=0;tl.length=0;
-    var tx=geo.userData.tex,paint=gm||(tx?new THREE.MeshPhysicalMaterial({map:tx.c,normalMap:tx.n,normalMapType:THREE.ObjectSpaceNormalMap,metalness:.2,roughness:.38,clearcoat:.6,clearcoatRoughness:.12,envMapIntensity:.8})
+    var tx=geo.userData.tex,paint=gm||(tx?new THREE.MeshPhysicalMaterial({map:tx.c,roughnessMap:tx.m,metalnessMap:tx.m,metalness:tx.m?1:.2,roughness:tx.m?1:.4,clearcoat:.6,clearcoatRoughness:.1,envMapIntensity:.9})
       :new THREE.MeshPhysicalMaterial({vertexColors:true,metalness:.15,roughness:.45,clearcoat:.5,clearcoatRoughness:.15,envMapIntensity:.7})),lm=paint;
     if(!gm){lm=new THREE.MeshStandardMaterial({vertexColors:true,emissive:0x330000,roughness:.3});tl.push(lm);}
-    var mm=new THREE.Mesh(geo,[paint,lm]);mm.castShadow=!ghost;g.add(mm);geo.computeBoundingBox();res.top=geo.boundingBox.max.y;});
+    var mm=new THREE.Mesh(geo,[paint,lm]);mm.castShadow=!ghost;g.add(mm);geo.computeBoundingBox();res.top=geo.boundingBox.max.y;
+    // HQ-Modell: Räder einzeln, Gruppe lenkt (vorne), Rad darin dreht sich
+    res.sp.length=0;(geo.userData.wheels||[]).forEach(function(w){var p=new THREE.Group();p.position.set(w.c[0],w.c[1],w.c[2]);var s=new THREE.Mesh(w.geo,paint);s.castShadow=!ghost;p.add(s);g.add(p);if(w.c[0]>0)fw.push(p);res.sp.push(s);res.wr=w.r;});});
   return res;}
 /* geladene Automodelle: Kopf GFM1, Anzahl Punkte/Indizes, Bereich; Punkte 16 bit, Farben 8 bit sRGB, Dreiecke */
 var MODELS={},MODELQ={},MODELV='20261202';
+/* Hochwertige Modelle (HQ): jeder lädt sie per Knopf auf sein Gerät (Cache Storage); sonst die leichten Standardmodelle */
+var HQ={gt4:{mb:3.3,v:'20261202'}},HQC='gfl-autos-hq';
+function hqFiles(id){var v='?v='+HQ[id].v;return ['autos_hq/'+id+'.bin'+v,'autos_hq/'+id+'_c.webp'+v,'autos_hq/'+id+'_m.webp'+v];}
+function hqCache(id){if(!HQ[id]||!window.caches)return Promise.resolve(null);return caches.open(HQC).then(function(c){return c.match(hqFiles(id)[0]).then(function(r){return r?c:null;});}).catch(function(){return null;});}
+function hqUI(){var id=st.car,b=$('hqBox');if(!HQ[id]||!window.caches){b.innerHTML='';return;}
+  hqCache(id).then(function(c){if(st.car!==id)return;
+    b.innerHTML=c?'<span>✓ Hochwertiges 3D-Modell ist auf diesem Gerät</span><button id="hqDel">Entfernen</button>'
+      :'<button id="hqGet">⬇ Hochwertiges 3D-Modell laden ('+fmtN(HQ[id].mb)+' MB)</button><span>schärfer, mit drehenden Rädern</span>';
+    var gb=$('hqGet'),db=$('hqDel'),re=function(){delete MODELS[id];delete MODELQ[id];CARKEY='';hqUI();};
+    if(gb)gb.onclick=function(){gb.disabled=true;gb.textContent='Lädt …';caches.open(HQC).then(function(cc){return cc.addAll(hqFiles(id));}).then(re).catch(function(){gb.disabled=false;gb.textContent='Fehler beim Laden, nochmal versuchen';});};
+    if(db)db.onclick=function(){caches.open(HQC).then(function(cc){return Promise.all(hqFiles(id).map(function(u){return cc.delete(u);}));}).then(re);};});}
 function loadModel(id,cb){if(MODELS[id])return cb(MODELS[id]);if(MODELS[id]===null)return;var q=MODELQ[id]=MODELQ[id]||[];q.push(cb);if(q.length>1)return;
-  fetch('autos/'+id+'.bin?v='+MODELV).then(function(r){return r.ok?r.arrayBuffer():Promise.reject(r.status);}).then(function(b){
-    var dv=new DataView(b),v2=dv.getUint8(3)===50,nv=dv.getUint32(4,true),ni=dv.getUint32(8,true),lo=[],ex=[],i;for(i=0;i<3;i++){lo[i]=dv.getFloat32(12+4*i,true);ex[i]=dv.getFloat32(24+4*i,true);}
+  var HC=null;
+  hqCache(id).then(function(c){HC=c;return c?c.match(hqFiles(id)[0]):fetch('autos/'+id+'.bin?v='+MODELV);}).then(function(r){return r.ok?r.arrayBuffer():Promise.reject(r.status);}).then(function(b){
+    var dv=new DataView(b),ver=dv.getUint8(3)-48,v2=ver>=2,nv=dv.getUint32(4,true),ni=dv.getUint32(8,true),lo=[],ex=[],i;for(i=0;i<3;i++){lo[i]=dv.getFloat32(12+4*i,true);ex[i]=dv.getFloat32(24+4*i,true);}
     var o=36,qp=new Uint16Array(b,o,nv*3);o+=Math.ceil(nv*6/4)*4;var c=new Uint8Array(b,o,nv*3);o+=Math.ceil(nv*3/4)*4;
-    var uq=v2?new Uint16Array(b,o,nv*2):null;if(v2)o+=nv*4;var ix=nv>65535?new Uint32Array(b,o,ni):new Uint16Array(b,o,ni);
+    var uq=v2?new Uint16Array(b,o,nv*2):null;if(v2)o+=nv*4;var ix=nv>65535?new Uint32Array(b,o,ni):new Uint16Array(b,o,ni);o+=Math.ceil(ni*(nv>65535?4:2)/4)*4;
+    var WT=[],nB=ni;if(ver>=3){var nw=dv.getUint32(o,true);for(i=0;i<nw;i++){var wo=o+4+i*24;WT.push({c:[dv.getFloat32(wo,true),dv.getFloat32(wo+4,true),dv.getFloat32(wo+8,true)],r:dv.getFloat32(wo+12,true),s:dv.getUint32(wo+16,true),n:dv.getUint32(wo+20,true)});}if(nw)nB=WT[0].s;}
     var pos=new Float32Array(nv*3),col=new Float32Array(nv*3),lut=new Float32Array(256);for(i=0;i<256;i++)lut[i]=Math.pow(i/255,2.2);
     for(i=0;i<nv*3;i++){var a=i%3;pos[i]=lo[a]+qp[i]/65535*ex[a];col[i]=lut[c[i]];}
     // Rücklichter: rote Dreiecke am Heck bekommen ein eigenes, beim Bremsen leuchtendes Material (nicht bei roten Autos)
-    var nt=ni/3,A=[],B=[],xr=lo[0]+ex[0]*.15,nr=0,nb=0,t,j,isRed=function(v){var r=c[v*3],gg=c[v*3+1],bb=c[v*3+2];return r>70&&r>gg*1.6&&r>bb*1.6;};
+    var nt=nB/3,A=[],B=[],xr=lo[0]+ex[0]*.15,nr=0,nb=0,t,j,isRed=function(v){var r=c[v*3],gg=c[v*3+1],bb=c[v*3+2];return r>70&&r>gg*1.6&&r>bb*1.6;};
     for(i=0;i<nv;i++)if(pos[i*3]<xr){nb++;if(isRed(i))nr++;}
     var lights=nr>0&&nr<nb*.3;
     for(t=0;t<nt;t++){var red=lights;for(j=0;j<3&&red;j++){var v=ix[t*3+j];red=pos[v*3]<xr&&isRed(v);}(red?B:A).push(ix[t*3],ix[t*3+1],ix[t*3+2]);}
-    var I2=nv>65535?new Uint32Array(ni):new Uint16Array(ni);I2.set(A);I2.set(B,A.length);
+    var I2=nv>65535?new Uint32Array(nB):new Uint16Array(nB);I2.set(A);I2.set(B,A.length);
     var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));g.setIndex(new THREE.BufferAttribute(I2,1));g.computeVertexNormals();
     g.addGroup(0,A.length,0);if(B.length)g.addGroup(A.length,B.length,1);
     var done=function(){MODELS[id]=g;q.forEach(function(f){f(g);});};
     if(!v2)return done();
-    // GFM2: Texturkoordinaten + Farb- und Normalenkarte (Objektraum)
-    var uv=new Float32Array(nv*2);for(i=0;i<nv*2;i++)uv[i]=uq[i]/65535;g.setAttribute('uv',new THREE.BufferAttribute(uv,2));
-    var TL=new THREE.TextureLoader(),tex=function(s,srgb){return new Promise(function(ok,no){TL.load('autos/'+id+s+'.webp?v='+MODELV,function(t){t.flipY=false;t.anisotropy=MAXA;if(srgb)t.encoding=THREE.sRGBEncoding;t.needsUpdate=true;ok(t);},null,no);});};
-    return Promise.all([tex('_c',1),tex('_n',0)]).then(function(T){g.userData.tex={c:T[0],n:T[1]};done();});}).catch(function(){MODELS[id]=null;});}
+    var uv=new Float32Array(nv*2);for(i=0;i<nv*2;i++)uv[i]=uq[i]/65535;
+    // Räder: eigene kleine Netze, um die Radmitte zentriert
+    g.userData.wheels=WT.map(function(w){var map=new Map(),P2=[],U2=[],C2=[],I3=[],k2,v,j2;for(k2=w.s;k2<w.s+w.n;k2++){v=ix[k2];j2=map.get(v);if(j2===undefined){j2=P2.length/3;map.set(v,j2);P2.push(pos[v*3]-w.c[0],pos[v*3+1]-w.c[1],pos[v*3+2]-w.c[2]);U2.push(uv[v*2],uv[v*2+1]);C2.push(col[v*3],col[v*3+1],col[v*3+2]);}I3.push(j2);}
+      var wg=new THREE.BufferGeometry();wg.setAttribute('position',new THREE.Float32BufferAttribute(P2,3));wg.setAttribute('uv',new THREE.Float32BufferAttribute(U2,2));wg.setAttribute('color',new THREE.Float32BufferAttribute(C2,3));wg.setIndex(I3);wg.computeVertexNormals();return {geo:wg,c:w.c,r:w.r};});
+    // GFM2: Texturkoordinaten + Farbtextur und Metall/Rauheit (glTF-Belegung: G Rauheit, B Metall)
+    g.setAttribute('uv',new THREE.BufferAttribute(uv,2));
+    var TL=new THREE.TextureLoader(),src=function(s){return HC?HC.match(hqFiles(id)[s==='_c'?1:2]).then(function(r){return r?r.blob():Promise.reject();}).then(function(bl){return URL.createObjectURL(bl);}):Promise.resolve('autos/'+id+s+'.webp?v='+MODELV);},
+      tex=function(s,srgb){return src(s).then(function(u){return new Promise(function(ok,no){TL.load(u,function(t){t.flipY=false;t.anisotropy=MAXA;if(srgb)t.encoding=THREE.sRGBEncoding;t.needsUpdate=true;ok(t);},null,function(){s==='_m'?ok(null):no();});});},function(){if(s==='_m')return null;throw 0;});};
+    return Promise.all([tex('_c',1),tex('_m',0)]).then(function(T){g.userData.tex={c:T[0],m:T[1]};done();});}).catch(function(e){console.warn('Automodell',id,e);MODELS[id]=null;});}
 var CAR3=null,GH3=null,CARKEY='';
 function ensureCar(){buildLine();var M=CARS[st.car],T=TEAMS[st.team]||TEAMS[0],k=st.car+'|'+st.team;if(k===CARKEY)return;CARKEY=k;
   if(CAR3)SC.remove(CAR3.g);if(GH3)SC.remove(GH3.g);CAR3=carMesh(M,colOf(M),T[2],false);GH3=carMesh(M,'#fff','#fff',true);SC.add(CAR3.g);SC.add(GH3.g);}
@@ -806,7 +829,8 @@ var OV=null;  // Testansicht (nur über window.__tt.view)
 function draw(){var w=innerWidth,h=innerHeight;if(cv._w!==w||cv._h!==h){cv._w=w;cv._h=h;R3.setSize(w,h,false);CAM.aspect=w/h;CAM.updateProjectionMatrix();}
   ensureCar();var M=CARS[st.car];RLMESH.visible=st.line!==false;if(RLMESH.visible)lineUpd();shiftHud();
   var o=CAR3.g,vf=car.vx*Math.cos(car.h)+car.vy*Math.sin(car.h);o.position.set(car.x,0,car.y);o.rotation.y=-car.h;o.rotation.z=-.014*car.brk*Math.min(1,vf/10)+.007*car.thr;o.rotation.x=Math.max(-.03,Math.min(.03,(car.yr||0)*vf*.0018));
-  CAR3.fw.forEach(function(p){p.rotation.y=-car.steer*.42;});CAR3.tl.forEach(function(m){m.emissive.setHex(car.brk>.05?0xff1a10:0x330000);});
+  CAR3.fw.forEach(function(p){p.rotation.y=-car.steer*.42;});
+  if(CAR3.sp.length){var t3=performance.now(),d3=Math.min(.1,(t3-(CAR3.lt||t3))/1000);CAR3.lt=t3;if(!paused)CAR3.sa=(CAR3.sa+vf*d3/CAR3.wr)%(Math.PI*2);CAR3.sp.forEach(function(s){s.rotation.z=-CAR3.sa;});}CAR3.tl.forEach(function(m){m.emissive.setHex(car.brk>.05?0xff1a10:0x330000);});
   SUN.position.set(car.x+SUND.x*150,SUND.y*150,car.y+SUND.z*150);SUN.target.position.set(car.x,0,car.y);DOME.position.copy(CAM.position);
   GH3.g.visible=false;
   MP.draw3();
@@ -954,7 +978,7 @@ function spec(){var M=prep(CARS[st.car]),pv=$('pv'),c=pv.getContext('2d'),sc=Mat
   c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,pv.width,pv.height);c.translate(pv.width/2,pv.height/2);c.scale(sc,sc);drawCarOn(c,{x:0,y:0,h:0},M,colOf(M),(TEAMS[st.team]||TEAMS[0])[2],1,false);
   $('specT').innerHTML='<dt>Leistung</dt><dd>'+M.ps+' PS</dd><dt>0–100 km/h</dt><dd>'+fmtN(M.t100)+' s</dd><dt>Spitze</dt><dd>'+M.kmh+' km/h</dd><dt>Gewicht</dt><dd>'+M.m.toLocaleString('de-DE')+' kg</dd><dt>Antrieb</dt><dd>'+DRV[M.drv]+'</dd>';
   $('specN').textContent=M.f1?'Der GFL-Rennwagen: viel Abtrieb, sehr späte Bremspunkte.':'Werksangaben. '+(M.drv==='R'?'Heckantrieb: Zu viel Gas am Kurvenausgang bringt das Heck zum Rutschen. ':M.drv==='F'?'Frontantrieb: Unter Gas schiebt das Auto über die Vorderräder. ':'Allrad: stabil beim Herausbeschleunigen. ')+(M.nabs?'Kein ABS: Bei Vollbremsung blockieren die Räder und das Auto lenkt kaum.':'')+(M.aero>=.0002?' Viel Abtrieb: In schnellen Kurven klebt es auf der Straße.':'');
-  $('tmBox').style.display=M.f1?'':'none';}
+  $('tmBox').style.display=M.f1?'':'none';hqUI();}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 $('car').addEventListener('change',function(){st.car=$('car').value;spec();});
 $('tm').addEventListener('change',function(){st.team=+$('tm').value;spec();});
@@ -1062,7 +1086,8 @@ var MP=(function(){
     var e=Math.min(.25,(now-p.t)/1000),x=a[0]+a[3]*e,y=a[1]+a[4]*e,h=a[2]+a[5]*e;
     var dtt=Math.min(.1,(now-(p.ld||now))/1000),kk=1-Math.exp(-dtt*12);p.ld=now;   // zeitbasiert glätten, unabhängig von der Bildrate
     if(!p.d||Math.hypot(x-p.d.x,y-p.d.y)>15)p.d={x:x,y:y,h:h};else{p.d.x+=(x-p.d.x)*kk;p.d.y+=(y-p.d.y)*kk;p.d.h+=adiff(h,p.d.h)*kk;}
-    var g=p.mesh.g;g.visible=true;g.position.set(p.d.x,0,p.d.y);g.rotation.y=-p.d.h;p.mesh.fw.forEach(function(w){w.rotation.y=-a[6]*.42;});p.mesh.tl.forEach(function(m){m.emissive.setHex(a[7]>.05?0xff1a10:0x330000);});
+    var g=p.mesh.g;g.visible=true;g.position.set(p.d.x,0,p.d.y);g.rotation.y=-p.d.h;p.mesh.fw.forEach(function(w){w.rotation.y=-a[6]*.42;});
+    if(p.mesh.sp.length){var vfr=a[3]*Math.cos(p.d.h)+a[4]*Math.sin(p.d.h);p.mesh.sa=(p.mesh.sa+vfr*dtt/p.mesh.wr)%(Math.PI*2);p.mesh.sp.forEach(function(s){s.rotation.z=-p.mesh.sa;});}p.mesh.tl.forEach(function(m){m.emissive.setHex(a[7]>.05?0xff1a10:0x330000);});
     remoteSound(p,a);});}
   // Motor der anderen: einfacher Klang nach Drehzahl, leiser mit Abstand, links/rechts verteilt
   function remoteSound(p,a){if(!AC||!MG||!st.sound||paused){if(p.au)p.au.g.gain.value=0;return;}
