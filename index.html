@@ -2062,7 +2062,10 @@ function usageKey(){try{return localStorage.getItem('gfl-nutzung-key')||'';}catc
 function uDate(v){if(!v)return '–';var d=new Date(typeof v==='number'?v:Date.parse(v));if(isNaN(d))return '–';var p=function(n){return (n<10?'0':'')+n;};return p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function uAgo(v){if(!v)return '';var t=typeof v==='number'?v:Date.parse(v),m=Math.round((Date.now()-t)/6e4);if(m<60)return 'vor '+Math.max(1,m)+' Min.';var h=Math.round(m/60);if(h<48)return 'vor '+h+' Std.';return 'vor '+Math.round(h/24)+' Tagen';}
 function uEur(v){return (v<0?'− ':'')+'€ '+Math.abs(Math.round(v||0)).toLocaleString('de-DE');}
-function uLast(d){var a=d.use&&d.use.last||0,b=d.upd?Date.parse(d.upd):0;return Math.max(a||0,b||0)||null;}
+function uA(x){return Array.isArray(x)?x:(x==null||x===''?[]:[x]);}
+function uN(n,one,many){return n+' '+(n===1?one:many);}
+/* „Zuletzt aktiv“ nur aus echten Klicks (gezählt seit 02.12.2026). updated_at ändert sich auch beim automatischen Speichern und ist deshalb nur „Spielstand gespeichert“. */
+function uLast(d){return d.use&&+d.use.last||null;}
 function uClicks(d){var n=0,u=d.use;if(!u)return 0;[u.t,u.a].forEach(function(o){if(o)for(var k in o)n+=+o[k]||0;});return n;}
 function uFav(d){var u=d.use&&d.use.t,b=null;if(u)for(var k in u)if(!b||u[k]>u[b])b=k;return b?USG_TAB[b]||b:'–';}
 function viewUsage(){
@@ -2073,10 +2076,10 @@ function viewUsage(){
       '<div class="fgrid"><label class="f">Schlüssel<input type="password" id="usage-key" autocomplete="off" placeholder="Schlüssel einfügen"></label></div>'+
       '<label class="f" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="usage-rem" checked style="width:auto"> Auf diesem Gerät merken</label>'+
       '<p style="margin-top:12px"><button class="btn primary" data-act="usageUnlock"'+(USG.busy?' disabled':'')+'>'+(USG.busy?'Entschlüssele …':'Öffnen')+'</button></p>'+(USG.err?'<p class="banner warn">'+esc(USG.err)+'</p>':'')+'</section>';}
-  var D=USG.data,dr=D.drivers||[],now=Date.now(),inn=dr.filter(function(d){return d.login;}),out=dr.filter(function(d){return !d.login;});
+  var D=USG.data,dr=uA(D.drivers),now=Date.now(),inn=dr.filter(function(d){return d.login;}),out=dr.filter(function(d){return !d.login;});
   var a7=inn.filter(function(d){var l=uLast(d);return l&&now-l<7*864e5;}).length,a1=inn.filter(function(d){var l=uLast(d);return l&&now-l<864e5;}).length;
   h+='<p class="meta">Stand: '+uDate(D.t)+' ('+uAgo(D.t)+') · kommt alle 30 Minuten vom PC, solange er läuft. <button class="btn small" data-act="usageReload">Neu laden</button> <button class="btn small" data-act="usageForget">Schlüssel vergessen</button></p>';
-  h+='<div class="u-kpi"><div><b>'+dr.length+'</b><span>Fahrer gesamt</span></div><div><b>'+inn.length+'</b><span>angemeldet</span></div><div><b>'+out.length+'</b><span>nie angemeldet</span></div><div><b>'+a7+'</b><span>aktiv in 7 Tagen</span></div><div><b>'+a1+'</b><span>aktiv heute</span></div></div></section>';
+  h+='<div class="u-kpi"><div><b>'+dr.length+'</b><span>Fahrer gesamt</span></div><div><b>'+inn.length+'</b><span>angemeldet</span></div><div><b>'+out.length+'</b><span>nie angemeldet</span></div><div><b>'+a7+'</b><span>aktiv in 7 Tagen</span></div><div><b>'+a1+'</b><span>aktiv in 24 Std.</span></div></div><p class="meta">„Aktiv“ heißt: hat in „Mein Bereich“ geklickt. Das wird erst seit 02.12.2026 gezählt, frühere Besuche sind nicht bekannt.</p></section>';
   // Bereiche
   var tc={},tu={},ac={},au={},withUse=0;inn.forEach(function(d){var u=d.use;if(!u)return;withUse++;for(var k in (u.t||{})){tc[k]=(tc[k]||0)+u.t[k];tu[k]=(tu[k]||0)+1;}for(k in (u.a||{})){ac[k]=(ac[k]||0)+u.a[k];au[k]=(au[k]||0)+1;}});
   var mx=1;for(var k in tc)mx=Math.max(mx,tc[k]);
@@ -2087,28 +2090,28 @@ function viewUsage(){
   if(acts.length)h+='<div class="u-chips">'+acts.map(function(k){return '<span>'+esc(USG_ACT[k]||k)+' <b>'+ac[k]+'</b> <small>('+au[k]+' Fahrer)</small></span>';}).join('')+'</div>';
   h+='</section>';
   // Fahrer
-  var L=inn.slice().sort(function(a,b){return (uLast(b)||0)-(uLast(a)||0);});
+  var L=inn.slice().sort(function(a,b){return (uLast(b)||0)-(uLast(a)||0)||(Date.parse(b.upd)||0)-(Date.parse(a.upd)||0);});
   h+='<section class="panel"><h3>'+ico('list-ordered')+' Fahrer</h3><p class="meta">Auf eine Zeile tippen für Details: Besitz, Depot, genutzte Bereiche und letzte Buchungen.</p><div class="u-tbl"><table><thead><tr><th>Fahrer</th><th>Zuletzt aktiv</th><th>Konto</th><th>Klicks</th><th>Am meisten</th><th>Besitz</th><th>Wetten</th></tr></thead><tbody>'+
-    L.map(function(d){var own=[(d.houses||[]).length+' Häuser',(d.cars||[]).length+' Autos',(d.watches||[]).length+' Uhren',(d.hold||[]).length+' Aktien'+(d.gold?' · '+d.gold+' Gold':'')].join(' · '),op=USG.open===d.n;
-      var r='<tr class="u-row'+(op?' on':'')+'" data-act="usageOpen" data-id="'+esc(d.n)+'"><td><b>'+esc(d.n)+'</b></td><td>'+uDate(uLast(d))+'<br><small class="muted">'+uAgo(uLast(d))+'</small></td><td>'+uEur(d.cash)+'</td><td>'+uClicks(d)+'</td><td>'+esc(uFav(d))+'</td><td><small>'+esc(own)+'</small></td><td>'+(d.bets||0)+(d.betsOpen?' <small class="muted">('+d.betsOpen+' offen)</small>':'')+'</td></tr>';
+    L.map(function(d){var own=[uN(uA(d.houses).length,'Haus','Häuser'),uN(uA(d.cars).length,'Auto','Autos'),uN(uA(d.watches).length,'Uhr','Uhren'),uN(uA(d.hold).length,'Aktie','Aktien')+(d.gold?' · '+d.gold+' Gold':'')].join(' · '),op=USG.open===d.n,la=uLast(d);
+      var r='<tr class="u-row'+(op?' on':'')+'" data-act="usageOpen" data-id="'+esc(d.n)+'"><td><b>'+esc(d.n)+'</b></td><td>'+(la?uDate(la)+'<br><small class="muted">'+uAgo(la)+'</small>':'<span class="muted">noch nicht gezählt</span>')+'<br><small class="muted" title="Ändert sich auch durch automatisches Speichern">Spielstand gespeichert: '+uDate(d.upd)+'</small></td><td>'+uEur(d.cash)+'</td><td>'+uClicks(d)+'</td><td>'+esc(uFav(d))+'</td><td><small>'+esc(own)+'</small></td><td>'+(d.bets||0)+(d.betsOpen?' <small class="muted">('+d.betsOpen+' offen)</small>':'')+'</td></tr>';
       if(op)r+='<tr class="u-det"><td colspan="7">'+usageDetail(d)+'</td></tr>';return r;}).join('')+'</tbody></table></div></section>';
   // Aktivitäten
-  var F=(D.feed||[]).slice(0,40);
+  var F=uA(D.feed).slice(0,40),TR=uA(D.transfers);
   h+='<section class="panel"><h3>'+ico('receipt')+' Letzte Käufe und Buchungen</h3>'+(F.length?'<div class="u-tbl"><table><tbody>'+F.map(function(x){return '<tr><td><small class="muted">'+uDate(x.at)+'</small></td><td><b>'+esc(x.n)+'</b></td><td>'+esc(x.l)+'</td><td class="'+(x.v>=0?'u-ok':'u-warn')+'" style="text-align:right;white-space:nowrap">'+(x.v>=0?'+ ':'')+uEur(x.v)+'</td></tr>';}).join('')+'</tbody></table></div>':'<p class="muted">Noch keine Buchungen.</p>');
-  if((D.transfers||[]).length)h+='<h4 style="margin:18px 0 6px">Überweisungen</h4><div class="u-tbl"><table><tbody>'+D.transfers.map(function(x){return '<tr><td><small class="muted">'+uDate(x.at)+'</small></td><td>'+esc(x.f)+' → '+esc(x.t)+'</td><td style="text-align:right">'+uEur(x.v)+'</td></tr>';}).join('')+'</tbody></table></div>';
+  if(TR.length)h+='<h4 style="margin:18px 0 6px">Überweisungen</h4><div class="u-tbl"><table><tbody>'+TR.map(function(x){return '<tr><td><small class="muted">'+uDate(x.at)+'</small></td><td>'+esc(x.f)+' → '+esc(x.t)+'</td><td style="text-align:right">'+uEur(x.v)+'</td></tr>';}).join('')+'</tbody></table></div>';
   h+='</section>';
   h+='<section class="panel"><h3>'+ico('lock')+' Noch nie angemeldet ('+out.length+')</h3>'+(out.length?'<div class="u-chips">'+out.map(function(d){return '<span>'+esc(d.n)+'</span>';}).join('')+'</div>':'<p class="muted">Alle Fahrer haben sich schon angemeldet.</p>')+'</section>';
   return h;
 }
 function usageDetail(d){var u=d.use||{},t=u.t||{},a=u.a||{},g=u.g;
   var li=function(lb,arr){return arr&&arr.length?'<p><b>'+lb+':</b> '+arr.map(esc).join(', ')+'</p>':'';};
-  var h='<div class="u-det-in">'+li('Häuser',d.houses)+li('Autos',d.cars)+li('Uhren',d.watches)+li('Extras',d.extras)+
-    ((d.hold||[]).length?'<p><b>Depot:</b> '+d.hold.map(function(x){return esc(x.tk)+' ('+x.n+')';}).join(', ')+'</p>':'')+(d.gold?'<p><b>Gold:</b> '+d.gold+' Barren</p>':'')+
+  var h='<div class="u-det-in">'+(d.house?'<p><b>Wohnt in:</b> '+esc(d.house)+'</p>':'')+li('Häuser',uA(d.houses))+li('Autos',uA(d.cars))+li('Uhren',uA(d.watches))+li('Extras',uA(d.extras))+
+    (uA(d.hold).length?'<p><b>Depot:</b> '+uA(d.hold).map(function(x){return esc(x.tk)+' ('+x.n+')';}).join(', ')+'</p>':'')+(d.gold?'<p><b>Gold:</b> '+d.gold+' Barren</p>':'')+
     (g?'<p><b>Rennstrecke:</b> '+(g.starts||0)+'× gestartet, '+(g.laps||0)+' gültige Runden</p>':'');
   var tk=Object.keys(t).sort(function(x,y){return t[y]-t[x];}),ak=Object.keys(a).filter(function(k){return k!=='tab';}).sort(function(x,y){return a[y]-a[x];});
-  h+=tk.length?'<p><b>Bereiche:</b> '+tk.map(function(k){return esc(USG_TAB[k]||k)+' '+t[k]+'×';}).join(' · ')+'</p>':'<p class="muted">Noch keine Zähler (seit 02.12.2026 nicht mehr eingeloggt gewesen).</p>';
+  h+=tk.length?'<p><b>Bereiche:</b> '+tk.map(function(k){return esc(USG_TAB[k]||k)+' '+t[k]+'×';}).join(' · ')+'</p>':'<p class="muted">Noch keine Klicks gezählt (Zählung läuft erst seit 02.12.2026).</p>';
   if(ak.length)h+='<p><b>Aktionen:</b> '+ak.map(function(k){return esc(USG_ACT[k]||k)+' '+a[k]+'×';}).join(' · ')+'</p>';
-  if((d.led||[]).length)h+='<p><b>Letzte Buchungen:</b></p><ul>'+d.led.map(function(x){return '<li>'+uDate(x.at)+' · '+esc(x.l)+' · '+uEur(x.v)+'</li>';}).join('')+'</ul>';
+  if(uA(d.led).length)h+='<p><b>Letzte Buchungen:</b></p><ul>'+uA(d.led).map(function(x){return '<li>'+uDate(x.at)+' · '+esc(x.l)+' · '+uEur(x.v)+'</li>';}).join('')+'</ul>';
   return h+'</div>';}
 
 function viewAdmin(){
