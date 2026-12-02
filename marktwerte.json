@@ -1,5 +1,5 @@
 {
- "stand": "Nach Rennen 8 (Imola), 30.11.2026",
+ "stand": "Nach Rennen 8 (Imola), 02.12.2026",
  "saison": "Saison 2 (Anfang 2027)",
  "teams": [
   {"id": "mcl", "name": "McLaren", "min": 34},
@@ -19,8 +19,8 @@
   {"id": "mesota", "name": "Mesota", "wert": 41.5},
   {"id": "fuchs", "name": "DON-FUCHSER88", "wert": 34.5},
   {"id": "luis", "name": "Mehlone", "wert": 34.5},
-  {"id": "x0ts2jvy", "name": "Max", "wert": 31},
   {"id": "xksekzb1", "name": "Spirit", "wert": 29.5},
+  {"id": "x0ts2jvy", "name": "Max", "wert": 29},
   {"id": "crash", "name": "Crashturtle2000", "wert": 26},
   {"id": "ds4", "name": "Italian Gamer", "wert": 21.5},
   {"id": "xw9zsshm", "name": "Leokobra", "wert": 17.5},
