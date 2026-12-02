@@ -246,7 +246,8 @@ function vAcc(){
   h+='</div>';
   h+='<div style="display:grid;gap:18px"><section class="panel"><h3>Team für die nächste Saison</h3>'+(nt&&d.t!==d.t0?'<p style="margin:0">Eingeteilt bei <b>'+esc(nt.name)+'</b>.</p>':nt&&DATA.marktZuteilung&&DATA.marktZuteilung[d.n]?'<p style="margin:0">Du bleibst bei <b>'+esc(nt.name)+'</b>.</p>':'<p class="muted" style="margin:0">Noch nicht eingeteilt. Melde dich bei der Ligaleitung.</p>')+
     '<p class="note">Wer sich zuerst meldet, behält den Platz. Bei zu vielen Interessenten entscheidet der Marktwert. <a href="index.html#marktwerte" style="color:var(--gold)">Zu den Marktwerten</a></p></section>'+
-    '<section class="panel"><h3>Schnellzugriff</h3><div class="chips"><button class="chip" data-a="tab" data-id="hub">Trophäenschrank</button><button class="chip" data-a="tab" data-id="mkt">Börse</button><button class="chip" data-a="tab" data-id="home">Zuhause &amp; Garage</button><button class="chip" data-a="tab" data-id="shop">Shop</button></div></section></div></div>'+
+    '<section class="panel"><h3>Schnellzugriff</h3><div class="chips"><button class="chip" data-a="tab" data-id="hub">Trophäenschrank</button><button class="chip" data-a="tab" data-id="mkt">Börse</button><button class="chip" data-a="tab" data-id="home">Zuhause &amp; Garage</button><button class="chip" data-a="tab" data-id="shop">Shop</button></div></section>'+
+    '<section class="panel depot"><h3>Mein Depot</h3>'+depotTable(true)+'</section></div></div>'+
     '<section class="panel" style="margin-top:18px"><h3>Konto</h3><div class="grid2 acc-split"><div><p class="eyebrow">Kontobewegungen</p>'+(P.ledger.length?'<ul class="ledger" style="max-height:420px;overflow:auto">'+P.ledger.map(function(l){return '<li><span>'+esc(l.l)+'</span><b class="'+(l.v>=0?'up':'dn')+'">'+(l.v>=0?'+ ':'− ')+eur(Math.abs(Math.round(l.v)))+'</b></li>';}).join('')+'</ul>':'<p class="muted" style="margin:0">Noch keine Buchungen.</p>')+'</div><div><p class="eyebrow">Kontostand im Verlauf</p>'+cashChart()+'</div></div></section>'+vHow();
   return h;
 }
@@ -474,6 +475,16 @@ function bigChart(t){
 function myTeam(){var d=ME&&D(ME);return d?d.t0:'';}
 function sumHtml(t){var p=price(t.tk),own=t.id===myTeam(),unit=own?p*(1-RABATT):p,q=V.qty||0,cost=q*unit;
   return '<div><span>Kurs'+(own?' mit Rabatt':'')+'</span><b>'+eur(unit,2)+'</b></div>'+(own?'<div><span>Du sparst</span><b class="up">'+eur(Math.round(q*p*RABATT))+'</b></div>':'')+'<div><span>Kaufpreis</span><b>'+eur(Math.round(cost))+'</b></div><div><span>Konto danach</span><b class="'+(P.cash-cost<0?'dn':'')+'">'+eur(Math.round(P.cash-cost))+'</b></div>';}
+function depotTable(jump){
+  var ks=Object.keys(P.hold).filter(function(k){return P.hold[k].n>0&&byTk(k);});
+  if(!ks.length)return '<p class="muted" style="margin:0">Noch keine Aktien.'+(jump?' <button class="chip" data-a="tab" data-id="mkt">Zur Börse</button>':'')+'</p>';
+  ks.sort(function(a,b){return P.hold[b].n*price(b)-P.hold[a].n*price(a);});
+  var tv=0,tc=0;
+  return '<table><thead><tr><th>Aktie</th><th>Stück</th><th>Kurs</th><th>Wert</th><th>G/V</th></tr></thead><tbody>'+ks.map(function(k){var o=P.hold[k],x=byTk(k),v=o.n*price(k);tv+=v;tc+=o.cost;
+    return '<tr class="dp-row'+(!jump&&k===V.sel?' on':'')+'" style="--tc:'+x.color+'" data-a="tabsel" data-id="'+k+'" title="'+esc(x.sp)+' öffnen"><td><i></i><b>'+esc(x.sp)+'</b><small>'+k+'</small></td><td>'+o.n.toLocaleString('de-DE')+'</td><td>'+eur(price(k),2)+'</td><td>'+eur(Math.round(v))+'</td><td class="'+(v-o.cost>=0?'up':'dn')+'">'+eur(Math.round(v-o.cost))+'</td></tr>';}).join('')+
+    '</tbody><tfoot><tr><td>Gesamt</td><td></td><td></td><td>'+eur(Math.round(tv))+'</td><td class="'+(tv-tc>=0?'up':'dn')+'">'+eur(Math.round(tv-tc))+'</td></tr></tfoot></table>'+
+    '<p class="note" style="margin:8px 0 0">Auf eine Aktie tippen, um sie zu öffnen und zu kaufen oder zu verkaufen.</p>';
+}
 function vMkt(){
   var t=selT(),mt=myTeam(),items=NEWS.map(function(n){return '<span><b style="color:'+n.c+'">■</b> '+esc(n.h)+'</span>';}).join('');
   var h='<div class="sec-head"><div><p class="eyebrow">Mein Bereich · simulierte Kurse</p><h2>Börse</h2></div><div class="upd">Nächstes Kurs-Update in <b id="cd">'+cd()+'</b><br><span style="letter-spacing:.04em;text-transform:none;font-family:var(--f-body);font-weight:400">Für alle gleich, nur Spielgeld</span></div></div>';
@@ -493,8 +504,7 @@ function vMkt(){
   else h+='<div class="rules">Zum Handeln anmelden.</div>';
   h+='</section>';
   if(NEWS.length)h+='<section class="panel"><h3>Börsen-News</h3><ul class="news">'+NEWS.map(function(n){return '<li style="--tc:'+n.c+'">'+esc(n.h)+'<small>'+esc(n.s)+'</small></li>';}).join('')+'</ul></section>';
-  if(ME){var ks=Object.keys(P.hold).filter(function(k){return P.hold[k].n>0;});
-    h+='<section class="panel depot"><h3>Mein Depot</h3>'+(divNext()>0?'<p class="note" style="margin:-6px 0 10px">Nächste Dividende nach dem nächsten Rennen: ca. <b class="up">'+eur(Math.round(divNext()))+'</b></p>':'')+''+(ks.length?'<table><thead><tr><th>Aktie</th><th>Stück</th><th>Kurs</th><th>Wert</th><th>G/V</th></tr></thead><tbody>'+ks.map(function(k){var o=P.hold[k],v=o.n*price(k);return '<tr><td>'+k+'</td><td>'+o.n.toLocaleString('de-DE')+'</td><td>'+eur(price(k),2)+'</td><td>'+eur(Math.round(v))+'</td><td class="'+(v-o.cost>=0?'up':'dn')+'">'+eur(Math.round(v-o.cost))+'</td></tr>';}).join('')+'</tbody></table>':'<p class="muted" style="margin:0">Noch keine Aktien.</p>')+'</section>';}
+  if(ME)h+='<section class="panel depot"><h3>Mein Depot</h3>'+(divNext()>0?'<p class="note" style="margin:-6px 0 10px">Nächste Dividende nach dem nächsten Rennen: ca. <b class="up">'+eur(Math.round(divNext()))+'</b></p>':'')+depotTable(false)+'</section>';
   return h+'</div></div>';
 }
 
@@ -550,7 +560,7 @@ function act(a,id){
       .catch(function(e){toast('Überweisung fehlgeschlagen: '+esc(e.message));});return;}
   if(a==='logout'){ME=null;P=null;ls('gfl-bereich-me',null);try{localStorage.setItem('gfl-gast','1');}catch(e){}V.tab='acc';render();return;}
   if(a==='area'){V.tab='acc';V.visit=null;render();scrollTo(0,0);return;}
-  if(a==='tabsel'){V.sel=id;V.tab='mkt';V.visit=null;V.edit=false;render();scrollTo(0,0);return;}
+  if(a==='tabsel'){V.sel=id;V.tab='mkt';V.visit=null;V.edit=false;render();scrollTo(0,0);if(innerWidth<980){var dh0=document.querySelector('.det-head');if(dh0){var hh0=(document.querySelector('header.top')||{offsetHeight:0}).offsetHeight;window.scrollTo(0,dh0.getBoundingClientRect().top+scrollY-hh0-10);}}return;}
   if(a==='tab'){V.tab=id;V.visit=null;V.edit=false;render();scrollTo(0,0);return;}
   if(a==='sel'){V.sel=id;render();if(innerWidth<980){var dh=document.querySelector('.det-head');if(dh){var hh=(document.querySelector('header.top')||{offsetHeight:0}).offsetHeight;window.scrollTo(0,dh.getBoundingClientRect().top+scrollY-hh-10);}}return;}
   if(a==='cat'){V.cat=id;}

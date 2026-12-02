@@ -431,3 +431,13 @@ main{max-width:1240px;margin:0 auto;padding:26px 16px 70px}
 .bfoot{max-width:1240px;margin:34px auto 0;padding:18px 16px 28px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.55}
 .bfoot p{margin:0 0 8px}.bfoot b{color:var(--fg)}.bfoot a{color:var(--gold)}
 .bfoot-l{font-family:var(--f-display);letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+/* Depot: klickbare Zeilen */
+.depot tr.dp-row{cursor:pointer;transition:background .15s}
+.depot tr.dp-row:hover,.depot tr.dp-row:focus-within{background:rgba(255,255,255,.05)}
+.depot tr.dp-row.on{background:rgba(255,255,255,.07)}
+.depot tr.dp-row td:first-child{white-space:nowrap}
+.depot tr.dp-row td:first-child i{display:inline-block;vertical-align:middle;width:4px;height:20px;border-radius:2px;background:var(--tc);margin-right:8px}
+.depot tr.dp-row td:first-child b{display:inline-block;vertical-align:middle;font-weight:700;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.depot tr.dp-row td:first-child small{margin-left:6px;vertical-align:middle;color:var(--muted);font-size:11.5px;letter-spacing:.04em}
+.depot tfoot td{font-weight:700;border-bottom:0;padding-top:9px}
+@media (max-width:640px){.depot table{font-size:12.5px}.depot th,.depot td{padding:6px 4px}.depot tr.dp-row td:first-child b{max-width:90px}.depot th:nth-child(3),.depot td:nth-child(3){display:none}}
