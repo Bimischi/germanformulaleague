@@ -1,0 +1,32 @@
+name: Nutzerverhalten aktualisieren
+# Einmal am Tag (04:00 UTC = 05:00 Uhr Winterzeit) die verschlüsselte nutzung.dat für Verwaltung → Nutzerverhalten neu erzeugen.
+on:
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nutzung
+  cancel-in-progress: false
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Spielstände lesen und verschlüsseln
+        shell: pwsh
+        env:
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          NUTZUNG_KEY: ${{ secrets.NUTZUNG_KEY }}
+        run: ./.github/nutzung-export.ps1
+      - name: Hochladen, falls geändert
+        run: |
+          if git diff --quiet -- nutzung.dat; then echo "Keine Änderung."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add nutzung.dat
+          git commit -m "Nutzerverhalten aktualisiert (verschlüsselt)"
+          git pull --rebase
+          git push
