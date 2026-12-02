@@ -110,10 +110,18 @@ function resample(P,sp){var out=[P[0]],acc=0,n=P.length;for(var i=1;i<=n;i++){va
   while(acc+L-pos>=sp){var need=sp-acc;pos+=need;out.push([a[0]+dx*pos/L,a[1]+dy*pos/L]);acc=0;}acc+=L-pos;}
   if(Math.hypot(out[out.length-1][0]-out[0][0],out[out.length-1][1]-out[0][1])<sp*.6)out.pop();return out;}
 var raw=TRACK_MELBOURNE.pts.slice();if(raw.length>2&&raw[0][0]===raw[raw.length-1][0]&&raw[0][1]===raw[raw.length-1][1])raw.pop();
+// Vollgas-Passage am See (nach Kurve 8 bis vor Kurve 9): GPS-Schlenker (Rohpunkte 91–111) durch einen gleichmäßigen, sanften Bogen ersetzen
+var HK=window.__hk||1.15;
+if(raw.length===145)(function(){var a=raw[90],b=raw[112],h0=Math.atan2(raw[91][1]-a[1],raw[91][0]-a[0]),h1=Math.atan2(raw[113][1]-b[1],raw[113][0]-b[0]),L=Math.hypot(b[0]-a[0],b[1]-a[1])*HK,arc=[];
+  for(var i=1;i<60;i++){var t=i/60,t2=t*t,t3=t2*t,e0=2*t3-3*t2+1,e1=t3-2*t2+t,e2=-2*t3+3*t2,e3=t3-t2;
+    arc.push([e0*a[0]+e1*L*Math.cos(h0)+e2*b[0]+e3*L*Math.cos(h1),e0*a[1]+e1*L*Math.sin(h0)+e2*b[1]+e3*L*Math.sin(h1)]);}
+  raw=raw.slice(0,91).concat(arc,raw.slice(112));})();
+// Lange Stücke gleichmäßig unterteilen: sonst schießt die Kurvenberechnung neben sehr kurzen Stücken über (Haken vor der Start-Ziel-Geraden)
+raw=(function(P){var o=[],n=P.length;for(var i=0;i<n;i++){var a=P[i],b=P[(i+1)%n],L=Math.hypot(b[0]-a[0],b[1]-a[1]),k=Math.max(1,Math.ceil(L/8));for(var j=0;j<k;j++)o.push([a[0]+(b[0]-a[0])*j/k,a[1]+(b[1]-a[1])*j/k]);}return o;})(raw);
 function smooth(P,w,it){for(var r=0;r<it;r++){var n=P.length,Q=[];for(var i=0;i<n;i++){var sx=0,sy=0;for(var k=-w;k<=w;k++){var p=P[(i+k+n)%n];sx+=p[0];sy+=p[1];}Q.push([sx/(2*w+1),sy/(2*w+1)]);}P=Q;}return P;}
 function plen(P){var L=0;for(var i=0;i<P.length;i++){var a=P[i],b=P[(i+1)%P.length];L+=Math.hypot(b[0]-a[0],b[1]-a[1]);}return L;}
 // GPS-Knicke glätten (≈10 m), dann auf die offizielle Länge skalieren
-var C=smooth(resample(catmull(raw,24),SP),4,4);(function(){var f=(TRACK_MELBOURNE.laenge||plen(C))/plen(C);C=C.map(function(p){return [p[0]*f,p[1]*f];});})();
+var C=smooth(resample(catmull(raw,8),SP),4,4);(function(){var f=(TRACK_MELBOURNE.laenge||plen(C))/plen(C);C=C.map(function(p){return [p[0]*f,p[1]*f];});})();
 C=resample(C,SP);
 // Restliche Datenknicke: nur Stellen enger als 18 m Radius gezielt nachglätten
 (function(){for(var it=0;it<60;it++){var n=C.length,bad=[],h=[];for(var i=0;i<n;i++){var a=C[(i-1+n)%n],b=C[(i+1)%n];h[i]=Math.atan2(b[1]-a[1],b[0]-a[0]);}
@@ -288,6 +296,8 @@ function skid(a,b,c,d){var o=skI*4;SK[o]=a;SK[o+1]=b;SK[o+2]=c;SK[o+3]=d;skI=(sk
 var DT=1/120;
 function step(inp){var M=CARS[st.car];
   var rate=inp.pad?30:Math.max(5,Math.min(13,9*Math.sqrt(1400/M.m)));   // schwere Autos lenken träger ein
+  // Tastatur: bei hohem Tempo weicher einlenken (weniger Zucken auf Geraden), beim Loslassen schneller zurück zur Mitte
+  if(!inp.pad){var v0=Math.hypot(car.vx,car.vy);if(Math.abs(inp.steer)>Math.abs(car.steer)&&inp.steer*car.steer>=0)rate*=1-.3*Math.min(1,v0/70);else rate*=1.6;}
   car.steer+=(inp.steer-car.steer)*Math.min(1,DT*rate);car.thr=inp.thr;car.brk=inp.brk;
   var fx=Math.cos(car.h),fy=Math.sin(car.h),vf=car.vx*fx+car.vy*fy,vr=-car.vx*fy+car.vy*fx,v=Math.abs(vf);
   // Untergrund (Boxengasse zählt als Asphalt)
@@ -308,7 +318,8 @@ function step(inp){var M=CARS[st.car];
   if(M.drv==="F")yaw*=1-.1*car.thr*Math.min(1,v/25);        // Front: schiebt unter Last über die Vorderräder
   if(M.drv==='R'&&car.tl)yaw*=1.12;                          // Heck: Leistung dreht das Auto ein
   if(lock)yaw*=.2;                                           // ohne ABS: blockierte Räder lenken kaum
-  car.h+=yaw*DT;
+  // Das Auto dreht nicht schlagartig, sondern baut die Drehung kurz auf (ca. 35 ms): ruhigeres, natürlicheres Einlenken
+  car.yr=(car.yr||0)+(yaw-(car.yr||0))*Math.min(1,DT*(lock?6:30));car.h+=car.yr*DT;
   // Quergeschwindigkeit baut sich mit dem Grip ab (Heckantrieb unter Volllast rutscht länger)
   vr*=Math.exp(-M.grip*gm*(M.drv==="R"&&car.tl?.45:car.tcs?.8:1)*(lock?.5:1)*DT);
   fx=Math.cos(car.h);fy=Math.sin(car.h);car.vx=fx*vf-fy*vr;car.vy=fy*vf+fx*vr;
