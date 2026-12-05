@@ -1412,7 +1412,48 @@
      "laps": "",
      "results": [],
      "sprint": {
-      "results": [],
+      "results": [
+       {
+        "d": "xksekzb1",
+        "t": "mcl",
+        "p": 1
+       },
+       {
+        "d": "fuchs",
+        "t": "fer",
+        "p": 3
+       },
+       {
+        "d": "luis",
+        "t": "wil",
+        "p": 4
+       },
+       {
+        "d": "mesota",
+        "t": "mer",
+        "p": 5
+       },
+       {
+        "d": "white",
+        "t": "mer",
+        "p": 6
+       },
+       {
+        "d": "x0ts2jvy",
+        "t": "rbr",
+        "p": 7
+       },
+       {
+        "d": "joker",
+        "t": "rb",
+        "p": 9
+       },
+       {
+        "d": "crash",
+        "t": "rbr",
+        "p": 10
+       }
+      ],
       "name": "Großer Preis von Las Vegas",
       "track": "Las Vegas",
       "flag": "us",
