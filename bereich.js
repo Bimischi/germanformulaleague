@@ -465,7 +465,7 @@ function goldHist(){if(HIST.GOLD)return HIST.GOLD;var r=rng(hash('GOLD')),p=8200
 /* Gold: stetig über den Tag vom gestrigen zum heutigen Schlusskurs, neue Kurse alle 30 Sekunden (für alle gleich) */
 var gslot=Math.floor(Date.now()/GTICK);
 function goldPrice(){var a=goldHist(),p0=a[Math.max(0,a.length-2)],p1=a[a.length-1],d=new Date(),fr=(d-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5;return Math.round((p0+(p1-p0)*fr)*(1+0.0006*(rng(hash('GOLD:'+gslot))()*2-1)));}
-/* Dividenden (% pro Rennwochenende, ab 02.12.2026; vorher pro Saison): einmal je Woche, sobald alle Rennen des Wochenendes (gleiches Datum) gewertet sind: nur Formel-1-Index und Sponsor-Aktien, keine Team-Anteile.
+/* Dividenden (% pro Rennwochenende, ab 02.12.2026; vorher pro Saison): einmal je Woche, sobald alle Rennen des Wochenendes (Feld weekend, sonst gleiches Datum) gewertet sind: nur Formel-1-Index und Sponsor-Aktien, keine Team-Anteile.
    Start nach echtem Vorbild: Aramco als Hochdividenden-Wert mit 5 %. Jede abgeschlossene Saison passt die Rendite leicht an
    (Team in den Top 3 +8 %, Top 5 +4 %, letzte 3 -3 % relativ), maximal 8 %. */
 var DIV0={ALV:4.2,BAS:4.8,BAY:3.0,DTE:3.6,VOW:4.5,BMW:4.6,MBG:5.0,DHL:3.9,DBK:2.5,KO:3.1,MCD:2.4,NKE:1.8,SHEL:4.1,NESN:3.4,SIE:2.6,SAP:1.2,MSFT:0.8,AAPL:0.5,ARMC:5.0,PTRN:3.6,QCOM:2.2,HPQ:3.8,IBM:2.6,UCG:5.5,PUM:1.5,DELL:1.6,HLT:0.3,F:5.5,XOM:3.4,BOSS:4.0,KOM:3.5,SAN:3.8,TM:2.8,CTSH:1.6,HMC:4.2,RNO:4.5,BWT:2.8,MGI:2.2,F1X:2.0,ORCL:1.4,KICK:1.1,RACE:0.9,V:0.8,MA:0.7,TEAM:0.3};
@@ -474,12 +474,12 @@ function divY(t){if(!t||t.team)return 0;var y=DIV0[t.tk]||0;if(!y)return 0;
     if(t.etf){y*=1.03;return;}var tr=teamRows(s),n=tr.length,i=-1;tr.forEach(function(r,k){if(r.id===t.id)i=k;});if(i<0)return;y*=i<3?1.08:i<5?1.04:i>=n-3?0.97:1;});
   return Math.min(8,Math.round(y*100)/100);}
 function raceCount(){return Math.max(1,sortedRaces(SEA).length);}
-function weekends(){var w=[],m={};sortedRaces(SEA).forEach(function(r){var k=r.date||r.id;if(!m[k]){m[k]={k:k,rs:[]};w.push(m[k]);}m[k].rs.push(r);});return w;}
+function weekends(){var w=[],m={};sortedRaces(SEA).forEach(function(r){var k=r.weekend?'we'+r.weekend:r.date||r.id;if(!m[k]){m[k]={k:k,rs:[]};w.push(m[k]);}m[k].rs.push(r);});return w;}
 function wkLabel(w){return w.rs.map(function(r){return r.short||String(r.name||'').replace(/^Gro\S+ Preis (von |der |des )?/,'');}).join(' + ');}
 function divNext(){var s=0;Object.keys(P&&P.hold||{}).forEach(function(k){var t=byTk(k),o=P.hold[k];if(o&&o.n>0)s+=o.n*price(k)*divY(t)/100;});return s;}
 function payDividends(){
   var ws=weekends().filter(function(w){return w.rs.every(done);}),first=!P.divPaid;if(first)P.divPaid={};
-  ws.forEach(function(w){var id='w:'+w.k;if(P.divPaid[id])return;var old=w.rs.every(function(r){return P.divPaid[r.id];});P.divPaid[id]=1;if(first||old)return;
+  ws.forEach(function(w){var id='w:'+w.k;if(P.divPaid[id]||P.divPaid['w:'+w.rs[0].date])return;var old=w.rs.every(function(r){return P.divPaid[r.id];});P.divPaid[id]=1;if(first||old)return;
     Object.keys(P.hold).forEach(function(k){var t=byTk(k),o=P.hold[k],y=divY(t);if(!o||o.n<=0||!y)return;var amt=Math.round(o.n*price(k)*y/100);if(amt>0)money(amt,'Dividende '+k+' · '+wkLabel(w));});});
 }
 function goldVal(){return P&&P.gold?P.gold.n*goldPrice():0;}
