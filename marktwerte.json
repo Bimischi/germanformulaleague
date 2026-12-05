@@ -1,5 +1,5 @@
 {
- "stand": "Nach Rennen 8 (Imola), 02.12.2026",
+ "stand": "Nach Rennen 9 (Abu Dhabi mit Sprint in Las Vegas), 06.12.2026",
  "saison": "Saison 2 (Anfang 2027)",
  "teams": [
   {"id": "mcl", "name": "McLaren", "min": 34},
@@ -14,14 +14,15 @@
   {"id": "sau", "name": "Kick Sauber", "min": 0}
  ],
  "fahrer": [
-  {"id": "white", "name": "The_White_Epic", "wert": 47.5},
-  {"id": "joker", "name": "JokerFinn06", "wert": 44},
-  {"id": "mesota", "name": "Mesota", "wert": 41.5},
+  {"id": "white", "name": "The_White_Epic", "wert": 47},
+  {"id": "joker", "name": "JokerFinn06", "wert": 41.5},
+  {"id": "xksekzb1", "name": "Spirit", "wert": 41},
+  {"id": "mesota", "name": "Mesota", "wert": 40},
+  {"id": "schuppi", "name": "Schuppi2010", "wert": 39.5},
+  {"id": "luis", "name": "Mehlone", "wert": 35.5},
   {"id": "fuchs", "name": "DON-FUCHSER88", "wert": 34.5},
-  {"id": "luis", "name": "Mehlone", "wert": 34.5},
-  {"id": "xksekzb1", "name": "Spirit", "wert": 29.5},
-  {"id": "x0ts2jvy", "name": "Max", "wert": 29},
-  {"id": "crash", "name": "Crashturtle2000", "wert": 26},
+  {"id": "x0ts2jvy", "name": "Max", "wert": 30},
+  {"id": "crash", "name": "Crashturtle2000", "wert": 25},
   {"id": "ds4", "name": "Italian Gamer", "wert": 21.5},
   {"id": "xw9zsshm", "name": "Leokobra", "wert": 17.5},
   {"id": "xiued451", "name": "David", "wert": 17.5},
