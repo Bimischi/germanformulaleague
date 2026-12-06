@@ -188,10 +188,15 @@ function myTrophies(n){return WINS.filter(function(w){return w.n===n;});}
 /* Schrank: Plätze dürfen leer (null) sein, damit man einen bestimmten freien Platz belegen kann */
 function shelfN(){return P.life.shelf.filter(Boolean).length;}
 function shelfPut(L,key){var n=cap().n,i=L.shelf.indexOf(null);if(i<0||i>=n)i=L.shelf.length;if(i>=n)return false;L.shelf[i]=key;return true;}
-function syncShelf(){var L=P.life,n=cap().n;
+function syncShelf(){var L=P.life,n=cap().n,mine=myTrophies(ME),own={},seen={},chg=false;
+  /* aufräumen: jedes Stück nur einmal (Schrank vor Lager), nichts, was einem nicht gehört */
+  mine.forEach(function(w){own[w.key]=1;});(L.watches||[]).forEach(function(id){own['w:'+id]=1;});
+  L.shelf=L.shelf.map(function(k){if(!k)return null;if(seen[k]||(mine.length&&!own[k])){chg=true;return null;}seen[k]=1;return k;});
+  var lg=L.lager.filter(function(k){if(!k||seen[k]||(mine.length&&!own[k]))return false;seen[k]=1;return true;});if(lg.length!==L.lager.length){chg=true;L.lager=lg;}
   /* was nach einem Umzug hinter dem letzten Platz steht, kommt ins Lager statt unsichtbar zu bleiben */
   L.shelf.slice(n).forEach(function(k){if(k&&k.indexOf('w:')!==0&&L.lager.indexOf(k)<0)L.lager.push(k);});L.shelf=L.shelf.slice(0,n);
-  myTrophies(ME).forEach(function(w){if(L.shelf.indexOf(w.key)<0&&L.lager.indexOf(w.key)<0){if(!shelfPut(L,w.key))L.lager.push(w.key);}});}
+  mine.forEach(function(w){if(L.shelf.indexOf(w.key)<0&&L.lager.indexOf(w.key)<0){if(!shelfPut(L,w.key))L.lager.push(w.key);}});
+  if(chg)save();}
 function home(){return P&&P.life.house?byId(HOUSES,P.life.house):null;}
 /* Hauswert: Kaufpreis + 0,5 % pro Woche seit dem Kauf (max. +60 %) + leichte Tages-Schwankung (±1,5 %) */
 function hVal(id){var h=byId(HOUSES,id),L=P.life;if(!L.hb)L.hb={};if(!L.hb[id]){L.hb[id]=Date.now();save();}
