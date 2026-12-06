@@ -3,6 +3,50 @@
   "takt": 2,
   "ausgaben": [
     {
+      "id": "bf4",
+      "live": true,
+      "no": 4,
+      "date": "2026-12-06",
+      "art": "titel",
+      "team": "mer",
+      "kick": "Sonderausgabe · Saisonende",
+      "stamp": "Saisonende",
+      "bild": "bereich-img/t_wcc.webp",
+      "ha": "SAISON BEENDET:",
+      "hb": "MERCEDES MIT {mpts} PUNKTEN",
+      "sub": "Das Finale in Brasilien ist gefahren: Mercedes beendet die erste GFL-Saison mit {mpts} Punkten und {mgap} Punkten Vorsprung, The_White_Epic ist Fahrer-Weltmeister.",
+      "intro": "Zehn Rennen, und zum Abschluss ein Doppelsieg: In São Paulo gewann The_White_Epic vor Mesota und machte damit auch die Fahrer-WM perfekt. Mercedes stand schon seit Abu Dhabi als Konstrukteursweltmeister fest und baute den Vorsprung im Finale noch einmal aus. Am Ende stehen {mpts} Punkte, mehr als doppelt so viele wie {t2n} auf Platz 2 ({t2p}) und {t3n} auf Platz 3 ({t3p}). Die ausführliche Analyse mit den Fahrerbewertungen folgt in der nächsten Ausgabe.",
+      "zahlen": [
+        {"z": "{mpts}", "k": "Punkte", "l": "Punkte, mehr als doppelt so viele wie Platz 2"},
+        {"z": "{mgap}", "k": "Punkte Vorsprung", "l": "Punkte Vorsprung auf {t2n} am Saisonende"},
+        {"z": "12", "k": "Podien", "l": "Podien in zehn Hauptrennen"},
+        {"z": "3", "k": "Siege", "l": "Siege, davon zwei Doppelsiege (Kanada und Brasilien)"},
+        {"z": "4", "l": "Polepositions"},
+        {"z": "4", "l": "schnellste Runden"},
+        {"z": "26/26", "l": "Zielankünfte in den Punkten, kein Ausfall"}
+      ],
+      "abschnitte": [
+        {"h": "Das Finale in Brasilien", "items": [
+          {"tag": "FAKTEN", "h": "Doppelsieg zum Abschluss", "t": "The_White_Epic gewann das Finale in São Paulo mit 5,0 Sekunden Vorsprung vor Mesota und machte damit auch die Fahrer-WM perfekt. Schuppi2010 holte Pole und schnellste Runde und stand als Dritter auf dem Podium, nur 0,5 Sekunden vor JokerFinn06. Joker sicherte sich die Bonuspunkte für die meisten Überholmanöver und das sauberste Rennen."}
+        ]},
+        {"h": "Endstand Konstrukteurs-WM", "items": [
+          {"tag": "WELTMEISTER", "h": "1. Mercedes: {mpts} Punkte", "t": "The_White_Epic und Mesota: 3 Siege, 12 Podien und 26 von 26 Zielankünften in den Punkten. {mgap} Punkte Vorsprung, mehr als doppelt so viele Punkte wie Platz 2."},
+          {"tag": "FAKTEN", "h": "2. {t2n}: {t2p} Punkte", "t": "Crashturtle2000 und Max sichern sich Platz 2 mit {t23} Punkten Vorsprung auf {t3n}."},
+          {"tag": "FAKTEN", "h": "3. {t3n}: {t3p} Punkte", "t": "JokerFinn06 und Leokobra. Mit vier Siegen sind sie das Team mit den meisten Siegen der Saison."}
+        ]},
+        {"h": "Endstand Fahrer-WM", "items": [
+          {"tag": "WELTMEISTER", "h": "1. {d1n}: {d1p} Punkte", "t": "3 Siege, 7 Podien und der Sieg im Finale: der erste Fahrer-Weltmeister der GFL, {d12} Punkte vor seinem Teamkollegen."},
+          {"tag": "FAKTEN", "h": "2. {d2n}: {d2p} Punkte", "t": "Platz 2 im Finale sichert die Vizemeisterschaft, {d23} Punkte vor {d3n}."},
+          {"tag": "FAKTEN", "h": "3. {d3n}: {d3p} Punkte", "t": "Mit vier Siegen der Fahrer mit den meisten Siegen der Saison. Am Ende fehlen {d23} Punkte zu Platz 2."}
+        ]},
+        {"h": "Ausblick", "items": [
+          {"tag": "AUSBLICK", "h": "Analyse folgt", "t": "Die Fahrerbewertungen und die Analyse zum Finale werden gerade ausgewertet. Das große Saisonfazit erscheint in der nächsten Ausgabe des Paddock Magazins."}
+        ]}
+      ],
+      "held": {"kick": "Saison beendet · Konstrukteursweltmeister", "titel": "Mercedes", "sub": "{mpts} Punkte, {mgap} vor {t2n}: Mercedes beendet die erste GFL-Saison mit einem Doppelsieg im Finale in Brasilien.", "tick": "SAISONENDE"},
+      "fz": "Zehn Rennen, {mpts} Punkte, kein einziger Ausfall: Mercedes beendet die erste GFL-Saison als Konstrukteursweltmeister, The_White_Epic als Fahrer-Weltmeister. Glückwunsch an alle Teams für eine starke erste Saison!"
+    },
+    {
       "id": "bf3",
       "no": 3,
       "date": "2026-12-06",
