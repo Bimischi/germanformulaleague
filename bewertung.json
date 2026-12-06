@@ -2689,7 +2689,7 @@
                                           "tempo":  31,
                                           "rv":  20,
                                           "kon":  13,
-                                          "sau":  13,
+                                          "sau":  12,
                                           "kurz":  "Im Sprint von Startplatz 10 bis in Führung, dann im Duell mit Schuppi2010 außen in der Mauer und am Ende P6. Im Rennen fehlerfrei von P7 auf P5 mit der zweitschnellsten Rennrunde.",
                                           "quelle":  "Eigene Videos von Sprint und Rennen, dazu die Sichten von Schuppi2010, Mesota, Mehlone und JokerFinn06 sowie Quali- und Ergebnis-Reiter.",
                                           "fakten":  {
@@ -2698,13 +2698,13 @@
                                                          "ziel":  "Sprint P6 (+24,829) · Rennen P5 (+14,269)",
                                                          "runde":  "Sprint 1:36.543 · Rennen 1:27.703 (zweitschnellste Runde)",
                                                          "stopps":  "Sprint 1 (Runde 9, kurz vor der roten Flagge) · Rennen 2",
-                                                         "strafen":  "Sprint: 3 s Zeitstrafe (Grund im Video nicht lesbar). Rennen: keine"
+                                                         "strafen":  "Sprint: 3 s Zeitstrafe (Grund im Video nicht lesbar). Rennen: Verwarnung für Kollision mit Mesota (Runde 1)"
                                                      },
                                           "noten":  {
                                                         "tempo":  "Quali nur P7 mit 1,1 s Rückstand. Im Rennen aber die zweitschnellste Runde (1:27.703) und im Sprint auf einem Stopp lange das Tempo der Spitze.",
                                                         "rv":  "Starker Sprint von P10 bis auf P2 und nach dem Neustart in Führung. Im Rennen ruhig von P7 auf P5.",
                                                         "kon":  "Im Rennen fehlerfrei. Im Sprint der Abflug in die Mauer in Runde 11, der ihn von P2 auf P9 zurückwarf.",
-                                                        "sau":  "Im Rennen ohne Eintrag. Im Sprint eine 3-s-Strafe. Beim Abflug in Runde 11 war er außen, Schuppi2010 ließ wenig Platz."
+                                                        "sau":  "Im Rennen eine Verwarnung für einen Kontakt mit Mesota in der Haarnadel in Runde 1. Im Sprint eine 3-s-Strafe. Beim Abflug in Runde 11 war er außen, Schuppi2010 ließ wenig Platz."
                                                     },
                                           "pos":  [
                                                       "Im Sprint von Startplatz 10 bis auf P2, nach dem Neustart in Führung.",
@@ -2715,7 +2715,8 @@
                                           "neg":  [
                                                       "Quali nur P7 mit 1,1 s Rückstand.",
                                                       "Abflug in die Mauer im Sprint-Duell mit Schuppi2010 (Runde 11).",
-                                                      "3-s-Strafe im Sprint."
+                                                      "3-s-Strafe im Sprint.",
+                                                      "Verwarnung für einen Kontakt mit Mesota in Runde 1 des Rennens."
                                                   ],
                                           "besser":  [
                                                          "Im Quali eine saubere Runde näher an die Spitze bringen.",
@@ -2732,11 +2733,11 @@
                                                           },
                                                           {
                                                               "t":  "Start und Runde 1",
-                                                              "x":  "Im Rennen hielt er sich in Runde 1 aus den Kontakten in der Haarnadel heraus und lag danach auf P6."
+                                                              "x":  "Im Rennen kam es in Runde 1 in der Haarnadel zu einem leichten Kontakt mit Mesota, für den das Spiel ihn verwarnte. Danach lag er auf P6."
                                                           },
                                                           {
                                                               "t":  "Rennverlauf und Pace",
-                                                              "x":  "Im Rennen war White einer der Schnellsten: 1:27.703, nur Schuppi2010 war schneller. Er fuhr ein ruhiges Rennen ohne Eintrag und kam als Fünfter ins Ziel, 2,1 s hinter Mehlone."
+                                                              "x":  "Im Rennen war White einer der Schnellsten: 1:27.703, nur Schuppi2010 war schneller. Nach Runde 1 fuhr er ein ruhiges Rennen ohne weiteren Eintrag und kam als Fünfter ins Ziel, 2,1 s hinter Mehlone."
                                                           },
                                                           {
                                                               "t":  "Strategie und Boxenstopps",
@@ -2744,11 +2745,11 @@
                                                           },
                                                           {
                                                               "t":  "Zweikämpfe",
-                                                              "x":  "Im Sprint überholte er viel und fair. Das Duell mit Schuppi2010 in Runde 11 endete für ihn in der Mauer: Er blieb außen neben dem Haas und hatte keinen Platz mehr. Im Rennen gab es keine Kontakte."
+                                                              "x":  "Im Sprint überholte er viel und fair. Das Duell mit Schuppi2010 in Runde 11 endete für ihn in der Mauer: Er blieb außen neben dem Haas und hatte keinen Platz mehr. Im Rennen gab es nur den leichten Kontakt mit Mesota in Runde 1."
                                                           },
                                                           {
                                                               "t":  "Fehler und Strafen",
-                                                              "x":  "Im Sprint der Abflug in Runde 11 und eine 3-s-Strafe, deren Grund nicht lesbar ist. Im Rennen keine Verwarnung und keine Strafe."
+                                                              "x":  "Im Sprint der Abflug in Runde 11 und eine 3-s-Strafe, deren Grund nicht lesbar ist. Im Rennen eine Verwarnung für den Kontakt mit Mesota in Runde 1, aber keine Strafe."
                                                           },
                                                           {
                                                               "t":  "Fazit",
@@ -3593,7 +3594,7 @@
                                           "tempo":  27,
                                           "rv":  21,
                                           "kon":  15,
-                                          "sau":  13,
+                                          "sau":  12,
                                           "kurz":  "Im Sprint von Startplatz 6 auf P3 im Spiel (Website P4). Im Rennen nach einem schwachen Quali (P9, +2,4 s) mit guter Rennpace auf P6, knapp vor JokerFinn06.",
                                           "quelle":  "Kein eigenes Video. Bewertet aus den Sichten von Mesota, JokerFinn06, Mehlone, Schuppi2010 und The_White_Epic sowie aus Quali- und Ergebnis-Reiter.",
                                           "fakten":  {
@@ -3602,13 +3603,13 @@
                                                          "ziel":  "Sprint P4 laut Website (im Spiel P3, +9,380) · Rennen P6 (+15,799, 0,07 s vor JokerFinn06)",
                                                          "runde":  "Sprint 1:35.759 · Rennen 1:27.894",
                                                          "stopps":  "Sprint 2 (davon einer unter der roten Flagge) · Rennen 2",
-                                                         "strafen":  "keine eigene Strafe zu sehen. Kontakte mit JokerFinn06 im Sprint (Runde 11) und mit Mesota im Rennen (Runde 13), verwarnt wurden jeweils die anderen"
+                                                         "strafen":  "Rennen: Verwarnung für Kollision mit JokerFinn06 (Runde 1), keine Zeitstrafe. Bei den Kontakten mit JokerFinn06 im Sprint (Runde 11) und mit Mesota im Rennen (Runde 13) wurden die anderen verwarnt"
                                                      },
                                           "noten":  {
                                                         "tempo":  "Das Quali war mit 2,4 s Rückstand das schwächste im Feld. Im Rennen fuhr er aber die viertschnellste Runde und im Sprint die drittschnellste.",
                                                         "rv":  "Im Sprint vier Plätze gewonnen, im Rennen drei. Mit seinem Rennverstand holte er wieder mehr heraus, als der Startplatz erwarten ließ.",
                                                         "kon":  "Keine Fehler in den Videos, gleichmäßige Rundenzeiten. Abzug für das Quali, das ihn ans Ende des Feldes stellte.",
-                                                        "sau":  "Zwei Kontakte, in beiden Fällen bekam der Gegner die Verwarnung. Keine eigene Strafe ist zu sehen."
+                                                        "sau":  "Eine Verwarnung für einen Kontakt mit JokerFinn06 in Runde 1 des Rennens. Bei den beiden anderen Kontakten bekam der Gegner die Verwarnung, eine Zeitstrafe gab es nicht."
                                                     },
                                           "pos":  [
                                                       "Sprint von Startplatz 6 auf P3 im Spiel.",
@@ -3618,7 +3619,7 @@
                                                   ],
                                           "neg":  [
                                                       "Quali in Abu Dhabi nur P9 mit 2,4 s Rückstand.",
-                                                      "Kontakte mit JokerFinn06 und Mesota (verwarnt wurden die anderen)."
+                                                      "Verwarnung für einen Kontakt mit JokerFinn06 in Runde 1 des Rennens, dazu Kontakte mit JokerFinn06 im Sprint und Mesota (verwarnt wurden dort die anderen)."
                                                   ],
                                           "besser":  [
                                                          "Im Quali eine saubere Runde setzen, die zum Renntempo passt.",
@@ -3635,7 +3636,7 @@
                                                           },
                                                           {
                                                               "t":  "Start und Runde 1",
-                                                              "x":  "Im Rennen kam er von Platz 9 ohne Probleme durch Runde 1 und lag danach auf P7."
+                                                              "x":  "Im Rennen kam er von Platz 9 durch Runde 1 und lag danach auf P7. In der Haarnadel gab es dabei einen Kontakt mit JokerFinn06, für den das Spiel ihn verwarnte."
                                                           },
                                                           {
                                                               "t":  "Rennverlauf und Pace",
@@ -3647,11 +3648,11 @@
                                                           },
                                                           {
                                                               "t":  "Zweikämpfe",
-                                                              "x":  "Zwei Kontakte am Wochenende, beide gingen laut Spiel auf die Gegner. Den Schlusskampf gegen JokerFinn06 gewann er sauber."
+                                                              "x":  "Drei Kontakte am Wochenende: In Runde 1 des Rennens wurde er selbst verwarnt, die beiden anderen gingen laut Spiel auf die Gegner. Den Schlusskampf gegen JokerFinn06 gewann er sauber."
                                                           },
                                                           {
                                                               "t":  "Fehler und Strafen",
-                                                              "x":  "In den Videos ist keine Verwarnung und keine Strafe für ihn zu sehen. Der größte Fehler war das Quali in Abu Dhabi."
+                                                              "x":  "Laut Ereignis-Reiter gab es nur eine Verwarnung für den Kontakt mit JokerFinn06 in Runde 1 des Rennens, keine Zeitstrafe. Der größte Fehler war das Quali in Abu Dhabi."
                                                           },
                                                           {
                                                               "t":  "Fazit",
@@ -4055,7 +4056,7 @@
                                                          "ziel":  "Sprint P10 (+40,935, mit Strafen) · Rennen P9 (+33,652)",
                                                          "runde":  "Sprint 1:36.656 · Rennen 1:28.210",
                                                          "stopps":  "Sprint 1 · Rennen 2",
-                                                         "strafen":  "Sprint: 3 s Zeitstrafe und 10 s für eine nicht abgesessene Strafe. Von der Liga 3 Strafpunkte für Las Vegas"
+                                                         "strafen":  "Sprint: 3 s Zeitstrafe und 10 s für eine nicht abgesessene Strafe. Rennen: Verwarnungen für Kollision mit Max (Runde 1) und Abkürzen (Runde 8). Von der Liga 3 Strafpunkte für Las Vegas"
                                                      },
                                           "noten":  {
                                                         "tempo":  "Quali P5 mit 0,8 s Rückstand. Im Sprint die langsamste beste Runde aller gewerteten Fahrer, im Rennen Mittelfeld.",
@@ -4102,11 +4103,11 @@
                                                           },
                                                           {
                                                               "t":  "Zweikämpfe",
-                                                              "x":  "Eigene Kollisionsverwarnungen sind in den Videos der anderen nicht zu sehen. Die 3 Strafpunkte der Liga für Las Vegas zeigen aber, dass die Rennleitung ihn im Sprint klar beanstandet hat."
+                                                              "x":  "Im Rennen verwarnte ihn das Spiel für einen Kontakt mit Teamkollege Max in Runde 1, Max bekam dafür ebenfalls eine Verwarnung. Die 3 Strafpunkte der Liga für Las Vegas zeigen aber, dass die Rennleitung ihn im Sprint klar beanstandet hat."
                                                           },
                                                           {
                                                               "t":  "Fehler und Strafen",
-                                                              "x":  "Sprint: 3 s Zeitstrafe in Runde 12 und 10 s für eine nicht abgesessene Strafe, dazu 3 Strafpunkte der Liga. Im Rennen sind keine Strafen bekannt."
+                                                              "x":  "Sprint: 3 s Zeitstrafe in Runde 12 und 10 s für eine nicht abgesessene Strafe, dazu 3 Strafpunkte der Liga. Im Rennen zeigt der Ereignis-Reiter eine Verwarnung für die Kollision mit Max in Runde 1 und eine für Abkürzen in Runde 8, aber keine Zeitstrafe."
                                                           },
                                                           {
                                                               "t":  "Fazit",
@@ -5200,7 +5201,7 @@
                                           "r":  "r07",
                                           "tempo":  28,
                                           "rv":  16,
-                                          "kon":  9,
+                                          "kon":  8,
                                           "sau":  8,
                                           "kurz":  "Von Startplatz 2 im Sprint auf P7 durch eine 10-s-Strafe, im Rennen zwischenzeitlich Führender und am Ende P5. Zweimal 10 s für Fahren über den Rasen in der Boxengasse kosteten ihn ein Podium.",
                                           "quelle":  "Kein eigenes Video. Bewertet aus den Sichten von The_White_Epic, Mehlone, DON-FUCHSER88, Mesota und JokerFinn06 sowie aus Ergebnis-, Ereignis- und Boxenstopp-Reiter. Gamertag im Spiel: walthermaximilian18.",
@@ -5210,12 +5211,12 @@
                                                          "ziel":  "Sprint P7 (10-s-Strafe) · Rennen P5 (im Spiel P6)",
                                                          "runde":  "Sprint 1:30.900 · Rennen 1:13.841",
                                                          "stopps":  "Sprint 1 · Rennen 2: Runde 12 Hard auf Medium (2,2 s), Runde 25 Medium auf Medium (2,2 s)",
-                                                         "strafen":  "Sprint 10 s (Grund im Bild nicht zu sehen) · Rennen zweimal 10 s für Fahren über den Rasen in der Boxengasse (Runde 12 und 25), Verwarnung für Überfahren der weißen Linie an der Boxenausfahrt, Verwarnung für Kontakt mit David in Runde 1"
+                                                         "strafen":  "Sprint: 10 s für Fahren über den Rasen in der Boxengasse (Runde 6), in Runde 13 als nicht erfüllte Strafe vermerkt · Rennen zweimal 10 s für Fahren über den Rasen in der Boxengasse (Runde 12 und 25), Verwarnung für Überfahren der weißen Linie an der Boxenausfahrt, Verwarnung für Kontakt mit David in Runde 1"
                                                      },
                                           "noten":  {
                                                         "tempo":  "Startplatz 2 im Sprint und gute Rennrunden um 1:13.8, im Zandvoort-Quali aber 3,1 s zurück.",
                                                         "rv":  "Im Sprint gut vorne mitgefahren, im Rennen bis an die Spitze gekommen. Platz 3 im Sprint verteidigte White gegen ihn, im Rennen kosteten die Strafen ein mögliches Podium.",
-                                                        "kon":  "Derselbe Fehler an der Boxeneinfahrt zweimal im selben Rennen. Dazu kommt ein insgesamt unruhiger, unsicherer Fahrstil am Limit.",
+                                                        "kon":  "Derselbe Fehler an der Boxeneinfahrt dreimal an einem Wochenende, einmal im Sprint und zweimal im Rennen. Dazu kommt ein insgesamt unruhiger, unsicherer Fahrstil am Limit.",
                                                         "sau":  "Keine unfairen Zweikämpfe, aber drei Zeitstrafen am Wochenende und zwei Verwarnungen. Insgesamt fährt er aggressiv und mit wenig Reserve in Zweikämpfen, das kostet zusätzlich."
                                                     },
                                           "pos":  [
@@ -5226,7 +5227,7 @@
                                                   ],
                                           "neg":  [
                                                       "Zweimal 10 s für Fahren über den Rasen in der Boxengasse (Runde 12 und 25), dazu eine Verwarnung an der Boxenausfahrt.",
-                                                      "Im Sprint 10 s Strafe, von P5 auf der Strecke auf P7 zurück.",
+                                                      "Im Sprint 10 s für Fahren über den Rasen in der Boxengasse (Runde 6), von P5 auf der Strecke auf P7 zurück.",
                                                       "In der letzten Sprintrunde von Mehlone mit DRS überholt.",
                                                       "Kontakt mit David in Runde 1 (beide verwarnt).",
                                                       "Insgesamt aggressiver, unruhiger Fahrstil mit wenig Reserve in Zweikämpfen."
@@ -5244,7 +5245,7 @@
                                                           },
                                                           {
                                                               "t":  "Sprint",
-                                                              "x":  "Max ging in der ersten Runde an Mehlone vorbei und fuhr anfangs vorne mit. Nach den Stopps lag er hinter The_White_Epic auf P4 und griff ihn sechs Runden lang an, teils nur 0,1 bis 0,5 s dahinter, ohne vorbeizukommen. In der letzten Runde überholte ihn Mehlone mit DRS. Eine 10-s-Strafe, deren Grund im Bild nicht zu sehen ist, warf ihn auf P7 zurück."
+                                                              "x":  "Max ging in der ersten Runde an Mehlone vorbei und fuhr anfangs vorne mit. Nach den Stopps lag er hinter The_White_Epic auf P4 und griff ihn sechs Runden lang an, teils nur 0,1 bis 0,5 s dahinter, ohne vorbeizukommen. In der letzten Runde überholte ihn Mehlone mit DRS. Eine 10-s-Strafe für Fahren über den Rasen in der Boxengasse in Runde 6 warf ihn auf P7 zurück. In Runde 13 vermerkte das Spiel sie zusätzlich als nicht erfüllt."
                                                           },
                                                           {
                                                               "t":  "Start und Runde 1",
@@ -5264,11 +5265,11 @@
                                                           },
                                                           {
                                                               "t":  "Fehler und Strafen",
-                                                              "x":  "Drei Zeitstrafen am Wochenende: 10 s im Sprint (Grund nicht zu sehen) und zweimal 10 s im Rennen für denselben Fehler an der Boxeneinfahrt. Dazu zwei Verwarnungen. Fahrfehler wie Dreher oder Abflüge sind nicht bekannt."
+                                                              "x":  "Drei Zeitstrafen am Wochenende: Alle drei für denselben Fehler, Fahren über den Rasen in der Boxengasse: 10 s im Sprint (Runde 6) und zweimal 10 s im Rennen (Runde 12 und 25). Dazu zwei Verwarnungen. Fahrfehler wie Dreher oder Abflüge sind nicht bekannt."
                                                           },
                                                           {
                                                               "t":  "Fahrstil",
-                                                              "x":  "Kontakt mit David in Runde 1, eine 10-s-Strafe im Sprint und zwei Strafen an der Boxengasse: In Zandvoort war Max\u0027 Fahrstil besonders unruhig. Er sucht früh die Lücke, auch wenn sie nicht ganz da ist, und macht dabei vermeidbare Fehler. Deshalb fällt die Bewertung in Sauberkeit und Konstanz etwas strenger aus."
+                                                              "x":  "Kontakt mit David in Runde 1, dreimal 10 s für Rasen in der Boxengasse (einmal im Sprint, zweimal im Rennen): In Zandvoort war Max\u0027 Fahrstil besonders unruhig. Er sucht früh die Lücke, auch wenn sie nicht ganz da ist, und macht dabei vermeidbare Fehler. Deshalb fällt die Bewertung in Sauberkeit und Konstanz etwas strenger aus."
                                                           },
                                                           {
                                                               "t":  "Fazit",
@@ -5613,13 +5614,13 @@
                                                          "ziel":  "Sprint P1 (2,720 s vor Schuppi2010) · Rennen P1 (4,109 s vor Max, inklusive 3-s-Strafe)",
                                                          "runde":  "Sprint 1:35.901 · Rennen 1:27.954",
                                                          "stopps":  "Sprint 2 (davon einer unter der roten Flagge) · Rennen 2",
-                                                         "strafen":  "Rennen: 3 s Zeitstrafe (im Ergebnis vermerkt). Sprint ohne Strafe"
+                                                         "strafen":  "Rennen: 3 s Zeitstrafe für Abkürzen (Runde 18). Sprint ohne Strafe"
                                                      },
                                           "noten":  {
                                                         "tempo":  "Pole in Abu Dhabi mit 0,28 s Vorsprung und in beiden Läufen vorne weg. Die schnellste Rennrunde fuhr aber Schuppi2010, Spirits beste Runde lag 0,97 s dahinter.",
                                                         "rv":  "Zwei Siege an einem Wochenende, im Sprint von Startplatz 3. Nach dem Neustart im Sprint übernahm er die Führung und gab sie nicht mehr her.",
                                                         "kon":  "In keinem der Videos ein Dreher oder Abflug zu sehen, die Abstände nach vorne und hinten hielt er gleichmäßig.",
-                                                        "sau":  "Im Sprint unauffällig. Im Rennen bekam er eine 3-s-Zeitstrafe, deren Grund in den Videos nicht zu sehen ist; der Sieg war dadurch nicht in Gefahr."
+                                                        "sau":  "Im Sprint unauffällig. Im Rennen bekam er in Runde 18 eine 3-s-Zeitstrafe für Abkürzen, also für Track Limits; der Sieg war dadurch nicht in Gefahr."
                                                     },
                                           "pos":  [
                                                       "Pole in Abu Dhabi mit 1:24.021.",
@@ -5628,7 +5629,7 @@
                                                       "Nach dem Neustart im Sprint fehlerfrei an die Spitze gefahren."
                                                   ],
                                           "neg":  [
-                                                      "3-s-Zeitstrafe im Rennen.",
+                                                      "3-s-Zeitstrafe für Abkürzen im Rennen (Runde 18).",
                                                       "Im Rennen eine knappe Sekunde langsamer als Schuppi2010s schnellste Runde."
                                                   ],
                                           "besser":  [
@@ -5650,7 +5651,7 @@
                                                           },
                                                           {
                                                               "t":  "Rennverlauf und Pace",
-                                                              "x":  "Spirit kontrollierte das Rennen von vorne. Seine beste Runde (1:27.954) war gut, Schuppi2010 war mit 1:26.987 aber fast eine Sekunde schneller. Am Ende reichte es trotz der 3-s-Strafe für 4,1 s Vorsprung auf Max."
+                                                              "x":  "Spirit kontrollierte das Rennen von vorne. Seine beste Runde (1:27.954) war gut, Schuppi2010 war mit 1:26.987 aber fast eine Sekunde schneller. Am Ende reichte es trotz der 3-s-Strafe für Abkürzen in Runde 18 für 4,1 s Vorsprung auf Max."
                                                           },
                                                           {
                                                               "t":  "Strategie und Boxenstopps",
@@ -5662,7 +5663,7 @@
                                                           },
                                                           {
                                                               "t":  "Fehler und Strafen",
-                                                              "x":  "Im Rennen bekam er eine 3-s-Zeitstrafe, wofür ist in den Videos nicht zu erkennen. Im Sprint gab es keine Strafe. Dreher oder Abflüge sind nicht bekannt."
+                                                              "x":  "Im Rennen bekam er in Runde 18 eine 3-s-Zeitstrafe für Abkürzen. Das war unnötig, denn sein Vorsprung war groß genug und das Risiko an der Streckenbegrenzung brachte nichts. Im Sprint gab es keine Strafe. Dreher oder Abflüge sind nicht bekannt."
                                                           },
                                                           {
                                                               "t":  "Fazit",
