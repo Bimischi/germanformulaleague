@@ -103,7 +103,8 @@ function build(){
   if(races.length&&races.every(done)){var champ=driverRows(s)[0],ct=teamRows(s)[0];
     if(champ)WINS.push({key:'t:'+s.id+':wdc',img:'t_wdc',l:'Fahrer-Weltmeister',sub:s.name,n:dName(s,champ.id),gold:1});
     if(ct)s.drivers.forEach(function(d){if(d.active!==false&&d.team===ct.id)WINS.push({key:'t:'+s.id+':wcc',img:'t_wcc',l:'Konstrukteurs-Weltmeister',sub:s.name+' · '+(T(ct.id)||{}).name,n:d.name,gold:1});});
-    driverRows(s).slice(1,3).forEach(function(r,i){WINS.push({key:'m:'+s.id+':wdc:'+(i+2),img:'m_wdc_'+(i+2),l:'Fahrer-WM P'+(i+2),sub:s.name+' · '+(i?'Bronze':'Silber'),n:dName(s,r.id),medal:1});});
+    /* Fahrer-WM P2 und P3: eigene Pokale (Form wie der Weltmeister-Pokal, Titan bzw. Bronze) */
+    driverRows(s).slice(1,3).forEach(function(r,i){WINS.push({key:'t:'+s.id+':wdc:'+(i+2),img:'t_wdc_'+(i+2),l:'Fahrer-WM P'+(i+2),sub:s.name+' · '+(i?'Dritter':'Vize-Weltmeister'),n:dName(s,r.id),wm:1});});
     /* P1 bekommt den Konstrukteurs-Pokal oben, Medaillen nur für P2 und P3 (sonst steht der Titel doppelt im Schrank) */
     teamRows(s).slice(1,3).forEach(function(tr,i){s.drivers.forEach(function(d){if(d.active!==false&&d.team===tr.id)WINS.push({key:'m:'+s.id+':wcc:'+(i+2),img:'m_wcc_'+(i+2),l:'Konstrukteurs-WM P'+(i+2),sub:s.name+' · '+(i?'Bronze':'Silber'),n:d.name,medal:1});});});}
   });
@@ -326,7 +327,7 @@ function vHub(){
   if(!who)return h+'<div class="panel"><p class="muted" style="margin:0">Melde dich an oder wähle oben einen Fahrer aus, um seinen Trophäenschrank zu sehen.</p></div>'+vCatalog();
   var mine=!V.visit,keys,c,acc;
   if(mine){syncShelf();keys=P.life.shelf;c=cap();acc=P.life.acc;}else{keys=myTrophies(who).map(function(w){return w.key;});c={rows:Math.max(BASE.rows,Math.ceil(keys.length/BASE.cols)),cols:BASE.cols};acc='glas';}
-  var tro=myTrophies(who),wins=tro.filter(function(w){return !w.gold&&!w.medal;}).length,titles=tro.filter(function(w){return w.gold;}).length,meds=tro.filter(function(w){return w.medal;}).length,rows='',th=ls('gfl-bereich-cab')||'schwarz',THS=[['schwarz','Schwarz'],['graphit','Graphit'],['grau','Grau'],['weiss','Weiß']];
+  var tro=myTrophies(who),wins=tro.filter(function(w){return !w.gold&&!w.medal&&!w.wm;}).length,titles=tro.filter(function(w){return w.gold;}).length,meds=tro.filter(function(w){return w.medal;}).length,rows='',th=ls('gfl-bereich-cab')||'schwarz',THS=[['schwarz','Schwarz'],['graphit','Graphit'],['grau','Grau'],['weiss','Weiß']];
   for(var r=0;r<c.rows;r++){var cells='';for(var k=0;k<c.cols;k++){var i=r*c.cols+k,key=keys[i],it=key&&shelfItem(key);
     if(!it){cells+=mine&&ME?'<div class="cub empty pick" data-a="pickslot" data-id="'+i+'" title="Platz belegen"><span>+ Frei</span></div>':'<div class="cub empty"><span>Frei</span></div>';continue;}
     cells+='<div class="cub'+(it.gold?' gold':'')+(it.w?' w':'')+(it.med?' med':'')+'">'+(V.edit&&mine?'<div class="sedit"><button data-a="mv" data-id="'+i+':-1" title="nach links">◀</button><button data-a="mv" data-id="'+i+':1" title="nach rechts">▶</button><button data-a="unshelf" data-id="'+esc(key)+'" title="ins Lager">✕</button></div>':'')+
