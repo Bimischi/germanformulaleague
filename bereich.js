@@ -104,7 +104,8 @@ function build(){
     if(champ)WINS.push({key:'t:'+s.id+':wdc',img:'t_wdc',l:'Fahrer-Weltmeister',sub:s.name,n:dName(s,champ.id),gold:1});
     if(ct)s.drivers.forEach(function(d){if(d.active!==false&&d.team===ct.id)WINS.push({key:'t:'+s.id+':wcc',img:'t_wcc',l:'Konstrukteurs-Weltmeister',sub:s.name+' · '+(T(ct.id)||{}).name,n:d.name,gold:1});});
     driverRows(s).slice(1,3).forEach(function(r,i){WINS.push({key:'m:'+s.id+':wdc:'+(i+2),img:'m_wdc_'+(i+2),l:'Fahrer-WM P'+(i+2),sub:s.name+' · '+(i?'Bronze':'Silber'),n:dName(s,r.id),medal:1});});
-    teamRows(s).slice(0,3).forEach(function(tr,i){s.drivers.forEach(function(d){if(d.active!==false&&d.team===tr.id)WINS.push({key:'m:'+s.id+':wcc:'+(i+1),img:'m_wcc_'+(i+1),l:'Konstrukteurs-WM P'+(i+1),sub:s.name+' · '+['Gold','Silber','Bronze'][i],n:d.name,medal:1});});});}
+    /* P1 bekommt den Konstrukteurs-Pokal oben, Medaillen nur für P2 und P3 (sonst steht der Titel doppelt im Schrank) */
+    teamRows(s).slice(1,3).forEach(function(tr,i){s.drivers.forEach(function(d){if(d.active!==false&&d.team===tr.id)WINS.push({key:'m:'+s.id+':wcc:'+(i+2),img:'m_wcc_'+(i+2),l:'Konstrukteurs-WM P'+(i+2),sub:s.name+' · '+(i?'Bronze':'Silber'),n:d.name,medal:1});});});}
   });
   var races=sortedRaces(s);
   /* Kursverlauf: für alle gleich (fester Zufall), Rennsiege bewegen die Sponsor-Aktie */
