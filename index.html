@@ -1680,20 +1680,37 @@ function mwFmt(v){return fmtP(v)+' Mio. €';}
 var MW_SEATS=2;
 function mwAssign(){return draft.marktZuteilung||{};}
 /* Marktwert-Verlauf: dieselbe Formel wie marktwerte.json, aber je Rennen nur mit den Daten bis dahin.
-   60 % Können: (Bewertung − 40) Mio. € · 40 % Ergebnis: Punkte pro Start × 2,5 Mio. € · 1–2 Starts ×0,8, 3–4 Starts ×0,9 · mind. 2 Mio. €, auf 0,5 gerundet.
+   60 % Können: (Bewertung − 40) Mio. € · 40 % Ergebnis: Punkte pro Start × 2,5 Mio. € · mind. 2 Mio. €, auf 0,5 gerundet.
+   Der Wert soll über die ganze Saison entstehen, nicht durch einzelne Siege (Wunsch des Nutzers, 06.12.2026):
+   - Wenige Rennen: Liegen Bewertung oder Punkte pro Start über dem Ligaschnitt, werden sie zum Schnitt gezogen
+     (wie 2 zusätzliche Rennen beim Schnitt für die Bewertung, 3 für die Punkte). Unter dem Schnitt bleibt es beim eigenen Wert.
+   - Anwesenheit: Faktor 0,7 + 0,3 × (Starts / Rennen der Saison bis dahin); bei allen Rennen dabei zusätzlich ×1,05.
    Der letzte Punkt wird auf den offiziellen Wert aus marktwerte.json geeicht, die Differenz gilt für den ganzen Verlauf. */
 function mwRaw(s,id,races){
   var rids={},tot=0,st=0;races.forEach(function(r){rids[r.id]=1;tot+=pts(s,r,id);var x=resOf(r,id);if(x&&x.s!=='DNS')st++;});
   if(!st)return null;
   var f=rateF(id),es=f?(f.rennen||[]).filter(function(e){return e.s===s.id&&rids[e.r];}):[];
   var rt=null;if(es.length){rt=0;es.forEach(function(e){RK.forEach(function(k){rt+=(+e[k]||0)/es.length;});});}
-  var v=(rt===null?0:0.6*(rt-40))+0.4*(tot/st*2.5);
-  if(st<=2)v*=0.8;else if(st<=4)v*=0.9;
+  var L=mwLeague(s,races),pps=tot/st;
+  if(pps>L.pps)pps=(tot+3*L.pps)/(st+3);
+  if(rt!==null&&rt>L.rt)rt=(rt*es.length+2*L.rt)/(es.length+2);
+  var v=(rt===null?0:0.6*(rt-40))+0.4*(pps*2.5);
+  v*=0.7+0.3*st/races.length;if(st===races.length)v*=1.05;
   return Math.max(2,v);
+}
+/* Ligaschnitt bis zu diesen Rennen: Punkte pro Start und Bewertung pro Rennen, über alle Fahrer */
+function mwLeague(s,races){
+  var ids={},rids={},T=0,St=0,R=0,Rn=0;
+  races.forEach(function(r){rids[r.id]=1;(r.results||[]).concat(r.sprint&&r.sprint.results||[]).forEach(function(x){ids[x.d]=1;});});
+  Object.keys(ids).forEach(function(id){
+    races.forEach(function(r){T+=pts(s,r,id);var x=resOf(r,id);if(x&&x.s!=='DNS')St++;});
+    var f=rateF(id);if(f)(f.rennen||[]).forEach(function(e){if(e.s===s.id&&rids[e.r]){var t=0;RK.forEach(function(k){t+=+e[k]||0;});R+=t;Rn++;}});
+  });
+  return {pps:St?T/St:0,rt:Rn?R/Rn:60};
 }
 var MWH=null;
 function mwHist(s){
-  if(MWH&&MWH.key===s.id+':'+JSON.stringify(MW.stand))return MWH;
+  if(MWH&&MWH.key===s.id+':'+JSON.stringify(MW.stand)+(RATE?':r':''))return MWH;
   var races=sortedRaces(s).filter(counted),rows=[];
   MW.fahrer.forEach(function(f){
     var id=f.id||'';if(!id)s.drivers.forEach(function(d){if(d.name===f.name)id=d.id;});
@@ -1702,7 +1719,7 @@ function mwHist(s){
     if(v.length)v[v.length-1]=f.wert;
     rows.push({name:f.name,id:id,v:v});
   });
-  MWH={key:s.id+':'+JSON.stringify(MW.stand),races:races,rows:rows};return MWH;
+  MWH={key:s.id+':'+JSON.stringify(MW.stand)+(RATE?':r':''),races:races,rows:rows};return MWH;
 }
 /* Marktwert-Entwicklung insgesamt (alle Saisons hintereinander) oder pro Saison; laufende Saison kalibriert, ältere Saisons mit der Rohformel */
 function mwSeasonsList(){return draft.seasons.filter(function(x){return !x.demo;});}
