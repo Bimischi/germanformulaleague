@@ -198,9 +198,10 @@
     {
      "id": "xksekzb1",
      "name": "Spirit",
-     "team": "mcl",
+     "team": "",
      "nat": "de",
-     "active": true
+     "active": true,
+     "role": "ersatz"
     },
     {
      "id": "xiued451",
