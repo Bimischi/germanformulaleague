@@ -1660,6 +1660,534 @@
     1,
     0
    ]
+  },
+  {
+   "id": "s2",
+   "name": "Saison 2",
+   "game": "F1 25",
+   "demo": false,
+   "points": [
+    20,
+    16,
+    13,
+    11,
+    9,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "flPoint": 1,
+   "flTop10": false,
+   "polePoint": 1,
+   "cleanPoint": 1,
+   "otPoint": 1,
+   "attendPoint": 1,
+   "dotdPoint": 1,
+   "teams": [
+    {
+     "id": "rbr",
+     "name": "Red Bull",
+     "color": "#3671C6"
+    },
+    {
+     "id": "mcl",
+     "name": "McLaren",
+     "color": "#FF8000"
+    },
+    {
+     "id": "fer",
+     "name": "Ferrari",
+     "color": "#E8002D"
+    },
+    {
+     "id": "mer",
+     "name": "Mercedes",
+     "color": "#27F4D2"
+    },
+    {
+     "id": "ast",
+     "name": "Aston Martin",
+     "color": "#229971"
+    },
+    {
+     "id": "alp",
+     "name": "Alpine",
+     "color": "#0093CC"
+    },
+    {
+     "id": "wil",
+     "name": "Williams",
+     "color": "#64C4FF"
+    },
+    {
+     "id": "rb",
+     "name": "Racing Bulls",
+     "color": "#6692FF"
+    },
+    {
+     "id": "haa",
+     "name": "Haas",
+     "color": "#B6BABD"
+    },
+    {
+     "id": "sau",
+     "name": "Kick Sauber",
+     "color": "#52E252"
+    }
+   ],
+   "sprintPoints": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+   ],
+   "drivers": [
+    {
+     "id": "joker",
+     "name": "JokerFinn06",
+     "team": "wil",
+     "nat": "de",
+     "active": true,
+     "role": "stamm"
+    },
+    {
+     "id": "white",
+     "name": "The_White_Epic",
+     "team": "mer",
+     "nat": "de",
+     "active": true,
+     "role": "stamm"
+    },
+    {
+     "id": "schuppi",
+     "name": "Schuppi2010",
+     "team": "wil",
+     "nat": "de",
+     "active": true,
+     "role": "stamm"
+    },
+    {
+     "id": "mesota",
+     "name": "Mesota",
+     "team": "mer",
+     "nat": "de",
+     "active": true,
+     "role": "stamm"
+    },
+    {
+     "id": "luis",
+     "name": "Mehlone",
+     "team": "rb",
+     "nat": "pt",
+     "active": true,
+     "role": "stamm"
+    },
+    {
+     "id": "ds4",
+     "name": "Italian Gamer",
+     "team": "",
+     "nat": "it",
+     "active": true,
+     "role": "stamm"
+    },
+    {
+     "id": "fuchs",
+     "name": "DON-FUCHSER88",
+     "team": "",
+     "nat": "de",
+     "active": true,
+     "role": "stamm"
+    },
+    {
+     "id": "dbred",
+     "name": "Ben",
+     "team": "",
+     "nat": "",
+     "active": true,
+     "role": "stamm"
+    },
+    {
+     "id": "tore",
+     "name": "Tore79",
+     "team": "",
+     "nat": "it",
+     "active": true,
+     "role": "stamm"
+    },
+    {
+     "id": "crash",
+     "name": "Crashturtle2000",
+     "team": "rb",
+     "nat": "de",
+     "active": true,
+     "role": "stamm"
+    },
+    {
+     "id": "lewin",
+     "name": "Lewin86535",
+     "team": "",
+     "nat": "",
+     "active": true,
+     "role": "ersatz"
+    },
+    {
+     "id": "xw9zsshm",
+     "name": "Leokobra",
+     "team": "",
+     "nat": "de",
+     "active": true
+    },
+    {
+     "id": "x0ts2jvy",
+     "name": "Max",
+     "team": "ast",
+     "nat": "de",
+     "active": true
+    },
+    {
+     "id": "xdqaca26",
+     "name": "Danolo Frenzi",
+     "team": "",
+     "nat": "de",
+     "active": true
+    },
+    {
+     "id": "xksekzb1",
+     "name": "Spirit",
+     "team": "",
+     "nat": "de",
+     "active": true,
+     "role": "ersatz"
+    },
+    {
+     "id": "xiued451",
+     "name": "David",
+     "team": "",
+     "nat": "de",
+     "active": true
+    },
+    {
+     "id": "x4h520sp",
+     "name": "Fastest",
+     "team": "",
+     "nat": "de",
+     "active": true
+    }
+   ],
+   "races": [
+    {
+     "id": "r01",
+     "name": "Großer Preis von Australien",
+     "short": "AUS",
+     "flag": "au",
+     "track": "Albert Park",
+     "date": "2027-01-09",
+     "dateLabel": "9.–10. Januar",
+     "weekend": 1,
+     "slot": "R1",
+     "time": "",
+     "weather": "",
+     "laps": "",
+     "results": []
+    },
+    {
+     "id": "r02",
+     "name": "Großer Preis von China",
+     "short": "CHN",
+     "flag": "cn",
+     "track": "Shanghai International Circuit",
+     "date": "2027-01-10",
+     "dateLabel": "9.–10. Januar",
+     "weekend": 1,
+     "slot": "R2",
+     "time": "",
+     "weather": "",
+     "laps": "",
+     "results": []
+    },
+    {
+     "id": "r03",
+     "name": "Großer Preis von Bahrain",
+     "short": "BHR",
+     "flag": "bh",
+     "track": "Bahrain International Circuit",
+     "date": "2027-01-16",
+     "dateLabel": "16.–17. Januar",
+     "weekend": 2,
+     "slot": "R1",
+     "time": "",
+     "weather": "night",
+     "laps": "",
+     "results": []
+    },
+    {
+     "id": "r04",
+     "name": "Großer Preis von Saudi-Arabien",
+     "short": "KSA",
+     "flag": "sa",
+     "track": "Jeddah Corniche Circuit",
+     "date": "2027-01-17",
+     "dateLabel": "16.–17. Januar",
+     "weekend": 2,
+     "slot": "R2",
+     "time": "",
+     "weather": "night",
+     "laps": "",
+     "results": []
+    },
+    {
+     "id": "r05",
+     "name": "Großer Preis von Miami",
+     "short": "MIA",
+     "flag": "us",
+     "track": "Miami International Autodrome",
+     "date": "2027-01-23",
+     "dateLabel": "23.–24. Januar",
+     "weekend": 3,
+     "slot": "R1",
+     "time": "",
+     "weather": "",
+     "laps": "",
+     "results": []
+    },
+    {
+     "id": "r06",
+     "name": "Großer Preis der Emilia-Romagna",
+     "short": "EMI",
+     "flag": "it",
+     "track": "Imola",
+     "date": "2027-01-24",
+     "dateLabel": "23.–24. Januar",
+     "weekend": 3,
+     "slot": "R2",
+     "time": "",
+     "weather": "",
+     "laps": "",
+     "results": []
+    },
+    {
+     "id": "r07",
+     "name": "Großer Preis von Monaco",
+     "short": "MON",
+     "flag": "mc",
+     "track": "Circuit de Monaco",
+     "date": "2027-01-30",
+     "dateLabel": "30.–31. Januar",
+     "weekend": 4,
+     "slot": "R1",
+     "time": "",
+     "weather": "",
+     "laps": "",
+     "results": []
+    },
+    {
+     "id": "r08",
+     "name": "Großer Preis von Spanien",
+     "short": "ESP",
+     "flag": "es",
+     "track": "Barcelona",
+     "date": "2027-01-31",
+     "dateLabel": "30.–31. Januar",
+     "weekend": 4,
+     "slot": "R2",
+     "time": "",
+     "weather": "",
+     "laps": "",
+     "results": []
+    },
+    {
+     "id": "r09",
+     "name": "Großer Preis von Kanada",
+     "short": "CAN",
+     "flag": "ca",
+     "track": "Montreal",
+     "date": "2027-02-06",
+     "dateLabel": "6.–7. Februar",
+     "weekend": 5,
+     "slot": "R1",
+     "time": "",
+     "weather": "",
+     "laps": "",
+     "results": []
+    },
+    {
+     "id": "r10",
+     "name": "Großer Preis von Österreich",
+     "short": "AUT",
+     "flag": "at",
+     "track": "Red Bull Ring",
+     "date": "2027-02-07",
+     "dateLabel": "6.–7. Februar",
+     "weekend": 5,
+     "slot": "R2",
+     "time": "",
+     "weather": "",
+     "laps": "",
+     "results": []
+    },
+    {
+     "id": "r11",
+     "name": "Großer Preis von Belgien",
+     "short": "BEL",
+     "flag": "be",
+     "track": "Spa-Francorchamps",
+     "date": "2027-02-13",
+     "dateLabel": "13.–14. Februar",
+     "weekend": 6,
+     "slot": "R1",
+     "time": "",
+     "weather": "",
+     "laps": "",
+     "results": []
+    },
+    {
+     "id": "r12",
+     "name": "Großer Preis von Ungarn",
+     "short": "HUN",
+     "flag": "hu",
+     "track": "Hungaroring",
+     "date": "2027-02-14",
+     "dateLabel": "13.–14. Februar",
+     "weekend": 6,
+     "slot": "R2",
+     "time": "",
+     "weather": "",
+     "laps": "",
+     "results": []
+    },
+    {
+     "id": "r13",
+     "name": "Großer Preis der Niederlande",
+     "short": "NED",
+     "flag": "nl",
+     "track": "Circuit Zandvoort",
+     "date": "2027-02-20",
+     "dateLabel": "20.–21. Februar",
+     "weekend": 7,
+     "slot": "R1",
+     "time": "",
+     "weather": "",
+     "laps": "",
+     "results": []
+    },
+    {
+     "id": "r14",
+     "name": "Großer Preis von Italien",
+     "short": "ITA",
+     "flag": "it",
+     "track": "Monza",
+     "date": "2027-02-21",
+     "dateLabel": "20.–21. Februar",
+     "weekend": 7,
+     "slot": "R2",
+     "time": "",
+     "weather": "",
+     "laps": "",
+     "results": []
+    },
+    {
+     "id": "r15",
+     "name": "Großer Preis von Singapur",
+     "short": "SGP",
+     "flag": "sg",
+     "track": "Marina Bay",
+     "date": "2027-02-27",
+     "dateLabel": "27.–28. Februar",
+     "weekend": 8,
+     "slot": "R1",
+     "time": "",
+     "weather": "night",
+     "laps": "",
+     "results": []
+    },
+    {
+     "id": "r16",
+     "name": "Großer Preis der USA",
+     "short": "USA",
+     "flag": "us",
+     "track": "Circuit of the Americas",
+     "date": "2027-02-28",
+     "dateLabel": "27.–28. Februar",
+     "weekend": 8,
+     "slot": "R2",
+     "time": "",
+     "weather": "",
+     "laps": "",
+     "results": []
+    },
+    {
+     "id": "r17",
+     "name": "Großer Preis von Mexiko",
+     "short": "MEX",
+     "flag": "mx",
+     "track": "Mexiko-Stadt",
+     "date": "2027-03-06",
+     "dateLabel": "6.–7. März",
+     "weekend": 9,
+     "slot": "R1",
+     "time": "",
+     "weather": "",
+     "laps": "",
+     "results": []
+    },
+    {
+     "id": "r18",
+     "name": "Großer Preis von Brasilien",
+     "short": "BRA",
+     "flag": "br",
+     "track": "São Paulo",
+     "date": "2027-03-07",
+     "dateLabel": "6.–7. März",
+     "weekend": 9,
+     "slot": "R2",
+     "time": "",
+     "weather": "",
+     "laps": "",
+     "results": []
+    },
+    {
+     "id": "r19",
+     "name": "Großer Preis von Las Vegas",
+     "short": "LVG",
+     "flag": "us",
+     "track": "Las Vegas Strip Circuit",
+     "date": "2027-03-13",
+     "dateLabel": "13.–14. März",
+     "weekend": 10,
+     "slot": "R1",
+     "time": "",
+     "weather": "night",
+     "laps": "",
+     "results": []
+    },
+    {
+     "id": "r20",
+     "name": "Großer Preis von Abu Dhabi",
+     "short": "ABU",
+     "flag": "ae",
+     "track": "Yas Marina Circuit",
+     "date": "2027-03-14",
+     "dateLabel": "13.–14. März",
+     "weekend": 10,
+     "slot": "R2",
+     "time": "",
+     "weather": "night",
+     "laps": "",
+     "results": []
+    }
+   ],
+   "penalties": []
   }
  ],
  "penaltyRules": {
