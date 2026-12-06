@@ -1,7 +1,54 @@
 {
-  "hinweis": "GFL Paddock Magazin: alle 5 Tage eine Ausgabe (ab 02.12.2026). Eine Ausgabe erscheint auf der Seite erst ab ihrem Datum. Geschrieben von Claude.",
-  "takt": 5,
+  "hinweis": "GFL Paddock Magazin, geschrieben von Claude: seit 06.12.2026 jeden Montag, Mittwoch und Freitag eine Ausgabe, dazu eine Vorschau vor und ein Fazit nach jedem Rennwochenende. Eine Ausgabe erscheint auf der Seite erst ab ihrem Datum. art:'titel' = Weltmeister-Look, abschnitte = eigene Abschnitte, held = großes Banner auf der Startseite und oben in den News (held.bis = optionales Enddatum).",
+  "takt": 2,
   "ausgaben": [
+    {
+      "id": "bf3",
+      "no": 3,
+      "date": "2026-12-06",
+      "art": "titel",
+      "team": "mer",
+      "kick": "Sonderausgabe · Konstrukteurs-WM",
+      "stamp": "Weltmeister",
+      "bild": "bereich-img/t_wcc.webp",
+      "ha": "MERCEDES IST",
+      "hb": "KONSTRUKTEURSWELTMEISTER!",
+      "sub": "The_White_Epic und Mesota holen den ersten Konstrukteurstitel der GFL-Geschichte: 336 Punkte, 157 Punkte Vorsprung und die Entscheidung schon vor dem Finale in Brasilien.",
+      "intro": "Es ist vollbracht. Vor dem Finale in Brasilien sind pro Team noch 86 Punkte zu holen, Mercedes liegt 157 Punkte vor Racing Bulls. Rechnerisch kommt niemand mehr an den Silberpfeilen vorbei: Mercedes ist der erste Konstrukteursweltmeister in der Geschichte der German Formula League. The_White_Epic und Mesota haben in neun Rennen 336 Punkte gesammelt, fast doppelt so viele wie das zweitbeste Team. Mercedes führte die Wertung nach jedem einzelnen Rennen an, war an sechs von neun Wochenenden das punktbeste Team und hat nicht einen einzigen Ausfall kassiert. Diese Sonderausgabe erzählt, wie der Titel zustande kam: mit Polepositions, Aufholjagden von ganz hinten und ein paar Fehlern, über die das Fahrerlager noch lange reden wird.",
+      "zahlen": [
+        {"z": "336", "k": "Punkte", "l": "Punkte, fast doppelt so viele wie Platz 2"},
+        {"z": "157", "k": "Punkte Vorsprung", "l": "Punkte Vorsprung vor dem Finale"},
+        {"z": "10", "k": "Podien", "l": "Podien in neun Hauptrennen"},
+        {"z": "4", "k": "Polepositions", "l": "Polepositions"},
+        {"z": "2", "l": "Siege, davon ein Doppelsieg in Kanada"},
+        {"z": "4", "l": "schnellste Runden"},
+        {"z": "24/24", "l": "Zielankünfte in den Punkten, kein Ausfall"}
+      ],
+      "abschnitte": [
+        {"h": "Die Sternstunden", "items": [
+          {"tag": "STERNSTUNDE", "h": "Barcelona: Der perfekte Sonntag", "t": "Pole, Start-Ziel-Sieg, 33 saubere Runden: The_White_Epic fuhr in Spanien das Rennen, das die GFL-Fahrerbewertung als das kompletteste der Saison führt. 5,7 Sekunden vor Mehlone sah er die Zielflagge. Mesota holte sich P3 mit einem sauberen Überholmanöver in der letzten Runde. Das erste Doppelpodium für Mercedes, 36 Punkte, und die Konkurrenz wusste, woran sie war."},
+          {"tag": "STERNSTUNDE", "h": "Montreal: Der Doppelsieg", "t": "Kanada war der Tag, an dem Mercedes zum Titelfavoriten wurde. The_White_Epic steckte einen Frontflügelschaden weg, lag lange in Führung und gewann verdient. Dahinter schrieb Mesota die zweite Geschichte des Tages: Nach einem Flügelwechsel in Runde 1 fiel er auf P9 zurück und kämpfte sich bis auf P2 nach vorne, mit den meisten Überholmanövern des Rennens. Dazu stand Mesota im Sprint auf dem Podium. Ein Mercedes-Doppelsieg und 53 Punkte an einem Wochenende."},
+          {"tag": "STERNSTUNDE", "h": "Spa: 64 Punkte an einem Tag", "t": "Beim 100-%-Rennen in den Ardennen zählten alle Punkte doppelt, und Mercedes räumte ab. Die erste Startreihe komplett in Silber: Mesota auf Pole, The_White_Epic 0,101 Sekunden dahinter. Mesota flog in Runde 1 aus der Führung und fiel auf P9, holte sich dann aber mit fünf eigenen Überholmanövern, der schnellsten Runde mit über einer Sekunde Vorsprung und dem Punkt für den saubersten Fahrer noch P4. The_White_Epic führte bis Runde 8 und fuhr ohne einen einzigen Fehler, am Ende fehlten ihm nur 0,278 Sekunden zum Sieg. 64 Punkte: das beste Wochenende, das ein Team in dieser Saison hatte."},
+          {"tag": "STERNSTUNDE", "h": "Zandvoort: Vom letzten Startplatz aufs Podium", "t": "In der Quali küsste The_White_Epic die Mauer und wurde vom Spiel disqualifiziert, also Start von ganz hinten. Was dann kam, war die Aufholjagd der Saison: im Sprint bis auf P2, im Rennen vom letzten Startplatz auf P3, mit der schnellsten Rennrunde aller gewerteten Fahrer. Mesota hatte sich vorher die Pole geholt und stand im Sprint als Dritter ebenfalls auf dem Podium. 41 Punkte, obwohl ein Auto von ganz hinten kam."}
+        ]},
+        {"h": "Die herrlichsten Fehler", "items": [
+          {"tag": "PANNE", "h": "Melbourne: Der Reifen, der nicht mehr wollte", "t": "Schon beim Saisonauftakt war The_White_Epic das schnellste Auto im Feld: Pole und schnellste Runde. Dann ein verlorener Start, und in der allerletzten Runde platzte ein Reifen. Aus P2 wurde P5. Mesota rettete den Tag: von P5 auf P2 ohne einen einzigen Eintrag bei der Rennleitung, dazu Driver of the Day. Bester Mercedes beim Auftakt war ausgerechnet der, der nicht auf Pole stand."},
+          {"tag": "PANNE", "h": "Monza: Lesmo sagt Nein", "t": "Mesota führte in Monza bis Runde 8, dann setzte er das Auto in Lesmo ganz ohne Gegner neben die Strecke. Reparaturstopp, neuer Frontflügel, rund 32 Sekunden Rückstand auf P6. Was danach kam, war Mesota in Bestform: Mit Rundenzeiten auf Siegerniveau holte er Platz um Platz zurück und wurde offiziell noch Zweiter. Ein Fehler, der am Ende fast nichts gekostet hat."},
+          {"tag": "PANNE", "h": "Zandvoort: Fünf Boxenstopps und trotzdem Punkte", "t": "Mesota stand auf Pole, und dann passierte alles: Ausritt in Runde 11, Durchfahrtsstrafe wegen zu hohem Tempo unter Safety Car, nach der Aufholjagd auf P3 ein Mauerunfall in Runde 17 und in Runde 35 noch ein Dreher. Fünf Boxenstopps, zwei neue Frontflügel, und am Ende trotzdem P6. Selten hat ein Fahrer so viel in ein einziges Rennen gepackt und trotzdem gepunktet."},
+          {"tag": "PANNE", "h": "Imola: Hard-Reifen im Regen", "t": "The_White_Epic führte 13 Runden lang, dann kam der Regen. Er ging auf Hard statt auf Intermediate, musste eine Runde später gleich noch einmal rein und verlor rund 30 Sekunden und die Führung. Die Pointe: P3 holte er sich danach im Regen ausgerechnet von Teamkollege Mesota zurück, der sich in Runde 28 in der Rivazza einen Ausritt leistete. Zwei Silberpfeile, zwei Fehler, P3 und P4."},
+          {"tag": "PANNE", "h": "Las Vegas: Außen ist kein Platz", "t": "Im Sprint von Startplatz 10 bis in Führung, nach dem Neustart hinter der roten Flagge: The_White_Epic war in Las Vegas auf dem Weg zum Sprintsieg. Dann das Duell mit Schuppi2010, außen zu lange dran und ab in die Mauer. Am Ende P6 und eine Lektion, die die Fahrerbewertung nüchtern zusammenfasst: außen rechtzeitig zurückziehen."}
+        ]},
+        {"h": "Das Weltmeister-Duo", "items": [
+          {"tag": "WELTMEISTER", "h": "The_White_Epic: der Konstante", "t": "180 Punkte und die Führung in der Fahrer-WM. Zwei Siege, sechs Podien in neun Hauptrennen, zwei Polepositions, dreimal die schnellste Runde und im Schnitt Platz 2,9 im Ziel. Die Fahrerbewertung nennt ihn den konstantesten Spitzenfahrer der Liga: in jedem Rennen vorne im Tempo, kaum Kontakte, kaum Fehler. Wenn Mercedes Punkte brauchte, waren sie bei ihm sicher."},
+          {"tag": "WELTMEISTER", "h": "Mesota: der Angreifer", "t": "156 Punkte und Platz 3 in der Fahrer-WM. Vier Podien, Pole in Spa und Zandvoort, die schnellste Runde in Spa, Driver of the Day in Melbourne und die meisten Überholmanöver in Kanada. Seine Stärken laut Fahrerbewertung: Quali-Tempo, Starts und Aufholjagden. Seine Saison hatte Fehler, aber kaum ein Fahrer hat so oft aus einem verkorksten Rennen noch ein gutes gemacht. Sollte er wirklich aufhören, wie das Fahrerlager flüstert, dann geht er mit einem Pokal."}
+        ]},
+        {"h": "Ausblick auf das Finale", "items": [
+          {"tag": "FINALE", "h": "Brasilien: Jetzt auch noch das Double?", "t": "Der Konstrukteurstitel ist sicher, der Fahrertitel noch nicht. Vor dem 100-%-Finale in Interlagos, wo alle Punkte doppelt zählen, führt The_White_Epic mit 180 Punkten vor JokerFinn06 (165) und Mesota (156). Beide Mercedes-Piloten können also noch Fahrerweltmeister werden. Holt einer von ihnen den Titel, gewinnt Mercedes in der ersten GFL-Saison alles, was es zu gewinnen gibt."}
+        ]}
+      ],
+      "held": {"kick": "Konstrukteursweltmeister · Erste GFL-Saison", "titel": "Mercedes", "sub": "The_White_Epic und Mesota holen den ersten Konstrukteurstitel der GFL-Geschichte, schon vor dem Finale in Brasilien.", "tick": "WELTMEISTER"},
+      "fz": "Neun Rennen, 336 Punkte, kein einziger Ausfall und zwei Fahrer, die sich gegenseitig angetrieben haben: Mercedes ist der erste Konstrukteursweltmeister der GFL. Glückwunsch an The_White_Epic und Mesota! Das nächste Paddock Magazin erscheint am Montag, 07.12., mit dem großen Fazit zum Finale."
+    },
     {
       "id": "bf2",
       "no": 2,
@@ -18,7 +65,7 @@
         {"tag": "THEORIE", "h": "Kopf schon woanders?", "t": "Die Redaktion hat eine Theorie: Wer gedanklich schon in der Kommentatorenkabine sitzt, fährt vielleicht nicht mehr mit dem letzten Risiko. Andere sagen, Mesota hatte schlicht Pech mit Strafen und Rennverläufen. Die Wahrheit kennt wohl nur er selbst."},
         {"tag": "GERÜCHT", "h": "Wer bekommt das McLaren-Cockpit?", "t": "Eigentlich sollte Mesota in Saison 2 zusammen mit The_White_Epic zu McLaren wechseln. Hört er wirklich auf, wird dort ein Platz frei. Spirit und David, die ihr Cockpit schon verloren glaubten, dürfen wieder hoffen."}
       ],
-      "fz": "Ob Mesota wirklich aufhört, ist noch nicht offiziell. Fest steht: Die GFL würde einen ihrer schnellsten Fahrer verlieren, und das Kommentatorenpult könnte einen bekommen, der jede Kurve kennt. Das nächste Paddock Magazin erscheint am 11.12."
+      "fz": "Ob Mesota wirklich aufhört, ist noch nicht offiziell. Fest steht: Die GFL würde einen ihrer schnellsten Fahrer verlieren, und das Kommentatorenpult könnte einen bekommen, der jede Kurve kennt. Das nächste reguläre Paddock Magazin erscheint am Montag, 07.12."
     },
     {
       "id": "bf1",

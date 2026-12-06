@@ -540,6 +540,59 @@ tr.wk td{background:var(--panel-2);font-family:var(--f-display);font-weight:700;
 .bf-card:not(.first) .np-hl,.bf-card:not(.first) .np-sub{max-width:64%}
 .np-card.first.bf-card .np-hl,.np-card.first.bf-card .np-sub{max-width:72%}
 @media (max-width:760px){.np-card.first .bf-stamp{font-size:20px;right:12px;bottom:40px}.np-card.first.bf-card .np-hl,.np-card.first.bf-card .np-sub{max-width:none}.bf-card .bf-stamp{position:static;align-self:flex-end;margin-top:4px}.bf-card:not(.first) .np-hl,.bf-card:not(.first) .np-sub{max-width:none}}
+/* Paddock-Sonderausgabe im Weltmeister-Look (art:"titel") */
+.bf-gold-tag,.bf-tag.bf-gold{background:linear-gradient(135deg,#e9c46a,#b8862b 55%,#8a6212);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.np-card.bf-gold{background:linear-gradient(160deg,#fbf6e8 0%,#f3e8c8 100%);border:2px solid #c9962b;box-shadow:0 0 0 1px #8a6212 inset,0 14px 34px rgba(201,150,43,.35)}
+.np-card.bf-gold .np-mini{border-bottom-color:#8a6212}
+.np-card.bf-gold .np-mini em,.np.bf-gold .np-mast em{background:linear-gradient(135deg,#e9c46a,#b8862b 60%,#8a6212)}
+.np-card.bf-gold .np-kick,.np.bf-gold .np-bar{background:#0b1f1d;color:#e9c46a}
+.np-card.bf-gold .np-hl span,.np.bf-gold .np-hl span{background:linear-gradient(90deg,#b8862b,#8a6212);-webkit-background-clip:text;background-clip:text;color:transparent}
+.np-card.bf-gold .np-more{color:#8a6212}
+.np-card.bf-gold .bf-stamp{border-color:#b8862b;color:#9a6b12;opacity:.95}
+.np-card.bf-gold .bf-cup{position:absolute;right:26px;top:50px;height:62%;max-height:250px;width:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+.np-card.first.bf-gold .np-hl,.np-card.first.bf-gold .np-sub{max-width:68%}
+.np-card.first.bf-gold .bf-stamp{right:auto;left:auto;position:absolute;right:220px;bottom:46px;font-size:28px}
+.np-card.bf-gold:not(.first) .bf-cup{height:42%;top:auto;bottom:40px;right:12px}
+.np.bf-gold{background:linear-gradient(180deg,#fbf6e8 0%,#f3efe6 260px);border-top:6px solid #c9962b}
+.np.bf-gold .np-mast{border-bottom-color:#8a6212}
+.np.bf-gold .np-sh span{background:linear-gradient(90deg,#0b1f1d,#0a6e64)}
+.np.bf-gold .np-first::first-letter{color:#b8862b}
+.np.bf-gold .np-fazit{background:linear-gradient(90deg,#0b1f1d,#0a6e64 70%,#27F4D2 140%)}
+.np.bf-gold .np-fazit b{color:#e9c46a}
+.np.bf-gold .np-t tr td:first-child{background:#b8862b}
+.np.bf-gold .np-t tr:nth-child(n+4) td:first-child{background:#141414}
+.np.bf-gold .np-t tr.bf-me td{background:#fff4d6;font-weight:800}
+.np.bf-gold .np-t tr.bf-me td:first-child{background:#0a6e64}
+.np.bf-gold .bf-wk tr td:first-child{background:#0b1f1d;color:#e9c46a}
+.np.bf-gold .bf-wk tr.bf-me td:first-child{background:#0a6e64;color:#fff}
+.bf-top{display:flex;align-items:center;gap:18px}
+.bf-top>div{flex:1;min-width:0}
+.bf-top .bf-cup{height:200px;width:auto;flex:none;filter:drop-shadow(0 12px 16px rgba(0,0,0,.35))}
+.bf-nums p{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid #eee3c4;padding:3px 0;margin:0}
+.bf-nums p:last-child{border-bottom:0}
+.bf-nums b{font-family:var(--f-display);font-weight:900;font-style:italic;font-size:26px;color:#8a6212;min-width:72px;text-align:right;line-height:1.1}
+.bf-nums span{font-family:var(--f-display);font-weight:700;font-size:14px;line-height:1.2}
+@media (max-width:760px){.bf-top .bf-cup{height:110px}.np-card.bf-gold .bf-cup{height:110px;top:auto;bottom:40px;right:10px}.np-card.first.bf-gold .bf-stamp{position:static;align-self:flex-end}.np-card.first.bf-gold .np-hl,.np-card.first.bf-gold .np-sub{max-width:70%}}
+/* Startseite: Weltmeister-Banner */
+.wm-banner{position:relative;display:flex;align-items:center;gap:24px;overflow:hidden;margin:0 0 18px;padding:26px 30px;border-radius:16px;text-decoration:none;color:#fff;
+  background:radial-gradient(120% 140% at 85% 50%,color-mix(in srgb,var(--tc) 38%,transparent) 0%,transparent 55%),linear-gradient(120deg,#07100f 0%,#0b1f1d 55%,#0d2b28 100%);
+  border:1px solid #c9962b;box-shadow:0 0 0 1px rgba(233,196,106,.25) inset,0 18px 40px rgba(0,0,0,.45),0 0 40px color-mix(in srgb,var(--tc) 18%,transparent)}
+.wm-banner:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,#e9c46a,#b8862b,var(--tc))}
+.wm-shine{position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,236,170,.16) 48%,transparent 60%);transform:translateX(-100%);animation:wmShine 5.5s ease-in-out infinite;pointer-events:none}
+@keyframes wmShine{0%,55%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.wm-shine{animation:none;display:none}}
+.wm-txt{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.wm-kick{font-family:var(--f-display);font-weight:800;font-style:italic;letter-spacing:.22em;text-transform:uppercase;font-size:14px;color:#e9c46a}
+.wm-t{font-family:var(--f-display);font-weight:900;font-style:italic;text-transform:uppercase;font-size:84px;line-height:.88;letter-spacing:.01em;background:linear-gradient(180deg,#ffffff 0%,#d9fff7 45%,var(--tc) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 14px color-mix(in srgb,var(--tc) 35%,transparent))}
+.wm-sub{font-size:17px;color:#d7e4e2;max-width:640px;line-height:1.4}
+.wm-nums{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:4px}
+.wm-nums span{font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:12.5px;color:#9fb5b1;display:flex;flex-direction:column}
+.wm-nums b{font-weight:900;font-style:italic;font-size:30px;line-height:1;color:#e9c46a;letter-spacing:0}
+.wm-go{margin-top:6px;align-self:flex-start;font-family:var(--f-display);font-weight:800;font-style:italic;letter-spacing:.1em;text-transform:uppercase;font-size:14px;color:#0b1f1d;background:linear-gradient(135deg,#f5d77a,#c9962b);padding:8px 16px;border-radius:4px;transform:skewX(-10deg)}
+.wm-banner:hover .wm-go{filter:brightness(1.1)}
+.wm-cup{position:relative;height:230px;width:auto;flex:none;filter:drop-shadow(0 16px 22px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(233,196,106,.25))}
+@media (max-width:760px){.wm-banner{padding:20px 18px 20px 22px;gap:12px}.wm-t{font-size:48px}.wm-sub{font-size:15px}.wm-cup{height:120px;align-self:flex-end}.wm-nums b{font-size:22px}.wm-kick{font-size:11.5px;letter-spacing:.16em}}
+@media (max-width:480px){.wm-banner{flex-direction:column;align-items:flex-start}.wm-cup{position:absolute;right:10px;top:10px;height:78px;opacity:.95}.wm-kick{padding-right:70px}.wm-t{font-size:44px;max-width:72%}.wm-sub{margin-top:6px}.wm-nums{gap:8px 16px}}
 @media print{body{background:#fff!important}#ticker,header.top,footer,.np-back,#savebar-slot{display:none!important}main.wrap{padding:0!important;max-width:none!important}.np{box-shadow:none;max-width:none;padding:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 /* Startseite */
 .st-hero{display:flex;align-items:center;gap:18px;margin:6px 0 22px}
@@ -2696,7 +2749,7 @@ function viewStart(){
     cc('trophy','WM-Führender',lead?esc(dName(s,lead.id)):'–',lead?fmtP(lead.total)+' Punkte':'')+
     cc('flag','Rennen',dn+' / '+rs.length,'gefahren')+
     cc('users','Fahrer',String(act),'aktiv in der Saison')+'</section>';
-  h=h.replace(/<div class="st-grid( st-g3)?">/,function(m){return board+m;});
+  h=h.replace(/<div class="st-grid( st-g3)?">/,function(m){return bfBanner()+board+m;});
   if(!guest)h+=tile('t-me','bereich.html','Konto · Börse · Trophäen · Villen','Mein Bereich',me?esc(me)+(cash!=null?' · Konto € '+Math.round(cash).toLocaleString('de-DE'):''):'Mit deinem Zugangscode anmelden und loslegen','bereich-img/h_dub_ext.webp');
   h+='</div>';
   if(auth.token)h+='<a class="st-admin" href="#verwaltung"><b>Verwaltung</b><span>Ergebnisse, Fahrer, Strafen und Marktwert-Teams pflegen</span><span class="st-go">›</span></a>';
@@ -2764,32 +2817,53 @@ function newsFor(s,r){
 }
 function troKey(r){var n=r.name||'',M=[['Australien','aus'],['Spanien','esp'],['Kanada','can'],['sterreich','aut'],['Monza','mon'],['Belgien','bel'],['Niederlande','ned'],['Emilia','imo'],['Imola','imo'],['Italien','imo'],['Abu Dhabi','abu'],['Brasilien','bra'],['Paulo','bra']],k='bel';M.some(function(m){if(n.indexOf(m[0])>=0){k=m[1];return true;}return false;});return k;}
 function allNews(){var s=S(defaultSeason());if(!s)return [];return sortedRaces(s).map(function(r){return newsFor(s,r);}).filter(Boolean).reverse();}
-/* GFL Paddock Magazin (geruechte.json): alle BFT Tage Gerüchte, Wechsel und Strecken. Eine Ausgabe erscheint erst ab ihrem Datum. */
-var BF=[],BFT=5;
+/* GFL Paddock Magazin (geruechte.json): montags, mittwochs und freitags, dazu Vorschau und Fazit zu jedem Rennwochenende.
+   Eine Ausgabe erscheint erst ab ihrem Datum. Sonderausgaben mit art:"titel" bekommen den Weltmeister-Look,
+   abschnitte:[{h,items}] ersetzt die festen Abschnitte, held:{} zeigt die Ausgabe als Banner auf der Startseite und oben in den News. */
+var BF=[],BFT=5,BF_RHY='erscheint montags, mittwochs und freitags, dazu Vorschau und Fazit zu jedem Rennwochenende';
 function isoToday(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
 function deDate(iso){var p=String(iso||'').split('-');return p.length===3?p[2]+'.'+p[1]+'.'+p[0]:iso;}
-function bfList(){var t=isoToday();return BF.filter(function(b){return b&&b.date&&b.date<=t;}).sort(function(a,b){return a.date<b.date?1:-1;});}
-function bfNext(b){var d=new Date(b.date+'T12:00:00');d.setDate(d.getDate()+BFT);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
-var BF_TAG={'BESTÄTIGT':'ok','GERÜCHT':'ru','HEISS':'hot','THEORIE':'th','FINALE':'hot','SAISON 2':'ok','FAKTEN':'ok'};
+function bfList(){var t=isoToday();return BF.filter(function(b){return b&&b.date&&b.date<=t;}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:(+b.no||0)-(+a.no||0);});}
+/* nächste reguläre Ausgabe: der nächste Montag, Mittwoch oder Freitag nach dem Erscheinungstag */
+function bfNext(b){var d=new Date(b.date+'T12:00:00');do{d.setDate(d.getDate()+1);}while([1,3,5].indexOf(d.getDay())<0);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+function bfNextTxt(b){var n=bfNext(b);return ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'][new Date(n+'T12:00:00').getDay()]+', '+deDate(n);}
+/* Ausgabe, die gerade groß auf der Startseite und oben in den News steht */
+function bfHeld(){var h=null;bfList().forEach(function(b){if(!h&&b.held&&(!b.held.bis||b.held.bis>=isoToday()))h=b;});return h;}
+var BF_TAG={'BESTÄTIGT':'ok','GERÜCHT':'ru','HEISS':'hot','THEORIE':'th','FINALE':'hot','SAISON 2':'ok','FAKTEN':'ok','WELTMEISTER':'gold','STERNSTUNDE':'ok','PANNE':'hot','AUSBLICK':'th'};
 function bfTag(t){return '<span class="bf-tag bf-'+(BF_TAG[t]||'th')+'">'+esc(t)+'</span>';}
-function bfCard(b,first){return '<a class="np-card bf-card'+(first?' first':'')+'" href="#news" data-act="newsOpen" data-id="'+esc(b.id)+'"><span class="np-mini"><img src="logo.png" alt=""><b>GFL PADDOCK</b><em>Ausgabe '+esc(b.no)+'</em></span><span class="np-kick">Gerüchte · Wechsel · Strecken · '+esc(deDate(b.date))+'</span><b class="np-hl">'+esc(b.ha)+' <span>'+esc(b.hb)+'</span></b><span class="np-sub">'+esc(b.sub)+'</span><span class="bf-stamp">Gerüchte&shy;küche</span><span class="np-more">Magazin lesen ›</span></a>';}
+function bfCard(b,first){var g=b.art==='titel';return '<a class="np-card bf-card'+(g?' bf-gold':'')+(first?' first':'')+'" href="#news" data-act="newsOpen" data-id="'+esc(b.id)+'"><span class="np-mini"><img src="logo.png" alt=""><b>GFL PADDOCK</b><em>'+(g?'Sonderausgabe':'Ausgabe '+esc(b.no))+'</em></span><span class="np-kick">'+esc(b.kick||'Gerüchte · Wechsel · Strecken')+' · '+esc(deDate(b.date))+'</span><b class="np-hl">'+esc(b.ha)+' <span>'+esc(b.hb)+'</span></b><span class="np-sub">'+esc(b.sub)+'</span>'+(g&&b.bild?'<img class="bf-cup" src="'+esc(b.bild)+'" alt="" loading="lazy">':'')+'<span class="bf-stamp">'+(b.stamp?esc(b.stamp):'Gerüchte&shy;küche')+'</span><span class="np-more">'+(g?'Sonderausgabe lesen ›':'Magazin lesen ›')+'</span></a>';}
 function bfArticle(b){
-  var s=S(defaultSeason()),sec=function(t){return '<h3 class="np-sh"><span>'+esc(t)+'</span></h3>';};
-  var zu=draft.marktZuteilung||{},tr=Object.keys(zu).map(function(n){var d=null;(s?s.drivers:[]).forEach(function(x){if(x.name===n)d=x;});var a=d&&team(s,d.team),z=team(s,zu[n]);return z?'<tr><td>'+esc(n)+'</td><td>'+esc(a?a.name:'–')+'</td><td>›</td><td><b>'+esc(z.name)+'</b></td></tr>':'';}).join('');
+  var s=S(defaultSeason()),g=b.art==='titel',sec=function(t){return '<h3 class="np-sh"><span>'+esc(t)+'</span></h3>';};
+  var zu=draft.marktZuteilung||{},tr=g?'':Object.keys(zu).map(function(n){var d=null;(s?s.drivers:[]).forEach(function(x){if(x.name===n)d=x;});var a=d&&team(s,d.team),z=team(s,zu[n]);return z?'<tr><td>'+esc(n)+'</td><td>'+esc(a?a.name:'–')+'</td><td>›</td><td><b>'+esc(z.name)+'</b></td></tr>':'';}).join('');
   var wm=s?'<table class="np-t"><tbody>'+driverRows(s).slice(0,5).map(function(x){return '<tr><td>'+x.pos+'.</td><td>'+esc(dName(s,x.id))+'</td><td>'+fmtP(x.total)+'</td></tr>';}).join('')+'</tbody></table>':'';
   var it=function(x){return '<div class="bf-it">'+bfTag(x.tag)+'<b>'+esc(x.h||x.n)+'</b><p>'+esc(x.t)+'</p></div>';};
+  /* Weltmeister-Ausgabe: Zahlen, Konstrukteurs-WM und Punkte des Teams pro Wochenende */
+  var side='';
+  if(g&&s){
+    var tr2=teamRows(s),me=null;tr2.forEach(function(x){if(x.id===b.team)me=x;});
+    if((b.zahlen||[]).length)side+='<div class="np-box bf-nums">'+sec('In Zahlen')+b.zahlen.map(function(z){return '<p><b>'+esc(z.z)+'</b><span>'+esc(z.l)+'</span></p>';}).join('')+'</div>';
+    side+='<div class="np-box">'+sec('Konstrukteurs-WM')+'<table class="np-t"><tbody>'+tr2.slice(0,5).map(function(x){var t=team(s,x.id);return '<tr'+(x.id===b.team?' class="bf-me"':'')+'><td>'+x.pos+'.</td><td>'+esc(t?t.name:x.id)+'</td><td>'+fmtP(x.total)+'</td></tr>';}).join('')+'</tbody></table></div>';
+    if(me){var wk=sortedRaces(s).filter(counted),best=0;wk.forEach(function(r){best=Math.max(best,me.per[r.id]||0);});side+='<div class="np-box">'+sec('Punkte pro Wochenende')+'<table class="np-t bf-wk"><tbody>'+wk.map(function(r){var v=me.per[r.id]||0;return '<tr'+(v===best?' class="bf-me"':'')+'><td>'+esc(r.short||'')+'</td><td>'+esc(r.name.replace(/^Großer Preis (von |der |des )?/,''))+'</td><td>'+fmtP(v)+'</td></tr>';}).join('')+'</tbody></table></div>';}
+  }
+  var body=(b.abschnitte||[]).length?b.abschnitte.map(function(a){return sec(a.h)+(a.items||[]).map(it).join('');}).join(''):
+      sec('Wechsel und Gerüchte')+(b.items||[]).map(it).join('')+((b.strecken||[]).length?sec('Strecken: Finale und Saison 2')+b.strecken.map(it).join(''):'');
   return '<p class="np-back"><a href="#news" data-act="newsOpen" data-id="">‹ Alle Ausgaben</a> · <button type="button" class="np-print" onclick="window.print()">Zeitung drucken</button></p>'+
-    '<article class="np bf"><header class="np-mast"><img src="logo.png" alt=""><div><b>GFL PADDOCK</b><span>Gerüchte aus dem Fahrerlager</span></div><em>Saison 1<br>Ausgabe '+esc(b.no)+'</em></header>'+
-    '<div class="np-bar"><span>Gerüchte · Wechsel · Strecken</span><i></i><span>'+esc(deDate(b.date))+'</span></div>'+
-    '<h1 class="np-hl">'+esc(b.ha)+' <span>'+esc(b.hb)+'</span></h1><p class="np-dek">'+esc(b.sub)+'</p>'+
-    '<div class="np-cols"><div class="np-body">'+(b.intro?'<p class="np-first">'+esc(b.intro)+'</p>':'')+
-      sec('Wechsel und Gerüchte')+(b.items||[]).map(it).join('')+
-      ((b.strecken||[]).length?sec('Strecken: Finale und Saison 2')+b.strecken.map(it).join(''):'')+'</div>'+
-    '<aside>'+(tr?'<div class="np-box">'+sec('Bestätigt für Saison 2')+'<table class="np-t bf-t"><tbody>'+tr+'</tbody></table></div>':'')+
+    '<article class="np bf'+(g?' bf-gold':'')+'"><header class="np-mast"><img src="logo.png" alt=""><div><b>GFL PADDOCK</b><span>'+(g?'Sonderausgabe':'Gerüchte aus dem Fahrerlager')+'</span></div><em>Saison 1<br>Ausgabe '+esc(b.no)+'</em></header>'+
+    '<div class="np-bar"><span>'+esc(b.kick||'Gerüchte · Wechsel · Strecken')+'</span><i></i><span>'+esc(deDate(b.date))+'</span></div>'+
+    (g&&b.bild?'<div class="bf-top"><div>':'')+'<h1 class="np-hl">'+esc(b.ha)+' <span>'+esc(b.hb)+'</span></h1><p class="np-dek">'+esc(b.sub)+'</p>'+(g&&b.bild?'</div><img class="bf-cup" src="'+esc(b.bild)+'" alt="Pokal"></div>':'')+
+    '<div class="np-cols"><div class="np-body">'+(b.intro?'<p class="np-first">'+esc(b.intro)+'</p>':'')+body+'</div>'+
+    '<aside>'+side+(tr?'<div class="np-box">'+sec('Bestätigt für Saison 2')+'<table class="np-t bf-t"><tbody>'+tr+'</tbody></table></div>':'')+
       (wm?'<div class="np-box">'+sec('Fahrer-WM')+wm+'</div>':'')+
-      '<div class="np-box">'+sec('So lesen')+'<p>'+bfTag('BESTÄTIGT')+' offiziell von der Ligaleitung</p><p>'+bfTag('GERÜCHT')+' wird im Fahrerlager erzählt</p><p>'+bfTag('THEORIE')+' Spekulation der Redaktion</p><p>'+bfTag('HEISS')+' gerade das große Thema</p></div></aside></div>'+
+      (g?'':'<div class="np-box">'+sec('So lesen')+'<p>'+bfTag('BESTÄTIGT')+' offiziell von der Ligaleitung</p><p>'+bfTag('GERÜCHT')+' wird im Fahrerlager erzählt</p><p>'+bfTag('THEORIE')+' Spekulation der Redaktion</p><p>'+bfTag('HEISS')+' gerade das große Thema</p></div>')+'</aside></div>'+
     (b.fz?'<div class="np-fazit"><b>FAZIT:</b><span>'+esc(b.fz)+'</span></div>':'')+
-    '<footer class="np-foot">GFL Paddock Magazin · erscheint alle '+BFT+' Tage · nächste Ausgabe am '+esc(deDate(bfNext(b)))+' · Gerüchte und Theorien sind augenzwinkernde Spekulation, nur „Bestätigt“ ist offiziell</footer></article>';
+    '<footer class="np-foot">GFL Paddock Magazin · '+BF_RHY+' · nächste reguläre Ausgabe am '+esc(bfNextTxt(b))+(g?' · aus den offiziellen Ergebnissen und der GFL-Fahrerbewertung':' · Gerüchte und Theorien sind augenzwinkernde Spekulation, nur „Bestätigt“ ist offiziell')+'</footer></article>';
+}
+/* Startseite: großes Banner für eine Sonderausgabe mit held */
+function bfBanner(){
+  var b=bfHeld();if(!b)return '';var h=b.held||{},s=S(defaultSeason()),t=s&&b.team?team(s,b.team):null;
+  return '<a class="wm-banner" href="#news" data-act="newsOpen" data-id="'+esc(b.id)+'" style="--tc:'+esc(t?t.color:'#27F4D2')+'"><span class="wm-shine"></span><div class="wm-txt"><span class="wm-kick">'+esc(h.kick||b.kick||'')+'</span><b class="wm-t">'+esc(h.titel||b.ha)+'</b><span class="wm-sub">'+esc(h.sub||b.sub)+'</span>'+
+    ((b.zahlen||[]).length?'<span class="wm-nums">'+b.zahlen.slice(0,4).map(function(z){return '<span><b>'+esc(z.z)+'</b>'+esc(z.k||z.l)+'</span>';}).join('')+'</span>':'')+
+    '<span class="wm-go">Sonderausgabe lesen ›</span></div>'+(b.bild?'<img class="wm-cup" src="'+esc(b.bild)+'" alt="Pokal">':'')+'</a>';
 }
 /* GFL Racing News vom TikTok-Kanal (zeitungen.json): Zeitungen von JokerFinn06, als Artikel übernommen */
 var TZ=[];
@@ -2807,7 +2881,8 @@ function tzArticle(z){
 }
 function newsTicker(){
   var s=S(defaultSeason()),items=[];if(!s)return '';
-  var b0=bfList()[0];if(b0)(b0.items||[]).filter(function(x){return x.tag==='GERÜCHT'||x.tag==='HEISS';}).slice(0,2).forEach(function(x){items.push('<a href="#news" data-act="newsOpen" data-id="'+esc(b0.id)+'"><b>'+esc(x.tag)+' </b>'+esc(x.h)+'</a>');});
+  var bh=bfHeld();if(bh)items.push('<a href="#news" data-act="newsOpen" data-id="'+esc(bh.id)+'"><b>'+esc((bh.held&&bh.held.tick)||'SONDERAUSGABE')+' </b>'+esc(bh.ha+' '+bh.hb)+'</a>');
+  var b0=bfList().filter(function(b){return b!==bh;})[0];if(b0)(b0.items||[]).filter(function(x){return x.tag==='GERÜCHT'||x.tag==='HEISS';}).slice(0,2).forEach(function(x){items.push('<a href="#news" data-act="newsOpen" data-id="'+esc(b0.id)+'"><b>'+esc(x.tag)+' </b>'+esc(x.h)+'</a>');});
   allNews().slice(0,6).forEach(function(n){items.push('<a href="#news" data-act="newsOpen" data-id="'+esc(n.id)+'"><b>'+esc((n.r.short||'')+' ')+'</b>'+esc(n.h)+'</a>');});
   var pens=(s.penalties||[]).slice(-3).reverse();pens.forEach(function(p){items.push('<a href="#strafen"><b>STRAFE </b>'+esc(dName(s,p.d))+': '+esc(p.why||'Entscheidung der Rennleitung')+'</a>');});
   var zu=draft.marktZuteilung||{};Object.keys(zu).slice(0,4).forEach(function(n){var t=team(s,zu[n]);if(t)items.push('<a href="#marktwerte"><b>TRANSFER </b>'+esc(n)+' fährt nächste Saison für '+esc(t.name)+'</a>');});
@@ -2818,9 +2893,10 @@ function newsTicker(){
 function viewNews(){
   var L=allNews(),B=bfList(),Z=tzList();
   if(ui.newsId){var n=null;L.forEach(function(x){if(x.id===ui.newsId)n=x;});if(n)return newsArticle(n);var bb=null;B.forEach(function(x){if(x.id===ui.newsId)bb=x;});if(bb)return bfArticle(bb);var zz=null;Z.forEach(function(x){if(x.id===ui.newsId)zz=x;});if(zz)return tzArticle(zz);}
-  var h='<div class="sec-head"><div><h2>News</h2><p class="meta">GFL Racing News nach jedem Rennen und vom TikTok-Kanal · GFL Paddock Magazin mit Gerüchten und Wechseln alle '+BFT+' Tage</p></div></div>';
+  var h='<div class="sec-head"><div><h2>News</h2><p class="meta">GFL Racing News nach jedem Rennen und vom TikTok-Kanal · GFL Paddock Magazin jeden Montag, Mittwoch und Freitag, dazu Vorschau und Fazit zu jedem Rennwochenende</p></div></div>';
   if(!L.length&&!B.length&&!Z.length)return h+emptyBox('Noch keine Ausgabe','Nach dem ersten Rennen erscheint hier der erste Bericht.');
   var M=L.map(function(n){return {k:'r',d:n.r.date||'',n:n};}).concat(B.map(function(b){return {k:'b',d:b.date,n:b};})).concat(Z.map(function(z){return {k:'t',d:z.date,n:z};})).sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:a.k===b.k?0:(a.k==='b'?-1:1);});
+  var held=bfHeld();if(held)M=[{k:'b',d:held.date,n:held}].concat(M.filter(function(m){return m.n!==held;}));
   return h+'<div class="np-list">'+M.map(function(m,i){if(m.k==='b')return bfCard(m.n,i===0);if(m.k==='t')return tzCard(m.n,i===0);var n=m.n,k=troKey(n.r);return '<a class="np-card'+(i===0?' first':'')+'" href="#news" data-act="newsOpen" data-id="'+esc(n.id)+'"><span class="np-mini"><img src="logo.png" alt=""><b>GFL RACING NEWS</b><em>Ausgabe '+n.no+'</em></span><span class="np-kick">'+esc(n.place.toUpperCase())+' | Rennbericht · '+esc(n.date)+'</span><b class="np-hl">'+esc(n.ha)+' <span>'+esc(n.hb)+'</span></b><span class="np-sub">'+esc(n.sub)+'</span><img class="np-tro" src="bereich-img/t_'+k+'.webp" alt="" loading="lazy"><span class="np-more">Zeitung lesen ›</span></a>';}).join('')+'</div>';
 }
 function newsArticle(n){
