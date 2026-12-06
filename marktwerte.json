@@ -2,15 +2,15 @@
  "stand": "Nach Rennen 9 (Abu Dhabi mit Sprint in Las Vegas), 06.12.2026",
  "saison": "Saison 2 (Anfang 2027)",
  "teams": [
-  {"id": "mcl", "name": "McLaren", "min": 34},
-  {"id": "rbr", "name": "Red Bull", "min": 32},
-  {"id": "mer", "name": "Mercedes", "min": 30},
-  {"id": "fer", "name": "Ferrari", "min": 28},
-  {"id": "wil", "name": "Williams", "min": 18},
+  {"id": "mcl", "name": "McLaren", "min": 40},
+  {"id": "rbr", "name": "Red Bull", "min": 37},
+  {"id": "mer", "name": "Mercedes", "min": 35},
+  {"id": "fer", "name": "Ferrari", "min": 33},
+  {"id": "wil", "name": "Williams", "min": 20},
   {"id": "rb", "name": "Racing Bulls", "min": 15},
-  {"id": "haa", "name": "Haas", "min": 12},
-  {"id": "ast", "name": "Aston Martin", "min": 9},
-  {"id": "alp", "name": "Alpine", "min": 5},
+  {"id": "haa", "name": "Haas", "min": 10},
+  {"id": "ast", "name": "Aston Martin", "min": 8},
+  {"id": "alp", "name": "Alpine", "min": 4},
   {"id": "sau", "name": "Kick Sauber", "min": 0}
  ],
  "fahrer": [
