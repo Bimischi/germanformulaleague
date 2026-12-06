@@ -3,6 +3,39 @@
   "takt": 2,
   "ausgaben": [
     {
+      "id": "bf5",
+      "live": true,
+      "no": 5,
+      "date": "2026-12-06",
+      "team": "rbr",
+      "kick": "Sonderausgabe · Transfermarkt",
+      "ha": "OFFIZIELL: WELTMEISTER-DUO",
+      "hb": "WECHSELT ZU RED BULL!",
+      "sub": "Fahrer-Weltmeister The_White_Epic und Vizemeister Mesota verlassen Mercedes und fahren in Saison 2 gemeinsam für Red Bull. Der Wechsel ist fest.",
+      "intro": "Jetzt ist es offiziell: Das erfolgreichste Fahrerduo der ersten GFL-Saison wechselt geschlossen das Team. The_White_Epic, Fahrer-Weltmeister mit {d1p} Punkten, und Mesota, Vizemeister mit {d2p} Punkten, holten für Mercedes den ersten Konstrukteurstitel der Liga. In Saison 2 sitzen beide im Red Bull. Damit sind auch die Gerüchte der letzten Tage vom Tisch: kein Wechsel zu McLaren und kein Rücktritt von Mesota.",
+      "abschnitte": [
+        {"h": "Der Wechsel", "items": [
+          {"tag": "BESTÄTIGT", "h": "The_White_Epic und Mesota fahren für Red Bull", "t": "Beide Mercedes-Piloten wechseln zur neuen Saison zu Red Bull. Der Wechsel ist fest, beide Fahrer stehen für Saison 2 bei Red Bull im Kalender und im Transfermarkt."},
+          {"tag": "BESTÄTIGT", "h": "Mesota hört nicht auf", "t": "In Ausgabe 2 hatte das Fahrerlager noch über einen Rücktritt und einen Wechsel ans Kommentatorenmikro spekuliert. Das hat sich erledigt: Mesota fährt auch in Saison 2, jetzt in Blau statt in Silber."},
+          {"tag": "FAKTEN", "h": "McLaren geht leer aus", "t": "In der ersten Ausgabe galt McLaren noch als neues Ziel des Mercedes-Duos. Am Ende hat Red Bull den Zuschlag bekommen."}
+        ]},
+        {"h": "Wer da kommt", "items": [
+          {"tag": "WELTMEISTER", "h": "{d1n}: {d1p} Punkte", "t": "Der erste Fahrer-Weltmeister der GFL: drei Siege, sieben Podien und der Sieg im Finale in São Paulo. Red Bull bekommt den Titelverteidiger."},
+          {"tag": "FAKTEN", "h": "{d2n}: {d2p} Punkte", "t": "Vizemeister mit fünf Podien und den Polepositions in Spa und Zandvoort. Im Finale in Brasilien fuhr Mesota als Zweiter zum Mercedes-Doppelsieg."},
+          {"tag": "FAKTEN", "h": "Zusammen 432 Punkte", "t": "So viele Punkte holten die beiden in Saison 1 für Mercedes, bei 26 von 26 Zielankünften in den Punkten. Red Bull wurde mit 215 Punkten Zweiter der Konstrukteurs-WM."}
+        ]},
+        {"h": "Was das für die Teams bedeutet", "items": [
+          {"tag": "SAISON 2", "h": "Red Bull mit komplett neuer Besetzung", "t": "Die bisherigen Red-Bull-Fahrer gehen ebenfalls neue Wege: Crashturtle2000 wechselt laut Transfermarkt zu den Racing Bulls, Max zu Aston Martin. Red Bull stellt damit eine komplett neue Fahrerpaarung auf, und zwar die des Weltmeisterteams."},
+          {"tag": "GERÜCHT", "h": "Wer übernimmt bei Mercedes?", "t": "Beim Konstrukteursweltmeister sind auf einen Schlag beide Cockpits frei. Wer den Silberpfeil in Saison 2 fährt, ist noch offen. Im Fahrerlager dürfte das jetzt die heißeste Frage sein."},
+          {"tag": "THEORIE", "h": "Der Titel wandert mit?", "t": "Die Redaktion ist gespannt, ob der Erfolg am Auto oder an den Fahrern lag. Gewinnt Red Bull mit dem Weltmeister-Duo die nächste Konstrukteurs-WM, ist die Antwort ziemlich klar."}
+        ]},
+        {"h": "Ausblick", "items": [
+          {"tag": "AUSBLICK", "h": "Erst die Mini-Saison, dann Saison 2", "t": "Vom 11. bis 20. Dezember fährt die GFL eine Mini-Saison mit sechs Rennen über 25 % Distanz. Saison 2 startet am 9. und 10. Januar 2027 in Australien und China."}
+        ]}
+      ],
+      "fz": "Weltmeister und Vizemeister im selben Auto, nur in einer neuen Farbe: Red Bull holt sich das stärkste Duo der ersten GFL-Saison. Bei Mercedes beginnt dagegen die Suche nach zwei neuen Fahrern. Das nächste reguläre Paddock Magazin erscheint am Montag, 07.12."
+    },
+    {
       "id": "bf4",
       "live": true,
       "no": 4,

@@ -2366,7 +2366,7 @@
     {
      "id": "white",
      "name": "The_White_Epic",
-     "team": "mer",
+     "team": "rbr",
      "nat": "de",
      "active": true,
      "role": "stamm"
@@ -2382,7 +2382,7 @@
     {
      "id": "mesota",
      "name": "Mesota",
-     "team": "mer",
+     "team": "rbr",
      "nat": "de",
      "active": true,
      "role": "stamm"
