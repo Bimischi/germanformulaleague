@@ -1,6 +1,6 @@
 {
-    "stand":  "Stand nach Saison 1 · Rennen 9 (Abu Dhabi mit Sprint in Las Vegas)",
-    "basis":  "Ausgewertet wird nur das Bild aus den Onboard-Videos der Fahrer, dazu Ergebnis-, Ereignis- und Boxenstopp-Reiter aus dem Spiel. Rennen 1 Melbourne: Videos von Crashturtle2000, The_White_Epic, DON-FUCHSER88, Mesota, Mehlone und Italian Gamer. Rennen 2 Barcelona: The_White_Epic, Mehlone, Mesota und DON-FUCHSER88. Rennen 3 Kanada (mit Sprint): Mehlone, Crashturtle2000, Mesota, The_White_Epic und DON-FUCHSER88. Rennen 4 Österreich: Italian Gamer, The_White_Epic, Mesota, Mehlone und DON-FUCHSER88. Rennen 5 Monza: JokerFinn06, Mehlone, Mesota, The_White_Epic und Crashturtle2000; Max ohne eigenes Video, aus den Sichten der anderen bewertet. Das offizielle Ergebnis kommt von der Website, inklusive nachträglicher Strafen. Track Limits standen ab Rennen 3 auf Medium, leichtes Abkürzen wiegt deshalb wenig. Schwer wiegen unsauberes Fahren, Kontakte, ignorierte Flaggen und gefährliche Aktionen. Fahrer ohne eigenes Video wurden aus den Sichten der anderen bewertet. Strafen wegen blauer Flaggen werden nicht gewertet. In Kanada sind die Gastfahrer CHERNOSHTANOV und waltherjonas28 samt aller durch sie entstandenen Strafen herausgerechnet, Mesotas 10-s-Strafe für die gelbe Flagge war ein Spielfehler. Rennen 6 Spa (100 %): Videos von JokerFinn06, The_White_Epic, Mesota, Mehlone und Italian Gamer. Rennen 7 Zandvoort (50 %) mit Sprint in Silverstone: Videos von The_White_Epic, Mesota, JokerFinn06, Mehlone und DON-FUCHSER88; Max, Spirit und David ohne eigenes Video. Fabio fuhr im Spiel mit, steht aber nicht im Website-Ergebnis und wird deshalb nicht bewertet. Rennen 8 Imola (50 %, Mischwetter): Videos von Crashturtle2000, Mehlone, JokerFinn06, Mesota und DON-FUCHSER88; The_White_Epic, Spirit, David, Max und Danolo Frenzi ohne eigenes Video. Spirit kam auf der Strecke als Erster ins Ziel, offiziell gilt die Website-Wertung mit JokerFinn06 als Sieger. Rennen 9 Abu Dhabi (50 %) mit Sprint in Las Vegas: Videos von Schuppi2010, Mesota, Mehlone, JokerFinn06 und The_White_Epic; Spirit, Max, DON-FUCHSER88 und Crashturtle2000 ohne eigenes Video. Im Sprint wertet die Website Mehlone als Dritten und DON-FUCHSER88 als Vierten, im Spiel war es umgekehrt. Strafpunkte der Liga für Las Vegas sind in der Sauberkeit berücksichtigt.",
+    "stand":  "Stand nach Saison 1 · Rennen 10 (Brasilien, Saisonfinale)",
+    "basis":  "Ausgewertet wird nur das Bild aus den Onboard-Videos der Fahrer, dazu Ergebnis-, Ereignis- und Boxenstopp-Reiter aus dem Spiel. Rennen 1 Melbourne: Videos von Crashturtle2000, The_White_Epic, DON-FUCHSER88, Mesota, Mehlone und Italian Gamer. Rennen 2 Barcelona: The_White_Epic, Mehlone, Mesota und DON-FUCHSER88. Rennen 3 Kanada (mit Sprint): Mehlone, Crashturtle2000, Mesota, The_White_Epic und DON-FUCHSER88. Rennen 4 Österreich: Italian Gamer, The_White_Epic, Mesota, Mehlone und DON-FUCHSER88. Rennen 5 Monza: JokerFinn06, Mehlone, Mesota, The_White_Epic und Crashturtle2000; Max ohne eigenes Video, aus den Sichten der anderen bewertet. Das offizielle Ergebnis kommt von der Website, inklusive nachträglicher Strafen. Track Limits standen ab Rennen 3 auf Medium, leichtes Abkürzen wiegt deshalb wenig. Schwer wiegen unsauberes Fahren, Kontakte, ignorierte Flaggen und gefährliche Aktionen. Fahrer ohne eigenes Video wurden aus den Sichten der anderen bewertet. Strafen wegen blauer Flaggen werden nicht gewertet. In Kanada sind die Gastfahrer CHERNOSHTANOV und waltherjonas28 samt aller durch sie entstandenen Strafen herausgerechnet, Mesotas 10-s-Strafe für die gelbe Flagge war ein Spielfehler. Rennen 6 Spa (100 %): Videos von JokerFinn06, The_White_Epic, Mesota, Mehlone und Italian Gamer. Rennen 7 Zandvoort (50 %) mit Sprint in Silverstone: Videos von The_White_Epic, Mesota, JokerFinn06, Mehlone und DON-FUCHSER88; Max, Spirit und David ohne eigenes Video. Fabio fuhr im Spiel mit, steht aber nicht im Website-Ergebnis und wird deshalb nicht bewertet. Rennen 8 Imola (50 %, Mischwetter): Videos von Crashturtle2000, Mehlone, JokerFinn06, Mesota und DON-FUCHSER88; The_White_Epic, Spirit, David, Max und Danolo Frenzi ohne eigenes Video. Spirit kam auf der Strecke als Erster ins Ziel, offiziell gilt die Website-Wertung mit JokerFinn06 als Sieger. Rennen 9 Abu Dhabi (50 %) mit Sprint in Las Vegas: Videos von Schuppi2010, Mesota, Mehlone, JokerFinn06 und The_White_Epic; Max, DON-FUCHSER88 und Crashturtle2000 ohne eigenes Video; Spirits eigenes Video kam später dazu. Im Sprint wertet die Website Mehlone als Dritten und DON-FUCHSER88 als Vierten, im Spiel war es umgekehrt. Strafpunkte der Liga für Las Vegas sind in der Sauberkeit berücksichtigt. Rennen 10 Brasilien (100 %, Regen ab Runde 50): Videos von Mesota, The_White_Epic, JokerFinn06 und Spirit; Schuppi2010, Crashturtle2000, Max und Danolo Frenzi ohne eigenes Video. Spirit wurde von der Liga aus der Wertung genommen und ist für dieses Rennen nicht bewertet. Strafen für ignorierte blaue Flaggen zählen weiterhin nicht.",
     "skala":  [
                   {
                       "k":  "tempo",
@@ -59,7 +59,7 @@
                    {
                        "id":  "joker",
                        "gesamt":  {
-                                      "kritik":  "JokerFinn06 ist neben The_White_Epic der stärkste Fahrer der Liga: Siege in Melbourne, Österreich, Spa und offiziell in Imola, dazu der Sprintsieg in Silverstone. Wenn er fehlerfrei bleibt, ist er kaum zu schlagen. Teuer waren die Fehler und Strafen in Barcelona, Kanada, Monza und Las Vegas, dort mit zwei Drehern, zwei Zeitstrafen und vier Kontakten, dazu schwache erste Runden wie in Abu Dhabi.",
+                                      "kritik":  "JokerFinn06 ist neben The_White_Epic der stärkste Fahrer der Liga: Siege in Melbourne, Österreich, Spa und offiziell in Imola, dazu der Sprintsieg in Silverstone. Wenn er fehlerfrei bleibt, ist er kaum zu schlagen. Teuer waren die Fehler und Strafen in Barcelona, Kanada, Monza und Las Vegas, dort mit zwei Drehern, zwei Zeitstrafen und vier Kontakten, dazu schwache erste Runden wie in Abu Dhabi. In Brasilien verlor er von Startplatz 3 in Runde 1 wieder zwei Plätze und wurde mit drei Stopps offiziell Vierter.",
                                       "staerken":  [
                                                        "Dauertempo über ganze Stints",
                                                        "Quali-Tempo",
@@ -721,13 +721,80 @@
                                                               "x":  "JokerFinn06 hatte das Tempo für Siege, das zeigen Quali P2 und die schnellste Sprintrunde. Das Wochenende ging durch Dreher, Strafen und eine schlechte erste Runde verloren. Er fällt in der Meisterschaft auf 15 Punkte hinter White zurück."
                                                           }
                                                       ]
+                                      },
+                                      {
+                                          "s":  "s1",
+                                          "r":  "r10",
+                                          "tempo":  33,
+                                          "rv":  16,
+                                          "kon":  16,
+                                          "sau":  15,
+                                          "kurz":  "Von Startplatz 3 nach der ersten Runde auf P5 und lange P6, mit drei Stopps am Ende P5 im Spiel und offiziell P4. Laut Spiel die meisten Überholmanöver und der sauberste Fahrer.",
+                                          "quelle":  "Eigenes Video (Datei „F1 25 GFL Season 1 100% Finale in Brasilien“). Dazu Videos von Mesota, The_White_Epic, JokerFinn06 und Spirit sowie Quali-, Ergebnis-, Ereignis- und Boxenstopp-Reiter aus dem Spiel.",
+                                          "fakten":  {
+                                                         "quali":  "P3 im Spiel (P2 ohne Spirit) · 1:09.515, 0,184 s hinter der Pole",
+                                                         "start":  "P5 nach Runde 1",
+                                                         "ziel":  "Im Spiel P5 (11,914 s hinter Spirit, 0,456 s hinter Schuppi2010) · offiziell P4",
+                                                         "runde":  "1:12.302",
+                                                         "stopps":  "3 (Runde 17 Soft auf Medium, Runde 36 Medium auf Hard, Runde 50 auf Intermediates)",
+                                                         "strafen":  "Keine Verwarnung, keine Strafe"
+                                                     },
+                                          "noten":  {
+                                                        "tempo":  "Starkes Quali mit 0,184 s Rückstand und im Rennen mit 1:12.302 die zweitschnellste Runde der Gewerteten.",
+                                                        "rv":  "In Runde 1 von P3 auf P5 zurück, danach lange auf P6. Der dritte Stopp kostete Zeit, am Ende fehlte eine halbe Sekunde auf Schuppi2010s Ergebniszeit.",
+                                                        "kon":  "Ohne Fehler oder Ausritt, aber auch ohne die Pace, die Spitze anzugreifen.",
+                                                        "sau":  "Laut Spiel der sauberste Fahrer und der Fahrer mit den meisten Überholmanövern, ohne einen Eintrag im Ereignis-Reiter."
+                                                    },
+                                          "pos":  [
+                                                      "Startplatz 3 im Quali.",
+                                                      "Laut Spiel die meisten Überholmanöver und der sauberste Fahrer.",
+                                                      "Ohne Verwarnung und Strafe."
+                                                  ],
+                                          "neg":  [
+                                                      "Schwache erste Runde von P3 auf P5.",
+                                                      "Drei Stopps statt zwei, damit hinter Mesota und White."
+                                                  ],
+                                          "besser":  [
+                                                         "In der ersten Runde die Position halten.",
+                                                         "Die Strategie mit zwei Stopps wählen wie die Gegner an der Spitze."
+                                                     ],
+                                          "analyse":  [
+                                                          {
+                                                              "t":  "Qualifying",
+                                                              "x":  "Mit 1:09.515 P3 im Spiel, nur 0,184 s hinter der Pole. Ohne Spirit wäre er aus der ersten Reihe gestartet."
+                                                          },
+                                                          {
+                                                              "t":  "Start und Runde 1",
+                                                              "x":  "Wie schon in Abu Dhabi verlor er in Runde 1 Plätze. Crashturtle2000 ging an ihm vorbei, er kam als Fünfter aus Runde 1 und fiel in den folgenden Runden auf P6 zurück."
+                                                          },
+                                                          {
+                                                              "t":  "Rennverlauf und Pace",
+                                                              "x":  "Im ersten Stint lag er hinter Mesota und Crashturtle2000 auf P6. Mit dem frühen Stopp in Runde 17 kam er zeitweise nach vorne, nach dem zweiten Stopp in Runde 36 fiel er wieder zurück. Am Ende lag er auf P5 hinter Mesota und hatte gut 2 s Rückstand auf ihn."
+                                                          },
+                                                          {
+                                                              "t":  "Strategie und Boxenstopps",
+                                                              "x":  "Als Einziger der Spitze fuhr er drei Stopps: Runde 17 Soft auf Medium, Runde 36 Medium auf Hard, Runde 50 auf Intermediates. Der Hard-Reifen brachte ihm keinen Vorteil, der zusätzliche Stopp kostete Zeit."
+                                                          },
+                                                          {
+                                                              "t":  "Zweikämpfe",
+                                                              "x":  "Das Spiel zählte bei ihm die meisten Überholmanöver und kürte ihn zum saubersten Fahrer. Kontakte sind nicht zu sehen."
+                                                          },
+                                                          {
+                                                              "t":  "Fehler und Strafen",
+                                                              "x":  "Keine Verwarnung, keine Strafe. Der größte Verlust war die erste Runde."
+                                                          },
+                                                          {
+                                                              "t":  "Fazit",
+                                                              "x":  "Schnell und sauber, aber mit einer schwachen ersten Runde und einer Strategie, die ihm keinen Vorteil brachte. Offiziell P4, aus Startplatz 3 wäre mehr möglich gewesen."
+                                                          }
+                                                      ]
                                       }
                                   ]
                    },
                    {
                        "id":  "mesota",
                        "gesamt":  {
-                                      "kritik":  "Mesota hat das Tempo für Siege: Pole in Zandvoort und Spa, dazu P2 in Melbourne, Kanada, Monza und im Sprint in Silverstone. Seine Stärken sind Quali-Runden, Starts und Aufholjagden, Imola fuhr er ohne einen Eintrag. Was ihn Siege und Podien kostet, sind teure Einzelfehler und zuletzt viele Kontakte: Alleinunfälle in Monza und Zandvoort, die Ausritte in Spa und Imola und in Las Vegas und Abu Dhabi fünf Kollisionsverwarnungen an einem Wochenende.",
+                                      "kritik":  "Mesota hat das Tempo für Siege: Pole in Zandvoort und Spa, dazu P2 in Melbourne, Kanada, Monza und im Sprint in Silverstone. Seine Stärken sind Quali-Runden, Starts und Aufholjagden, Imola fuhr er ohne einen Eintrag. Was ihn Siege und Podien kostet, sind teure Einzelfehler und zuletzt viele Kontakte: Alleinunfälle in Monza und Zandvoort, die Ausritte in Spa und Imola und in Las Vegas und Abu Dhabi fünf Kollisionsverwarnungen an einem Wochenende. Im Saisonfinale in Brasilien fuhr er dagegen 71 Runden ohne einen Eintrag von Startplatz 6 auf P4 auf der Strecke, offiziell P2 und Driver of the Day.",
                                       "staerken":  [
                                                        "Quali-Tempo",
                                                        "Starts",
@@ -1402,6 +1469,74 @@
                                                           {
                                                               "t":  "Fazit",
                                                               "x":  "Ein Wochenende zum Abhaken: zu wenig Tempo, viele Kontakte und eine Strategie, die nicht aufging. Positiv war die Aufholjagd im Sprint nach der roten Flagge. In Zweikämpfen sollte er wieder so geduldig fahren wie in Imola."
+                                                          }
+                                                      ]
+                                      },
+                                      {
+                                          "s":  "s1",
+                                          "r":  "r10",
+                                          "tempo":  30,
+                                          "rv":  20,
+                                          "kon":  18,
+                                          "sau":  15,
+                                          "kurz":  "Sauberes Rennen von Startplatz 6 auf P4 auf der Strecke, ohne eine einzige Verwarnung. Durch Schuppi2010s Zeitstrafe P3 im Spiel, offiziell P2. Driver of the Day.",
+                                          "quelle":  "Eigenes Video (Datei „Spirit pov Brasilien“). Dazu Videos von Mesota, The_White_Epic, JokerFinn06 und Spirit sowie Quali-, Ergebnis-, Ereignis- und Boxenstopp-Reiter aus dem Spiel.",
+                                          "fakten":  {
+                                                         "quali":  "P6 im Spiel (P5 ohne Spirit) · 1:09.777, 0,446 s hinter der Pole",
+                                                         "start":  "P5 nach Runde 1",
+                                                         "ziel":  "Im Spiel P3 (9,190 s hinter Spirit) · offiziell P2",
+                                                         "runde":  "1:12.503",
+                                                         "stopps":  "2 (Runde 26 Medium auf Medium, Runde 50 auf Intermediates, mit 1,9 s der schnellste Stopp)",
+                                                         "strafen":  "Keine Verwarnung, keine Strafe"
+                                                     },
+                                          "noten":  {
+                                                        "tempo":  "Beste Runde 1:12.503, etwa zwei Zehntel langsamer als White, Schuppi2010 und JokerFinn06. Im Quali fehlte fast eine halbe Sekunde auf die Pole.",
+                                                        "rv":  "Von Startplatz 6 bis P4 auf der Strecke, unterwegs an White, JokerFinn06 und Crashturtle2000 vorbei. Mit dem langen ersten Stint führte er das Rennen in Runde 26.",
+                                                        "kon":  "Kein Dreher, kein Ausritt, kein Eintrag im Ereignis-Reiter. Ab Runde 37 lag er ununterbrochen auf P4.",
+                                                        "sau":  "Kein einziger Kontakt und keine Verwarnung über 71 Runden."
+                                                    },
+                                          "pos":  [
+                                                      "Komplett ohne Verwarnung und Strafe über 71 Runden.",
+                                                      "Gute erste Runde von P6 auf P5.",
+                                                      "Langer erster Stint, dadurch in Runde 26 in Führung.",
+                                                      "Schnellster Boxenstopp beim Wechsel auf Intermediates."
+                                                  ],
+                                          "neg":  [
+                                                      "Im Quali fast eine halbe Sekunde hinter der Pole.",
+                                                      "Im Rennen etwas langsamer als White und Schuppi2010, auf der Strecke nur P4."
+                                                  ],
+                                          "besser":  [
+                                                         "Im Qualifying den Rückstand auf die Spitze verkleinern.",
+                                                         "Das Rennen an der Pace der Spitze messen: Auf White fehlten am Ende 5 s."
+                                                     ],
+                                          "analyse":  [
+                                                          {
+                                                              "t":  "Qualifying",
+                                                              "x":  "Mit 1:09.777 P6 im Spiel, 0,446 s hinter Schuppi2010s Pole. Max lag nur neun Tausendstel hinter ihm, White zwei Zehntel vor ihm. Ohne Spirit startete er offiziell von P5."
+                                                          },
+                                                          {
+                                                              "t":  "Start und Runde 1",
+                                                              "x":  "Er kam gut weg und profitierte in Runde 1 von Whites Ausritt im Senna-S, an dem er vorbeiging. Nach Runde 1 lag er auf P5 hinter Crashturtle2000 und JokerFinn06."
+                                                          },
+                                                          {
+                                                              "t":  "Rennverlauf und Pace",
+                                                              "x":  "In Runde 5 ging er an JokerFinn06 vorbei, in Runde 7 kam White wieder an ihm vorbei, in Runde 8 überholte er Crashturtle2000. Mit dem längsten ersten Stint der Spitze lag er nach den Stopps der anderen auf P2 und führte in Runde 26. Nach seinem Stopp kam er auf P6 zurück und arbeitete sich bis Runde 37 auf P4 vor, den er bis ins Ziel hielt."
+                                                          },
+                                                          {
+                                                              "t":  "Strategie und Boxenstopps",
+                                                              "x":  "Zwei Stopps: Runde 26 von Medium auf Medium, Runde 50 auf Intermediates mit einer Standzeit von nur 1,9 s, dem schnellsten Stopp des Rennens. Der lange erste Stint brachte ihn kurz an die Spitze, aber nicht an White und Schuppi2010 vorbei."
+                                                          },
+                                                          {
+                                                              "t":  "Zweikämpfe",
+                                                              "x":  "Alle Überholmanöver ohne Kontakt, auch in der engen ersten Runde. Im Ereignis-Reiter steht kein einziger Eintrag für ihn."
+                                                          },
+                                                          {
+                                                              "t":  "Fehler und Strafen",
+                                                              "x":  "Keine Verwarnung, keine Strafe, kein sichtbarer Fehler. Das ist nach den Kontakten in Las Vegas und Abu Dhabi eine klare Steigerung."
+                                                          },
+                                                          {
+                                                              "t":  "Fazit",
+                                                              "x":  "Das sauberste Rennen der Spitze und deshalb Driver of the Day: von Startplatz 6 auf P4 auf der Strecke, ohne einen einzigen Eintrag. P2 kam auch durch Schuppi2010s Zeitstrafen und Spirits Ausschluss zustande. Für den Sieg fehlte das Tempo von White und Schuppi2010."
                                                           }
                                                       ]
                                       }
@@ -2088,7 +2223,7 @@
                    {
                        "id":  "white",
                        "gesamt":  {
-                                      "kritik":  "The_White_Epic ist der konstanteste Spitzenfahrer der Liga und führt die Meisterschaft an: in jedem Rennen vorne im Tempo, kaum Kontakte und kaum Fehler. In Zandvoort und im Sprint in Las Vegas kam er von ganz hinten bis nach vorne. Teuer waren zuletzt Einzelfehler und schwächere Qualifyings: der Quali-Abflug in Zandvoort, der Hard-Reifen beim Regen in Imola und in Las Vegas der Abflug außen im Duell mit Schuppi2010.",
+                                      "kritik":  "The_White_Epic ist der konstanteste Spitzenfahrer der Liga und führt die Meisterschaft an: in jedem Rennen vorne im Tempo, kaum Kontakte und kaum Fehler. In Zandvoort und im Sprint in Las Vegas kam er von ganz hinten bis nach vorne. Teuer waren zuletzt Einzelfehler und schwächere Qualifyings: der Quali-Abflug in Zandvoort, der Hard-Reifen beim Regen in Imola und in Las Vegas der Abflug außen im Duell mit Schuppi2010. Im Saisonfinale in Brasilien kam er nach einem Ausritt in Runde 1 von P8 bis auf P2 auf der Strecke und gewann offiziell, nachdem Spirit aus der Wertung genommen wurde.",
                                       "staerken":  [
                                                        "Spitzenpace im Rennen",
                                                        "Aufholjagden",
@@ -2754,6 +2889,74 @@
                                                           {
                                                               "t":  "Fazit",
                                                               "x":  "White zeigte im Sprint eine starke Aufholjagd bis an die Spitze, verlor sie aber im Duell mit Schuppi2010 an der Mauer. Im Rennen fuhr er sauber und schnell, das Quali hielt ihn aber hinter der Spitze. Er bleibt mit 180 Punkten Meisterschaftsführer."
+                                                          }
+                                                      ]
+                                      },
+                                      {
+                                          "s":  "s1",
+                                          "r":  "r10",
+                                          "tempo":  33,
+                                          "rv":  21,
+                                          "kon":  13,
+                                          "sau":  10,
+                                          "kurz":  "Sieg in Brasilien nach einer Aufholjagd von P8: In Runde 1 neben der Strecke und Kontakt mit Danolo Frenzi, danach mit starkem Tempo bis auf P2 auf der Strecke. Offiziell Sieger, weil Spirit aus der Wertung genommen wurde.",
+                                          "quelle":  "Eigenes Video. Dazu Videos von Mesota, The_White_Epic, JokerFinn06 und Spirit sowie Quali-, Ergebnis-, Ereignis- und Boxenstopp-Reiter aus dem Spiel.",
+                                          "fakten":  {
+                                                         "quali":  "P5 im Spiel (P4 ohne Spirit) · 0,255 s hinter der Pole von Schuppi2010",
+                                                         "start":  "Runde 1 neben der Strecke, auf P8 zurückgefallen",
+                                                         "ziel":  "Im Spiel P2 (4,153 s hinter Spirit) · offiziell P1",
+                                                         "runde":  "1:12.313",
+                                                         "stopps":  "2 (Runde 25 Medium auf Medium, Runde 50 auf Intermediates)",
+                                                         "strafen":  "Verwarnung für Kollision mit Danolo Frenzi (Runde 1), keine Zeitstrafe"
+                                                     },
+                                          "noten":  {
+                                                        "tempo":  "Beste Runde 1:12.313, im Rennen ähnlich schnell wie Schuppi2010 und JokerFinn06. Im Quali fehlte ein Viertelsekunde auf die Pole.",
+                                                        "rv":  "Von P8 nach Runde 1 bis auf P2 auf der Strecke, unterwegs an Danolo Frenzi, Max, Mesota, Crashturtle2000 und JokerFinn06 vorbei. Gegen Schuppi2010 verlor er P2 auf der Strecke in Runde 66 und bekam sie durch dessen Strafe zurück.",
+                                                        "kon":  "Der Abflug in Runde 1 kostete ihn fast das ganze Feld. Danach fuhr er fehlerfrei.",
+                                                        "sau":  "Beim Zurückkommen auf die Strecke in Runde 1 kam es zum Kontakt mit Danolo Frenzi, dafür gab es eine Verwarnung."
+                                                    },
+                                          "pos":  [
+                                                      "Aufholjagd von P8 auf P2 auf der Strecke.",
+                                                      "Danach fehlerfrei und konstant schnell, auch im Regen auf Intermediates.",
+                                                      "Offiziell sein Sieg im Saisonfinale."
+                                                  ],
+                                          "neg":  [
+                                                      "Abflug in Runde 1, der ihn von P5 auf P8 warf.",
+                                                      "Kontakt mit Danolo Frenzi beim Zurückkommen auf die Strecke, Verwarnung.",
+                                                      "In Runde 66 auf der Strecke von Schuppi2010 überholt."
+                                                  ],
+                                          "besser":  [
+                                                         "In Runde 1 auf der Strecke bleiben, statt mit Gewalt Plätze zu holen.",
+                                                         "Nach einem Ausritt erst auf freie Bahn achten, dann zurück auf die Ideallinie."
+                                                     ],
+                                          "analyse":  [
+                                                          {
+                                                              "t":  "Qualifying",
+                                                              "x":  "Im Spiel P5 mit 0,255 s Rückstand auf die Pole von Schuppi2010, ohne Spirit P4. Mesota und Max lagen knapp hinter ihm. Für eine Startreihe ganz vorne fehlten ihm nur zwei Zehntel."
+                                                          },
+                                                          {
+                                                              "t":  "Start und Runde 1",
+                                                              "x":  "Den Start hielt er auf P5. Im Senna-S kam er aber neben die Strecke und fiel innerhalb weniger Sekunden auf P8 zurück. Beim Zurückkommen auf die Strecke berührte er den Ferrari von Danolo Frenzi, das Spiel verwarnte ihn dafür."
+                                                          },
+                                                          {
+                                                              "t":  "Rennverlauf und Pace",
+                                                              "x":  "Schon in Runde 2 war er wieder P6, in Runde 7 ging er an Mesota vorbei und lag danach auf P4. Mit einem langen ersten Stint bis Runde 25 war er zwischenzeitlich Zweiter. Nach dem Stopp kam er hinter Crashturtle2000 und JokerFinn06 zurück und arbeitete sich bis Runde 36 wieder auf P3 vor. Ab Runde 52 lag er auf der Strecke auf P2."
+                                                          },
+                                                          {
+                                                              "t":  "Strategie und Boxenstopps",
+                                                              "x":  "Zwei Stopps: Runde 25 von Medium auf Medium, Runde 50 beim einsetzenden Regen auf Intermediates. Beide Stopps passten, im Regen hielt er das Tempo."
+                                                          },
+                                                          {
+                                                              "t":  "Zweikämpfe",
+                                                              "x":  "Seine Überholmanöver nach Runde 1 waren sauber. In Runde 66 ging Schuppi2010 auf der Strecke an ihm vorbei, White hielt dagegen, ohne dass es zu einem Kontakt kam. Der einzige Kontakt des Rennens war der mit Danolo Frenzi in Runde 1."
+                                                          },
+                                                          {
+                                                              "t":  "Fehler und Strafen",
+                                                              "x":  "Der Abflug in Runde 1 war ein eigener Fehler und kostete ihn drei Plätze. Dazu kommt die Verwarnung für den Kontakt mit Danolo Frenzi beim Zurückkommen. Zeitstrafen gab es keine."
+                                                          },
+                                                          {
+                                                              "t":  "Fazit",
+                                                              "x":  "Ein starkes Rennen mit einem schwachen Anfang. Die Aufholjagd von P8 zeigt sein Tempo, der Sieg kam aber auch durch Schuppi2010s Zeitstrafen und Spirits Ausschluss aus der Wertung zustande. Ohne den Fehler in Runde 1 wäre der Sieg aus eigener Kraft möglich gewesen."
                                                           }
                                                       ]
                                       }
@@ -3665,7 +3868,7 @@
                    {
                        "id":  "crash",
                        "gesamt":  {
-                                      "kritik":  "Crashturtle2000 hat Top-5-Tempo im Quali, das er oft nicht ins Ziel bringt: Abflug und Verbindungsabbruch in Melbourne, Auffahrunfall und Mauerunfall in Kanada, in Las Vegas aus der Führung durch Strafen auf den letzten Platz. In Österreich mit P3 und in Imola mit einem fehlerfreien P5 zeigte er, was möglich ist, wenn er ohne Fehler bleibt.",
+                                      "kritik":  "Crashturtle2000 hat Top-5-Tempo im Quali, das er oft nicht ins Ziel bringt: Abflug und Verbindungsabbruch in Melbourne, Auffahrunfall und Mauerunfall in Kanada, in Las Vegas aus der Führung durch Strafen auf den letzten Platz. In Österreich mit P3 und in Imola mit einem fehlerfreien P5 zeigte er, was möglich ist, wenn er ohne Fehler bleibt. In Brasilien fuhr er die schnellste Runde der gewerteten Fahrer, verlor im Regen aber viel Zeit und wurde offiziell Fünfter.",
                                       "staerken":  [
                                                        "Quali-Tempo",
                                                        "Starts",
@@ -4112,6 +4315,73 @@
                                                           {
                                                               "t":  "Fazit",
                                                               "x":  "Crashturtle2000 zeigte mit der Führung im Sprint und P3 nach Runde 1 im Rennen, was möglich ist. Beide Läufe gingen danach verloren, im Sprint vor allem durch Strafen. Nach dem fehlerfreien Rennen in Imola war das ein Rückschritt."
+                                                          }
+                                                      ]
+                                      },
+                                      {
+                                          "s":  "s1",
+                                          "r":  "r10",
+                                          "tempo":  31,
+                                          "rv":  14,
+                                          "kon":  13,
+                                          "sau":  15,
+                                          "kurz":  "Von Startplatz 4 nach Runde 1 auf P3, im ersten Stint hinter White und Mesota zurück. Mit der schnellsten Runde der Gewerteten (1:12.188), aber am Ende 45 s hinter Spirit: im Spiel P6, offiziell P5.",
+                                          "quelle":  "Kein eigenes Video. Bewertet aus den Videos von Mesota, The_White_Epic, JokerFinn06 und Spirit sowie Quali-, Ergebnis-, Ereignis- und Boxenstopp-Reiter aus dem Spiel.",
+                                          "fakten":  {
+                                                         "quali":  "P4 im Spiel (P3 ohne Spirit) · 1:09.541, 0,210 s hinter der Pole",
+                                                         "start":  "P3 nach Runde 1",
+                                                         "ziel":  "Im Spiel P6 (45,656 s hinter Spirit) · offiziell P5",
+                                                         "runde":  "1:12.188 (schnellste Runde der gewerteten Fahrer)",
+                                                         "stopps":  "2 (Runde 19 Soft auf Soft, später auf Intermediates)",
+                                                         "strafen":  "Keine Verwarnung, keine Strafe"
+                                                     },
+                                          "noten":  {
+                                                        "tempo":  "Starkes Quali mit 0,210 s Rückstand und die schnellste Rennrunde aller gewerteten Fahrer.",
+                                                        "rv":  "Nach Runde 1 auf P3, in den Runden 7 und 8 von White und Mesota überholt. Im letzten Drittel verlor er viel Zeit und kam mit 34 s Rückstand auf JokerFinn06 ins Ziel.",
+                                                        "kon":  "Keine Fehler im Ereignis-Reiter, aber im Regen deutlich langsamer als die Gegner.",
+                                                        "sau":  "Ohne Verwarnung und Strafe."
+                                                    },
+                                          "pos":  [
+                                                      "Startplatz 4 und in Runde 1 an JokerFinn06 vorbei auf P3.",
+                                                      "Schnellste Runde der gewerteten Fahrer (1:12.188).",
+                                                      "Ohne Verwarnung und Strafe."
+                                                  ],
+                                          "neg":  [
+                                                      "Im ersten Stint gegen White und Mesota keine Gegenwehr.",
+                                                      "Im letzten Drittel 34 s auf JokerFinn06 verloren."
+                                                  ],
+                                          "besser":  [
+                                                         "Das Quali-Tempo über die Distanz bringen.",
+                                                         "Im Regen auf Intermediates konstanter fahren."
+                                                     ],
+                                          "analyse":  [
+                                                          {
+                                                              "t":  "Qualifying",
+                                                              "x":  "Mit 1:09.541 P4 im Spiel, nur 0,210 s hinter der Pole. Wie so oft war er im Quali vorne dabei."
+                                                          },
+                                                          {
+                                                              "t":  "Start und Runde 1",
+                                                              "x":  "Guter Start: In Runde 1 ging er an JokerFinn06 vorbei und lag hinter Schuppi2010 und Spirit auf P3."
+                                                          },
+                                                          {
+                                                              "t":  "Rennverlauf und Pace",
+                                                              "x":  "Bis Runde 7 hielt er P3, dann gingen White und kurz darauf Mesota an ihm vorbei. Nach den Stopps lag er lange auf P4 und P5 vor JokerFinn06. Im letzten Drittel nach dem Wechsel auf Intermediates fiel er weit zurück und kam 34 s hinter JokerFinn06 ins Ziel."
+                                                          },
+                                                          {
+                                                              "t":  "Strategie und Boxenstopps",
+                                                              "x":  "Zwei Stopps, der erste in Runde 19 von Soft auf Soft, der zweite beim Regen auf Intermediates. Die Strategie war ähnlich wie bei den anderen, der Rückstand entstand auf der Strecke."
+                                                          },
+                                                          {
+                                                              "t":  "Zweikämpfe",
+                                                              "x":  "In den Videos der anderen ist kein Kontakt zu sehen. Gegen White und Mesota wehrte er sich nicht lange."
+                                                          },
+                                                          {
+                                                              "t":  "Fehler und Strafen",
+                                                              "x":  "Keine Verwarnung und keine Strafe. Wo genau er im Regen die Zeit verlor, zeigen die Videos der anderen nicht."
+                                                          },
+                                                          {
+                                                              "t":  "Fazit",
+                                                              "x":  "Gutes Quali, gute erste Runde und die schnellste Runde der Gewerteten, aber über die Distanz fehlte die Konstanz. Offiziell P5, nach dem Quali war mehr drin."
                                                           }
                                                       ]
                                       }
@@ -4581,7 +4851,7 @@
                    {
                        "id":  "xdqaca26",
                        "gesamt":  {
-                                      "kritik":  "Danolo Frenzi fährt seit Kanada im hinteren Feld mit. Die Zweikämpfe sind meist fair, in Imola mit zwei sauberen Duellen in den ersten Runden. Tempo, Quali und Strategie reichen aber noch nicht für das Mittelfeld: In Imola Totalschaden in der Quali, vier Stopps und zwei Runden Rückstand.",
+                                      "kritik":  "Danolo Frenzi fährt seit Kanada im hinteren Feld mit. Die Zweikämpfe sind meist fair, in Imola mit zwei sauberen Duellen in den ersten Runden. Tempo, Quali und Strategie reichen aber noch nicht für das Mittelfeld: In Imola Totalschaden in der Quali, vier Stopps und zwei Runden Rückstand. In Brasilien kam er ohne eigene Verwarnung ins Ziel, obwohl ihn White und Max anfuhren.",
                                       "staerken":  [
                                                        "Faire Zweikämpfe",
                                                        "Durchhalten bis ins Ziel"
@@ -4871,13 +5141,79 @@
                                                               "x":  "Ein schweres Rennen, in dem Tempo und Strategie nicht reichten. Die Zweikämpfe waren aber sauber, das ist eine gute Basis. Mehr Ruhe in der Quali und weniger Stopps wären der erste Schritt."
                                                           }
                                                       ]
+                                      },
+                                      {
+                                          "s":  "s1",
+                                          "r":  "r10",
+                                          "tempo":  20,
+                                          "rv":  13,
+                                          "kon":  13,
+                                          "sau":  14,
+                                          "kurz":  "Vom letzten Startplatz mit einer Runde Rückstand ins Ziel, im Spiel P7, offiziell P6. Zweimal angefahren (von White und Max), selbst ohne Verwarnung.",
+                                          "quelle":  "Kein eigenes Video. Bewertet aus den Videos von Mesota, The_White_Epic, JokerFinn06 und Spirit sowie Quali-, Ergebnis-, Ereignis- und Boxenstopp-Reiter aus dem Spiel.",
+                                          "fakten":  {
+                                                         "quali":  "P8 im Spiel (P7 ohne Spirit) · 1:10.468, 1,137 s hinter der Pole",
+                                                         "start":  "Nach Runde 1 vor White, danach im hinteren Feld",
+                                                         "ziel":  "Im Spiel P7 (eine Runde Rückstand) · offiziell P6",
+                                                         "runde":  "1:13.470",
+                                                         "stopps":  "2 (Runde 26 Medium auf Medium, später auf Intermediates)",
+                                                         "strafen":  "Keine eigene Verwarnung. White (Runde 1) und Max (Runde 12) wurden für Kontakte mit ihm verwarnt"
+                                                     },
+                                          "noten":  {
+                                                        "tempo":  "Im Quali über eine Sekunde und im Rennen gut eine Sekunde pro Runde hinter der Spitze.",
+                                                        "rv":  "Vom letzten Startplatz ins Ziel, überrundet. Er profitierte von Max\u0027 Strafen.",
+                                                        "kon":  "Er kam ohne eigenen Fehler durch die 71 Runden.",
+                                                        "sau":  "Zweimal Opfer eines Kontakts, selbst ohne Eintrag."
+                                                    },
+                                          "pos":  [
+                                                      "Ohne eigene Verwarnung trotz zweier Kontakte.",
+                                                      "Über 71 Runden ins Ziel gefahren."
+                                                  ],
+                                          "neg":  [
+                                                      "Über eine Sekunde pro Runde langsamer als die Spitze.",
+                                                      "Eine Runde Rückstand."
+                                                  ],
+                                          "besser":  [
+                                                         "Am Grundtempo arbeiten, vor allem im ersten Sektor.",
+                                                         "Mehr Abstand halten, wenn schnellere Autos zum Überholen ansetzen."
+                                                     ],
+                                          "analyse":  [
+                                                          {
+                                                              "t":  "Qualifying",
+                                                              "x":  "Mit 1:10.468 Letzter, 1,137 s hinter der Pole und sieben Zehntel hinter Max. Der Rückstand ist ähnlich groß wie in Imola."
+                                                          },
+                                                          {
+                                                              "t":  "Start und Runde 1",
+                                                              "x":  "In Runde 1 kam White nach einem Ausritt im Senna-S vor ihm auf die Strecke zurück und berührte ihn. Das Spiel verwarnte White, Danolo Frenzi kam ohne Schaden weiter."
+                                                          },
+                                                          {
+                                                              "t":  "Rennverlauf und Pace",
+                                                              "x":  "Danach fuhr er allein im hinteren Feld. In Runde 12 gab es einen Kontakt mit Max, auch hier wurde der andere verwarnt. Mit einer besten Runde von 1:13.470 war er gut eine Sekunde langsamer als die Spitze und wurde einmal überrundet."
+                                                          },
+                                                          {
+                                                              "t":  "Strategie und Boxenstopps",
+                                                              "x":  "Zwei Stopps wie die meisten: Runde 26 von Medium auf Medium, später auf Intermediates."
+                                                          },
+                                                          {
+                                                              "t":  "Zweikämpfe",
+                                                              "x":  "Zwei Kontakte, in beiden Fällen bekam der Gegner die Verwarnung. Er selbst fuhr fair."
+                                                          },
+                                                          {
+                                                              "t":  "Fehler und Strafen",
+                                                              "x":  "Keine eigene Verwarnung und keine Strafe."
+                                                          },
+                                                          {
+                                                              "t":  "Fazit",
+                                                              "x":  "Sauber und ohne Fehler ins Ziel, aber ohne das Tempo fürs Mittelfeld. Offiziell P6, weil Max sich mit Strafen hinter ihn fuhr."
+                                                          }
+                                                      ]
                                       }
                                   ]
                    },
                    {
                        "id":  "x0ts2jvy",
                        "gesamt":  {
-                                      "kritik":  "Max ist ein schneller Mittelfeldfahrer mit vielen Überholmanövern: Sprintsieg in Kanada, P4 in Österreich, P5 in Spa, die meisten Überholmanöver in Imola und P2 in Abu Dhabi, sein bestes Ergebnis. Sein Fahrstil ist aber aggressiv, unruhig und am Limit oft unsicher: Kontakte in der ersten Runde in Kanada, Österreich, Zandvoort und Abu Dhabi, dazu Strafpunkte der Liga in Las Vegas. In Zandvoort und Imola kosteten ihn vier Zeitstrafen an der Boxengasse viel, in Abu Dhabi blieb er dort erstmals fehlerfrei.",
+                                      "kritik":  "Max ist ein schneller Mittelfeldfahrer mit vielen Überholmanövern: Sprintsieg in Kanada, P4 in Österreich, P5 in Spa, die meisten Überholmanöver in Imola und P2 in Abu Dhabi, sein bestes Ergebnis. Sein Fahrstil ist aber aggressiv, unruhig und am Limit oft unsicher: Kontakte in der ersten Runde in Kanada, Österreich, Zandvoort und Abu Dhabi, dazu Strafpunkte der Liga in Las Vegas. In Zandvoort und Imola kosteten ihn vier Zeitstrafen an der Boxengasse viel, in Abu Dhabi blieb er dort erstmals fehlerfrei. In Brasilien kamen ein Kontakt mit Danolo Frenzi, eine Strafe an der Boxengasse, offene Strafen und zwei Runden Rückstand zusammen.",
                                       "staerken":  [
                                                        "Starts und Überholmanöver",
                                                        "Rennpace im Mittelfeld",
@@ -5432,6 +5768,77 @@
                                                               "x":  "Mit P2 in Abu Dhabi holte Max sein bestes Ergebnis, diesmal ohne Fehler an der Boxengasse. Der Sprint war schwächer, und die Kontakte zeigen, dass er in Zweikämpfen weiter zu wenig Reserve lässt. Wenn er so ruhig fährt wie im Rennen, ist er ein Kandidat für Podien."
                                                           }
                                                       ]
+                                      },
+                                      {
+                                          "s":  "s1",
+                                          "r":  "r10",
+                                          "tempo":  27,
+                                          "rv":  10,
+                                          "kon":  8,
+                                          "sau":  4,
+                                          "kurz":  "Ein chaotisches Rennen: Kontakt mit Danolo Frenzi, zu schnell in der Boxengasse, mehrere Strafen offen gelassen, vier Stopps und zwei Runden Rückstand. Im Spiel Letzter, offiziell P7.",
+                                          "quelle":  "Kein eigenes Video. Bewertet aus den Videos von Mesota, The_White_Epic, JokerFinn06 und Spirit sowie Quali-, Ergebnis-, Ereignis- und Boxenstopp-Reiter aus dem Spiel. Gamertag im Spiel: walthermaximilian18.",
+                                          "fakten":  {
+                                                         "quali":  "P7 im Spiel (P6 ohne Spirit) · 1:09.786, 0,455 s hinter der Pole",
+                                                         "start":  "Im Mittelfeld hinter Mesota",
+                                                         "ziel":  "Im Spiel P8 (zwei Runden Rückstand) · offiziell P7",
+                                                         "runde":  "1:12.611",
+                                                         "stopps":  "4 (der erste in Runde 22 Soft auf Soft)",
+                                                         "strafen":  "Verwarnung für Kollision mit Danolo Frenzi (Runde 12) · 10 s für zu schnelles Fahren in der Boxengasse (Runde 22) · dreimal 10 s für ignorierte blaue Flaggen (Runde 54, 57, 65, zählen nach Ligaregel nicht) · zwei nicht abgesessene Strafen (Runde 69)"
+                                                     },
+                                          "noten":  {
+                                                        "tempo":  "Das Quali war knapp an Mesota dran und die beste Runde (1:12.611) lag im Bereich des Mittelfelds.",
+                                                        "rv":  "Mit vier Stopps und Strafen fiel er bis auf zwei Runden Rückstand zurück, im Spiel Letzter.",
+                                                        "kon":  "Kontakt, Fehler an der Boxengasse und offene Strafen in einem Rennen. Dazu der strengere Maßstab für seine Fahrweise (Konstanz −1).",
+                                                        "sau":  "Kontakt mit Danolo Frenzi mit Verwarnung, dazu Fehler an der Boxengasse. Nach dem strengeren Maßstab für Max Sauberkeit −2. Die Strafen für blaue Flaggen zählen nach Ligaregel nicht."
+                                                    },
+                                          "pos":  [
+                                                      "Gutes Quali, nur neun Tausendstel hinter Mesota."
+                                                  ],
+                                          "neg":  [
+                                                      "Kontakt mit Danolo Frenzi in Runde 12, Verwarnung.",
+                                                      "10 s für zu schnelles Fahren in der Boxengasse, wie schon in Zandvoort und Imola.",
+                                                      "Strafen nicht abgesessen, vier Stopps und zwei Runden Rückstand."
+                                                  ],
+                                          "besser":  [
+                                                         "Den Pitlimiter vor der Boxeneinfahrt aktivieren, das kostete ihn jetzt in drei Rennen Strafen.",
+                                                         "Beim Überholen langsamerer Autos genug Abstand lassen.",
+                                                         "Offene Strafen beim nächsten Stopp absitzen."
+                                                     ],
+                                          "analyse":  [
+                                                          {
+                                                              "t":  "Qualifying",
+                                                              "x":  "Mit 1:09.786 P7 im Spiel, nur neun Tausendstel hinter Mesota und 0,455 s hinter der Pole. Das Tempo für die Punkte war da."
+                                                          },
+                                                          {
+                                                              "t":  "Start und Runde 1",
+                                                              "x":  "Er kam ohne Zwischenfall durch Runde 1 und profitierte von Whites Ausritt im Senna-S."
+                                                          },
+                                                          {
+                                                              "t":  "Rennverlauf und Pace",
+                                                              "x":  "In Runde 12 kam es zum Kontakt mit Danolo Frenzi, das Spiel verwarnte ihn dafür. Danach lag er zeitweise auf P5 und P6, weil er anders als die Spitze stoppte. Mit vier Stopps, einer Zeitstrafe und offenen Strafen fiel er bis zum Ende auf zwei Runden Rückstand zurück."
+                                                          },
+                                                          {
+                                                              "t":  "Strategie und Boxenstopps",
+                                                              "x":  "Vier Stopps, so viele wie kein anderer. Beim ersten in Runde 22 fuhr er zu schnell in die Boxengasse und bekam 10 s."
+                                                          },
+                                                          {
+                                                              "t":  "Zweikämpfe",
+                                                              "x":  "Ein Kontakt mit Danolo Frenzi in Runde 12, für den er verwarnt wurde. Dazu ignorierte er dreimal blaue Flaggen, diese Strafen werden nach Ligaregel aber nicht gewertet."
+                                                          },
+                                                          {
+                                                              "t":  "Fehler und Strafen",
+                                                              "x":  "10 s für zu schnelles Fahren in der Boxengasse in Runde 22, zum dritten Mal in dieser Saison ein Fehler an der Box. In Runde 69 vermerkte das Spiel zwei nicht abgesessene Strafen."
+                                                          },
+                                                          {
+                                                              "t":  "Fahrstil",
+                                                              "x":  "Das Muster aus den Vorrennen bestätigt sich: Kontakt mit einem langsameren Fahrer, Fehler an der Box und ein unruhiges Rennen. Nach dem strengeren Maßstab für Max sind Konstanz und Sauberkeit zusätzlich abgezogen."
+                                                          },
+                                                          {
+                                                              "t":  "Fazit",
+                                                              "x":  "Gutes Quali, danach ein Rennen voller Fehler. Offiziell P7, im Spiel Letzter mit zwei Runden Rückstand."
+                                                          }
+                                                      ]
                                       }
                                   ]
                    },
@@ -5605,22 +6012,22 @@
                                           "tempo":  37,
                                           "rv":  23,
                                           "kon":  17,
-                                          "sau":  12,
-                                          "kurz":  "Doppelsieg am Wochenende: Sprint in Las Vegas von Startplatz 3 gewonnen, in Abu Dhabi Pole und Sieg trotz 3-s-Strafe. Im Rennen nicht ganz so schnell wie Schuppi2010, aber ohne Fehler und immer in Kontrolle.",
-                                          "quelle":  "Kein eigenes Video. Bewertet aus den Sichten von Schuppi2010, Mesota, Mehlone, JokerFinn06 und The_White_Epic sowie aus Quali- und Ergebnis-Reiter. Gamertag im Spiel: jaeifSpirit.",
+                                          "sau":  10,
+                                          "kurz":  "Sprint in Las Vegas von Startplatz 3 gewonnen, in Abu Dhabi Pole und im Spiel Sieg trotz 3-s-Strafe. Im Sprint zwei Kollisionsverwarnungen nach engen Duellen mit Schuppi2010 und Crashturtle2000. Auf der Website wurde Spirit inzwischen aus der Wertung des Rennens genommen.",
+                                          "quelle":  "Eigenes Video (Sprint und Rennen, Datei „Spirit POV Vegas“). Dazu die Sichten von Schuppi2010, Mesota, Mehlone, JokerFinn06 und The_White_Epic sowie Quali- und Ergebnis-Reiter. Gamertag im Spiel: jaeifSpirit.",
                                           "fakten":  {
                                                          "quali":  "Abu Dhabi Pole · 1:24.021 (0,278 s vor JokerFinn06) · Sprint Startplatz 3",
                                                          "start":  "Sprint P3 · Rennen P1",
-                                                         "ziel":  "Sprint P1 (2,720 s vor Schuppi2010) · Rennen P1 (4,109 s vor Max, inklusive 3-s-Strafe)",
+                                                         "ziel":  "Sprint P1 (2,720 s vor Schuppi2010) · Rennen im Spiel P1 (4,109 s vor Max, inklusive 3-s-Strafe), auf der Website aus der Wertung genommen",
                                                          "runde":  "Sprint 1:35.901 · Rennen 1:27.954",
                                                          "stopps":  "Sprint 2 (davon einer unter der roten Flagge) · Rennen 2",
-                                                         "strafen":  "Rennen: 3 s Zeitstrafe für Abkürzen (Runde 18). Sprint ohne Strafe"
+                                                         "strafen":  "Sprint: Verwarnungen für Kollision mit Schuppi2010 (Runde 5) und mit Crashturtle2000 (Runde 11), keine Zeitstrafe. Rennen: 3 s Zeitstrafe für Abkürzen (Runde 18)"
                                                      },
                                           "noten":  {
                                                         "tempo":  "Pole in Abu Dhabi mit 0,28 s Vorsprung und in beiden Läufen vorne weg. Die schnellste Rennrunde fuhr aber Schuppi2010, Spirits beste Runde lag 0,97 s dahinter.",
                                                         "rv":  "Zwei Siege an einem Wochenende, im Sprint von Startplatz 3. Nach dem Neustart im Sprint übernahm er die Führung und gab sie nicht mehr her.",
                                                         "kon":  "In keinem der Videos ein Dreher oder Abflug zu sehen, die Abstände nach vorne und hinten hielt er gleichmäßig.",
-                                                        "sau":  "Im Sprint unauffällig. Im Rennen bekam er in Runde 18 eine 3-s-Zeitstrafe für Abkürzen, also für Track Limits; der Sieg war dadurch nicht in Gefahr."
+                                                        "sau":  "Im Sprint zwei Verwarnungen für leichte Kontakte im Zweikampf: in Runde 5 beim Überholen von Schuppi2010 und in Runde 11 Seite an Seite mit Crashturtle2000. Im Rennen 3 s für Abkürzen in Runde 18."
                                                     },
                                           "pos":  [
                                                       "Pole in Abu Dhabi mit 1:24.021.",
@@ -5629,12 +6036,14 @@
                                                       "Nach dem Neustart im Sprint fehlerfrei an die Spitze gefahren."
                                                   ],
                                           "neg":  [
+                                                      "Im Sprint zwei Kollisionsverwarnungen (Schuppi2010 in Runde 5, Crashturtle2000 in Runde 11).",
                                                       "3-s-Zeitstrafe für Abkürzen im Rennen (Runde 18).",
                                                       "Im Rennen eine knappe Sekunde langsamer als Schuppi2010s schnellste Runde."
                                                   ],
                                           "besser":  [
                                                          "Track Limits und Warnungen im Blick behalten, damit keine Zeitstrafe kommt.",
-                                                         "Die Rennpace von Schuppi2010 als Maßstab nehmen."
+                                                         "Die Rennpace von Schuppi2010 als Maßstab nehmen.",
+                                                         "Im Zweikampf Seite an Seite mehr Platz lassen, damit es nicht zum Kontakt kommt."
                                                      ],
                                           "analyse":  [
                                                           {
@@ -5643,7 +6052,7 @@
                                                           },
                                                           {
                                                               "t":  "Sprint",
-                                                              "x":  "In Las Vegas arbeitete er sich im ersten Teil hinter Crashturtle2000 und The_White_Epic nach vorne. Nach der roten Flagge in Runde 9 lag er in der Spitzengruppe. Als White in Runde 11 nach dem Duell mit Schuppi2010 in der Mauer landete, ging er nach vorne und führte ab Runde 12. Er gewann mit 2,7 s Vorsprung auf Schuppi2010."
+                                                              "x":  "In Las Vegas ging er in Runde 5 auf der Geraden an Schuppi2010 vorbei und führte kurz. Beim Duell in der folgenden Kurve berührten sich die beiden, das Spiel verwarnte Spirit. Danach lag er in der Spitzengruppe hinter Crashturtle2000 und The_White_Epic. Nach der roten Flagge in Runde 9 lag er in der Spitzengruppe. Als White in Runde 11 nach dem Duell mit Schuppi2010 in der Mauer landete, ging er nach vorne und führte ab Runde 12. Kurz zuvor in Runde 11 gab es Seite an Seite mit Crashturtle2000 einen leichten Kontakt, für den er die zweite Verwarnung bekam. Er gewann mit 2,7 s Vorsprung auf Schuppi2010."
                                                           },
                                                           {
                                                               "t":  "Start und Runde 1",
@@ -5659,15 +6068,15 @@
                                                           },
                                                           {
                                                               "t":  "Zweikämpfe",
-                                                              "x":  "In beiden Läufen ist von Spirit kein Kontakt zu sehen. Nach dem Neustart im Sprint ging er sauber an die Spitze, im Rennen musste er kaum kämpfen."
+                                                              "x":  "Sein eigenes Video zeigt im Sprint zwei leichte Kontakte: in Runde 5 mit Schuppi2010 und in Runde 11 mit Crashturtle2000, beide Male wurde Spirit verwarnt, eine Zeitstrafe gab es nicht. Im Rennen musste er kaum kämpfen und hatte keinen Kontakt."
                                                           },
                                                           {
                                                               "t":  "Fehler und Strafen",
-                                                              "x":  "Im Rennen bekam er in Runde 18 eine 3-s-Zeitstrafe für Abkürzen. Das war unnötig, denn sein Vorsprung war groß genug und das Risiko an der Streckenbegrenzung brachte nichts. Im Sprint gab es keine Strafe. Dreher oder Abflüge sind nicht bekannt."
+                                                              "x":  "Im Rennen bekam er in Runde 18 eine 3-s-Zeitstrafe für Abkürzen. Das war unnötig, denn sein Vorsprung war groß genug und das Risiko an der Streckenbegrenzung brachte nichts. Im Sprint gab es zwei Kollisionsverwarnungen, aber keine Zeitstrafe. Dreher oder Abflüge sind nicht bekannt."
                                                           },
                                                           {
                                                               "t":  "Fazit",
-                                                              "x":  "Spirits stärkstes Wochenende: Pole, Sprintsieg und Rennsieg. Er fuhr fehlerfrei und abgeklärt. Abzug gibt es nur für die 3-s-Strafe und dafür, dass Schuppi2010 im Rennen das schnellere Auto hatte."
+                                                              "x":  "Spirits stärkstes Wochenende: Pole, Sprintsieg und Rennsieg. Ohne Dreher oder Abflug, aber im Sprint mit zwei Kontakten im Zweikampf. Abzug gibt es dafür, für die 3-s-Strafe und dafür, dass Schuppi2010 im Rennen das schnellere Auto hatte. Die Liga hat Spirit inzwischen aus der Wertung des Rennens genommen."
                                                           }
                                                       ]
                                       }
@@ -5840,7 +6249,7 @@
                    {
                        "id":  "schuppi",
                        "gesamt":  {
-                                      "kritik":  "Schuppi2010 fährt seit dem Wochenende in Las Vegas und Abu Dhabi in der Wertung und war dort sofort Spitze: P2 im Sprint, P3 im Rennen und die klar schnellste Rennrunde. Das Tempo reicht für Siege. Punkte kosteten ihn Fehler an der Boxengasse, gesammelte Track-Limits-Warnungen und ein Zweikampf, in dem er White außen zu wenig Platz ließ.",
+                                      "kritik":  "Schuppi2010 fährt seit dem Wochenende in Las Vegas und Abu Dhabi in der Wertung und war dort sofort Spitze: P2 im Sprint, P3 im Rennen und die klar schnellste Rennrunde. Das Tempo reicht für Siege. Punkte kosteten ihn Fehler an der Boxengasse, gesammelte Track-Limits-Warnungen und ein Zweikampf, in dem er White außen zu wenig Platz ließ. In Brasilien holte er die Pole und war auf der Strecke Zweiter, verlor durch zweimal zu schnelles Fahren in der Boxengasse aber zwei Plätze.",
                                       "staerken":  [
                                                        "Rennpace",
                                                        "Quali-Tempo",
@@ -5930,6 +6339,73 @@
                                                           {
                                                               "t":  "Fazit",
                                                               "x":  "Ein beeindruckendes erstes Wochenende in der Wertung: P2 und P3, dazu die schnellste Rennrunde mit großem Vorsprung. Das Tempo reicht für Siege. Was fehlt, ist Disziplin an der Boxengasse und bei Track Limits, die ihn im Rennen den zweiten Platz kosteten."
+                                                          }
+                                                      ]
+                                      },
+                                      {
+                                          "s":  "s1",
+                                          "r":  "r10",
+                                          "tempo":  37,
+                                          "rv":  17,
+                                          "kon":  11,
+                                          "sau":  12,
+                                          "kurz":  "Pole und auf der Strecke P2 mit dem Tempo für den Sieg, aber zweimal zu schnell in der Boxengasse. Eine der beiden Strafen saß er nicht ab, die 10 s kamen aufs Ergebnis: im Spiel P4, offiziell P3.",
+                                          "quelle":  "Kein eigenes Video. Bewertet aus den Videos von Mesota, The_White_Epic, JokerFinn06 und Spirit sowie Quali-, Ergebnis-, Ereignis- und Boxenstopp-Reiter aus dem Spiel.",
+                                          "fakten":  {
+                                                         "quali":  "Pole · 1:09.331 (0,159 s vor Spirit, 0,184 s vor JokerFinn06)",
+                                                         "start":  "P1",
+                                                         "ziel":  "Auf der Strecke P2 · im Spiel nach 10-s-Strafe P4 (11,458 s hinter Spirit) · offiziell P3",
+                                                         "runde":  "1:12.359",
+                                                         "stopps":  "2 (Runde 16 Soft auf Medium, Runde 50 auf Intermediates)",
+                                                         "strafen":  "Zweimal 10 s für zu schnelles Fahren in der Boxengasse (Runde 16 und 50), davon eine nicht abgesessen und am Ende aufs Ergebnis gerechnet"
+                                                     },
+                                          "noten":  {
+                                                        "tempo":  "Pole mit 1:09.331 und im Rennen eine der schnellsten Runden (1:12.359). Er war neben Spirit der Schnellste im Feld.",
+                                                        "rv":  "Er führte die ersten Runden und überholte White in Runde 66 auf der Strecke. Am Ende verlor er durch die eigenen Strafen zwei Plätze.",
+                                                        "kon":  "Zweimal derselbe Fehler an der Boxengasse an einem Tag. Auf der Strecke selbst sind keine Fehler zu sehen.",
+                                                        "sau":  "Keine Kontakte. Die Strafen waren Regelverstöße an der Box, keine Fehler im Zweikampf."
+                                                    },
+                                          "pos":  [
+                                                      "Pole im Saisonfinale.",
+                                                      "Auf der Strecke P2 mit dem Tempo der Spitze.",
+                                                      "Sauberes Überholmanöver gegen White in Runde 66."
+                                                  ],
+                                          "neg":  [
+                                                      "Zweimal zu schnell in der Boxengasse (Runde 16 und 50).",
+                                                      "Eine Strafe nicht abgesessen, dadurch 10 s aufs Ergebnis und zwei Plätze verloren."
+                                                  ],
+                                          "besser":  [
+                                                         "Den Pitlimiter rechtzeitig vor der Boxeneinfahrt aktivieren.",
+                                                         "Offene Strafen beim nächsten Stopp absitzen."
+                                                     ],
+                                          "analyse":  [
+                                                          {
+                                                              "t":  "Qualifying",
+                                                              "x":  "Pole mit 1:09.331, 0,159 s vor Spirit und 0,184 s vor JokerFinn06. Nach Abu Dhabi war es sein zweites Wochenende, und wieder war er im Quali ganz vorne."
+                                                          },
+                                                          {
+                                                              "t":  "Start und Runde 1",
+                                                              "x":  "Er verteidigte die Pole am Start und führte das Rennen an. Spirit blieb dicht dahinter und übernahm nach einigen Runden die Führung."
+                                                          },
+                                                          {
+                                                              "t":  "Rennverlauf und Pace",
+                                                              "x":  "Mit dem frühesten Stopp der Spitze in Runde 16 fiel er zunächst zurück und kam nach den Stopps der anderen wieder auf P2 und P3. Ab Runde 52 lag er hinter White auf P3 und ging in Runde 66 auf der Strecke an ihm vorbei. Er kam als Zweiter auf der Strecke ins Ziel."
+                                                          },
+                                                          {
+                                                              "t":  "Strategie und Boxenstopps",
+                                                              "x":  "Zwei Stopps: Runde 16 von Soft auf Medium, Runde 50 auf Intermediates. Bei beiden Stopps fuhr er zu schnell in die Boxengasse und bekam jeweils 10 s. Eine Strafe blieb offen und wurde am Ende auf seine Zeit gerechnet."
+                                                          },
+                                                          {
+                                                              "t":  "Zweikämpfe",
+                                                              "x":  "Das Duell mit White in Runde 66 entschied er ohne Kontakt für sich. Im Ereignis-Reiter steht keine Kollision für ihn."
+                                                          },
+                                                          {
+                                                              "t":  "Fehler und Strafen",
+                                                              "x":  "Zweimal 10 s für zu schnelles Fahren in der Boxengasse, in Runde 16 und Runde 50. Die nicht abgesessene Strafe kostete ihn am Ende P2 auf der Strecke: Im Spiel fiel er hinter White und Mesota auf P4 zurück. Offiziell wurde es P3."
+                                                          },
+                                                          {
+                                                              "t":  "Fazit",
+                                                              "x":  "Vom Tempo her der stärkste Fahrer neben Spirit, mit Pole und P2 auf der Strecke. Der Sieg und P2 gingen durch zwei vermeidbare Fehler an der Boxengasse verloren. Dieselbe Schwäche hatte er schon in Abu Dhabi."
                                                           }
                                                       ]
                                       }
