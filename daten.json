@@ -906,7 +906,8 @@
      "fl": "white",
      "clean": "joker",
      "ot": "ds4",
-     "dotd": "ds4"
+     "dotd": "ds4",
+     "flTime": "1:07.160"
     },
     {
      "id": "r05",
@@ -1051,7 +1052,8 @@
        "p": 6
       }
      ],
-     "poleTime": "1:19.676"
+     "poleTime": "1:19.676",
+     "flTime": "1:21.797"
     },
     {
      "id": "r06",
@@ -1071,56 +1073,69 @@
        "d": "joker",
        "t": "rb",
        "a": true,
-       "p": 1
+       "p": 1,
+       "tm": "1:28:30.250",
+       "bl": "1:47.235"
       },
       {
        "d": "white",
        "t": "mer",
        "a": true,
-       "p": 2
+       "p": 2,
+       "tm": "+0.278",
+       "bl": "1:47.475"
       },
       {
        "d": "fuchs",
        "t": "fer",
        "a": true,
-       "p": 3
+       "p": 3,
+       "tm": "+25.557",
+       "bl": "1:48.802"
       },
       {
        "d": "mesota",
        "t": "mer",
        "a": true,
        "p": 4,
-       "bl": "1:46.002"
+       "bl": "1:46.002",
+       "tm": "+36.849"
       },
       {
        "d": "x0ts2jvy",
        "t": "rbr",
        "a": true,
-       "p": 5
+       "p": 5,
+       "bl": "1:49.713"
       },
       {
        "d": "luis",
        "t": "wil",
        "a": true,
-       "p": 6
+       "p": 6,
+       "tm": "+1:12.462",
+       "bl": "1:49.412"
       },
       {
        "d": "xdqaca26",
        "t": "fer",
        "a": true,
-       "p": 7
+       "p": 7,
+       "bl": "1:50.012"
       },
       {
        "d": "ds4",
        "t": "sau",
        "a": true,
-       "p": 8
+       "p": 8,
+       "bl": "1:47.897"
       },
       {
        "d": "tore",
        "t": "sau",
        "a": true,
-       "p": 9
+       "p": 9,
+       "bl": "1:48.721"
       },
       {
        "d": "schuppi",
@@ -1198,7 +1213,8 @@
        "p": 9
       }
      ],
-     "poleTime": "1:50.098"
+     "poleTime": "1:50.098",
+     "flTime": "1:46.002"
     },
     {
      "id": "r07",
@@ -1218,49 +1234,60 @@
        "d": "fuchs",
        "t": "fer",
        "a": true,
-       "p": 1
+       "p": 1,
+       "tm": "49:12.184",
+       "bl": "1:13.965"
       },
       {
        "d": "luis",
        "t": "wil",
        "a": true,
-       "p": 2
+       "p": 2,
+       "tm": "+4.968",
+       "bl": "1:14.048"
       },
       {
        "d": "white",
        "t": "mer",
        "a": true,
-       "p": 3
+       "p": 3,
+       "tm": "+8.606",
+       "bl": "1:13.600"
       },
       {
        "d": "x0ts2jvy",
        "t": "rbr",
        "a": true,
-       "p": 4
+       "p": 4,
+       "bl": "1:13.841"
       },
       {
        "d": "mesota",
        "t": "mer",
        "a": true,
-       "p": 5
+       "p": 5,
+       "bl": "1:13.680"
       },
       {
        "d": "xiued451",
        "t": "mcl",
        "a": true,
-       "p": 6
+       "p": 6,
+       "bl": "1:13.723"
       },
       {
        "d": "joker",
        "t": "rb",
        "a": true,
-       "s": "DNF"
+       "s": "DNF",
+       "bl": "1:13.639"
       },
       {
        "d": "xksekzb1",
        "t": "",
        "a": true,
-       "s": "DNS"
+       "s": "DNS",
+       "bl": "1:13.974"
       }
      ],
      "sprint": {
@@ -1268,37 +1295,50 @@
        {
         "d": "joker",
         "t": "rb",
-        "p": 1
+        "p": 1,
+        "tm": "20:23.183",
+        "bl": "1:30.203"
        },
        {
         "d": "mesota",
         "t": "mer",
-        "p": 3
+        "p": 3,
+        "tm": "+4.581",
+        "bl": "1:30.418"
        },
        {
         "d": "white",
         "t": "mer",
-        "p": 2
+        "p": 2,
+        "tm": "+6.457",
+        "bl": "1:31.333"
        },
        {
         "d": "luis",
         "t": "wil",
-        "p": 4
+        "p": 4,
+        "tm": "+8.107",
+        "bl": "1:30.834"
        },
        {
         "d": "fuchs",
         "t": "fer",
-        "p": 5
+        "p": 5,
+        "tm": "+14.510",
+        "bl": "1:31.145"
        },
        {
         "d": "x0ts2jvy",
         "t": "rbr",
-        "p": 6
+        "p": 6,
+        "bl": "1:30.900"
        },
        {
         "d": "xiued451",
         "t": "mcl",
-        "p": 7
+        "p": 7,
+        "tm": "+35.802",
+        "bl": "1:33.204"
        }
       ],
       "name": "Großer Preis von Großbritannien",
@@ -1310,7 +1350,50 @@
      "clean": "luis",
      "dotd": "fuchs",
      "fl": "white",
-     "pole": "mesota"
+     "pole": "mesota",
+     "quali": [
+      {
+       "d": "mesota",
+       "p": 1,
+       "tm": "1:11.365"
+      },
+      {
+       "d": "joker",
+       "p": 2,
+       "tm": "1:12.371"
+      },
+      {
+       "d": "xksekzb1",
+       "p": 3,
+       "tm": "1:12.954"
+      },
+      {
+       "d": "x0ts2jvy",
+       "p": 4,
+       "tm": "1:14.481"
+      },
+      {
+       "d": "luis",
+       "p": 5,
+       "tm": "1:15.245"
+      },
+      {
+       "d": "xiued451",
+       "p": 6,
+       "tm": "1:17.264"
+      },
+      {
+       "d": "fuchs",
+       "p": 7,
+       "tm": "1:24.466"
+      },
+      {
+       "d": "white",
+       "p": 8
+      }
+     ],
+     "flTime": "1:13.600",
+     "poleTime": "1:11.365"
     },
     {
      "id": "r08",
@@ -1330,68 +1413,132 @@
        "d": "joker",
        "t": "rb",
        "a": true,
-       "p": 1
+       "p": 1,
+       "bl": "1:19.669"
       },
       {
        "d": "white",
        "t": "mer",
        "a": true,
-       "p": 2
+       "p": 2,
+       "bl": "1:19.647"
       },
       {
        "d": "mesota",
        "t": "mer",
        "a": true,
-       "p": 3
+       "p": 3,
+       "bl": "1:19.543"
       },
       {
        "d": "crash",
        "t": "rbr",
        "a": true,
-       "p": 4
+       "p": 4,
+       "bl": "1:20.309"
       },
       {
        "d": "xiued451",
        "t": "mcl",
        "a": true,
-       "p": 5
+       "p": 5,
+       "bl": "1:21.041"
       },
       {
        "d": "fuchs",
        "t": "fer",
        "a": true,
-       "p": 6
+       "p": 6,
+       "bl": "1:20.699"
       },
       {
        "d": "x0ts2jvy",
        "t": "rbr",
        "a": true,
-       "p": 7
+       "p": 7,
+       "bl": "1:20.892"
       },
       {
        "d": "xdqaca26",
        "t": "fer",
        "a": true,
-       "p": 8
+       "p": 8,
+       "bl": "1:21.124"
       },
       {
        "d": "luis",
        "t": "wil",
        "a": true,
-       "s": "DNF"
+       "s": "DNF",
+       "bl": "1:20.883"
       },
       {
        "d": "xksekzb1",
        "t": "",
        "a": true,
-       "s": "DNS"
+       "s": "DNS",
+       "bl": "1:19.402"
       }
      ],
      "ot": "x0ts2jvy",
      "clean": "white",
      "fl": "xksekzb1",
      "dotd": "xksekzb1",
-     "pole": "xksekzb1"
+     "pole": "xksekzb1",
+     "quali": [
+      {
+       "d": "xksekzb1",
+       "p": 1,
+       "tm": "1:14.832"
+      },
+      {
+       "d": "white",
+       "p": 2,
+       "tm": "1:15.698"
+      },
+      {
+       "d": "joker",
+       "p": 3,
+       "tm": "1:15.884"
+      },
+      {
+       "d": "mesota",
+       "p": 4,
+       "tm": "1:16.005"
+      },
+      {
+       "d": "crash",
+       "p": 5,
+       "tm": "1:16.039"
+      },
+      {
+       "d": "luis",
+       "p": 6,
+       "tm": "1:16.295"
+      },
+      {
+       "d": "x0ts2jvy",
+       "p": 7,
+       "tm": "1:16.507"
+      },
+      {
+       "d": "xiued451",
+       "p": 8,
+       "tm": "1:17.442"
+      },
+      {
+       "d": "fuchs",
+       "p": 9,
+       "tm": "1:17.496"
+      },
+      {
+       "d": "xdqaca26",
+       "p": 10,
+       "tm": "1:19.445"
+      }
+     ],
+     "flTime": "1:19.402",
+     "poleTime": "1:14.832"
     },
     {
      "id": "r09",
@@ -1405,55 +1552,73 @@
      "slot": "R1",
      "time": "19:00",
      "weather": "night",
-     "laps": "",
+     "laps": "29",
      "results": [
       {
        "d": "x0ts2jvy",
        "t": "rbr",
        "a": true,
-       "p": 1
+       "p": 1,
+       "tm": "43:57.477",
+       "bl": "1:28.186"
       },
       {
        "d": "schuppi",
        "t": "haa",
        "a": true,
-       "p": 2
+       "p": 2,
+       "tm": "+1.947",
+       "bl": "1:26.987",
+       "ig": "+13 s",
+       "igw": "Rasen in der Boxengasse +10 s (R9), mehrere Warnungen +3 s (R19)"
       },
       {
        "d": "luis",
        "t": "wil",
        "a": true,
-       "p": 3
+       "p": 3,
+       "tm": "+8.043",
+       "bl": "1:28.404"
       },
       {
        "d": "white",
        "t": "mer",
        "a": true,
-       "p": 4
+       "p": 4,
+       "tm": "+10.160",
+       "bl": "1:27.703"
       },
       {
        "d": "fuchs",
        "t": "fer",
        "a": true,
-       "p": 5
+       "p": 5,
+       "tm": "+11.690",
+       "bl": "1:27.894"
       },
       {
        "d": "joker",
        "t": "rb",
        "a": true,
-       "p": 6
+       "p": 6,
+       "tm": "+11.762",
+       "bl": "1:27.860"
       },
       {
        "d": "mesota",
        "t": "mer",
        "a": true,
-       "p": 7
+       "p": 7,
+       "tm": "+24.917",
+       "bl": "1:28.352"
       },
       {
        "d": "crash",
        "t": "rbr",
        "a": true,
-       "p": 8
+       "p": 8,
+       "tm": "+29.543",
+       "bl": "1:28.210"
       },
       {
        "d": "xksekzb1",
@@ -1467,42 +1632,55 @@
        {
         "d": "fuchs",
         "t": "fer",
-        "p": 3
+        "p": 3,
+        "bl": "1:35.759",
+        "tm": "+6.660"
        },
        {
         "d": "luis",
         "t": "wil",
-        "p": 2
+        "p": 2,
+        "bl": "1:36.475",
+        "tm": "+7.819"
        },
        {
         "d": "mesota",
         "t": "mer",
-        "p": 4
+        "p": 4,
+        "bl": "1:35.949",
+        "tm": "+7.911"
        },
        {
         "d": "white",
         "t": "mer",
-        "p": 5
+        "p": 5,
+        "bl": "1:36.543",
+        "tm": "+22.109"
        },
        {
         "d": "x0ts2jvy",
         "t": "rbr",
-        "p": 7
+        "p": 7,
+        "bl": "1:35.882"
        },
        {
         "d": "joker",
         "t": "rb",
-        "p": 8
+        "p": 8,
+        "bl": "1:35.423"
        },
        {
         "d": "crash",
         "t": "rbr",
-        "p": 6
+        "p": 6,
+        "bl": "1:36.656"
        },
        {
         "d": "schuppi",
         "t": "haa",
-        "p": 1
+        "p": 1,
+        "bl": "1:35.500",
+        "tm": "37:25.027"
        }
       ],
       "name": "Großer Preis von Las Vegas",
@@ -1514,7 +1692,55 @@
      "ot": "luis",
      "clean": "luis",
      "fl": "schuppi",
-     "pole": "schuppi"
+     "pole": "schuppi",
+     "quali": [
+      {
+       "d": "xksekzb1",
+       "p": 1,
+       "tm": "1:24.021"
+      },
+      {
+       "d": "joker",
+       "p": 2,
+       "tm": "1:24.299"
+      },
+      {
+       "d": "schuppi",
+       "p": 3,
+       "tm": "1:24.418"
+      },
+      {
+       "d": "x0ts2jvy",
+       "p": 4,
+       "tm": "1:24.518"
+      },
+      {
+       "d": "crash",
+       "p": 5,
+       "tm": "1:24.795"
+      },
+      {
+       "d": "mesota",
+       "p": 6,
+       "tm": "1:24.831"
+      },
+      {
+       "d": "white",
+       "p": 7,
+       "tm": "1:25.109"
+      },
+      {
+       "d": "luis",
+       "p": 8,
+       "tm": "1:25.124"
+      },
+      {
+       "d": "fuchs",
+       "p": 9,
+       "tm": "1:26.417"
+      }
+     ],
+     "flTime": "1:26.987"
     },
     {
      "id": "r10",
@@ -1534,43 +1760,57 @@
        "d": "white",
        "t": "mer",
        "a": true,
-       "p": 1
+       "p": 1,
+       "tm": "1:31:02.122",
+       "bl": "1:12.313"
       },
       {
        "d": "mesota",
        "t": "mer",
        "a": true,
-       "p": 2
+       "p": 2,
+       "tm": "+5.037",
+       "bl": "1:12.503"
       },
       {
        "d": "schuppi",
        "t": "haa",
        "a": true,
-       "p": 3
+       "p": 3,
+       "tm": "+7.305",
+       "bl": "1:12.359"
       },
       {
        "d": "joker",
        "t": "rb",
        "a": true,
-       "p": 4
+       "p": 4,
+       "tm": "+7.761",
+       "bl": "1:12.302"
       },
       {
        "d": "crash",
        "t": "rbr",
        "a": true,
-       "p": 5
+       "p": 5,
+       "tm": "+41.503",
+       "bl": "1:12.188"
       },
       {
        "d": "xdqaca26",
        "t": "fer",
        "a": true,
-       "p": 6
+       "p": 6,
+       "tm": "+1 Runde",
+       "bl": "1:13.470"
       },
       {
        "d": "x0ts2jvy",
        "t": "rbr",
        "a": true,
-       "p": 7
+       "p": 7,
+       "tm": "+2 Runden",
+       "bl": "1:12.611"
       },
       {
        "d": "xksekzb1",
@@ -1584,7 +1824,44 @@
      "dotd": "mesota",
      "ot": "joker",
      "clean": "joker",
-     "pole": "schuppi"
+     "pole": "schuppi",
+     "quali": [
+      {
+       "d": "schuppi",
+       "p": 1,
+       "tm": "1:09.331"
+      },
+      {
+       "d": "joker",
+       "p": 2,
+       "tm": "1:09.515"
+      },
+      {
+       "d": "crash",
+       "p": 3,
+       "tm": "1:09.541"
+      },
+      {
+       "d": "white",
+       "p": 4,
+       "tm": "1:09.586"
+      },
+      {
+       "d": "mesota",
+       "p": 5,
+       "tm": "1:09.777"
+      },
+      {
+       "d": "x0ts2jvy",
+       "p": 6,
+       "tm": "1:09.786"
+      },
+      {
+       "d": "xdqaca26",
+       "p": 7,
+       "tm": "1:10.468"
+      }
+     ]
     }
    ],
    "penalties": [
@@ -1660,6 +1937,331 @@
     1,
     0
    ]
+  },
+  {
+   "id": "mini",
+   "name": "Mini-Saison",
+   "game": "F1 25",
+   "demo": false,
+   "points": [
+    20,
+    16,
+    13,
+    11,
+    9,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "flPoint": 1,
+   "flTop10": false,
+   "polePoint": 1,
+   "cleanPoint": 1,
+   "otPoint": 1,
+   "attendPoint": 1,
+   "dotdPoint": 1,
+   "teams": [
+    {
+     "id": "rbr",
+     "name": "Red Bull",
+     "color": "#3671C6"
+    },
+    {
+     "id": "mcl",
+     "name": "McLaren",
+     "color": "#FF8000"
+    },
+    {
+     "id": "fer",
+     "name": "Ferrari",
+     "color": "#E8002D"
+    },
+    {
+     "id": "mer",
+     "name": "Mercedes",
+     "color": "#27F4D2"
+    },
+    {
+     "id": "ast",
+     "name": "Aston Martin",
+     "color": "#229971"
+    },
+    {
+     "id": "alp",
+     "name": "Alpine",
+     "color": "#0093CC"
+    },
+    {
+     "id": "wil",
+     "name": "Williams",
+     "color": "#64C4FF"
+    },
+    {
+     "id": "rb",
+     "name": "Racing Bulls",
+     "color": "#6692FF"
+    },
+    {
+     "id": "haa",
+     "name": "Haas",
+     "color": "#B6BABD"
+    },
+    {
+     "id": "sau",
+     "name": "Kick Sauber",
+     "color": "#52E252"
+    }
+   ],
+   "sprintPoints": [
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+   ],
+   "note": "Zwischensaison vor Saison 2 · 25 % Renndistanz · Startzeiten werden noch abgestimmt",
+   "drivers": [
+    {
+     "id": "joker",
+     "name": "JokerFinn06",
+     "team": "rb",
+     "nat": "de",
+     "active": true,
+     "role": "stamm"
+    },
+    {
+     "id": "white",
+     "name": "The_White_Epic",
+     "team": "mer",
+     "nat": "de",
+     "active": true,
+     "role": "stamm"
+    },
+    {
+     "id": "schuppi",
+     "name": "Schuppi2010",
+     "team": "haa",
+     "nat": "de",
+     "active": true,
+     "role": "stamm"
+    },
+    {
+     "id": "mesota",
+     "name": "Mesota",
+     "team": "mer",
+     "nat": "de",
+     "active": true,
+     "role": "stamm"
+    },
+    {
+     "id": "luis",
+     "name": "Mehlone",
+     "team": "wil",
+     "nat": "pt",
+     "active": true,
+     "role": "stamm"
+    },
+    {
+     "id": "ds4",
+     "name": "Italian Gamer",
+     "team": "sau",
+     "nat": "it",
+     "active": true,
+     "role": "stamm"
+    },
+    {
+     "id": "fuchs",
+     "name": "DON-FUCHSER88",
+     "team": "fer",
+     "nat": "de",
+     "active": true,
+     "role": "stamm"
+    },
+    {
+     "id": "dbred",
+     "name": "Ben",
+     "team": "haa",
+     "nat": "",
+     "active": true,
+     "role": "stamm"
+    },
+    {
+     "id": "tore",
+     "name": "Tore79",
+     "team": "sau",
+     "nat": "it",
+     "active": true,
+     "role": "stamm"
+    },
+    {
+     "id": "crash",
+     "name": "Crashturtle2000",
+     "team": "rbr",
+     "nat": "de",
+     "active": true,
+     "role": "stamm"
+    },
+    {
+     "id": "lewin",
+     "name": "Lewin86535",
+     "team": "",
+     "nat": "",
+     "active": true,
+     "role": "ersatz"
+    },
+    {
+     "id": "xw9zsshm",
+     "name": "Leokobra",
+     "team": "rb",
+     "nat": "de",
+     "active": true
+    },
+    {
+     "id": "x0ts2jvy",
+     "name": "Max",
+     "team": "rbr",
+     "nat": "de",
+     "active": true
+    },
+    {
+     "id": "xdqaca26",
+     "name": "Danolo Frenzi",
+     "team": "fer",
+     "nat": "de",
+     "active": true
+    },
+    {
+     "id": "xksekzb1",
+     "name": "Spirit",
+     "team": "",
+     "nat": "de",
+     "active": true,
+     "role": "ersatz"
+    },
+    {
+     "id": "xiued451",
+     "name": "David",
+     "team": "mcl",
+     "nat": "de",
+     "active": true
+    },
+    {
+     "id": "x4h520sp",
+     "name": "Fastest",
+     "team": "ast",
+     "nat": "de",
+     "active": true
+    }
+   ],
+   "races": [
+    {
+     "id": "r01",
+     "name": "Großer Preis von Australien",
+     "short": "AUS",
+     "flag": "au",
+     "track": "Albert Park",
+     "date": "2026-12-11",
+     "dateLabel": "Freitag, 11. Dezember",
+     "weekend": 1,
+     "slot": "R1",
+     "time": "",
+     "weather": "",
+     "laps": "",
+     "results": [],
+     "weLabel": "11.–13. Dezember"
+    },
+    {
+     "id": "r02",
+     "name": "Großer Preis von China",
+     "short": "CHN",
+     "flag": "cn",
+     "track": "Shanghai International Circuit",
+     "date": "2026-12-12",
+     "dateLabel": "Samstag, 12. Dezember",
+     "weekend": 1,
+     "slot": "R2",
+     "time": "",
+     "weather": "",
+     "laps": "",
+     "results": [],
+     "weLabel": "11.–13. Dezember"
+    },
+    {
+     "id": "r03",
+     "name": "Großer Preis von Miami",
+     "short": "MIA",
+     "flag": "us",
+     "track": "Miami International Autodrome",
+     "date": "2026-12-13",
+     "dateLabel": "Sonntag, 13. Dezember",
+     "weekend": 1,
+     "slot": "R3",
+     "time": "",
+     "weather": "",
+     "laps": "",
+     "results": [],
+     "weLabel": "11.–13. Dezember"
+    },
+    {
+     "id": "r04",
+     "name": "Großer Preis von Spanien",
+     "short": "ESP",
+     "flag": "es",
+     "track": "Barcelona",
+     "date": "2026-12-18",
+     "dateLabel": "Freitag, 18. Dezember",
+     "weekend": 2,
+     "slot": "R1",
+     "time": "",
+     "weather": "",
+     "laps": "",
+     "results": [],
+     "weLabel": "18.–20. Dezember"
+    },
+    {
+     "id": "r05",
+     "name": "Großer Preis von Belgien",
+     "short": "BEL",
+     "flag": "be",
+     "track": "Spa-Francorchamps",
+     "date": "2026-12-19",
+     "dateLabel": "Samstag, 19. Dezember",
+     "weekend": 2,
+     "slot": "R2",
+     "time": "",
+     "weather": "",
+     "laps": "",
+     "results": [],
+     "weLabel": "18.–20. Dezember"
+    },
+    {
+     "id": "r06",
+     "name": "Großer Preis von Mexiko",
+     "short": "MEX",
+     "flag": "mx",
+     "track": "Mexiko-Stadt",
+     "date": "2026-12-20",
+     "dateLabel": "Sonntag, 20. Dezember",
+     "weekend": 2,
+     "slot": "R3",
+     "time": "",
+     "weather": "",
+     "laps": "",
+     "results": [],
+     "weLabel": "18.–20. Dezember"
+    }
+   ],
+   "penalties": []
   },
   {
    "id": "s2",

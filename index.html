@@ -1636,15 +1636,15 @@ function viewKalender(){
   races.forEach(function(r){if(!nextId&&!done(r)&&(!r.date||lastDay(r)>=t))nextId=r.id;});
   var weekends={};races.forEach(function(r){if(r.weekend)weekends[r.weekend]=1;});
   var nWe=Object.keys(weekends).length;
-  var h=filters(s,false)+demoBanner(s)+'<div class="sec-head"><div><h2>Rennkalender</h2><p class="meta">'+esc(s.name)+(nWe?' · '+nWe+' Rennwochenenden':'')+' · '+races.length+' Rennen</p></div></div>';
+  var h=filters(s,false)+demoBanner(s)+'<div class="sec-head"><div><h2>Rennkalender</h2><p class="meta">'+esc(s.name)+(nWe?' · '+nWe+' Rennwochenenden':'')+' · '+races.length+' Rennen</p>'+(s.note?'<p class="meta"><b>'+esc(s.note)+'</b></p>':'')+'</div></div>';
   if(!races.length) return h+emptyBox('Noch keine Rennen eingetragen','In der Verwaltung fügst du Rennen mit Datum und Uhrzeit hinzu.');
   h+='<div class="tbl-wrap"><table><thead><tr><th>Rennen</th><th>Grand Prix</th><th>Strecke</th><th>Datum</th><th>Uhrzeit</th><th>Wetter</th><th>Sieger</th><th></th></tr></thead><tbody>';
   var lastWe=null;
   races.forEach(function(r,i){
-    if(r.weekend&&r.weekend!==lastWe){lastWe=r.weekend;h+='<tr class="wk"><td colspan="8">Rennwochenende '+esc(r.weekend)+(r.dateLabel?' · '+esc(r.dateLabel):'')+'</td></tr>';}
+    if(r.weekend&&r.weekend!==lastWe){lastWe=r.weekend;h+='<tr class="wk"><td colspan="8">Rennwochenende '+esc(r.weekend)+(r.weLabel||r.dateLabel?' · '+esc(r.weLabel||r.dateLabel):'')+'</td></tr>';}
     var win=done(r)?raceOrder(r)[0]:null;
     var status=done(r)?(win&&!win.s?'<span class="drv">'+esc(dName(s,win.d))+'</span>':'–'):r.id===nextId?'<span class="badge next">Nächstes Rennen</span>':'<span class="badge open">Ausstehend</span>';
-    h+='<tr><td>'+(r.slot?'<span class="slot">'+esc(r.slot)+'</span>':'<span class="pos">'+(i+1)+'</span>')+'</td><td>'+flag(r.flag)+' '+esc(r.name)+(r.full?'<span class="badge full sm">100 % · ×2</span>':'')+(r.sprint?'<span class="badge sprint sm">Sprint'+(sprintVenue(r).own?' · '+esc(sprintVenue(r).track):'')+'</span>':'')+'</td><td class="muted">'+esc(r.track)+'</td><td>'+esc(dLabel(r))+'</td><td>'+(r.time?esc(r.time)+' Uhr':'–')+'</td><td>'+(wx(r.weather)||'<span class="muted">–</span>')+'</td><td>'+status+'</td>'+
+    h+='<tr><td>'+(r.slot?'<span class="slot">'+esc(r.slot)+'</span>':'<span class="pos">'+(i+1)+'</span>')+'</td><td>'+flag(r.flag)+' '+esc(r.name)+(r.full?'<span class="badge full sm">100 % · ×2</span>':'')+(r.sprint?'<span class="badge sprint sm">Sprint'+(sprintVenue(r).own?' · '+esc(sprintVenue(r).track):'')+'</span>':'')+'</td><td class="muted">'+esc(r.track)+'</td><td>'+esc(dLabel(r))+'</td><td>'+(r.time?esc(r.time)+' Uhr':done(r)?'–':'<span class="muted">folgt</span>')+'</td><td>'+(wx(r.weather)||'<span class="muted">–</span>')+'</td><td>'+status+'</td>'+
       '<td><button class="btn small" data-act="openRace" data-id="'+esc(r.id)+'">'+(done(r)?'Ergebnis':'Details')+'</button></td></tr>';
   });
   return h+'</tbody></table></div>';
