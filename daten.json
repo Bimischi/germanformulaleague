@@ -1233,34 +1233,34 @@
        "p": 3
       },
       {
-       "d": "xksekzb1",
-       "t": "mcl",
-       "a": true,
-       "p": 4
-      },
-      {
        "d": "x0ts2jvy",
        "t": "rbr",
        "a": true,
-       "p": 5
+       "p": 4
       },
       {
        "d": "mesota",
        "t": "mer",
        "a": true,
-       "p": 6
+       "p": 5
       },
       {
        "d": "xiued451",
        "t": "mcl",
        "a": true,
-       "p": 7
+       "p": 6
       },
       {
        "d": "joker",
        "t": "rb",
        "a": true,
        "s": "DNF"
+      },
+      {
+       "d": "xksekzb1",
+       "t": "",
+       "a": true,
+       "s": "DNS"
       }
      ],
      "sprint": {
