@@ -115,6 +115,69 @@
         {"h": "Wer wechselt wirklich?", "t": "Bekannt sind die aktuellen Teams, die WM-Punkte und die öffentlich geäußerten Wechselgedanken. Nicht bekannt sind konkrete Verhandlungen, Verträge und Laufzeiten, bestätigte Wechsel und die Fahrerpaarungen für Saison 2."}
       ],
       "fz": "Das Fahrerkarussell dreht sich. Alle genannten Wechsel beruhen auf Gesprächen und Gerüchten und sind keine offiziellen Bestätigungen der GFL oder der Teams."
+    },
+    {
+      "id": "tt8",
+      "date": "2026-12-02",
+      "kind": "Transfer-Update",
+      "ha": "SAISON 2:",
+      "hb": "DIE WECHSEL SIND FIX!",
+      "sub": "Sonderausgabe: JokerFinn06 zu Red Bull, das Mercedes-Duo zu McLaren, Mehlone zu den Racing Bulls.",
+      "tiktok": "https://www.tiktok.com/@germanformulaleague0/photo/7714756765161622823",
+      "abschnitte": [
+        {"h": "JokerFinn06: Racing Bulls › Red Bull", "t": "Aufstieg ins Werksteam zum Start von Saison 2. JokerFinn06 ist einer der formstärksten Fahrer der aktuellen Saison."},
+        {"h": "The_White_Epic & Mesota: Mercedes › McLaren", "t": "McLaren übernimmt das erfolgreiche Mercedes-Duo. Zusammen haben die beiden 309 Punkte für Mercedes geholt. Kann McLaren damit um die Team-WM kämpfen?"},
+        {"h": "Mehlone: Williams › Racing Bulls", "t": "Eine neue Herausforderung nach starken Auftritten, darunter ein Podium in Zandvoort."},
+        {"h": "Was ist noch offen?", "t": "Alle Transfers gelten erst ab Beginn von Saison 2, nicht sofort. Weitere Cockpits und Fahrerpaarungen sind noch nicht bestätigt."}
+      ],
+      "fz": "Ein Neustart für die GFL!"
+    },
+    {
+      "id": "tt9",
+      "date": "2026-12-02",
+      "kind": "Breaking News",
+      "ha": "EPIC & MESOTA",
+      "hb": "VERLASSEN McLAREN!",
+      "sub": "Vorzeitiger Ausstieg nach massiver Unzufriedenheit mit der Führung!",
+      "tiktok": "https://www.tiktok.com/@germanformulaleague0/photo/7714768050158898471",
+      "abschnitte": [
+        {"h": "Die Gründe", "t": "The_White_Epic und Mesota waren bei McLaren sehr unzufrieden. Vor allem Differenzen mit der Teamführung führten zum Bruch. Beide haben sich deshalb entschieden, McLaren vorzeitig zu verlassen."},
+        {"h": "Sauber-Wechsel geplant?", "t": "David und Spirit wollen laut aktuellen Informationen höchstwahrscheinlich zu Sauber wechseln. Der Wechsel ist noch nicht final bestätigt, gilt aber als sehr realistisch."}
+      ],
+      "fz": "McLaren verliert mit Epic und Mesota zwei Schlüsselfahrer nach internen Problemen und droht damit schon früh in Saison 2 ins Straucheln zu geraten. Nächste Entwicklung: Folgt der Sauber-Wechsel von David und Spirit?"
+    },
+    {
+      "id": "tt10",
+      "date": "2026-12-03",
+      "kind": "Titelkampf-Analyse",
+      "ha": "WM-KAMPF:",
+      "hb": "WER HOLT DEN TITEL?",
+      "sub": "Die Chancen von Epic, JokerFinn und Mesota im großen Finale-Check!",
+      "tiktok": "https://www.tiktok.com/@germanformulaleague0/photo/7715042909678030119",
+      "abschnitte": [
+        {"h": "Aktueller WM-Stand", "t": "The_White_Epic 165 Punkte, JokerFinn06 155 Punkte, Mesota 144 Punkte."},
+        {"h": "Die Ausgangslage", "t": "Epic führt mit 10 Punkten Vorsprung. JokerFinn liegt nur 10 Punkte zurück und ist der größte Verfolger. Mesota hat 21 Punkte Rückstand, aber noch eine rechnerische Chance."},
+        {"h": "Geschätzte Titelchancen", "t": "Nach einer Simulation von 250.000 Rennszenarien: Epic 67 %, JokerFinn 29 %, Mesota 4 %."},
+        {"h": "Epic: der Konstanz-König (67 %)", "t": "Vier Top-4-Ergebnisse in Folge, kaum Fehler und aktuell die beste Ausgangslage. Der klare Favorit."},
+        {"h": "JokerFinn: der gefährlichste Herausforderer (29 %)", "t": "Zwei Siege aus den letzten vier Rennen und eine starke Pace. Sein Ausfall in Zandvoort war unverschuldet, dort hatte er Podiumsspeed. Mit einem starken Finale kann er den Titel noch holen."},
+        {"h": "Mesota: der Außenseiter mit Potenzial (4 %)", "t": "An guten Tagen der Schnellste im Feld, doch zu viele kleine Fehler kosten wertvolle Punkte. Für den Titel braucht er ein perfektes Finale und Schützenhilfe."}
+      ],
+      "fz": "Epic hat den Titel aktuell am besten unter Kontrolle. JokerFinn ist der größte Verfolger und kann mit seiner starken Form noch die Wende schaffen. Mesota bleibt ein Außenseiter, aber im doppelt gewerteten Brasilien-Finale ist noch alles möglich!"
+    },
+    {
+      "id": "tt11",
+      "date": "2026-12-05",
+      "kind": "Vorbericht Las Vegas",
+      "ha": "LAS VEGAS:",
+      "hb": "SPRINT IM TITELKAMPF",
+      "sub": "Drei Fahrer, ein Titelkampf: Unter den Lichtern von Las Vegas geht es um bis zu 11 Punkte.",
+      "tiktok": "https://www.tiktok.com/@germanformulaleague0/photo/7715743328649645351",
+      "abschnitte": [
+        {"h": "WM-Stand vor dem Sprint", "t": "The_White_Epic 165 Punkte, JokerFinn06 155 Punkte, Mesota 144 Punkte (zuletzt vorliegender Stand)."},
+        {"h": "Die Ausgangslage", "t": "Epic führt mit 10 Punkten vor JokerFinn, der zuletzt zwei Rennen gewonnen hat. Mesota liegt 21 Punkte zurück, der Sprint bietet ihm die Chance, den Abstand zu verkürzen."},
+        {"h": "Was auf dem Spiel steht", "t": "Im Sprint von Las Vegas gibt es bis zu 11 Punkte. Direkt danach folgt das Rennen in Abu Dhabi."}
+      ],
+      "fz": "Bis zu 11 Punkte im Sprint: In Las Vegas kann sich der Titelkampf entscheidend verschieben."
     }
   ]
 }

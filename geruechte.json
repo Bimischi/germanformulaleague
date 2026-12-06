@@ -3,6 +3,24 @@
   "takt": 5,
   "ausgaben": [
     {
+      "id": "bf2",
+      "no": 2,
+      "date": "2026-12-06",
+      "ha": "PAUKENSCHLAG BEI MERCEDES:",
+      "hb": "MESOTA HÖRT AUF!",
+      "sub": "Der Mercedes-Pilot soll nach Saison 1 das Lenkrad abgeben. Im Fahrerlager wird schon geflüstert, dass er in Saison 2 ans Kommentatorenmikro wechselt.",
+      "intro": "Eigentlich wäre die nächste Ausgabe erst morgen erschienen, aber diese Nachricht kann nicht warten. Seit dem Wochenende in Abu Dhabi gibt es im Fahrerlager nur noch ein Thema: Mesota, Polesetter von Spa und Zandvoort und einer der schnellsten Fahrer der Liga, soll nach dieser Saison aufhören. Was dran ist, was dahintersteckt und was jetzt aus dem Cockpit wird, steht in dieser Sonderausgabe.",
+      "items": [
+        {"tag": "HEISS", "h": "Mesota legt den Helm weg", "t": "Laut Fahrerlager fährt Mesota nach Saison 1 keine Ligarennen mehr. Eine offizielle Erklärung gibt es noch nicht, aber die Gerüchte sind so laut, dass im Mercedes-Motorhome schon die Kisten gepackt werden. Für die GFL wäre es ein echter Verlust: Mesota stand in sechs von neun Rennen in den Top 4."},
+        {"tag": "GERÜCHT", "h": "Vom Cockpit in die Kommentatorenkabine?", "t": "Möglicherweise bleibt Mesota der Liga aber erhalten, nur auf der anderen Seite des Mikrofons. Gerüchten zufolge soll er in Saison 2 als Kommentator einsteigen. Wer jede Kurve aus dem Cockpit kennt, weiß genau, wo überholt wird und wo es kracht. Bestätigt ist davon nichts."},
+        {"tag": "FAKTEN", "h": "Stark gestartet …", "t": "Der Saisonstart war beeindruckend: P2 in Australien, P3 in Spanien, P2 in Kanada und P2 in Monza. Dazu kamen die Pole Positions in Spa und Zandvoort. In den ersten fünf Rennen lag sein Schnitt bei Platz 2,8. Lange galt Mesota als ernsthafter Titelkandidat."},
+        {"tag": "FAKTEN", "h": "… aber zuletzt schwächer", "t": "In den letzten Rennen lief es nicht mehr rund: P4 in Spa trotz Pole, P6 in Zandvoort nach einer Durchfahrtsstrafe, P4 in Imola nach zwischenzeitlicher Führung und zuletzt nur P8 in Abu Dhabi. Der Schnitt der letzten vier Rennen liegt bei Platz 5,5. Ob das mit dem Abschied zu tun hat, darüber wird viel spekuliert."},
+        {"tag": "THEORIE", "h": "Kopf schon woanders?", "t": "Die Redaktion hat eine Theorie: Wer gedanklich schon in der Kommentatorenkabine sitzt, fährt vielleicht nicht mehr mit dem letzten Risiko. Andere sagen, Mesota hatte schlicht Pech mit Strafen und Rennverläufen. Die Wahrheit kennt wohl nur er selbst."},
+        {"tag": "GERÜCHT", "h": "Wer bekommt das McLaren-Cockpit?", "t": "Eigentlich sollte Mesota in Saison 2 zusammen mit The_White_Epic zu McLaren wechseln. Hört er wirklich auf, wird dort ein Platz frei. Spirit und David, die ihr Cockpit schon verloren glaubten, dürfen wieder hoffen."}
+      ],
+      "fz": "Ob Mesota wirklich aufhört, ist noch nicht offiziell. Fest steht: Die GFL würde einen ihrer schnellsten Fahrer verlieren, und das Kommentatorenpult könnte einen bekommen, der jede Kurve kennt. Das nächste Paddock Magazin erscheint am 11.12."
+    },
+    {
       "id": "bf1",
       "no": 1,
       "date": "2026-12-02",

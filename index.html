@@ -2770,7 +2770,7 @@ function isoToday(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth
 function deDate(iso){var p=String(iso||'').split('-');return p.length===3?p[2]+'.'+p[1]+'.'+p[0]:iso;}
 function bfList(){var t=isoToday();return BF.filter(function(b){return b&&b.date&&b.date<=t;}).sort(function(a,b){return a.date<b.date?1:-1;});}
 function bfNext(b){var d=new Date(b.date+'T12:00:00');d.setDate(d.getDate()+BFT);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
-var BF_TAG={'BESTÄTIGT':'ok','GERÜCHT':'ru','HEISS':'hot','THEORIE':'th','FINALE':'hot','SAISON 2':'ok'};
+var BF_TAG={'BESTÄTIGT':'ok','GERÜCHT':'ru','HEISS':'hot','THEORIE':'th','FINALE':'hot','SAISON 2':'ok','FAKTEN':'ok'};
 function bfTag(t){return '<span class="bf-tag bf-'+(BF_TAG[t]||'th')+'">'+esc(t)+'</span>';}
 function bfCard(b,first){return '<a class="np-card bf-card'+(first?' first':'')+'" href="#news" data-act="newsOpen" data-id="'+esc(b.id)+'"><span class="np-mini"><img src="logo.png" alt=""><b>GFL PADDOCK</b><em>Ausgabe '+esc(b.no)+'</em></span><span class="np-kick">Gerüchte · Wechsel · Strecken · '+esc(deDate(b.date))+'</span><b class="np-hl">'+esc(b.ha)+' <span>'+esc(b.hb)+'</span></b><span class="np-sub">'+esc(b.sub)+'</span><span class="bf-stamp">Gerüchte&shy;küche</span><span class="np-more">Magazin lesen ›</span></a>';}
 function bfArticle(b){
