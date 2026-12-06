@@ -479,3 +479,19 @@ svg.ico{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
 .bay .bay-race{display:inline-flex;align-items:center;gap:7px;margin:12px 4px 0;padding:8px 14px;background:var(--red,#e10600);color:#fff;border:0;border-radius:9px;font-weight:700;font-size:13.5px;text-decoration:none;text-transform:uppercase;letter-spacing:.04em}
 .bay .bay-race:hover{filter:brightness(1.12)}
 .bay .bay-race svg.ico{width:16px;height:16px}
+
+/* Auswahlfenster für freie Schrankplätze */
+.cub.empty.pick{cursor:pointer;transition:background .2s}
+.cub.empty.pick:hover{background:repeating-linear-gradient(135deg,#fff7d6 0 10px,#fbefc2 10px 20px)}
+.cub.empty.pick:hover span{color:#8a6a12}
+.ob.pick-ob{width:min(860px,100%)}
+.pick-h{font-size:28px;text-align:left}
+.pick-l{text-align:left!important;margin:6px 0 10px!important}
+.pick-g{margin:16px 0 8px}
+.pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:10px}
+.pick-it{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 8px;border-radius:10px;background:linear-gradient(180deg,#fbfbfc,#e9ecf0);border:2px solid transparent;color:#15151E;cursor:pointer;text-align:center;font:inherit}
+.pick-it:hover{border-color:var(--gold,#FFCC00);transform:translateY(-2px)}
+.pick-it img{height:96px;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 4px 5px rgba(0,0,0,.25))}
+.pick-it b{font-size:11.5px;line-height:1.2;text-transform:uppercase;letter-spacing:.03em}
+.pick-it small{font-size:10.5px;color:#6b7080}
+.pick-it.gold{background:linear-gradient(180deg,#fff7dc,#f1dfa3)}

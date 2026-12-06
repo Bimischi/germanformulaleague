@@ -31,7 +31,9 @@ var TI={mer:['Mercedes','MER'],fer:['Ferrari','FER'],mcl:['McLaren','MCL'],rbr:[
 var OLDTK={SILB:'MER',ROSS:'FER',PAPA:'MCL',BULL:'RBR',FAEN:'RB',GROV:'WIL',KANN:'HAAS',GREN:'AMR',ENST:'ALP',HINW:'SAU'};
 var WATCHES=[{id:'tag',n:'TAG Heuer Monaco',p:7500},{id:'omg',n:'Omega Speedmaster',p:8000},{id:'sub',n:'Rolex Submariner',p:12000},{id:'day',n:'Rolex Daytona Gold',p:45000},
   {id:'nau',n:'Patek Philippe Nautilus',p:120000},{id:'rm',n:'Richard Mille RM 011',p:250000}];
-var TROMAP=[['Australien','aus'],['Spanien','esp'],['Kanada','can'],['sterreich','aut'],['Monza','mon'],['Belgien','bel'],['Niederlande','ned'],['Emilia','imo'],['Imola','imo'],['Italien','imo'],['Abu Dhabi','abu'],['Brasilien','bra'],['Paulo','bra']];
+/* Pokal/Medaille je Grand Prix: Strecke zuerst (Imola/Monza heißen beide mal "Italien"), dann Name */
+var TROMAP=[['Imola','imo'],['Monza','mon'],['Australien','aus'],['Albert Park','aus'],['Spanien','esp'],['Kanada','can'],['sterreich','aut'],['Belgien','bel'],['Niederlande','ned'],['Zandvoort','ned'],['Emilia','imo'],['Abu Dhabi','abu'],['Brasilien','bra'],['Paulo','bra'],['China','chn'],['Shanghai','chn'],['Japan','jpn'],['Suzuka','jpn'],['Bahrain','bhr'],['Saudi','ksa'],['Jeddah','ksa'],['Miami','mia'],['Monaco','mco'],['britannien','gbr'],['Silverstone','gbr'],['Ungarn','hun'],['Hungaroring','hun'],['Aserbaidschan','aze'],['Baku','aze'],['Singapur','sgp'],['Marina Bay','sgp'],['Las Vegas','lvg'],['USA','usa'],['Americas','usa'],['Mexiko','mex'],['Katar','qat'],['Lusail','qat']];
+function troKey(r){var s=(r.track||'')+' | '+(r.name||''),k='bel';TROMAP.some(function(m){if(s.indexOf(m[0])>=0){k=m[1];return true;}return false;});return k;}
 var ACCS=[['glas','Glas'],['eiche','Eiche'],['carbon','Carbon'],['gold','Gold']];
 
 /* Weltmarkt (02.12.2026): echte Unternehmen, Kurse SIMULIERT (nicht die echten Börsenkurse), nur Spielgeld.
@@ -95,7 +97,7 @@ function build(){
   /* Siege -> Trophäen, aus allen Saisons (Trophäen bleiben auch nach Saisonwechsel im Schrank) */
   seasons.forEach(function(s){var races=sortedRaces(s);
   races.forEach(function(r){if(!done(r))return;var w=null;r.results.forEach(function(x){if(x.p===1&&!x.s)w=x;});if(!w)return;
-    var k='bel';TROMAP.some(function(m){if((r.name||'').indexOf(m[0])>=0){k=m[1];return true;}return false;});
+    var k=troKey(r);
     var d=drv(s,w.d);if(d)WINS.push({key:'t:'+s.id+':'+r.id,img:'t_'+k,l:r.name,sub:s.name+' · Sieg',n:d.name,t:w.t||d.team,date:r.date});
     r.results.forEach(function(x){if((x.p===2||x.p===3)&&!x.s){var dd=drv(s,x.d);if(dd)WINS.push({key:'m:'+s.id+':'+r.id+':'+x.p,img:'m_'+k+'_'+x.p,l:r.name,sub:'P'+x.p+' · '+(x.p===2?'Silber':'Bronze'),n:dd.name,medal:1});}});});
   if(races.length&&races.every(done)){var champ=driverRows(s)[0],ct=teamRows(s)[0];
@@ -183,7 +185,13 @@ function money(delta,label){var from=P.cash;P.cash+=delta;P.ledger.unshift({l:la
 function countTo(a,b){var t0=performance.now();function st(t){var k=Math.min(1,(t-t0)/900);k=1-Math.pow(1-k,3);shown=a+(b-a)*k;var e=document.getElementById('cashv');if(e)e.textContent=eur(Math.round(shown));if(k<1)requestAnimationFrame(st);}requestAnimationFrame(st);}
 function depot(){var v=0;Object.keys(P?P.hold:{}).forEach(function(k){v+=P.hold[k].n*price(k);});return v;}
 function myTrophies(n){return WINS.filter(function(w){return w.n===n;});}
-function syncShelf(){var L=P.life;myTrophies(ME).forEach(function(w){if(L.shelf.indexOf(w.key)<0&&L.lager.indexOf(w.key)<0){if(L.shelf.length<cap().n)L.shelf.push(w.key);else L.lager.push(w.key);}});}
+/* Schrank: Plätze dürfen leer (null) sein, damit man einen bestimmten freien Platz belegen kann */
+function shelfN(){return P.life.shelf.filter(Boolean).length;}
+function shelfPut(L,key){var n=cap().n,i=L.shelf.indexOf(null);if(i<0||i>=n)i=L.shelf.length;if(i>=n)return false;L.shelf[i]=key;return true;}
+function syncShelf(){var L=P.life,n=cap().n;
+  /* was nach einem Umzug hinter dem letzten Platz steht, kommt ins Lager statt unsichtbar zu bleiben */
+  L.shelf.slice(n).forEach(function(k){if(k&&k.indexOf('w:')!==0&&L.lager.indexOf(k)<0)L.lager.push(k);});L.shelf=L.shelf.slice(0,n);
+  myTrophies(ME).forEach(function(w){if(L.shelf.indexOf(w.key)<0&&L.lager.indexOf(w.key)<0){if(!shelfPut(L,w.key))L.lager.push(w.key);}});}
 function home(){return P&&P.life.house?byId(HOUSES,P.life.house):null;}
 /* Hauswert: Kaufpreis + 0,5 % pro Woche seit dem Kauf (max. +60 %) + leichte Tages-Schwankung (±1,5 %) */
 function hVal(id){var h=byId(HOUSES,id),L=P.life;if(!L.hb)L.hb={};if(!L.hb[id]){L.hb[id]=Date.now();save();}
@@ -311,10 +319,10 @@ function vHub(){
   var h='<div class="sec-head"><div><p class="eyebrow">Mein Bereich</p><h2>Trophäen</h2></div>'+visitSel()+'</div>';
   if(!who)return h+'<div class="panel"><p class="muted" style="margin:0">Melde dich an oder wähle oben einen Fahrer aus, um seinen Trophäenschrank zu sehen.</p></div>'+vCatalog();
   var mine=!V.visit,keys,c,acc;
-  if(mine){keys=P.life.shelf;c=cap();acc=P.life.acc;}else{keys=myTrophies(who).map(function(w){return w.key;});c={rows:Math.max(BASE.rows,Math.ceil(keys.length/BASE.cols)),cols:BASE.cols};acc='glas';}
+  if(mine){syncShelf();keys=P.life.shelf;c=cap();acc=P.life.acc;}else{keys=myTrophies(who).map(function(w){return w.key;});c={rows:Math.max(BASE.rows,Math.ceil(keys.length/BASE.cols)),cols:BASE.cols};acc='glas';}
   var tro=myTrophies(who),wins=tro.filter(function(w){return !w.gold&&!w.medal;}).length,titles=tro.filter(function(w){return w.gold;}).length,meds=tro.filter(function(w){return w.medal;}).length,rows='',th=ls('gfl-bereich-cab')||'schwarz',THS=[['schwarz','Schwarz'],['graphit','Graphit'],['grau','Grau'],['weiss','Weiß']];
   for(var r=0;r<c.rows;r++){var cells='';for(var k=0;k<c.cols;k++){var i=r*c.cols+k,key=keys[i],it=key&&shelfItem(key);
-    if(!it){cells+='<div class="cub empty"><span>Frei</span></div>';continue;}
+    if(!it){cells+=mine&&ME?'<div class="cub empty pick" data-a="pickslot" data-id="'+i+'" title="Platz belegen"><span>+ Frei</span></div>':'<div class="cub empty"><span>Frei</span></div>';continue;}
     cells+='<div class="cub'+(it.gold?' gold':'')+(it.w?' w':'')+(it.med?' med':'')+'">'+(V.edit&&mine?'<div class="sedit"><button data-a="mv" data-id="'+i+':-1" title="nach links">◀</button><button data-a="mv" data-id="'+i+':1" title="nach rechts">▶</button><button data-a="unshelf" data-id="'+esc(key)+'" title="ins Lager">✕</button></div>':'')+
       '<img src="'+it.src+'" alt="'+esc(it.l)+'"><div class="cap"><b>'+esc(it.l)+'</b><small>'+esc(it.sub)+'</small></div></div>';}
     rows+='<div class="cab-row" style="grid-template-columns:repeat('+c.cols+',minmax(0,1fr))">'+cells+'</div>';}
@@ -325,15 +333,26 @@ function vHub(){
   if(mine)h+='<div class="hub-ft"><div class="chips">'+ACCS.map(function(a){return '<button class="chip'+(acc===a[0]?' on':'')+'" data-a="acc" data-id="'+a[0]+'">'+a[1]+'</button>';}).join('')+'</div><button class="btn '+(V.edit?'gold':'')+'" data-a="edit">'+(V.edit?'Fertig':'Anordnung ändern')+'</button></div>';
   h+='</div>';
   if(mine){var lager=P.life.lager.slice();P.life.watches.forEach(function(id){var k='w:'+id;if(P.life.shelf.indexOf(k)<0&&lager.indexOf(k)<0)lager.push(k);});
-    var full=P.life.shelf.length>=c.rows*c.cols;
+    var full=shelfN()>=c.rows*c.cols;
     if(lager.length)h+='<section class="panel" style="margin-top:18px"><h3>Im Lager ('+lager.length+')</h3><div class="lager">'+lager.map(function(k){var it=shelfItem(k);return it?'<div class="it"><img src="'+it.src+'" alt=""><div>'+esc(it.l)+'</div><button class="btn sec" style="margin-top:6px;padding:4px 10px;font-size:12px" data-a="shelf" data-id="'+esc(k)+'"'+(full?' disabled title="Schrank voll"':'')+'>In den Schrank</button></div>':'';}).join('')+'</div>'+(full?'<p class="note">Der Schrank ist voll. Ein größeres Haus bringt mehr Platz.</p>':'')+'</section>';
     if(!tro.length)h+='<p class="note">Noch keine Trophäe? Gewinn ein Rennen, dann steht die Trophäe dieses Grand Prix automatisch hier.</p>';}
   return h+vCatalog();
 }
+/* Auswahlfenster für einen freien Schrankplatz: alles, was man je gewonnen hat (und Uhren aus dem Tresor) */
+function pickSlot(si){
+  var L=P.life,on={};L.shelf.forEach(function(k){if(k)on[k]=1;});
+  var all=myTrophies(ME).map(function(w){return w.key;});L.watches.forEach(function(id){all.push('w:'+id);});
+  var free=all.filter(function(k){return !on[k];}),G=[['Pokale',function(k){var it=shelfItem(k);return k.indexOf('t:')===0&&it&&!it.gold;}],['Titel',function(k){var it=shelfItem(k);return it&&it.gold;}],['Medaillen',function(k){return k.indexOf('m:')===0;}],['Uhren',function(k){return k.indexOf('w:')===0;}]];
+  var h='<button class="back" style="margin:0 0 6px auto" data-a="close">Schließen ✕</button><h2 class="pick-h">Platz '+(si+1)+' belegen</h2><p class="lead pick-l">Wähle, was hier stehen soll. Angezeigt wird alles, was du gewonnen hast und gerade nicht im Schrank steht.</p>';
+  if(!free.length)h+='<p class="muted">Alles, was du gewonnen hast, steht schon im Schrank. Mit „Anordnung ändern“ kannst du Plätze tauschen.</p>';
+  G.forEach(function(g){var ks=free.filter(g[1]);if(!ks.length)return;
+    h+='<p class="eyebrow pick-g">'+g[0]+' ('+ks.length+')</p><div class="pick-grid">'+ks.map(function(k){var it=shelfItem(k);return it?'<button class="pick-it'+(it.gold?' gold':'')+'" data-a="slotset" data-id="'+esc(si+'|'+k)+'"><img src="'+it.src+'" alt="" loading="lazy"><b>'+esc(it.l)+'</b><small>'+esc(it.sub)+'</small></button>':'';}).join('')+'</div>';});
+  document.getElementById('ov').innerHTML='<div class="ov"><div class="ob pick-ob">'+h+'</div></div>';
+}
 function vCatalog(){
   var races=sortedRaces(SEA);
   return '<section class="panel" style="margin-top:18px"><h3>Trophäen '+esc(SEA.name)+'</h3><p class="note" style="margin:-4px 0 12px">Wer ein Rennen gewinnt, bekommt die Trophäe dieses Grand Prix, der Weltmeister die WM-Trophäe. Die Bilder sind KI-generiert und den echten Trophäen nachempfunden.</p><div class="tcat">'+
-    races.map(function(r){var w=null;WINS.forEach(function(x){if(x.key==='t:'+SEA.id+':'+r.id)w=x;});var k='bel';TROMAP.some(function(m){if((r.name||'').indexOf(m[0])>=0){k=m[1];return true;}return false;});
+    races.map(function(r){var w=null;WINS.forEach(function(x){if(x.key==='t:'+SEA.id+':'+r.id)w=x;});var k=troKey(r);
       return '<div class="'+(w?'':'open')+'"><img src="'+img('t_'+k)+'" alt="" loading="lazy"><b>'+esc(r.short||r.name)+'</b>'+(w?esc(w.n):'noch offen')+'</div>';}).join('')+
     '<div class="'+(WINS.some(function(x){return x.img==='t_wdc';})?'':'open')+'"><img src="'+img('t_wdc')+'" alt="" loading="lazy"><b>Weltmeister</b>'+esc((WINS.filter(function(x){return x.img==='t_wdc';})[0]||{}).n||'am Saisonende')+'</div>'+
     '<div class="'+(WINS.some(function(x){return x.img==='t_wcc';})?'':'open')+'"><img src="'+img('t_wcc')+'" alt="" loading="lazy"><b>Konstrukteure</b>'+(WINS.some(function(x){return x.img==='t_wcc';})?'Meisterteam':'am Saisonende')+'</div></div></section>';
@@ -594,7 +613,7 @@ function act(a,id){track(a,id);
   if(a==='sel'){V.sel=id;render();if(innerWidth<980){var dh=document.querySelector('.det-head');if(dh){var hh=(document.querySelector('header.top')||{offsetHeight:0}).offsetHeight;window.scrollTo(0,dh.getBoundingClientRect().top+scrollY-hh-10);}}return;}
   if(a==='cat'){V.cat=id;}
   if(a==='goshop'){V.cat=id;V.tab='shop';V.visit=null;}
-  if(!ME&&['q','buyS','sellS','acc','edit','mv','shelf','unshelf','moveto','buy','sell'].indexOf(a)>=0){ob('who');return;}
+  if(!ME&&['q','buyS','sellS','acc','edit','mv','shelf','unshelf','moveto','buy','sell','pickslot','slotset'].indexOf(a)>=0){ob('who');return;}
   var L=P&&P.life,c=ME&&cap();
   if(a==='q'){var t=selT(),unit=price(t.tk)*(t.id===myTeam()?1-RABATT:1);V.qty=id==='max'?Math.max(0,Math.floor(P.cash/unit)):(+id);}
   if(a==='buyS'||a==='sellS'){var t2=selT(),p=price(t2.tk),own=t2.id===myTeam(),q=Math.floor(V.qty||0),o=P.hold[t2.tk]||(P.hold[t2.tk]={n:0,cost:0});if(q<=0)return;
@@ -603,9 +622,14 @@ function act(a,id){track(a,id);
     renderMain();return;}
   if(a==='acc')L.acc=id;
   if(a==='edit')V.edit=!V.edit;
-  if(a==='mv'){var pr=id.split(':'),i=+pr[0],j=i+(+pr[1]);if(j>=0&&j<L.shelf.length){var tmp=L.shelf[i];L.shelf[i]=L.shelf[j];L.shelf[j]=tmp;}}
-  if(a==='shelf'){if(L.shelf.length>=c.n){toast('Der Schrank ist voll.');return;}L.lager=L.lager.filter(function(k){return k!==id;});if(L.shelf.indexOf(id)<0)L.shelf.push(id);}
-  if(a==='unshelf'){L.shelf=L.shelf.filter(function(k){return k!==id;});if(id.indexOf('t:')===0&&L.lager.indexOf(id)<0)L.lager.push(id);}
+  if(a==='mv'){var pr=id.split(':'),i=+pr[0],j=i+(+pr[1]);if(j>=0&&j<c.n){while(L.shelf.length<=j)L.shelf.push(null);var tmp=L.shelf[i]||null;L.shelf[i]=L.shelf[j]||null;L.shelf[j]=tmp;}}
+  if(a==='pickslot'){pickSlot(+id);return;}
+  if(a==='slotset'){var pp=id.split('|'),si=+pp[0],pk=pp.slice(1).join('|');if(si<0||si>=c.n)return;
+    var was=L.shelf.indexOf(pk);if(was>=0)L.shelf[was]=null;while(L.shelf.length<=si)L.shelf.push(null);
+    var prev=L.shelf[si];if(prev&&prev.indexOf('w:')!==0&&L.lager.indexOf(prev)<0)L.lager.push(prev);
+    L.shelf[si]=pk;L.lager=L.lager.filter(function(k){return k!==pk;});ob();var pit=shelfItem(pk);if(pit)toast('<b>Eingeräumt:</b> '+esc(pit.l)+'.');}
+  if(a==='shelf'){if(L.shelf.indexOf(id)<0){if(shelfN()>=c.n||!shelfPut(L,id)){toast('Der Schrank ist voll.');return;}}L.lager=L.lager.filter(function(k){return k!==id;});}
+  if(a==='unshelf'){var ux=L.shelf.indexOf(id);if(ux>=0)L.shelf[ux]=null;if(id.indexOf('w:')!==0&&L.lager.indexOf(id)<0)L.lager.push(id);}
   if(a==='moveto'){L.house=id;toast('<b>Umgezogen:</b> '+esc(byId(HOUSES,id).n)+'.');}
   if(a==='buy'){var p2=id.split(':'),cat=p2[0],x=byId(cat==='house'?HOUSES:cat==='car'?CARS:cat==='extra'?EXTRAS:WATCHES,p2[1]);if(!L.extras)L.extras=[];
     if(P.cash<x.p){toast('Zu wenig Geld auf dem Konto.');return;}
@@ -619,7 +643,7 @@ function act(a,id){track(a,id);
     var sv=Math.round(hVal(id)*0.95);
     if(!confirm(hs.n+' für '+eur(sv)+' verkaufen?'))return;
     L.houses=rest;if(L.house===id)L.house=nh;if(L.hb)delete L.hb[id];
-    var n2=nc.rows*nc.cols;L.shelf.slice(n2).forEach(function(k){if(k.indexOf('w:')!==0&&L.lager.indexOf(k)<0)L.lager.push(k);});L.shelf=L.shelf.slice(0,n2);
+    var n2=nc.rows*nc.cols;L.shelf=L.shelf.filter(Boolean);L.shelf.slice(n2).forEach(function(k){if(k.indexOf('w:')!==0&&L.lager.indexOf(k)<0)L.lager.push(k);});L.shelf=L.shelf.slice(0,n2);
     save();render();money(sv,'Verkauf: '+hs.n);toast('<b>Verkauft:</b> '+esc(hs.n)+' für '+eur(sv)+'.'+(L.house?' Du wohnst jetzt in: '+esc(byId(HOUSES,L.house).n)+'.':''));renderMain();return;}
   if(a==='sell'&&id.indexOf('x:')===0){var ex=byId(EXTRAS,id.slice(2));L.extras=(L.extras||[]).filter(function(k){return k!==ex.id;});save();render();money(Math.round(ex.p*0.8),'Verkauf: '+ex.n);renderMain();return;}
   if(a==='sell'){var p3=id.split(':'),isCar=p3[0]==='c',y=byId(isCar?CARS:WATCHES,p3[1]);
