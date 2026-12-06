@@ -77,7 +77,8 @@ function sha(txt){var b=new TextEncoder().encode(txt);return crypto.subtle.diges
 
 /* ---------- Daten aufbauen ---------- */
 function build(){
-  var seasons=DATA.seasons.filter(function(x){return !x.demo;});SEA=seasons[seasons.length-1];var s=SEA;
+  /* Aktuelle Saison = neueste Saison mit mindestens einem gefahrenen Rennen (geplante Saisons ohne Ergebnis zählen noch nicht) */
+  var seasons=DATA.seasons.filter(function(x){return !x.demo;});SEA=seasons[0];seasons.forEach(function(x){if((x.races||[]).some(done))SEA=x;});var s=SEA;
   var dr={},tr={};driverRows(s).forEach(function(r){dr[r.id]=r.total;});teamRows(s).forEach(function(r){tr[r.id]=r.total;});
   var mw={};(MWD.fahrer||[]).forEach(function(f){mw[f.name]=f.wert;});
   var zu=DATA.marktZuteilung||{},seen={};
@@ -91,8 +92,8 @@ function build(){
   var G=GEN.map(function(g){var o=SPX[g[0]];return {id:'gen-'+g[0],name:g[2],color:g[5],sp:g[1],tk:g[0],gen:true,vol:g[4],base:g[3],of:o&&T(o[0])?o[0]:'',ofn:o?o[1]||'':''};}),spon=[];
   TEAMS.forEach(function(t){spon.push(t);G.forEach(function(x){if(x.of===t.id)spon.push(x);});});
   STOCKS=[{id:'etf',name:'Ganze Liga',color:'#FFCC00',sp:'Formel 1',tk:'F1X',etf:true}].concat(TINV,spon,G.filter(function(x){return !x.of;}));
-  /* Siege -> Trophäen */
-  var races=sortedRaces(s);
+  /* Siege -> Trophäen, aus allen Saisons (Trophäen bleiben auch nach Saisonwechsel im Schrank) */
+  seasons.forEach(function(s){var races=sortedRaces(s);
   races.forEach(function(r){if(!done(r))return;var w=null;r.results.forEach(function(x){if(x.p===1&&!x.s)w=x;});if(!w)return;
     var k='bel';TROMAP.some(function(m){if((r.name||'').indexOf(m[0])>=0){k=m[1];return true;}return false;});
     var d=drv(s,w.d);if(d)WINS.push({key:'t:'+s.id+':'+r.id,img:'t_'+k,l:r.name,sub:s.name+' · Sieg',n:d.name,t:w.t||d.team,date:r.date});
@@ -102,6 +103,8 @@ function build(){
     if(ct)s.drivers.forEach(function(d){if(d.active!==false&&d.team===ct.id)WINS.push({key:'t:'+s.id+':wcc',img:'t_wcc',l:'Konstrukteurs-Weltmeister',sub:s.name+' · '+(T(ct.id)||{}).name,n:d.name,gold:1});});
     driverRows(s).slice(1,3).forEach(function(r,i){WINS.push({key:'m:'+s.id+':wdc:'+(i+2),img:'m_wdc_'+(i+2),l:'Fahrer-WM P'+(i+2),sub:s.name+' · '+(i?'Bronze':'Silber'),n:dName(s,r.id),medal:1});});
     teamRows(s).slice(0,3).forEach(function(tr,i){s.drivers.forEach(function(d){if(d.active!==false&&d.team===tr.id)WINS.push({key:'m:'+s.id+':wcc:'+(i+1),img:'m_wcc_'+(i+1),l:'Konstrukteurs-WM P'+(i+1),sub:s.name+' · '+['Gold','Silber','Bronze'][i],n:d.name,medal:1});});});}
+  });
+  var races=sortedRaces(s);
   /* Kursverlauf: für alle gleich (fester Zufall), Rennsiege bewegen die Sponsor-Aktie */
   var first=races.length&&races[0].date?new Date(races[0].date+'T12:00:00'):new Date(2026,10,6);
   D0=new Date(first);D0.setDate(D0.getDate()-45);var today=new Date();today.setHours(12,0,0,0);NDAYS=Math.max(2,Math.round((today-D0)/864e5)+1);
