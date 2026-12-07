@@ -1389,7 +1389,8 @@ function viewSocials(){
 
 function header(){
   var TICO=window.GFL_TICO={start:'house',news:'newspaper',verwaltung:'shield-check',championship:'flag',tabelle:'list-ordered',kalender:'calendar-days',fahrer:'users',marktwerte:'badge-euro',bewertung:'clipboard-list',strafen:'gavel',rekorde:'trophy',socials:'share-2',unterstuetzen:'heart'};
-  var tabs=[['championship','Championship'],['tabelle','Tabelle'],['kalender','Kalender'],['fahrer','Fahrer'],['marktwerte','Marktwerte'],['bewertung','Bewertung'],['strafen','Strafen'],['rekorde','Hall of Fame'],['socials','Socials'],['verwaltung','Stewards-Büro']];
+  var tabs=[['championship','Championship'],['tabelle','Tabelle'],['kalender','Kalender'],['marktwerte','Marktwerte'],['strafen','Strafen'],['socials','Socials'],['verwaltung','Stewards-Büro']];
+  /* Fahrer, Bewertung und Hall of Fame nur über die Kachel „Allgemeines“ auf der Startseite (Wunsch 07.12.) */
   /* Stewards-Büro (#verwaltung): eigener Tab, Login für Liga-Leitung und Stewards */
   var dirty=isDirty()&&!!auth.token;
   return '<header class="top"><div class="top-in"><a class="brand" href="#start" title="Zur Startseite"><img class="emblem" src="logo.png" width="58" height="58" alt=""><span class="brand-name"><b>German Formula League</b><span>Standings</span></span></a><nav class="tabs" aria-label="Bereiche">'+
