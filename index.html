@@ -644,6 +644,47 @@ tr.wk td{background:var(--panel-2);font-family:var(--f-display);font-weight:700;
 .t-me .st-img{right:0;bottom:0;height:100%;max-width:55%;object-fit:cover;opacity:.55;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%)}
 .st-tile:hover .st-img{transform:scale(1.05)}
 .st-go{margin-top:auto;font-family:var(--f-display);font-weight:900;font-size:34px;line-height:1;color:var(--tc);position:relative;z-index:1}
+/* Startseite: Kachel Allgemeines + Hall of Fame */
+.st-gen{grid-column:1/-1;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px;padding:24px 26px;border-radius:12px;border:1px solid var(--line);border-top:3px solid #2EC8E8;
+ background:radial-gradient(70% 140% at 100% 0%,rgba(46,200,232,.14) 0%,transparent 60%),linear-gradient(135deg,#1c1f26 0%,#121318 100%);--tc:#2EC8E8}
+.st-gen:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,#2EC8E8,#A78BFA,#FFCC00)}
+.sg-main{display:flex;flex-direction:column;gap:6px;min-width:0}
+.sg-sub{color:#c9ccd2;font-size:15px;max-width:560px}
+.sg-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.sg-l{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:10px;background:rgba(0,0,0,.28);border:1px solid var(--line);border-left:4px solid var(--tc);text-decoration:none;color:var(--fg);transition:transform .2s,border-color .2s}
+.sg-l:hover{transform:translateY(-2px);border-color:var(--tc)}
+.sg-l>svg.ico{width:26px;height:26px;color:var(--tc);flex:none}
+.sg-l span{display:flex;flex-direction:column;min-width:0}
+.sg-l b{font:900 italic 22px/1 var(--f-display);text-transform:uppercase}
+.sg-l small{color:var(--muted);font-size:13px;margin-top:4px}
+.sg-l i{margin-left:auto;font:900 26px/1 var(--f-display);font-style:normal;color:var(--tc)}
+.sg-team{border-radius:10px;background:rgba(0,0,0,.28);border:1px solid var(--line);padding:14px 16px;min-width:0}
+.sg-th{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:800 13px var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.sg-team ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sg-team li{display:flex;align-items:center;gap:12px}
+.sg-ava{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;font:900 15px var(--f-display);color:#fff;background:color-mix(in srgb,var(--tc) 55%,#111);border:2px solid var(--tc)}
+.sg-nm{display:flex;flex-direction:column;min-width:0}
+.sg-nm b{font-weight:700;font-size:15.5px}
+.sg-nm small{font:700 11.5px var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.st-admin{border-style:solid;border-top:3px solid var(--red)}
+.hof-hero .sb-badge{background:rgba(255,204,0,.1);border-color:rgba(255,204,0,.45)}
+.hof-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 26px}
+.hof-card{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:4px;padding:20px 20px 18px;border-radius:16px;border:1px solid var(--line);border-top:3px solid var(--tc);background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--tc) 22%,transparent) 0%,transparent 65%),linear-gradient(180deg,#1a1d24,#121318)}
+.hof-k{font:800 12px var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.hof-n{font:900 italic 26px/1.05 var(--f-display);text-transform:uppercase;margin-top:4px;overflow-wrap:anywhere}
+.hof-big{font:900 44px/1 var(--f-display);color:#fff;margin-top:8px;letter-spacing:.01em}
+.hof-big small{font-size:16px;color:var(--muted);font-weight:700}
+.hof-s{color:#d7dbe3;font-size:14.5px}
+.hof-f{margin-top:auto;padding-top:10px;color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.hof-f em{font-style:normal;width:100%}
+.hof-best{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:10px 0 26px}
+.hof-b{display:flex;flex-direction:column;gap:3px;padding:14px 16px;border-radius:12px;background:#15171c;border:1px solid var(--line);border-left:4px solid var(--tc)}
+.hof-b b{font:900 italic 21px/1.1 var(--f-display);text-transform:uppercase}
+.hof-v{color:var(--muted);font-size:14px}
+.hof-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.sec-head h2 svg.ico{margin-right:2px}
+@media (max-width:980px){.st-gen{grid-template-columns:1fr}.hof-grid,.hof-best{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.sg-links{grid-template-columns:1fr}.hof-grid,.hof-best{grid-template-columns:1fr}}
 /* Stewards-Büro */
 .sb-hero{position:relative;display:flex;align-items:center;gap:24px;overflow:hidden;margin:0 0 18px;padding:26px 30px;border-radius:16px;border:1px solid var(--line);
  background:radial-gradient(90% 160% at 100% 0%,rgba(225,6,0,.24) 0%,transparent 60%),radial-gradient(60% 120% at 0% 100%,rgba(255,204,0,.08) 0%,transparent 70%),linear-gradient(135deg,#1b1e26 0%,#111317 100%)}
@@ -1347,8 +1388,8 @@ function viewSocials(){
 }
 
 function header(){
-  var TICO=window.GFL_TICO={start:'house',news:'newspaper',verwaltung:'shield-check',championship:'flag',tabelle:'list-ordered',kalender:'calendar-days',fahrer:'users',marktwerte:'badge-euro',bewertung:'clipboard-list',strafen:'gavel',rekorde:'zap',socials:'share-2',unterstuetzen:'heart'};
-  var tabs=[['championship','Championship'],['tabelle','Tabelle'],['kalender','Kalender'],['fahrer','Fahrer'],['marktwerte','Marktwerte'],['bewertung','Bewertung'],['strafen','Strafen'],['rekorde','Rekorde'],['socials','Socials'],['verwaltung','Stewards-Büro']];
+  var TICO=window.GFL_TICO={start:'house',news:'newspaper',verwaltung:'shield-check',championship:'flag',tabelle:'list-ordered',kalender:'calendar-days',fahrer:'users',marktwerte:'badge-euro',bewertung:'clipboard-list',strafen:'gavel',rekorde:'trophy',socials:'share-2',unterstuetzen:'heart'};
+  var tabs=[['championship','Championship'],['tabelle','Tabelle'],['kalender','Kalender'],['fahrer','Fahrer'],['marktwerte','Marktwerte'],['bewertung','Bewertung'],['strafen','Strafen'],['rekorde','Hall of Fame'],['socials','Socials'],['verwaltung','Stewards-Büro']];
   /* Stewards-Büro (#verwaltung): eigener Tab, Login für Liga-Leitung und Stewards */
   var dirty=isDirty()&&!!auth.token;
   return '<header class="top"><div class="top-in"><a class="brand" href="#start" title="Zur Startseite"><img class="emblem" src="logo.png" width="58" height="58" alt=""><span class="brand-name"><b>German Formula League</b><span>Standings</span></span></a><nav class="tabs" aria-label="Bereiche">'+
@@ -1948,41 +1989,39 @@ function recCards(rows){
   }).join('')+'</div>';
 }
 function viewRekorde(){
-  var real=draft.seasons.filter(function(s){return !s.demo;});
-  var top=['strecke','saison','allzeit'].indexOf(ui.recTop)>=0?ui.recTop:'strecke';ui.recTop=top;
-  var h='<section class="filters"><div class="frow"><span class="flab">Kategorie</span><div class="chips">'+
-    [['strecke','Streckenrekorde'],['saison','Saisonrekorde'],['allzeit','Allzeitrekorde']].map(function(f){return '<button class="chip" data-act="recTop" data-id="'+f[0]+'" aria-pressed="'+(top===f[0])+'">'+f[1]+'</button>';}).join('')+'</div></div>';
-  if(top!=='strecke'){
-    var ss=top==='saison'?(real.filter(function(x){return x.id===ui.recSeason;})[0]||real[0]):null;
-    if(ss)ui.recSeason=ss.id;
-    if(top==='saison'&&real.length>1) h+='<div class="frow"><span class="flab">Saison</span><div class="chips">'+real.map(function(x){return '<button class="chip" data-act="recSeason" data-id="'+esc(x.id)+'" aria-pressed="'+(ss&&ss.id===x.id)+'">'+esc(x.name)+'</button>';}).join('')+'</div></div>';
-    h+='</section>';
-    var seasons=top==='saison'?(ss?[ss]:[]):real,rows=driverRecords(seasons);
-    var nR=0;seasons.forEach(function(x){nR+=sortedRaces(x).filter(done).length;});
-    h+='<div class="sec-head"><div><h2>'+(top==='saison'?(ss?esc(ss.name):'Saisonrekorde'):'Allzeitrekorde')+'</h2><p class="meta">'+(top==='saison'?'Bestwerte dieser Saison':'Bestwerte über alle Saisons')+' · '+nR+' gefahrene'+(nR===1?'s Rennen':' Rennen')+' · die Top 3 je Kategorie, Gleichstand nach Name</p></div></div>';
-    if(!rows.length) return h+emptyBox('Noch keine Rekorde','Sobald Rennergebnisse eingetragen sind, erscheinen hier die Bestwerte der Fahrer.');
-    return h+recCards(rows);
-  }
-  var list=collectRecords(real),demo=false;
-  if(!list.length){list=collectRecords(draft.seasons.filter(function(s){return s.demo;}));demo=list.length>0;}
-  h+='<div class="frow"><span class="flab">Rekorde</span><div class="chips">'+
-    [['alle','Alle'],['quali','Qualirekorde'],['rennen','Rennrekorde']].map(function(f){return '<button class="chip" data-act="rec" data-id="'+f[0]+'" aria-pressed="'+(ui.rec===f[0])+'">'+f[1]+'</button>';}).join('')+'</div></div></section>';
-  if(demo) h+='<p class="banner"><strong>Beispieldaten:</strong> Es gibt noch keine echten Zeiten, deshalb stammen diese Rekorde aus der Demo-Saison.</p>';
-  h+='<div class="sec-head"><div><h2>Streckenrekorde</h2><p class="meta">Qualirekord ist die schnellste Pole-Zeit, Rennrekord die schnellste Rennrunde. Beides entsteht automatisch aus den eingetragenen Zeiten aller Saisons.</p></div></div>';
-  if(!list.length) return h+emptyBox('Noch keine Rekorde','Trage beim Rennergebnis die Pole-Zeit und die schnellste Runde ein, dann erscheinen hier die Bestzeiten je Strecke.');
-  h+='<div class="tbl-wrap"><table><thead><tr><th>Strecke</th><th>Rekord</th><th>Zeit</th><th>Fahrer</th><th>Team</th><th>Saison</th></tr></thead><tbody>';
-  list.forEach(function(m){
-    var rows=[];
-    if(ui.rec!=='rennen')rows.push(['Qualirekord',m.q,'pole']);
-    if(ui.rec!=='quali')rows.push(['Rennrekord',m.rl,'fl']);
-    rows.forEach(function(x,i){
-      var v=x[1];
-      h+='<tr>'+(i===0?'<td rowspan="'+rows.length+'" class="drv">'+flag(m.flag)+' '+esc(m.name)+'<span class="sub">'+esc(m.track)+'</span></td>':'')+
-        '<td><span class="badge '+x[2]+'">'+x[0]+'</span></td>'+
-        (v?'<td class="total">'+esc(v.time)+'</td><td class="drv">'+esc(v.d)+'</td><td>'+(v.t?tmTag(v.t):'–')+'</td><td class="muted">'+esc(v.s.name)+(v.s.game?' ('+esc(v.s.game)+')':'')+'</td>':'<td class="muted">–</td><td class="muted">–</td><td class="muted">–</td><td class="muted">–</td>')+'</tr>';
-    });
-  });
-  return h+'</tbody></table></div>';
+  var real=draft.seasons.filter(function(s){return !s.demo;}),list=collectRecords(real);
+  /* Dominanteste Runden: größter Abstand der Bestzeit auf die zweitbeste Zeit eines anderen Fahrers im selben Rennen */
+  var dq=null,dr=null;
+  real.forEach(function(s){sortedRaces(s).forEach(function(r){
+    function best(arr,key){var l=arr.map(function(x){return {d:x.d,ms:parseT(x[key]),tm:x[key],t:x.t};}).filter(function(x){return x.ms;}).sort(function(a,b){return a.ms-b.ms;});return l.length>=2?l:null;}
+    var q=best(r.quali||[],'tm'),l=best((r.results||[]).filter(function(x){return x.s!=='DNS';}),'bl');
+    if(q&&(!dq||q[1].ms-q[0].ms>dq.g))dq={g:q[1].ms-q[0].ms,s:s,r:r,a:q[0],b:q[1],t:qTeam(s,r,q[0].d)};
+    if(l&&(!dr||l[1].ms-l[0].ms>dr.g))dr={g:l[1].ms-l[0].ms,s:s,r:r,a:l[0],b:l[1],t:team(s,l[0].t)};
+  });});
+  /* Wer hält die meisten Streckenrekorde */
+  function kings(k){var m={};list.forEach(function(x){var v=x[k];if(!v)return;if(!m[v.d])m[v.d]={n:v.d,c:0,t:v.t,tr:[]};m[v.d].c++;m[v.d].tr.push(x.flag);});return Object.keys(m).map(function(n){return m[n];}).sort(function(a,b){return b.c-a.c||a.n.localeCompare(b.n,'de');});}
+  var kq=kings('q'),kr=kings('rl');
+  function gap(ms){return '+'+(ms/1000).toFixed(3).replace('.',',')+' s';}
+  function card(cls,kick,who,tc,big,sub,foot){return '<article class="hof-card '+cls+'" style="--tc:'+esc(tc||'#FFCC00')+'"><span class="hof-k">'+kick+'</span><b class="hof-n">'+esc(who)+'</b><span class="hof-big">'+big+'</span><span class="hof-s">'+sub+'</span>'+(foot?'<span class="hof-f">'+foot+'</span>':'')+'</article>';}
+  var h='<section class="sb-hero hof-hero"><span class="wm-shine"></span><div class="sb-badge">'+ico('trophy')+'</div><div class="sb-txt"><span class="wm-kick">Nur das Beste vom Besten</span><h2>Hall of Fame</h2><p>Die dominantesten Runden der GFL und die Fahrer mit den meisten Streckenrekorden. Alles automatisch aus den eingetragenen Zeiten aller Saisons.</p></div></section>';
+  h+='<div class="hof-grid">';
+  h+=dq?card('','Dominanteste Quali-Runde',dName(dq.s,dq.a.d),dq.t&&dq.t.color,esc(dq.a.tm),esc(gap(dq.g))+' vor '+esc(dName(dq.s,dq.b.d)),flag(dq.r.flag)+' '+esc(dq.r.name)+' · '+esc(dq.s.name)):'';
+  h+=dr?card('','Dominanteste Rennrunde',dName(dr.s,dr.a.d),dr.t&&dr.t.color,esc(dr.a.tm),esc(gap(dr.g))+' vor '+esc(dName(dr.s,dr.b.d)),flag(dr.r.flag)+' '+esc(dr.r.name)+' · '+esc(dr.s.name)):'';
+  h+=kq.length?card('','Meiste Quali-Streckenrekorde',kq[0].n,kq[0].t&&kq[0].t.color,kq[0].c+' <small>von '+list.filter(function(x){return x.q;}).length+'</small>','Bestzeit im Qualifying auf '+kq[0].c+(kq[0].c===1?' Strecke':' Strecken'),kq[0].tr.map(function(f){return flag(f);}).join(' ')+(kq[1]?'<em>Dahinter: '+esc(kq[1].n)+' ('+kq[1].c+')</em>':'')):'';
+  h+=kr.length?card('','Meiste Rennrunden-Rekorde',kr[0].n,kr[0].t&&kr[0].t.color,kr[0].c+' <small>von '+list.filter(function(x){return x.rl;}).length+'</small>','Schnellste Rennrunde auf '+kr[0].c+(kr[0].c===1?' Strecke':' Strecken'),kr[0].tr.map(function(f){return flag(f);}).join(' ')+(kr[1]?'<em>Dahinter: '+esc(kr[1].n)+' ('+kr[1].c+')</em>':'')):'';
+  h+='</div>';
+  if(!list.length) return h+emptyBox('Noch keine Rekorde','Sobald Quali- und Rundenzeiten eingetragen sind, erscheint hier die Hall of Fame.');
+  /* Ewige Bestenliste: nur die Nummer 1 je Kategorie */
+  var rows=driverRecords(real),best=[['wins','Meiste Siege','Sieg','Siege'],['poles','Meiste Pole-Positions','Pole','Poles'],['pods','Meiste Podien','Podium','Podien'],['fls','Meiste schnellste Runden','Mal','Mal']];
+  h+='<div class="sec-head"><div><h2>'+ico('star')+'Ewige Bestenliste</h2><p class="meta">Nur die Nummer 1 über alle Saisons.</p></div></div><div class="hof-best">'+best.map(function(c){
+    var l=rows.filter(function(m){return m[c[0]]>0;}).sort(function(a,b){return b[c[0]]-a[c[0]]||a.name.localeCompare(b.name,'de');});if(!l.length)return '';var m=l[0],tie=l.filter(function(x){return x[c[0]]===m[c[0]];});
+    return '<div class="hof-b" style="--tc:'+esc(m.t?m.t.color:'#FFCC00')+'"><span class="hof-k">'+c[1]+'</span><b>'+tie.map(function(x){return esc(x.name);}).join(' &amp; ')+'</b><span class="hof-v">'+m[c[0]]+' '+(m[c[0]]===1?c[2]:c[3])+'</span></div>';}).join('')+'</div>';
+  /* Streckenrekorde: je Strecke die beste Quali- und Rennrunde */
+  h+='<div class="sec-head"><div><h2>'+ico('flag')+'Streckenrekorde</h2><p class="meta">Je Strecke die schnellste Quali-Runde und die schnellste Rennrunde aller Saisons.</p></div></div>';
+  h+='<div class="tbl-wrap"><table class="hof-t"><thead><tr><th>Strecke</th><th>Quali-Rekord</th><th>Fahrer</th><th>Rennrunden-Rekord</th><th>Fahrer</th></tr></thead><tbody>'+list.map(function(m){
+    function c(v){return v?'<td class="total">'+esc(v.time)+'</td><td class="drv">'+(v.t?'<i class="hof-dot" style="background:'+esc(v.t.color)+'"></i>':'')+esc(v.d)+'<span class="sub">'+esc(v.s.name)+'</span></td>':'<td class="muted">–</td><td class="muted">–</td>';}
+    return '<tr><td class="drv">'+flag(m.flag)+' '+esc(m.name)+'<span class="sub">'+esc(m.track)+'</span></td>'+c(m.q)+c(m.rl)+'</tr>';}).join('')+'</tbody></table></div>';
+  return h;
 }
 
 /* ---------- Bewertung ---------- */
@@ -2850,6 +2889,16 @@ function footer(){
 /* ---------- Startseite: 4 große Felder (Championship, News, Fahrer, Mein Bereich) + Verwaltung für die Liga-Leitung ---------- */
 function stCd(t){var d=Math.max(0,t-Date.now()),p=function(n){return (n<10?'0':'')+n;};return '<div><b>'+p(Math.floor(d/864e5))+'</b><small>Tage</small></div><div><b>'+p(Math.floor(d/36e5)%24)+'</b><small>Std</small></div><div><b>'+p(Math.floor(d/6e4)%60)+'</b><small>Min</small></div>';}
 setInterval(function(){var e=document.getElementById('stcd');if(e)e.innerHTML=stCd(+e.dataset.t);},20000);
+/* Startseite: große Kachel „Allgemeines“ (07.12.2026): Fahrer, Bewertungen, Hall of Fame und das Server-Team */
+var SERVER_TEAM=[['Mesota','Founder'],['The_White_Epic','Co-Leader'],['Max','Co-Leader'],['JokerFinn06','Head Steward & Moderator']];
+function genTile(s,act){
+  var L=[['#fahrer','users','Fahrer',act+' Fahrer · Profile und Teams','#2EC8E8'],['#bewertung','clipboard-list','Bewertungen','Niveau S bis D für jeden Fahrer','#A78BFA'],['#rekorde','trophy','Hall of Fame','Die besten Quali- und Rennrunden','#FFCC00']];
+  var tm=SERVER_TEAM.map(function(x){var d=null;(s?s.drivers:[]).forEach(function(y){if(y.name===x[0])d=y;});var c=d&&team(s,d.team)?team(s,d.team).color:'#4A505C';
+    return '<li><span class="sg-ava" style="--tc:'+esc(c)+'">'+esc(x[0].replace(/[^A-Za-z]/g,'').slice(0,2).toUpperCase())+'</span><span class="sg-nm"><b>'+esc(x[0])+'</b><small>'+esc(x[1])+'</small></span></li>';}).join('');
+  return '<section class="st-gen"><div class="sg-main"><span class="st-kick">'+ico('flag')+'Allgemeines</span><b class="st-t">Die GFL</b><span class="sg-sub">Alles rund um die Liga: wer fährt, wie gut, wer hält die Rekorde und wer hinter der GFL steht.</span>'+
+    '<div class="sg-links">'+L.map(function(l){return '<a class="sg-l" href="'+l[0]+'" style="--tc:'+l[4]+'">'+ico(l[1])+'<span><b>'+l[2]+'</b><small>'+l[3]+'</small></span><i>›</i></a>';}).join('')+'</div></div>'+
+    '<div class="sg-team"><p class="sg-th">'+ico('shield-check')+'Server-Team</p><ul>'+tm+'</ul></div></section>';
+}
 function viewStart(){
   var s=S(defaultSeason()),dr=s?driverRows(s):[],L=allNews(),n=L[0],me=null,cash=null;
   try{me=JSON.parse(localStorage.getItem('gfl-bereich-me'));var st=me&&JSON.parse(localStorage.getItem('gfl-bereich:'+me));if(st)cash=st.cash;}catch(e){}
@@ -2859,8 +2908,8 @@ function viewStart(){
   var h='<section class="st-hero"><img src="logo.png" alt=""><div><h1>German Formula League</h1><p>'+(s?esc(s.name)+' · F1 25 · '+dn+' von '+rs.length+' Rennen'+(nr?' · Nächstes: '+(nxs?esc(nxs.name)+', ':'')+esc(nr.name)+(nr.dateLabel?' ('+esc(nr.dateLabel)+(nr.time?', '+esc(nr.time)+' Uhr':'')+')':''):''):'')+'</p></div></section><div class="st-grid">';
   h+=tile('t-ch','#championship','Fahrer- &amp; Konstrukteurs-WM','Championship',lead?esc(dName(s,lead.id))+(rs.length&&!nx?' ist Weltmeister mit ':' führt mit ')+fmtP(lead.total)+' Punkten'+(sec?' · '+fmtP(lead.total-sec.total)+' vor '+esc(dName(s,sec.id)):''):'Tabelle, Kalender und Ergebnisse','bereich-img/t_wdc.webp');
   h+=tile('t-nw','#news','GFL Racing News','News',n?esc(n.ha+' '+n.hb):'Nach jedem Rennen eine neue Ausgabe',n?'bereich-img/t_'+troKey(n.r)+'.webp':'');
-  h+=tile('t-dr','#fahrer','Alle Fahrer im Überblick','Fahrer',act+' Fahrer · Profile, Marktwerte, Bewertungen und Strafen','bereich-img/m_wcc_1.webp');
-  var guest=!me&&isGuest();if(guest)h=h.replace('<div class="st-grid">','<div class="st-grid st-g3">');
+  var guest=!me&&isGuest();if(!guest)h=h.replace('<div class="st-grid">','<div class="st-grid st-g3">');
+  h=h.replace(/<div class="st-grid( st-g3)?">/,function(m){return m+genTile(s,act);});
   /* Renn-Cockpit (Stil C): Kennzahlen-Leiste mit Countdown zum nächsten Rennen */
   var nxT=nr&&nr.date?new Date(nr.date+'T'+(nr.time||'20:00')+':00').getTime():0;
   var cc=function(ic,lb,v,sub,id){return '<div class="sc-c"><span class="sc-l">'+ico(ic)+lb+'</span><b'+(id?' id="'+id+'" data-t="'+nxT+'"':'')+'>'+v+'</b><small>'+sub+'</small></div>';};
@@ -2872,8 +2921,8 @@ function viewStart(){
   h=h.replace(/<div class="st-grid( st-g3)?">/,function(m){return wdcBanner()+roadmapBanner()+board+m;});
   if(!guest)h+=tile('t-me','bereich.html','Konto · Börse · Trophäen · Villen','Mein Bereich',me?esc(me)+(cash!=null?' · Konto € '+Math.round(cash).toLocaleString('de-DE'):''):'Mit deinem Zugangscode anmelden und loslegen','bereich-img/h_dub_ext.webp');
   h+='</div>';
-  if(auth.token)h+='<a class="st-admin" href="#verwaltung">'+ico('shield-check')+'<b>Stewards-Büro</b><span>Ergebnisse, Fahrer, Strafen und Marktwert-Teams pflegen</span><span class="st-go">›</span></a>';
-  else h+='<p class="st-login">'+(guest?'<a href="bereich.html">Als Fahrer anmelden</a> · ':'')+'<a href="#verwaltung">Stewards-Büro</a></p>';
+  h+='<a class="st-admin" href="#verwaltung">'+ico('shield-check')+'<b>Stewards-Büro</b><span>'+(auth.token?'Ergebnisse, Fahrer, Strafen und Marktwert-Teams pflegen':'Für Liga-Leitung und Stewards · Anmeldung mit Zugangsschlüssel')+'</span><span class="st-go">›</span></a>';
+  if(guest)h+='<p class="st-login"><a href="bereich.html">Als Fahrer anmelden</a></p>';
   return h;
 }
 /* ---------- GFL Kurier: Rennberichte als Zeitung, automatisch aus den Renndaten ---------- */
