@@ -2944,9 +2944,9 @@ function roadmapBanner(){
   var d=new Date(),heute=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   var nx=ROADMAP.filter(function(x){return x[0]>=heute;});if(!nx.length)return bfBanner();
   var chips=nx.slice(0,4).map(function(x){var p=x[0].split('-');return '<span><i>'+p[2]+'.'+p[1]+'.</i>'+esc(x[1])+'</span>';}).join('');
-  return '<div class="rm-swap"><a class="wm-banner rm-banner on" href="roadmap/GFL_Roadmap.webp" target="_blank" rel="noopener" style="--tc:#e10600"><span class="wm-shine"></span><div class="wm-txt"><span class="wm-kick">Roadmap · bis Ende Saison 2</span><b class="wm-t">Was als Nächstes kommt</b>'+
+  return '<div class="rm-swap"><a class="wm-banner rm-banner on" href="roadmap/GFL_Roadmap.webp?v=35" target="_blank" rel="noopener" style="--tc:#e10600"><span class="wm-shine"></span><div class="wm-txt"><span class="wm-kick">Roadmap · bis Ende Saison 2</span><b class="wm-t">Was als Nächstes kommt</b>'+
     '<span class="wm-sub">Updates, Rennen und Ziele der GFL bis ins Frühjahr 2027: Discord- und Website-Overhaul, Saison 2, Division 2 und mehr.</span>'+
-    '<span class="rm-next">'+chips+'</span><span class="wm-go">Ganze Roadmap ansehen ›</span></div><img class="rm-img" src="roadmap/roadmap_vorschau.webp" alt="Roadmap der GFL"></a>'+supportBanner()+
+    '<span class="rm-next">'+chips+'</span><span class="wm-go">Ganze Roadmap ansehen ›</span></div><img class="rm-img" src="roadmap/roadmap_vorschau.webp?v=35" alt="Roadmap der GFL"></a>'+supportBanner()+
     '<div class="rm-dots"><button type="button" class="on" data-rm="0" aria-label="Roadmap"></button><button type="button" data-rm="1" aria-label="Liga unterstützen"></button></div></div>';
 }
 function supportBanner(){
