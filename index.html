@@ -597,6 +597,13 @@ tr.wk td{background:var(--panel-2);font-family:var(--f-display);font-weight:700;
 .wm-pod>span+span i{background:linear-gradient(135deg,#e7a86a,#9c5b25)}
 .wm-pod em{font-style:normal;font-weight:600;color:#9fb5b1}
 .wm-long .wm-t{font-size:66px}
+.rm-banner .wm-t{font-size:62px}
+.rm-next{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:2px}
+.rm-next>span{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 5px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);font-family:var(--f-display);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#d7e4e2}
+.rm-next i{font-style:normal;font-weight:900;font-size:12px;color:#0b1f1d;background:linear-gradient(135deg,#f5d77a,#c9962b);border-radius:999px;padding:3px 8px}
+.rm-img{position:relative;flex:none;width:420px;height:auto;border-radius:10px;border:1px solid rgba(255,255,255,.15);box-shadow:0 14px 30px rgba(0,0,0,.55);transform:rotate(1.5deg)}
+@media (max-width:1100px){.rm-img{width:300px}}
+@media (max-width:760px){.rm-banner .wm-t{font-size:40px}.rm-img{display:none}}
 .wm-cup{position:relative;height:230px;width:auto;flex:none;filter:drop-shadow(0 16px 22px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(233,196,106,.25))}
 @media (max-width:760px){.wm-banner{padding:20px 18px 20px 22px;gap:12px}.wm-t{font-size:48px}.wm-sub{font-size:15px}.wm-cup{height:120px;align-self:flex-end}.wm-nums b{font-size:22px}.wm-kick{font-size:11.5px;letter-spacing:.16em}.wm-long .wm-t{font-size:38px}.wm-pod>span{font-size:11.5px}}
 @media (max-width:480px){.wm-banner{flex-direction:column;align-items:flex-start}.wm-cup{position:absolute;right:10px;top:10px;height:78px;opacity:.95}.wm-kick{padding-right:70px}.wm-t{font-size:44px;max-width:72%}.wm-long .wm-t{font-size:30px}.wm-sub{margin-top:6px}.wm-nums{gap:8px 16px}}
@@ -2774,7 +2781,7 @@ function viewStart(){
     cc('trophy',rs.length&&!nx?'Weltmeister':'WM-Führender',lead?esc(dName(s,lead.id)):'–',lead?fmtP(lead.total)+' Punkte':'')+
     cc('flag','Rennen',dn+' / '+rs.length,'gefahren')+
     cc('users','Fahrer',String(act),'aktiv in der Saison')+'</section>';
-  h=h.replace(/<div class="st-grid( st-g3)?">/,function(m){return wdcBanner()+bfBanner()+board+m;});
+  h=h.replace(/<div class="st-grid( st-g3)?">/,function(m){return wdcBanner()+roadmapBanner()+board+m;});
   if(!guest)h+=tile('t-me','bereich.html','Konto · Börse · Trophäen · Villen','Mein Bereich',me?esc(me)+(cash!=null?' · Konto € '+Math.round(cash).toLocaleString('de-DE'):''):'Mit deinem Zugangscode anmelden und loslegen','bereich-img/h_dub_ext.webp');
   h+='</div>';
   if(auth.token)h+='<a class="st-admin" href="#verwaltung"><b>Verwaltung</b><span>Ergebnisse, Fahrer, Strafen und Marktwert-Teams pflegen</span><span class="st-go">›</span></a>';
@@ -2907,6 +2914,19 @@ function wdcBanner(){
     '<span class="wm-nums">'+nums.map(function(z){return '<span><b>'+esc(String(z[0]))+'</b>'+esc(z[1])+'</span>';}).join('')+'</span>'+
     wmPod(w.rows.slice(1,3).map(function(x){return [x.pos,dName(s,x.id),x.total];}))+
     '<span class="wm-go">Zur Fahrerwertung ›</span></div><img class="wm-cup" src="bereich-img/t_wdc.webp" alt="Pokal"></a>';
+}
+/* Startseite: großes Banner für eine Sonderausgabe mit held */
+/* Startseite: Roadmap-Banner (seit 07.12.2026 statt der Sonderausgabe). Zeigt die nächsten Punkte; nach dem letzten Termin wieder die Sonderausgabe */
+var ROADMAP=[['2026-12-09','Patreon-Support startet'],['2026-12-11','Medaillen Saison 1: Anzahlung & Versand'],['2026-12-11','Mini-Saison startet'],['2026-12-14','Website-Overhaul beginnt'],
+  ['2026-12-18','YouTube: 2 Videos pro Woche'],['2026-12-31','Discord-Overhaul fertig'],['2027-01-06','Stewards-Team steht'],['2027-01-09','Saison 2 startet'],['2027-01-31','Minigame-Update'],
+  ['2027-02-06','Division 2 eröffnet'],['2027-02-13','Erste kommentierte Rennen'],['2027-03-14','Finale in Abu Dhabi'],['2027-03-21','Versand Medaillen Saison 2']];
+function roadmapBanner(){
+  var d=new Date(),heute=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  var nx=ROADMAP.filter(function(x){return x[0]>=heute;});if(!nx.length)return bfBanner();
+  var chips=nx.slice(0,4).map(function(x){var p=x[0].split('-');return '<span><i>'+p[2]+'.'+p[1]+'.</i>'+esc(x[1])+'</span>';}).join('');
+  return '<a class="wm-banner rm-banner" href="roadmap/GFL_Roadmap.webp" target="_blank" rel="noopener" style="--tc:#e10600"><span class="wm-shine"></span><div class="wm-txt"><span class="wm-kick">Roadmap · bis Ende Saison 2</span><b class="wm-t">Was als Nächstes kommt</b>'+
+    '<span class="wm-sub">Updates, Rennen und Ziele der GFL bis ins Frühjahr 2027: Discord- und Website-Overhaul, Saison 2, Division 2 und mehr.</span>'+
+    '<span class="rm-next">'+chips+'</span><span class="wm-go">Ganze Roadmap ansehen ›</span></div><img class="rm-img" src="roadmap/roadmap_vorschau.webp" alt="Roadmap der GFL"></a>';
 }
 /* Startseite: großes Banner für eine Sonderausgabe mit held */
 function bfBanner(){
