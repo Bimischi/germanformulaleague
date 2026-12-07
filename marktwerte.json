@@ -2,16 +2,16 @@
  "stand": "Nach Rennen 9 (Abu Dhabi mit Sprint in Las Vegas), 06.12.2026",
  "saison": "Saison 2 (Anfang 2027)",
  "teams": [
-  {"id": "mcl", "name": "McLaren", "min": 40},
-  {"id": "rbr", "name": "Red Bull", "min": 37},
-  {"id": "mer", "name": "Mercedes", "min": 35},
-  {"id": "fer", "name": "Ferrari", "min": 33},
-  {"id": "wil", "name": "Williams", "min": 20},
-  {"id": "rb", "name": "Racing Bulls", "min": 15},
-  {"id": "haa", "name": "Haas", "min": 10},
-  {"id": "ast", "name": "Aston Martin", "min": 8},
-  {"id": "alp", "name": "Alpine", "min": 4},
-  {"id": "sau", "name": "Kick Sauber", "min": 0}
+  {"id": "mcl", "name": "McLaren", "min": 37.8},
+  {"id": "rbr", "name": "Red Bull", "min": 36.7},
+  {"id": "mer", "name": "Mercedes", "min": 33.2},
+  {"id": "fer", "name": "Ferrari", "min": 27.6},
+  {"id": "wil", "name": "Williams", "min": 21.8},
+  {"id": "rb", "name": "Racing Bulls", "min": 19.3},
+  {"id": "haa", "name": "Haas", "min": 16.4},
+  {"id": "ast", "name": "Aston Martin", "min": 12.7},
+  {"id": "alp", "name": "Alpine", "min": 5.8},
+  {"id": "sau", "name": "Kick Sauber", "min": 1.6}
  ],
  "fahrer": [
   {"id": "white", "name": "The_White_Epic", "wert": 46.5},
