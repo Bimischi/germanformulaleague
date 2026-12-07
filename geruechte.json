@@ -3,6 +3,128 @@
   "takt": 2,
   "ausgaben": [
     {
+      "id": "bf6",
+      "no": 6,
+      "date": "2026-12-07",
+      "ha": "WILLIAMS SCHNAPPT SICH JOKER,",
+      "hb": "MERCEDES STEHT OHNE FAHRER DA!",
+      "sub": "JokerFinn06 und Schuppi2010 fahren in Saison 2 für Williams. Beim Konstrukteursweltmeister sind dagegen beide Cockpits weiter frei, und am Freitag startet schon die Mini-Saison.",
+      "intro": "Die erste GFL-Saison ist vorbei, aber im Fahrerlager ist von Winterpause nichts zu spüren. Der Transfermarkt hat seit dem Finale richtig Fahrt aufgenommen: Sieben Fahrer haben ihr Cockpit für Saison 2 schon sicher. Diese Ausgabe sortiert, was fest ist, welche Gerüchte der letzten Wochen gestimmt haben und wer jetzt noch einen Platz sucht. Dazu gibt es die drei Strecken des ersten Mini-Saison-Wochenendes.",
+      "abschnitte": [
+        {
+          "h": "Transfermarkt: Das ist fest",
+          "items": [
+            {
+              "tag": "BESTÄTIGT",
+              "h": "JokerFinn06 wechselt zu Williams",
+              "t": "Der WM-Dritte mit 196 Punkten und vier Saisonsiegen steht im Transfermarkt jetzt bei Williams. In Ausgabe 1 war er noch für Red Bull vorgesehen, dort fahren inzwischen The_White_Epic und Mesota. Williams bekommt damit den Fahrer mit den meisten Siegen der ersten Saison."
+            },
+            {
+              "tag": "BESTÄTIGT",
+              "h": "Schuppi2010 wird sein Teamkollege",
+              "t": "Auch Schuppi2010 ist für Saison 2 bei Williams eingetragen. Er kam erst spät in die Saison, holte im Finale in Brasilien aber Pole, schnellste Runde und Platz 3. Mit 62 Punkten aus wenigen Rennen ist er eine der Überraschungen des Jahres."
+            },
+            {
+              "tag": "BESTÄTIGT",
+              "h": "Racing Bulls mit Mehlone und Crashturtle2000",
+              "t": "Mehlone (WM-Vierter, 159 Punkte, Sieger von Monza) kommt von Williams, Crashturtle2000 (86 Punkte) von Red Bull. Die Racing Bulls stellen damit eine komplett neue Paarung auf."
+            },
+            {
+              "tag": "BESTÄTIGT",
+              "h": "Max fährt für Aston Martin",
+              "t": "Der WM-Fünfte mit 129 Punkten verlässt Red Bull und ist für Saison 2 bei Aston Martin eingetragen. Wer das zweite Auto in Grün bekommt, ist noch offen."
+            },
+            {
+              "tag": "FAKTEN",
+              "h": "Sieben Fahrer haben ihren Platz",
+              "t": "Red Bull: The_White_Epic und Mesota. Williams: JokerFinn06 und Schuppi2010. Racing Bulls: Mehlone und Crashturtle2000. Aston Martin: Max. Alle anderen Cockpits sind laut Transfermarkt noch frei."
+            }
+          ]
+        },
+        {
+          "h": "Gerüchte-Check: Was aus unseren Tipps wurde",
+          "items": [
+            {
+              "tag": "FAKTEN",
+              "h": "Crashturtle2000 zu Williams? Knapp daneben",
+              "t": "In Ausgabe 1 hieß es, Williams habe Crashturtle2000 ganz oben auf der Liste. Er landet bei den Racing Bulls, also genau bei dem Team, das Mehlone von Williams holt. Williams hat sich stattdessen gleich doppelt verstärkt."
+            },
+            {
+              "tag": "FAKTEN",
+              "h": "Max zu Mercedes? Vom Tisch",
+              "t": "Max galt in Ausgabe 1 als einer von zwei Kandidaten für den Silberpfeil. Mit dem Wechsel zu Aston Martin hat sich das erledigt. Der zweite Name von damals ist dagegen noch zu haben."
+            }
+          ]
+        },
+        {
+          "h": "Gerüchte und Theorien",
+          "items": [
+            {
+              "tag": "HEISS",
+              "h": "Zwei freie Plätze beim Weltmeister",
+              "t": "Mercedes hat den Konstrukteurstitel geholt und danach beide Fahrer an Red Bull verloren. Im Transfermarkt steht beim Silberpfeil noch kein einziger Name. Das begehrteste Auto der Liga sucht also gleich zwei neue Piloten."
+            },
+            {
+              "tag": "GERÜCHT",
+              "h": "DON-FUCHSER88 bleibt der heißeste Name",
+              "t": "WM-Sechster mit 127 Punkten, Sieger von Zandvoort und für Saison 2 noch ohne Team eingetragen. Im Fahrerlager wird er weiter mit Mercedes in Verbindung gebracht. Ob er Ferrari wirklich verlässt, ist offen, bestätigt ist nichts."
+            },
+            {
+              "tag": "GERÜCHT",
+              "h": "Wer füllt die Lücken bei Ferrari, McLaren, Haas und Sauber?",
+              "t": "Danolo Frenzi, David, Italian Gamer, Tore79, Leokobra, Ben und Fastest stehen für Saison 2 noch ohne Team da. Angeblich wollen einige von ihnen einfach bei ihrem bisherigen Rennstall bleiben. Offiziell ist davon noch nichts."
+            },
+            {
+              "tag": "THEORIE",
+              "h": "Williams als Geheimfavorit?",
+              "t": "Joker hat in Saison 1 vier Rennen gewonnen, Schuppi2010 stand im Finale auf Pole. Unsere Theorie: Wenn beide von Anfang an dabei sind, kann Williams das Weltmeister-Duo bei Red Bull richtig ärgern. Die Antwort gibt es ab Januar."
+            },
+            {
+              "tag": "THEORIE",
+              "h": "Die Mini-Saison als Bewerbungsrunde",
+              "t": "In der Mini-Saison fahren alle laut Ligadaten noch in ihren Teams aus Saison 1. Wer noch kein Cockpit für Saison 2 hat, kann in sechs kurzen Rennen Werbung für sich machen. Die Redaktion schaut besonders auf die Fahrer ohne Vertrag."
+            }
+          ]
+        },
+        {
+          "h": "Strecken: Mini-Saison, Wochenende 1",
+          "items": [
+            {
+              "tag": "FAKTEN",
+              "h": "Albert Park, Australien (Freitag, 11.12.)",
+              "t": "5,28 km, 14 Kurven, im Uhrzeigersinn. Die schnelle Passage am See mit dem Richtungswechsel in Kurve 9 und 10 verlangt Mut. Überholt wird vor allem beim Anbremsen auf Kurve 1, Kurve 3 und Kurve 11."
+            },
+            {
+              "tag": "FAKTEN",
+              "h": "Shanghai, China (Samstag, 12.12.)",
+              "t": "5,45 km, 16 Kurven, im Uhrzeigersinn. Die Runde beginnt mit der langen Schneckenkurve, die immer enger wird. Die beste Überholchance ist die Haarnadel in Kurve 14 am Ende der über einen Kilometer langen Gegengeraden."
+            },
+            {
+              "tag": "FAKTEN",
+              "h": "Miami, USA (Sonntag, 13.12.)",
+              "t": "5,41 km, 19 Kurven, gegen den Uhrzeigersinn. Auf die flüssigen Kurven im ersten Sektor folgt eine sehr enge Schikane unter der Brücke. Danach geht es auf die lange Gerade zur Haarnadel in Kurve 17, dort wird am meisten überholt."
+            }
+          ]
+        },
+        {
+          "h": "Ausblick",
+          "items": [
+            {
+              "tag": "BESTÄTIGT",
+              "h": "Mini-Saison: sechs Rennen in zehn Tagen",
+              "t": "Vom 11. bis 20. Dezember stehen Australien, China, Miami, Spanien, Belgien und Mexiko im Kalender, jeweils über 25 % Renndistanz. Die Startzeiten werden laut Liga noch abgestimmt."
+            },
+            {
+              "tag": "SAISON 2",
+              "h": "20 Rennen, Start am 9. Januar",
+              "t": "Der Kalender für Saison 2 steht: Los geht es am 9. und 10. Januar in Australien und China, das Finale steigt am 14. März in Abu Dhabi. Von unseren Streckentipps aus Ausgabe 1 haben es Monaco und Las Vegas in den Kalender geschafft. Suzuka, Baku und Silverstone sind nicht dabei."
+            }
+          ]
+        }
+      ],
+      "fz": "Red Bull hat die Weltmeister, Williams den Seriensieger und Mercedes zwei leere Sitze. Bis zum Saisonstart im Januar dürfte auf dem Transfermarkt noch einiges passieren, und ab Freitag wird in der Mini-Saison auch wieder gefahren. Das nächste Paddock Magazin kommt am 09.12."
+    },
+    {
       "id": "bf5",
       "live": true,
       "no": 5,
