@@ -658,9 +658,11 @@ tr.wk td{background:var(--panel-2);font-family:var(--f-display);font-weight:700;
 .sb .filters{border-radius:14px;background:#111317;padding:16px 20px}
 .sb .chip[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
 .sb-jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
-.sb-jump a{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#111317;color:var(--fg);text-decoration:none;font:700 13px var(--f-display);letter-spacing:.1em;text-transform:uppercase}
-.sb-jump a svg.ico{color:var(--gold)}
-.sb-jump a:hover{border-color:var(--gold)}
+.sb-jump button{cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#111317;color:var(--fg);text-decoration:none;font:700 13px var(--f-display);letter-spacing:.1em;text-transform:uppercase}
+.sb-jump button svg.ico{color:var(--gold)}
+.sb-jump button:hover{border-color:var(--gold)}
+.sb-flash{animation:sbFlash 1.2s ease-out}
+@keyframes sbFlash{0%{box-shadow:0 0 0 2px var(--gold),0 0 30px rgba(255,204,0,.35)}100%{box-shadow:0 0 0 0 transparent}}
 .sb .sb-stats{margin:18px 0}
 .sb .panel{border-radius:16px;background:linear-gradient(180deg,#181b22 0%,#13151a 100%);padding:20px 24px;margin-top:18px;position:relative;overflow:hidden;scroll-margin-top:90px}
 .sb .panel:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--red),var(--gold) 60%,transparent)}
@@ -2184,7 +2186,8 @@ function sbHero(sub,right){
 function sbStats(s){
   var rs=sortedRaces(s),dn=rs.filter(done).length,nx=rs.filter(function(r){return !done(r);})[0],act=s.drivers.filter(function(d){return d.active!==false;}).length,pen=(s.penalties||[]).length;
   var c=function(ic,l,v,sub){return '<div class="sc-c"><span class="sc-l">'+ico(ic)+l+'</span><b>'+v+'</b><small>'+sub+'</small></div>';};
-  return '<section class="sc-board sb-stats"><div class="sc-c sc-race"><span class="sc-l">'+ico('timer')+'Nächstes offenes Rennen</span><b>'+(nx?esc(nx.name):'Alles eingetragen')+'</b><small>'+(nx?esc(dLabel(nx))+(nx.time?' · '+esc(nx.time)+' Uhr':''):esc(s.name)+' ist komplett')+'</small></div>'+
+  var fl=ui.sbFlash?' sb-flash':'';ui.sbFlash=0;
+  return '<section class="sc-board sb-stats'+fl+'"><div class="sc-c sc-race"><span class="sc-l">'+ico('timer')+'Nächstes offenes Rennen</span><b>'+(nx?esc(nx.name):'Alles eingetragen')+'</b><small>'+(nx?esc(dLabel(nx))+(nx.time?' · '+esc(nx.time)+' Uhr':''):esc(s.name)+' ist komplett')+'</small></div>'+
     c('flag','Ergebnisse',dn+' / '+rs.length,'Rennen eingetragen')+c('users','Fahrer',String(act),'aktiv in '+esc(s.name))+c('gavel','Strafen',String(pen),'in '+esc(s.name))+'</section>';
 }
 var SB_SEC={'Saison':'calendar-days','Teams':'flag','Fahrer':'users','Strafen':'gavel','Rennen und Ergebnisse':'list-ordered','Impressum':'newspaper','Sicherung':'lock','So bekommst du einen Schlüssel':'list-ordered','Anmelden':'lock'};
@@ -2192,7 +2195,7 @@ function sbWrap(h){
   var jump=[];
   h=h.replace(/<section class="panel( login)?"><h3>([^<]+)<\/h3>/g,function(m,lg,ti){var id='sb-'+ti.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-+$/,'');if(!lg&&auth.token)jump.push([id,ti]);
     return '<section class="panel'+(lg||'')+'" id="'+id+'"><h3>'+(SB_SEC[ti]?ico(SB_SEC[ti]):'')+esc(ti)+'</h3>';});
-  if(jump.length>2)h=h.replace('<section class="sc-board sb-stats">','<nav class="sb-jump" aria-label="Bereiche im Stewards-Büro">'+jump.map(function(j){return '<a href="#verwaltung" data-act="sbJump" data-id="'+j[0]+'">'+(SB_SEC[j[1]]?ico(SB_SEC[j[1]]):'')+esc(j[1])+'</a>';}).join('')+'</nav><section class="sc-board sb-stats">');
+  if(jump.length>2)h=h.replace(/<section class="sc-board sb-stats( sb-flash)?">/,function(m){return '<nav class="sb-jump" aria-label="Bereiche im Stewards-Büro">'+jump.map(function(j){return '<button type="button" data-act="sbJump" data-id="'+j[0]+'">'+(SB_SEC[j[1]]?ico(SB_SEC[j[1]]):'')+esc(j[1])+'</button>';}).join('')+'</nav>'+m;});
   return '<div class="sb">'+h+'</div>';
 }
 function viewLogin(){
@@ -2629,7 +2632,7 @@ function doAction(act,el){
     case 'rateRace':ui.rSeason=el.dataset.season;ui.rRace=id;ui.rateScroll=true;break;
     case 'rateGo':ui.rate=id;ui.rSeason=el.dataset.season||'all';ui.rRace=el.dataset.race||'all';ui.rateScroll=true;go('bewertung');return;
     case 'openRace':if(el.dataset.season)ui.season=el.dataset.season;ui.race=id;go('tabelle');return;
-    case 'admSeason':ui.admSeason=id;ui.admRace=null;ui.confirm=null;ui.admUsage=false;break;
+    case 'admSeason':ui.admSeason=id;ui.admRace=null;ui.confirm=null;ui.admUsage=false;ui.sbFlash=1;break;
     case 'sbJump':{var sj=document.getElementById(id);if(sj)sj.scrollIntoView({behavior:'smooth',block:'start'});return;}
     case 'admUsage':ui.admUsage=true;ui.admRace=null;ui.confirm=null;break;
     case 'usageUnlock':{var uk=document.getElementById('usage-key'),ur=document.getElementById('usage-rem');var kv=uk?uk.value.trim():'';if(!kv){USG.err='Bitte den Schlüssel einfügen.';break;}usageLoad(kv,ur?ur.checked:true);return;}
@@ -2862,9 +2865,10 @@ function viewStart(){
   var nxT=nr&&nr.date?new Date(nr.date+'T'+(nr.time||'20:00')+':00').getTime():0;
   var cc=function(ic,lb,v,sub,id){return '<div class="sc-c"><span class="sc-l">'+ico(ic)+lb+'</span><b'+(id?' id="'+id+'" data-t="'+nxT+'"':'')+'>'+v+'</b><small>'+sub+'</small></div>';};
   var board='<section class="sc-board"><div class="sc-c sc-race"><span class="sc-l">'+ico('timer')+'Nächstes Rennen'+(nxs?' · '+esc(nxs.name):'')+'</span><b>'+(nr?esc(nr.name):'Saison beendet')+'</b><small>'+(nr?esc(nr.dateLabel||nr.date||'')+(nr.time?' · '+esc(nr.time)+' Uhr':'')+(nxs&&nxs.note&&/%/.test(nxs.note)?' · '+esc((nxs.note.match(/\d+ ?% Renndistanz/)||[''])[0]):''):'Alle Rennen gefahren')+'</small>'+(nxT?'<div class="sc-cd" id="stcd" data-t="'+nxT+'">'+stCd(nxT)+'</div>':'')+'</div>'+
-    cc('trophy',rs.length&&!nx?'Weltmeister':'WM-Führender',lead?esc(dName(s,lead.id)):'–',lead?fmtP(lead.total)+' Punkte':'')+
-    cc('flag','Rennen',dn+' / '+rs.length,'gefahren')+
-    cc('users','Fahrer',String(act),'aktiv in der Saison')+'</section>';
+    (function(){if(!nxs)return cc('trophy',rs.length&&!nx?'Weltmeister':'WM-Führender',lead?esc(dName(s,lead.id)):'–',lead?fmtP(lead.total)+' Punkte':'')+cc('flag','Rennen',dn+' / '+rs.length,'gefahren')+cc('users','Fahrer',String(act),'aktiv in der Saison');
+      /* aktuelle Saison fertig: Kennzahlen der nächsten (z. B. Mini-Saison) */
+      var q=sortedRaces(nxs),qd=q.filter(done).length,qr=driverRows(nxs),ql=qd?qr[0]:null,qa=nxs.drivers.filter(function(d){return d.active!==false;}).length,mt=/mini/i.test(nxs.id+nxs.name)?'Mini-Saison-Meister':'Weltmeister '+nxs.name;
+      return cc('trophy',mt,ql?esc(dName(nxs,ql.id)):'–',ql?fmtP(ql.total)+' Punkte':'noch offen')+cc('flag','Rennen',qd+' / '+q.length,'gefahren · '+esc(nxs.name))+cc('users','Fahrer',String(qa),'gemeldet für '+esc(nxs.name));})()+'</section>';
   h=h.replace(/<div class="st-grid( st-g3)?">/,function(m){return wdcBanner()+roadmapBanner()+board+m;});
   if(!guest)h+=tile('t-me','bereich.html','Konto · Börse · Trophäen · Villen','Mein Bereich',me?esc(me)+(cash!=null?' · Konto € '+Math.round(cash).toLocaleString('de-DE'):''):'Mit deinem Zugangscode anmelden und loslegen','bereich-img/h_dub_ext.webp');
   h+='</div>';
