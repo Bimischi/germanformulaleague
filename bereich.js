@@ -526,7 +526,8 @@ function bigChart(t){
   return '<svg viewBox="0 0 '+W+' '+H+'"><defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+t.color+'" stop-opacity=".35"/><stop offset="1" stop-color="'+t.color+'" stop-opacity="0"/></linearGradient></defs>'+g+
     '<polygon points="'+X(0)+','+(H-pb)+' '+line+' '+X(a.length-1)+','+(H-pb)+'" fill="url(#gf)"/>'+ev+'<polyline points="'+line+'" fill="none" stroke="'+t.color+'" stroke-width="2.4"/><circle cx="'+X(a.length-1)+'" cy="'+Y(a[a.length-1])+'" r="5" fill="#fff"/></svg>';
 }
-function myTeam(){var d=ME&&D(ME);return d?d.t0:'';}
+/* Team-Rabatt gilt für das Team, bei dem man eingeschrieben ist: Marktwert-Zuteilung vor Team der laufenden Saison */
+function myTeam(){var d=ME&&D(ME);return d?(d.t||d.t0):'';}
 function sumHtml(t){var p=price(t.tk),own=t.id===myTeam(),unit=own?p*(1-RABATT):p,q=V.qty||0,cost=q*unit;
   return '<div><span>Kurs'+(own?' mit Rabatt':'')+'</span><b>'+eur(unit,2)+'</b></div>'+(own?'<div><span>Du sparst</span><b class="up">'+eur(Math.round(q*p*RABATT))+'</b></div>':'')+'<div><span>Kaufpreis</span><b>'+eur(Math.round(cost))+'</b></div><div><span>Konto danach</span><b class="'+(P.cash-cost<0?'dn':'')+'">'+eur(Math.round(P.cash-cost))+'</b></div>';}
 function depotTable(jump){
