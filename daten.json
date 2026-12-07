@@ -2049,7 +2049,7 @@
     1,
     0
    ],
-   "note": "Zwischensaison vor Saison 2 · 25 % Renndistanz · Startzeiten werden noch abgestimmt",
+   "note": "Zwischensaison vor Saison 2 · 35 % Renndistanz · Start 20 Uhr, weitere Startzeiten folgen",
    "drivers": [
     {
      "id": "joker",
@@ -2194,7 +2194,7 @@
      "dateLabel": "Freitag, 11. Dezember",
      "weekend": 1,
      "slot": "R1",
-     "time": "",
+     "time": "20:00",
      "weather": "",
      "laps": "",
      "results": [],
@@ -2874,6 +2874,7 @@
   "Crashturtle2000": "rb",
   "Max": "mer",
   "Schuppi2010": "fer",
-  "DON-FUCHSER88": "haa"
+  "DON-FUCHSER88": "haa",
+  "Danolo Frenzi": "haa"
  }
 }

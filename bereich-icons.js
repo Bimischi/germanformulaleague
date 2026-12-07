@@ -33,3 +33,4 @@ ICO['lock']='<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M
 function ico(n,c){return ICO[n]?'<svg class="ico'+(c?' '+c:'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO[n]+'</svg>':'';}
 document.addEventListener('DOMContentLoaded',function(){var a=document.querySelectorAll('[data-ico]');for(var i=0;i<a.length;i++)a[i].insertAdjacentHTML('afterbegin',ico(a[i].getAttribute('data-ico')));});
 ICO['heart']='<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>';
+ICO['shield-check']='<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>';
