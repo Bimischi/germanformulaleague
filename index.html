@@ -2935,7 +2935,7 @@ function wdcBanner(){
 }
 /* Startseite: großes Banner für eine Sonderausgabe mit held */
 /* Startseite: Roadmap-Banner (seit 07.12.2026 statt der Sonderausgabe). Zeigt die nächsten Punkte; nach dem letzten Termin wieder die Sonderausgabe */
-var ROADMAP=[['2026-12-09','Patreon-Support startet'],['2026-12-11','Medaillen Saison 1: Anzahlung & Versand'],['2026-12-11','Mini-Saison startet'],['2026-12-14','Website-Overhaul beginnt'],
+var ROADMAP=[['2026-12-09','Ko-fi-Support startet'],['2026-12-11','Medaillen Saison 1: Anzahlung & Versand'],['2026-12-11','Mini-Saison startet'],['2026-12-14','Website-Overhaul beginnt'],
   ['2026-12-18','YouTube: 2 Videos pro Woche'],['2026-12-31','Discord-Overhaul fertig'],['2027-01-06','Stewards-Team steht'],['2027-01-09','Saison 2 startet'],['2027-01-31','Minigame-Update'],
   ['2027-02-06','Division 2 eröffnet'],['2027-02-13','Erste kommentierte Rennen'],['2027-03-14','Finale in Abu Dhabi'],['2027-03-21','Versand Medaillen Saison 2']];
 function roadmapBanner(){
@@ -2960,8 +2960,8 @@ function rmGo(i){var w=document.querySelector('.rm-swap');if(!w)return;var a=w.q
 function rmAuto(){clearInterval(RM_T);RM_T=setInterval(function(){if(document.querySelector('.rm-swap:hover'))return;if(document.querySelector('.rm-swap'))rmGo(RM_I+1);},9000);}
 rmAuto();
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-rm]');if(b){e.preventDefault();rmGo(+b.getAttribute('data-rm'));}});
-/* Seite „Liga unterstützen“: wofür das Geld verwendet wird. SUPPORT_URL eintragen, sobald der Patreon-Link steht */
-var SUPPORT_URL='';
+/* Seite „Liga unterstützen“: wofür das Geld verwendet wird. SUPPORT_URL eintragen, sobald der Ko-fi-Link steht (ko-fi.com/...) */
+var SUPPORT_URL='https://ko-fi.com/germanformulaleague';
 function viewSupport(){
   var h='<div class="sec-head"><div><h2>Liga unterstützen</h2><p class="meta">Jeder Euro bleibt in der Liga</p></div></div>';
   h+='<section class="panel sup-intro"><p class="eyebrow">Das Wichtigste zuerst</p><h3>Das Geld ist für die Liga, nicht für eine Person.</h3>'+
@@ -2976,8 +2976,8 @@ function viewSupport(){
     ['Kein Vorteil im Rennen','Unterstützung bringt keine Punkte, keine besseren Teams, keinen höheren Marktwert und keinen Einfluss auf Strafen.'],
     ['Freiwillig','Mitfahren bleibt kostenlos. Jeder Betrag hilft, niemand muss etwas geben.']];
   h+='<p class="eyebrow" style="margin-top:22px">Unsere Regeln</p><div class="sup-rules">'+Rg.map(function(r){return '<div><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></div>';}).join('')+'</div>';
-  h+='<section class="panel sup-cta"><div><h3>So kannst du unterstützen</h3><p>'+(SUPPORT_URL?'Über Patreon kannst du die Liga einmalig oder monatlich unterstützen.':'Der Patreon-Support startet in Kürze. Der Link erscheint dann hier und im Discord.')+'</p></div>'+
-    (SUPPORT_URL?'<a class="btn primary" href="'+esc(SUPPORT_URL)+'" target="_blank" rel="noopener">Zu Patreon ›</a>':'<span class="btn" aria-disabled="true">Link folgt</span>')+'</section>';
+  h+='<section class="panel sup-cta"><div><h3>So kannst du unterstützen</h3><p>'+(SUPPORT_URL?'Über Ko-fi kannst du die Liga einmalig oder mit einer monatlichen Mitgliedschaft unterstützen, per PayPal oder Karte.':'Der Support über Ko-fi startet in Kürze, einmalig oder monatlich. Der Link erscheint dann hier und im Discord.')+'</p></div>'+
+    (SUPPORT_URL?'<a class="btn primary" href="'+esc(SUPPORT_URL)+'" target="_blank" rel="noopener">Zu Ko-fi ›</a>':'<span class="btn" aria-disabled="true">Link folgt</span>')+'</section>';
   h+='<section class="panel"><h3>Kassenbericht</h3><p class="muted">Noch keine Einnahmen. Die erste Übersicht folgt nach dem Start des Supports.</p></section>';
   h+='<p class="legal-foot">Die GFL ist kein gemeinnütziger Verein. Unterstützungen sind daher keine steuerlich absetzbaren Spenden, und es gibt keine Spendenquittung.</p>';
   return h;
