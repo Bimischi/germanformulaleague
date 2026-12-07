@@ -598,6 +598,24 @@ tr.wk td{background:var(--panel-2);font-family:var(--f-display);font-weight:700;
 .wm-pod em{font-style:normal;font-weight:600;color:#9fb5b1}
 .wm-long .wm-t{font-size:66px}
 .rm-banner .wm-t{font-size:62px}
+.rm-swap{position:relative;margin:0 0 18px}.rm-swap>.rm-banner{display:none;margin:0}.rm-swap>.rm-banner.on{display:flex;animation:rmIn .45s ease}
+@keyframes rmIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.rm-dots{position:absolute;right:22px;bottom:16px;display:flex;gap:8px;z-index:2}
+.rm-dots button{width:26px;height:6px;border:0;border-radius:3px;background:rgba(255,255,255,.25);cursor:pointer;padding:0}
+.rm-dots button.on{background:#ffcc00}
+.sup-banner{background:radial-gradient(120% 140% at 85% 50%,rgba(255,204,0,.22) 0%,transparent 55%),linear-gradient(120deg,#0e0d07 0%,#1f1a0b 55%,#2b230d 100%)}
+.sup-banner .wm-t{background:linear-gradient(180deg,#ffffff 0%,#fff3c4 45%,#ffcc00 100%);-webkit-background-clip:text;background-clip:text}
+.sup-banner .rm-next i{background:#3ddc84}
+.sup-intro h3{font-size:24px;margin:4px 0 8px}
+.sup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:10px}
+.sup-card{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:16px 18px}
+.sup-card b{display:block;font-size:19px;margin-bottom:6px;color:var(--c)}
+.sup-card p{margin:0;line-height:1.5}
+.sup-rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:10px}
+.sup-rules>div{background:var(--panel);border:1px solid var(--line);border-left:4px solid #3ddc84;border-radius:8px;padding:12px 14px}
+.sup-rules b{display:block;margin-bottom:4px}.sup-rules span{color:var(--muted,#9aa1b4);line-height:1.45}
+.sup-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:22px;border-left:4px solid #ffcc00}
+.sup-cta h3{margin:0 0 4px}.sup-cta p{margin:0}
 .rm-next{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:2px}
 .rm-next>span{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 5px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);font-family:var(--f-display);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#d7e4e2}
 .rm-next i{font-style:normal;font-weight:900;font-size:12px;color:#0b1f1d;background:linear-gradient(135deg,#f5d77a,#c9962b);border-radius:999px;padding:3px 8px}
@@ -873,7 +891,7 @@ header.top{background:#0a0b0e;border-bottom:3px solid var(--red)}
 <body>
 <div id="ticker"></div>
 <div id="app"><p class="loading">Ergebnisse werden geladen …</p></div>
-<script src="bereich-icons.js?v=202612021800"></script>
+<script src="bereich-icons.js?v=202612071700"></script>
 <script>
 (function(){
 'use strict';
@@ -1281,7 +1299,7 @@ function viewSocials(){
 }
 
 function header(){
-  var TICO=window.GFL_TICO={start:'house',news:'newspaper',verwaltung:'lock',championship:'flag',tabelle:'list-ordered',kalender:'calendar-days',fahrer:'users',marktwerte:'badge-euro',bewertung:'clipboard-list',strafen:'gavel',rekorde:'zap',socials:'share-2'};
+  var TICO=window.GFL_TICO={start:'house',news:'newspaper',verwaltung:'lock',championship:'flag',tabelle:'list-ordered',kalender:'calendar-days',fahrer:'users',marktwerte:'badge-euro',bewertung:'clipboard-list',strafen:'gavel',rekorde:'zap',socials:'share-2',unterstuetzen:'heart'};
   var tabs=[['championship','Championship'],['tabelle','Tabelle'],['kalender','Kalender'],['fahrer','Fahrer'],['marktwerte','Marktwerte'],['bewertung','Bewertung'],['strafen','Strafen'],['rekorde','Rekorde'],['socials','Socials']];
   /* Verwaltung: über die Startseite (Kachel für die Liga-Leitung) */
   var dirty=isDirty()&&!!auth.token;
@@ -2758,7 +2776,7 @@ function updateSavebar(){
 /* ---------- Rendern ---------- */
 function footer(){
   var s=S(ui.season);
-  return '<footer class="foot"><div class="foot-in"><span>German Formula League · <a href="#verwaltung">'+(auth.token?'Verwaltung'+(auth.user?' ('+esc(auth.user)+')':''):'Login Liga-Leitung')+'</a> · <a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a>'+footSocials()+'</span>'+(s?'<span>Punkte '+esc(s.name)+': '+esc(pointsText(s))+'</span>':'')+'</div></footer>';
+  return '<footer class="foot"><div class="foot-in"><span>German Formula League · <a href="#verwaltung">'+(auth.token?'Verwaltung'+(auth.user?' ('+esc(auth.user)+')':''):'Login Liga-Leitung')+'</a> · <a href="#unterstuetzen">Liga unterstützen</a> · <a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a>'+footSocials()+'</span>'+(s?'<span>Punkte '+esc(s.name)+': '+esc(pointsText(s))+'</span>':'')+'</div></footer>';
 }
 /* ---------- Startseite: 4 große Felder (Championship, News, Fahrer, Mein Bereich) + Verwaltung für die Liga-Leitung ---------- */
 function stCd(t){var d=Math.max(0,t-Date.now()),p=function(n){return (n<10?'0':'')+n;};return '<div><b>'+p(Math.floor(d/864e5))+'</b><small>Tage</small></div><div><b>'+p(Math.floor(d/36e5)%24)+'</b><small>Std</small></div><div><b>'+p(Math.floor(d/6e4)%60)+'</b><small>Min</small></div>';}
@@ -2924,9 +2942,45 @@ function roadmapBanner(){
   var d=new Date(),heute=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   var nx=ROADMAP.filter(function(x){return x[0]>=heute;});if(!nx.length)return bfBanner();
   var chips=nx.slice(0,4).map(function(x){var p=x[0].split('-');return '<span><i>'+p[2]+'.'+p[1]+'.</i>'+esc(x[1])+'</span>';}).join('');
-  return '<a class="wm-banner rm-banner" href="roadmap/GFL_Roadmap.webp" target="_blank" rel="noopener" style="--tc:#e10600"><span class="wm-shine"></span><div class="wm-txt"><span class="wm-kick">Roadmap · bis Ende Saison 2</span><b class="wm-t">Was als Nächstes kommt</b>'+
+  return '<div class="rm-swap"><a class="wm-banner rm-banner on" href="roadmap/GFL_Roadmap.webp" target="_blank" rel="noopener" style="--tc:#e10600"><span class="wm-shine"></span><div class="wm-txt"><span class="wm-kick">Roadmap · bis Ende Saison 2</span><b class="wm-t">Was als Nächstes kommt</b>'+
     '<span class="wm-sub">Updates, Rennen und Ziele der GFL bis ins Frühjahr 2027: Discord- und Website-Overhaul, Saison 2, Division 2 und mehr.</span>'+
-    '<span class="rm-next">'+chips+'</span><span class="wm-go">Ganze Roadmap ansehen ›</span></div><img class="rm-img" src="roadmap/roadmap_vorschau.webp" alt="Roadmap der GFL"></a>';
+    '<span class="rm-next">'+chips+'</span><span class="wm-go">Ganze Roadmap ansehen ›</span></div><img class="rm-img" src="roadmap/roadmap_vorschau.webp" alt="Roadmap der GFL"></a>'+supportBanner()+
+    '<div class="rm-dots"><button type="button" class="on" data-rm="0" aria-label="Roadmap"></button><button type="button" data-rm="1" aria-label="Liga unterstützen"></button></div></div>';
+}
+function supportBanner(){
+  var ch=['Eigener Server 24/7','Bessere Trophäen & Medaillen','Mehr Reichweite & Fahrer','Verbesserung der Liga'];
+  return '<a class="wm-banner rm-banner sup-banner" href="#unterstuetzen" style="--tc:#ffcc00"><span class="wm-shine"></span><div class="wm-txt"><span class="wm-kick">Liga unterstützen · Jeder Euro bleibt in der Liga</span><b class="wm-t">Für die Liga</b>'+
+    '<span class="wm-sub">Unterstützung finanziert nur die GFL: einen eigenen Server, hochwertigere Trophäen und Medaillen, Werbung für neue Fahrer und bessere Liga-Tools. Niemand bereichert sich daran.</span>'+
+    '<span class="rm-next">'+ch.map(function(x){return '<span><i>✓</i>'+esc(x)+'</span>';}).join('')+'</span><span class="wm-go">Wofür das Geld verwendet wird ›</span></div><img class="wm-cup" src="bereich-img/t_wcc.webp" alt="Pokal"></a>';
+}
+/* Banner-Seiten wechseln (Roadmap / Liga unterstützen) */
+var RM_I=0,RM_T=null;
+function rmGo(i){var w=document.querySelector('.rm-swap');if(!w)return;var a=w.querySelectorAll('.rm-banner'),d=w.querySelectorAll('.rm-dots button');RM_I=i%a.length;
+  for(var k=0;k<a.length;k++){a[k].classList.toggle('on',k===RM_I);if(d[k])d[k].classList.toggle('on',k===RM_I);}rmAuto();}
+function rmAuto(){clearInterval(RM_T);RM_T=setInterval(function(){if(document.querySelector('.rm-swap:hover'))return;if(document.querySelector('.rm-swap'))rmGo(RM_I+1);},9000);}
+rmAuto();
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-rm]');if(b){e.preventDefault();rmGo(+b.getAttribute('data-rm'));}});
+/* Seite „Liga unterstützen“: wofür das Geld verwendet wird. SUPPORT_URL eintragen, sobald der Patreon-Link steht */
+var SUPPORT_URL='';
+function viewSupport(){
+  var h='<div class="sec-head"><div><h2>Liga unterstützen</h2><p class="meta">Jeder Euro bleibt in der Liga</p></div></div>';
+  h+='<section class="panel sup-intro"><p class="eyebrow">Das Wichtigste zuerst</p><h3>Das Geld ist für die Liga, nicht für eine Person.</h3>'+
+    '<p>Die German Formula League ist eine private, nicht kommerzielle Sim-Racing-Liga. Mit eurer Unterstützung bezahlen wir nur Dinge, die die Liga weiterbringen. Niemand aus der Liga-Leitung zahlt sich davon ein Gehalt oder nutzt das Geld privat.</p></section>';
+  var C=[['Eigener Server, 24/7','Ein gemieteter Server, der rund um die Uhr läuft: für den Discord-Bot, die Website-Dienste, die Datenbank von „Mein Bereich“ und automatische Ergebnisse. So hängt die Liga nicht mehr am privaten PC der Liga-Leitung.','#7b83ff'],
+    ['Trophäen & Medaillen','Echte Pokale und Medaillen für Weltmeister, Konstrukteure und Podien. Mit Unterstützung in höherer Qualität, mit Gravur und sicherem Versand zu den Fahrern.','#ffcc00'],
+    ['Werbung & Wachstum','Mehr Reichweite für die GFL, damit mehr Fahrer, Kommentatoren und Stewards dazukommen. Ziel sind zwei bis drei volle Divisionen.','#3ddc84'],
+    ['Verbesserung der Liga','Grafiken und Overlays für Übertragungen, Werkzeuge für die Stewards, die Weiterentwicklung der Website und des Minispiels sowie Preise für Sonderevents.','#e10600']];
+  h+='<p class="eyebrow" style="margin-top:22px">Wofür das Geld verwendet wird</p><div class="sup-grid">'+C.map(function(c){return '<div class="sup-card" style="--c:'+c[2]+'"><b>'+esc(c[0])+'</b><p>'+esc(c[1])+'</p></div>';}).join('')+'</div>';
+  var Rg=[['Getrennte Ligakasse','Einnahmen und Ausgaben der Liga werden getrennt von privatem Geld festgehalten.'],
+    ['Offen einsehbar','Nach jeder Saison steht hier eine Übersicht: was reingekommen ist und wofür es ausgegeben wurde.'],
+    ['Kein Vorteil im Rennen','Unterstützung bringt keine Punkte, keine besseren Teams, keinen höheren Marktwert und keinen Einfluss auf Strafen.'],
+    ['Freiwillig','Mitfahren bleibt kostenlos. Jeder Betrag hilft, niemand muss etwas geben.']];
+  h+='<p class="eyebrow" style="margin-top:22px">Unsere Regeln</p><div class="sup-rules">'+Rg.map(function(r){return '<div><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></div>';}).join('')+'</div>';
+  h+='<section class="panel sup-cta"><div><h3>So kannst du unterstützen</h3><p>'+(SUPPORT_URL?'Über Patreon kannst du die Liga einmalig oder monatlich unterstützen.':'Der Patreon-Support startet in Kürze. Der Link erscheint dann hier und im Discord.')+'</p></div>'+
+    (SUPPORT_URL?'<a class="btn primary" href="'+esc(SUPPORT_URL)+'" target="_blank" rel="noopener">Zu Patreon ›</a>':'<span class="btn" aria-disabled="true">Link folgt</span>')+'</section>';
+  h+='<section class="panel"><h3>Kassenbericht</h3><p class="muted">Noch keine Einnahmen. Die erste Übersicht folgt nach dem Start des Supports.</p></section>';
+  h+='<p class="legal-foot">Die GFL ist kein gemeinnütziger Verein. Unterstützungen sind daher keine steuerlich absetzbaren Spenden, und es gibt keine Spendenquittung.</p>';
+  return h;
 }
 /* Startseite: großes Banner für eine Sonderausgabe mit held */
 function bfBanner(){
@@ -2998,9 +3052,9 @@ function render(anim){
   if(!S(ui.season))ui.season=defaultSeason();
   var v=ui.view;
   var tk=document.getElementById('ticker');if(tk){var th=newsTicker();if(tk.getAttribute('data-h')!==String(th.length)+th.slice(-80)){tk.innerHTML=th;tk.setAttribute('data-h',String(th.length)+th.slice(-80));}}
-  var body=v==='start'?viewStart():v==='news'?viewNews():v==='championship'?viewChampionship():v==='kalender'?viewKalender():v==='bewertung'?viewBewertung():v==='rekorde'?viewRekorde():v==='strafen'?viewStrafen():v==='socials'?viewSocials():v==='fahrer'?viewFahrer():v==='marktwerte'?viewMarktwerte():v==='verwaltung'?viewAdmin():v==='impressum'?viewImpressum():v==='datenschutz'?viewDatenschutz():viewTabelle();
+  var body=v==='start'?viewStart():v==='news'?viewNews():v==='championship'?viewChampionship():v==='kalender'?viewKalender():v==='bewertung'?viewBewertung():v==='rekorde'?viewRekorde():v==='strafen'?viewStrafen():v==='socials'?viewSocials():v==='fahrer'?viewFahrer():v==='marktwerte'?viewMarktwerte():v==='verwaltung'?viewAdmin():v==='unterstuetzen'?viewSupport():v==='impressum'?viewImpressum():v==='datenschutz'?viewDatenschutz():viewTabelle();
   document.getElementById('app').innerHTML=header()+'<main class="wrap'+(anim?' enter':'')+'">'+body+'</main>'+footer()+'<div id="savebar-slot"></div>';var hh0=document.querySelector('#app main .sec-head h2');if(hh0&&window.GFL_TICO&&GFL_TICO[ui.view]&&!hh0.querySelector('svg'))hh0.insertAdjacentHTML('afterbegin',ico(GFL_TICO[ui.view]));
-  var g=!isMe()&&!isGuest()&&['impressum','datenschutz','verwaltung'].indexOf(v)<0;
+  var g=!isMe()&&!isGuest()&&['impressum','datenschutz','verwaltung','unterstuetzen'].indexOf(v)<0;
   if(g)document.getElementById('app').insertAdjacentHTML('beforeend',gate());
   document.documentElement.classList.toggle('gate-on',g);
   var tb=document.querySelector('.top-in>.tabs'),ta=tb&&tb.querySelector('[aria-current]');if(tb&&ta&&tb.scrollWidth>tb.clientWidth)tb.scrollLeft=ta.offsetLeft-tb.clientWidth/2+ta.offsetWidth/2;
@@ -3012,7 +3066,7 @@ function render(anim){
 function navRender(){
   render(true);
 }
-var VIEWS=['start','championship','news','tabelle','kalender','fahrer','marktwerte','bewertung','strafen','rekorde','socials','verwaltung','impressum','datenschutz'];
+var VIEWS=['start','championship','news','tabelle','kalender','fahrer','marktwerte','bewertung','strafen','rekorde','socials','unterstuetzen','verwaltung','impressum','datenschutz'];
 function readHash(){var h=location.hash.replace('#','');ui.view=VIEWS.indexOf(h)>=0?h:'start';}
 window.addEventListener('hashchange',function(){var before=ui.view;readHash();if(before!==ui.view){navRender();window.scrollTo(0,0);}});
 function go(view){
