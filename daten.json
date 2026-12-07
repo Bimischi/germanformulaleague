@@ -216,6 +216,14 @@
      "team": "ast",
      "nat": "de",
      "active": true
+    },
+    {
+     "id": "xr691u1k",
+     "name": "Jonas",
+     "team": "",
+     "nat": "de",
+     "active": true,
+     "role": "ersatz"
     }
    ],
    "races": [
