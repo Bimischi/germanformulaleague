@@ -211,13 +211,6 @@
      "active": true
     },
     {
-     "id": "x4h520sp",
-     "name": "Fastest",
-     "team": "ast",
-     "nat": "de",
-     "active": true
-    },
-    {
      "id": "xr691u1k",
      "name": "Jonas",
      "team": "",
@@ -2426,7 +2419,7 @@
     {
      "id": "fuchs",
      "name": "DON-FUCHSER88",
-     "team": "haa",
+     "team": "",
      "nat": "de",
      "active": true,
      "role": "stamm"
@@ -2480,7 +2473,7 @@
     {
      "id": "xdqaca26",
      "name": "Danolo Frenzi",
-     "team": "haa",
+     "team": "",
      "nat": "de",
      "active": true
     },
