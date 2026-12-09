@@ -3,6 +3,93 @@
   "takt": 2,
   "ausgaben": [
     {
+      "id": "bf7",
+      "no": 7,
+      "date": "2026-12-09",
+      "ha": "TRANSFER-BEBEN: JOKER UND SCHUPPI ZU FERRARI,",
+      "hb": "MAX ERBT BEI MERCEDES!",
+      "sub": "Zwei Tage nach unserer letzten Ausgabe sieht der Transfermarkt für Saison 2 ganz anders aus. Und am Freitag um 20 Uhr geht es in Melbourne mit der Mini-Saison los.",
+      "intro": "Am Montag haben wir JokerFinn06 und Schuppi2010 noch bei Williams gemeldet. Wenige Stunden später hat die Ligaleitung den Transfermarkt umgebaut, und die neuen Paarungen haben es in sich. Diese Ausgabe ordnet ein, wer jetzt wo fährt, welche Plätze noch frei sind und wer am ersten Mini-Saison-Wochenende in Australien, China und Miami vorne erwartet wird. Zeiten aus dem Time Trial liegen der Redaktion noch nicht vor, die Favoriten ergeben sich deshalb aus der Form der ersten Saison.",
+      "abschnitte": [
+        {
+          "h": "Transfermarkt: Das hat sich geändert",
+          "items": [
+            {
+              "tag": "BESTÄTIGT",
+              "h": "JokerFinn06 und Schuppi2010 fahren für Ferrari",
+              "t": "Statt Williams steht für beide jetzt Ferrari im Transfermarkt. Damit sitzen der Fahrer mit den meisten Siegen der ersten Saison und der Polesetter der letzten beiden Rennen in einer Garage. Joker gewann vier Rennen, Schuppi2010 stand in Abu Dhabi und Brasilien auf Pole."
+            },
+            {
+              "tag": "BESTÄTIGT",
+              "h": "Max übernimmt einen Platz bei Mercedes",
+              "t": "Der Sieger von Abu Dhabi bekommt das Auto des Konstrukteursweltmeisters. In Ausgabe 6 hatten wir ihn schon bei Aston Martin gesehen, jetzt ist er doch beim Silberpfeil gelandet. Unser Gerücht aus Ausgabe 1 hat am Ende also gestimmt."
+            },
+            {
+              "tag": "BESTÄTIGT",
+              "h": "DON-FUCHSER88 und Danolo Frenzi gehen zu Haas",
+              "t": "Der Zandvoort-Sieger und Danolo Frenzi wechseln gemeinsam von Ferrari zu Haas. Ihre bisherigen Plätze bei Ferrari gehen damit an Joker und Schuppi2010, die beiden Teams tauschen also praktisch ihre Fahrer."
+            },
+            {
+              "tag": "FAKTEN",
+              "h": "Neun Fahrer haben ihren Platz",
+              "t": "Red Bull: The_White_Epic und Mesota. Ferrari: JokerFinn06 und Schuppi2010. Racing Bulls: Mehlone und Crashturtle2000. Haas: DON-FUCHSER88 und Danolo Frenzi. Mercedes: Max. Laut Transfermarkt noch ohne Fahrer sind McLaren, Aston Martin, Alpine, Williams und Kick Sauber, dazu der zweite Platz bei Mercedes."
+            }
+          ]
+        },
+        {
+          "h": "Gerüchte und Theorien",
+          "items": [
+            {
+              "tag": "HEISS",
+              "h": "Wer wird Teamkollege von Max?",
+              "t": "Ein Cockpit beim Weltmeister-Team ist noch frei. Ohne Platz für Saison 2 stehen unter anderem Spirit, David, Italian Gamer, Tore79, Leokobra, Ben und Fastest da. Spirit war in Brasilien als Erster über der Linie, wurde dort aber nicht gewertet. Ein Kandidat mit Tempo wäre er. Bestätigt ist nichts."
+            },
+            {
+              "tag": "GERÜCHT",
+              "h": "Williams steht plötzlich mit leeren Händen da",
+              "t": "Vor zwei Tagen hatte Williams noch zwei Siegfahrer, jetzt ist im Transfermarkt kein einziger Name mehr eingetragen. Im Fahrerlager heißt es, das Team wolle schnell nachlegen. Wen es dabei im Blick hat, ist offen."
+            },
+            {
+              "tag": "THEORIE",
+              "h": "Ferrari ist das neue Team, das man schlagen muss",
+              "t": "Vier Siege von Joker, dazu die beiden letzten Poles von Schuppi2010: Auf dem Papier hat Ferrari jetzt das schnellste Duo im Qualifying. Unsere Theorie: Das große Duell in Saison 2 heißt Ferrari gegen Red Bull, also Joker und Schuppi gegen das Weltmeister-Duo White und Mesota."
+            }
+          ]
+        },
+        {
+          "h": "Vorschau: Mini-Saison, Wochenende 1",
+          "items": [
+            {
+              "tag": "AUSBLICK",
+              "h": "Australien (Freitag, 11.12., 20 Uhr)",
+              "t": "Die einzige der drei Strecken, die die Liga schon kennt. Beim Saisonauftakt im November holte The_White_Epic die Pole mit nur 0,017 Sekunden vor JokerFinn06, das Rennen gewann dann Joker vor Mesota und Mehlone. Unsere Favoriten: Joker und White."
+            },
+            {
+              "tag": "AUSBLICK",
+              "h": "China (Samstag, 12.12.)",
+              "t": "Neuland für die GFL, niemand hat hier Liga-Erfahrung. Auf den langen Geraden und beim harten Anbremsen der Haarnadel kommt es auf sauberes Qualifying und guten Windschatten an. Wir setzen auf die Form vom Saisonende: Schuppi2010 mit zwei Poles in Folge und The_White_Epic als Sieger des Finales."
+            },
+            {
+              "tag": "AUSBLICK",
+              "h": "Miami (Sonntag, 13.12.)",
+              "t": "Auch Miami ist neu im Liga-Kalender. Die enge Schikane unter der Brücke ist eine echte Falle, wer dort die Mauer küsst, hat bei 35 % Renndistanz kaum Zeit, den Schaden aufzuholen. Ein offenes Rennen, in dem auch Mehlone oder Max zuschlagen können."
+            },
+            {
+              "tag": "FAKTEN",
+              "h": "Noch einmal in alten Farben",
+              "t": "In der Mini-Saison fahren alle laut Ligadaten noch in ihren Teams aus Saison 1. Joker also ein letztes Mal im Racing Bulls, Schuppi2010 im Haas, Max im Red Bull und White und Mesota im Mercedes. Die neuen Paarungen sieht man erst ab dem 9. Januar."
+            },
+            {
+              "tag": "FAKTEN",
+              "h": "Kurze Rennen, wenig Fehlerspielraum",
+              "t": "35 % Renndistanz bedeutet: Der Start und die erste Runde entscheiden viel. Ein Dreher oder ein verpatzter Boxenstopp lässt sich kaum noch ausbügeln. Gestartet wird am Freitag um 20 Uhr, die weiteren Startzeiten gibt die Liga noch bekannt."
+            }
+          ]
+        }
+      ],
+      "fz": "Ferrari mit zwei Siegfahrern, Mercedes mit Max und Williams ganz ohne Fahrer: Der Transfermarkt bleibt das spannendste Rennen dieser Woche, bis am Freitag in Melbourne die Ampel ausgeht. Das nächste Paddock Magazin kommt am 11.12."
+    },
+    {
       "id": "bf6",
       "no": 6,
       "date": "2026-12-07",
