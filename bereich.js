@@ -390,7 +390,7 @@ function needMe(){return '<div class="panel"><h3>Nur mit Fahrer-Account</h3><p c
 function vHome(){
   if(!ME)return needMe();
   var h=home(),c=cap(),L=P.life,bays='';
-  for(var i=0;i<c.gar;i++){var car=L.cars[i]&&byId(CARS,L.cars[i]);bays+=car?'<div class="bay"><img src="'+img('c_'+car.id)+'" alt=""><b>'+esc(car.n)+'</b><button class="btn sec" style="margin-top:8px;padding:4px 10px;font-size:12px" data-a="sell" data-id="c:'+car.id+'">Verkaufen ('+eur(Math.round(car.p*0.8))+')</button></div>':'<div class="bay free">Freier Stellplatz</div>';}
+  for(var i=0;i<c.gar;i++){var car=L.cars[i]&&byId(CARS,L.cars[i]);bays+=car?'<div class="bay"><img src="'+img('c_'+car.id)+'" alt=""><b>'+esc(car.n)+'</b><a class="btn bay-race" href="rennspiel3d/?auto='+car.id+'">'+ico('flag')+' Auf die Rennstrecke</a><button class="btn sec" style="margin-top:8px;padding:4px 10px;font-size:12px" data-a="sell" data-id="c:'+car.id+'">Verkaufen ('+eur(Math.round(car.p*0.8))+')</button></div>':'<div class="bay free">Freier Stellplatz</div>';}
   var x='<div class="sec-head"><div><p class="eyebrow">Mein Bereich</p><h2>Zuhause &amp; Garage</h2></div></div>';
   x+=h?'<div class="house-hero" style="background-image:url('+img('h_'+h.id+'_ext')+')"><div class="room-tag"><b>'+esc(h.n)+'</b><small>'+esc(h.d)+'</small></div></div>':
     '<div class="panel"><h3>Noch kein Haus</h3><p class="muted" style="margin:0 0 10px">Deine Trophäen stehen im Driver Hub. Mit einer Villa bekommst du einen größeren Schrank und mehr Garagenplätze.</p><button class="btn" data-a="goshop" data-id="house">Villen ansehen</button></div>';
