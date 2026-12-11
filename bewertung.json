@@ -6484,7 +6484,7 @@
                    {
                        "id":  "xyvlfab1",
                        "gesamt":  {
-                                      "kritik":  "Fabio war beim Mini-Saison-Auftakt in Melbourne eine Klasse für sich: Pole auf Medium mit 0,585 s Vorsprung, Sieg mit 30 s Vorsprung und die schnellste Runde. So ein Wochenende hat in der GFL bisher kaum jemand hingelegt. Abzüge gibt es nur für eine Verwarnung in der Boxengasse und ein paar Track-Limits-Warnungen gegen Ende.",
+                                      "kritik":  "Fabio war beim Mini-Saison-Auftakt in Melbourne der Schnellste: Pole auf Medium mit 0,585 s Vorsprung, Sieg mit 30 s Vorsprung und die schnellste Runde. Abzüge gibt es nur für eine Verwarnung in der Boxengasse und ein paar Track-Limits-Warnungen gegen Ende. Gewertet ist bisher nur das kurze Mini-Saison-Rennen mit 35 % Distanz, deshalb ist die Bewertung vorläufig und zurückhaltend.",
                                       "staerken":  [
                                                        "Quali-Tempo",
                                                        "Rennpace im Nassen",
@@ -6503,11 +6503,11 @@
                                       {
                                           "s":  "mini",
                                           "r":  "r01",
-                                          "tempo":  39,
-                                          "rv":  21,
-                                          "kon":  18,
-                                          "sau":  13,
-                                          "kurz":  "Pole, Sieg und schnellste Runde: Fabio dominierte Melbourne. Im Quali auf Medium 0,585 s schneller als JokerFinn06, im Rennen 30 s Vorsprung und die einzige Runde unter 1:29.",
+                                          "tempo":  35,
+                                          "rv":  15,
+                                          "kon":  15,
+                                          "sau":  12,
+                                          "kurz":  "Pole, Sieg und schnellste Runde: Fabio war in Melbourne vorne. Im Quali auf Medium 0,585 s schneller als JokerFinn06, im Rennen 30 s Vorsprung und die einzige Runde unter 1:29. Vorläufig und bewusst niedrig angesetzt: nur 35 % Renndistanz, kaum Strategie, kein offizielles Saisonrennen.",
                                           "quelle":  "Zuschauer-Stream der Ligaleitung von Melbourne (Mini-Saison, Rennen 1) mit Quali-, Ergebnis- und Ereignis-Reiter aus dem Spiel. Eigene Onboards fehlen noch, die Bewertung ist vorläufig.",
                                           "fakten":  {
                                                          "quali":  "P1 · 1:16.974 auf Medium (+0,585 vor JokerFinn06)",
@@ -6553,7 +6553,7 @@
                    {
                        "id":  "xr691u1k",
                        "gesamt":  {
-                                      "kritik":  "Jonas (waltherjonas28) zeigte beim Auftakt starkes Quali-Tempo: P4 und nur 0,16 s hinter Crashturtle2000. Im Rennen wurde er Vierter, verlor aber durch eine Kollisionswarnung in Runde 1, gesammelte Track-Limits-Warnungen und eine 3-s-Strafe Zeit und am Ende den dritten Platz an Crashturtle2000.",
+                                      "kritik":  "Jonas (waltherjonas28) zeigte beim Auftakt starkes Quali-Tempo: P4 und nur 0,16 s hinter Crashturtle2000. Im Rennen wurde er Vierter, verlor aber durch eine Kollisionswarnung in Runde 1, gesammelte Track-Limits-Warnungen und eine 3-s-Strafe Zeit und am Ende den dritten Platz an Crashturtle2000. Gewertet ist bisher nur das kurze Mini-Saison-Rennen mit 35 % Distanz, deshalb ist die Bewertung vorläufig und zurückhaltend.",
                                       "staerken":  [
                                                        "Quali-Tempo",
                                                        "Rennpace ohne Boxenstopp"
@@ -6571,11 +6571,11 @@
                                       {
                                           "s":  "mini",
                                           "r":  "r01",
-                                          "tempo":  33,
-                                          "rv":  16,
-                                          "kon":  14,
-                                          "sau":  8,
-                                          "kurz":  "P4 im Quali und P4 im Rennen. Schnell, aber zu viele Warnungen: Kollision mit DON-FUCHSER88 in Runde 1, mehrfach Track Limits und eine 3-s-Strafe.",
+                                          "tempo":  29,
+                                          "rv":  12,
+                                          "kon":  11,
+                                          "sau":  7,
+                                          "kurz":  "P4 im Quali und P4 im Rennen. Schnell, aber zu viele Warnungen: Kollision mit DON-FUCHSER88 in Runde 1, mehrfach Track Limits und eine 3-s-Strafe. Vorläufig und bewusst niedrig angesetzt: nur 35 % Renndistanz, kaum Strategie, kein offizielles Saisonrennen.",
                                           "quelle":  "Zuschauer-Stream der Ligaleitung von Melbourne (Mini-Saison, Rennen 1) mit Quali-, Ergebnis- und Ereignis-Reiter aus dem Spiel. Eigene Onboards fehlen noch, die Bewertung ist vorläufig.",
                                           "fakten":  {
                                                          "quali":  "P4 · 1:17.923 (+0,949)",
@@ -6622,7 +6622,7 @@
                    {
                        "id":  "xyzfgyko",
                        "gesamt":  {
-                                      "kritik":  "Luca (Gamertag Uwedergeile9165) machte im Rennen aus Startplatz 7 einen fünften Platz und blieb dabei bis auf eine Kollisionswarnung in Runde 1 ohne Einträge. Im Quali fehlten 2 s auf die Spitze, dazu gab es Track Limits, eine abgekürzte Kurve und Rasen in der Boxengasse.",
+                                      "kritik":  "Luca (Gamertag Uwedergeile9165) machte im Rennen aus Startplatz 7 einen fünften Platz und blieb dabei bis auf eine Kollisionswarnung in Runde 1 ohne Einträge. Im Quali fehlten 2 s auf die Spitze, dazu gab es Track Limits, eine abgekürzte Kurve und Rasen in der Boxengasse. Gewertet ist bisher nur das kurze Mini-Saison-Rennen mit 35 % Distanz, deshalb ist die Bewertung vorläufig und zurückhaltend.",
                                       "staerken":  [
                                                        "Sauberes Rennen",
                                                        "Plätze gutmachen"
@@ -6640,11 +6640,11 @@
                                       {
                                           "s":  "mini",
                                           "r":  "r01",
-                                          "tempo":  28,
-                                          "rv":  19,
-                                          "kon":  15,
-                                          "sau":  11,
-                                          "kurz":  "Von P7 auf P5 und im Rennen bis auf eine Kollisionswarnung in Runde 1 ohne Einträge. Im Quali 2 s Rückstand und mehrere gestrichene Runden.",
+                                          "tempo":  25,
+                                          "rv":  13,
+                                          "kon":  12,
+                                          "sau":  10,
+                                          "kurz":  "Von P7 auf P5 und im Rennen bis auf eine Kollisionswarnung in Runde 1 ohne Einträge. Im Quali 2 s Rückstand und mehrere gestrichene Runden. Vorläufig und bewusst niedrig angesetzt: nur 35 % Renndistanz, kaum Strategie, kein offizielles Saisonrennen.",
                                           "quelle":  "Zuschauer-Stream der Ligaleitung von Melbourne (Mini-Saison, Rennen 1) mit Quali-, Ergebnis- und Ereignis-Reiter aus dem Spiel. Eigene Onboards fehlen noch, die Bewertung ist vorläufig.",
                                           "fakten":  {
                                                          "quali":  "P8 · 1:19.051 (+2,077)",
@@ -6690,7 +6690,7 @@
                    {
                        "id":  "xlj2sgsk",
                        "gesamt":  {
-                                      "kritik":  "rpd (TIKTOK:rpd.16) holte beim Auftakt P7 aus Startplatz 9 und hatte im Rennen ein ähnliches Tempo wie DON-FUCHSER88 und Spirit. Das Rennen war aber unruhig: zwei Kollisionswarnungen (mit Luca und Max), eine abgekürzte Kurve, mehrere Track-Limits-Warnungen und eine 3-s-Strafe.",
+                                      "kritik":  "rpd (TIKTOK:rpd.16) holte beim Auftakt P7 aus Startplatz 9 und hatte im Rennen ein ähnliches Tempo wie DON-FUCHSER88 und Spirit. Das Rennen war aber unruhig: zwei Kollisionswarnungen (mit Luca und Max), eine abgekürzte Kurve, mehrere Track-Limits-Warnungen und eine 3-s-Strafe. Gewertet ist bisher nur das kurze Mini-Saison-Rennen mit 35 % Distanz, deshalb ist die Bewertung vorläufig und zurückhaltend.",
                                       "staerken":  [
                                                        "Rennpace im Mittelfeld",
                                                        "Plätze gutmachen"
@@ -6708,11 +6708,11 @@
                                       {
                                           "s":  "mini",
                                           "r":  "r01",
-                                          "tempo":  27,
-                                          "rv":  17,
-                                          "kon":  13,
-                                          "sau":  6,
-                                          "kurz":  "Von P9 auf P7 mit ordentlichem Tempo, aber mit zwei Kollisionswarnungen, vielen Track-Limits-Warnungen und einer 3-s-Strafe.",
+                                          "tempo":  23,
+                                          "rv":  11,
+                                          "kon":  10,
+                                          "sau":  5,
+                                          "kurz":  "Von P9 auf P7 mit ordentlichem Tempo, aber mit zwei Kollisionswarnungen, vielen Track-Limits-Warnungen und einer 3-s-Strafe. Vorläufig und bewusst niedrig angesetzt: nur 35 % Renndistanz, kaum Strategie, kein offizielles Saisonrennen.",
                                           "quelle":  "Zuschauer-Stream der Ligaleitung von Melbourne (Mini-Saison, Rennen 1) mit Quali-, Ergebnis- und Ereignis-Reiter aus dem Spiel. Eigene Onboards fehlen noch, die Bewertung ist vorläufig.",
                                           "fakten":  {
                                                          "quali":  "P9 · 1:19.435 (+2,461)",
@@ -6759,7 +6759,7 @@
                    {
                        "id":  "xwjk30td",
                        "gesamt":  {
-                                      "kritik":  "SGYT (SGYTF1) fehlte beim Auftakt noch deutlich Tempo: Letzter im Quali mit 3,4 s Rückstand und im Rennen eine Runde zurück. Positiv: kaum Einträge in der Ereignisliste, nur zwei Track-Limits-Warnungen und keine Kollision.",
+                                      "kritik":  "SGYT (SGYTF1) fehlte beim Auftakt noch deutlich Tempo: Letzter im Quali mit 3,4 s Rückstand und im Rennen eine Runde zurück. Positiv: kaum Einträge in der Ereignisliste, nur zwei Track-Limits-Warnungen und keine Kollision. Gewertet ist bisher nur das kurze Mini-Saison-Rennen mit 35 % Distanz, deshalb ist die Bewertung vorläufig und zurückhaltend.",
                                       "staerken":  [
                                                        "Sauberes Fahren",
                                                        "Ins Ziel kommen"
@@ -6777,11 +6777,11 @@
                                       {
                                           "s":  "mini",
                                           "r":  "r01",
-                                          "tempo":  20,
-                                          "rv":  12,
-                                          "kon":  12,
-                                          "sau":  12,
-                                          "kurz":  "P11 im Quali und P11 im Rennen, eine Runde zurück. Kaum Einträge in der Ereignisliste, aber noch weit weg vom Tempo des Feldes.",
+                                          "tempo":  17,
+                                          "rv":  9,
+                                          "kon":  9,
+                                          "sau":  11,
+                                          "kurz":  "P11 im Quali und P11 im Rennen, eine Runde zurück. Kaum Einträge in der Ereignisliste, aber noch weit weg vom Tempo des Feldes. Vorläufig und bewusst niedrig angesetzt: nur 35 % Renndistanz, kaum Strategie, kein offizielles Saisonrennen.",
                                           "quelle":  "Zuschauer-Stream der Ligaleitung von Melbourne (Mini-Saison, Rennen 1) mit Quali-, Ergebnis- und Ereignis-Reiter aus dem Spiel. Eigene Onboards fehlen noch, die Bewertung ist vorläufig.",
                                           "fakten":  {
                                                          "quali":  "P11 · 1:20.404 (+3,430)",
