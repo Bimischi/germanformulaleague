@@ -1069,6 +1069,8 @@ function sortedRaces(s){
 }
 function resOf(r,d){if(!r.results)return null;for(var i=0;i<r.results.length;i++)if(r.results[i].d===d)return r.results[i];return null;}
 function drv(s,id){for(var i=0;i<s.drivers.length;i++)if(s.drivers[i].id===id)return s.drivers[i];return null;}
+/* Fahrer auch aus anderen Saisons finden (neue Fahrer der Mini-Saison in der Bewertung) */
+function drvAny(s,id){var d=drv(s,id);if(d)return d;var L=draft.seasons;for(var i=0;i<L.length;i++){if(L[i].demo)continue;d=drv(L[i],id);if(d)return d;}return null;}
 function dName(s,id){var d=drv(s,id);return d?d.name:'Unbekannt';}
 function team(s,id){for(var i=0;i<s.teams.length;i++)if(s.teams[i].id===id)return s.teams[i];return null;}
 function curTeam(s,id){
@@ -2091,7 +2093,7 @@ function viewBewertung(){
   else{
     h+='<div class="tbl-wrap"><table class="rtab"><thead><tr><th class="c">#</th><th>Fahrer</th><th class="c">Niveau</th>'+sk.map(function(k){return '<th>'+esc(k.name)+' <small>/'+k.max+'</small></th>';}).join('')+'<th class="c">Gesamt</th></tr></thead><tbody>';
     list.forEach(function(f,i){
-      var d=drv(dataS,f.id),t=d?team(dataS,d.team):null,sel=ui.rate===f.id;
+      var d=drvAny(dataS,f.id),t=d?team(dataS,d.team):null,sel=ui.rate===f.id;
       h+='<tr class="rrow'+(sel?' sel':'')+'" data-act="rate" data-id="'+esc(f.id)+'" style="--tc:'+esc(t?t.color:'#4A505C')+'"><td class="c pos">'+(i+1)+'</td>'+
         '<td class="drv"><button class="rk-name" data-act="rate" data-id="'+esc(f.id)+'" aria-expanded="'+sel+'">'+(d&&d.nat?flag(d.nat)+' ':'')+esc(d?d.name:f.id)+'</button><span class="sub">'+(t?esc(t.name):'Ersatzfahrer')+(f.n>1?' · '+f.n+' Rennen':'')+'</span></td>'+
         '<td class="c">'+tierBadge(f.tier)+'</td>'+sk.map(function(k){return '<td class="rsc"><b>'+f[k.k]+'</b>'+rbar(f[k.k],k.max)+'</td>';}).join('')+'<td class="c total">'+f.total+'</td></tr>';
@@ -2108,7 +2110,7 @@ function viewBewertung(){
   return h;
 }
 function rdHead(s,f,sc,label){
-  var d=drv(s,f.id),t=d?team(s,d.team):null;
+  var d=drvAny(s,f.id),t=d?team(s,d.team):null;
   return '<div class="rd-head">'+(sc?tierBadge(sc.tier,true):'')+'<div class="rd-name"><p class="eyebrow">'+label+'</p><h3>'+(d&&d.nat?flag(d.nat)+' ':'')+esc(d?d.name:f.id)+'</h3><p class="sub">'+(t?esc(t.name):'Ersatzfahrer')+(sc?' · Niveau '+sc.tier+' – '+esc(TIERS[sc.tier]||''):'')+'</p></div>'+
     (sc?'<div class="rd-total"><b>'+sc.total+'</b><span>von 100</span></div>':'')+'<button class="btn small" data-act="rate" data-id="'+esc(f.id)+'">Schließen</button></div>';
 }
@@ -2118,7 +2120,7 @@ function rdScores(sc,noten){
 function liList(a){return (a||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('');}
 function rdCols(a,b,c,la,lb,lc){return '<div class="rd-cols"><div class="rc rpos"><h4>'+la+'</h4><ul>'+liList(a)+'</ul></div><div class="rc rneg"><h4>'+lb+'</h4><ul>'+liList(b)+'</ul></div><div class="rc rimp"><h4>'+lc+'</h4><ul>'+liList(c)+'</ul></div></div>';}
 function rateGeneral(s,f,sid){
-  var sc=rateScore(f,sid,'all'),g=f.gesamt||{},d=drv(s,f.id),t=d?team(s,d.team):null;
+  var sc=rateScore(f,sid,'all'),g=f.gesamt||{},d=drvAny(s,f.id),t=d?team(s,d.team):null;
   var h='<section class="rd" id="rate-detail" style="--tc:'+esc(t?t.color:'#4A505C')+'">'+rdHead(s,f,sc,sid==='all'?'Allgemeine Kritik':'Allgemeine Kritik · '+esc(S(sid).name));
   if(g.kritik) h+='<p class="rd-kurz">'+esc(g.kritik)+'</p>';
   if(sc) h+=rdScores(sc,null);
@@ -2136,7 +2138,7 @@ function rateGeneral(s,f,sid){
   return h+'</section>';
 }
 function rateRaceDetail(s,r,f){
-  var e=rateEntries(f,s.id,r.id)[0],d=drv(s,f.id),t=d?team(s,d.team):null;
+  var e=rateEntries(f,s.id,r.id)[0],d=drvAny(s,f.id),t=d?team(s,d.team):null;
   var back='<button class="btn small" data-act="rRace" data-id="all">← Allgemeine Kritik und alle Rennen</button>';
   if(!e) return '<section class="rd" id="rate-detail" style="--tc:'+esc(t?t.color:'#4A505C')+'">'+rdHead(s,f,null,esc(rName(r)))+'<p class="muted">Für dieses Rennen gibt es keine Wertung von '+esc(d?d.name:f.id)+'.</p><div>'+back+'</div></section>';
   var sc=rateScore(f,s.id,r.id),fk=e.fakten||{};

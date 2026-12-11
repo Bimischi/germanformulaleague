@@ -1,5 +1,5 @@
 {
-    "stand":  "Stand nach Saison 1 · Rennen 10 (Brasilien, Saisonfinale)",
+    "stand":  "Stand nach Saison 1 · Rennen 10 (Brasilien, Saisonfinale) · Mini-Saison Rennen 1 (Melbourne): bisher nur die neuen Fahrer, vorläufig",
     "basis":  "Ausgewertet wird nur das Bild aus den Onboard-Videos der Fahrer, dazu Ergebnis-, Ereignis- und Boxenstopp-Reiter aus dem Spiel. Rennen 1 Melbourne: Videos von Crashturtle2000, The_White_Epic, DON-FUCHSER88, Mesota, Mehlone und Italian Gamer. Rennen 2 Barcelona: The_White_Epic, Mehlone, Mesota und DON-FUCHSER88. Rennen 3 Kanada (mit Sprint): Mehlone, Crashturtle2000, Mesota, The_White_Epic und DON-FUCHSER88. Rennen 4 Österreich: Italian Gamer, The_White_Epic, Mesota, Mehlone und DON-FUCHSER88. Rennen 5 Monza: JokerFinn06, Mehlone, Mesota, The_White_Epic und Crashturtle2000; Max ohne eigenes Video, aus den Sichten der anderen bewertet. Das offizielle Ergebnis kommt von der Website, inklusive nachträglicher Strafen. Track Limits standen ab Rennen 3 auf Medium, leichtes Abkürzen wiegt deshalb wenig. Schwer wiegen unsauberes Fahren, Kontakte, ignorierte Flaggen und gefährliche Aktionen. Fahrer ohne eigenes Video wurden aus den Sichten der anderen bewertet. Strafen wegen blauer Flaggen werden nicht gewertet. In Kanada sind die Gastfahrer CHERNOSHTANOV und waltherjonas28 samt aller durch sie entstandenen Strafen herausgerechnet, Mesotas 10-s-Strafe für die gelbe Flagge war ein Spielfehler. Rennen 6 Spa (100 %): Videos von JokerFinn06, The_White_Epic, Mesota, Mehlone und Italian Gamer. Rennen 7 Zandvoort (50 %) mit Sprint in Silverstone: Videos von The_White_Epic, Mesota, JokerFinn06, Mehlone und DON-FUCHSER88; Max, Spirit und David ohne eigenes Video. Fabio fuhr im Spiel mit, steht aber nicht im Website-Ergebnis und wird deshalb nicht bewertet. Rennen 8 Imola (50 %, Mischwetter): Videos von Crashturtle2000, Mehlone, JokerFinn06, Mesota und DON-FUCHSER88; The_White_Epic, Spirit, David, Max und Danolo Frenzi ohne eigenes Video. Spirit kam auf der Strecke als Erster ins Ziel, offiziell gilt die Website-Wertung mit JokerFinn06 als Sieger. Rennen 9 Abu Dhabi (50 %) mit Sprint in Las Vegas: Videos von Schuppi2010, Mesota, Mehlone, JokerFinn06 und The_White_Epic; Max und DON-FUCHSER88 ohne eigenes Video; die Videos von Spirit und Crashturtle2000 kamen später dazu. Im Sprint wertet die Website Mehlone als Dritten und DON-FUCHSER88 als Vierten, im Spiel war es umgekehrt. Strafpunkte der Liga für Las Vegas sind in der Sauberkeit berücksichtigt. Rennen 10 Brasilien (100 %, Regen ab Runde 50): Videos von Mesota, The_White_Epic, JokerFinn06 und Spirit; Max und Danolo Frenzi ohne eigenes Video; die Videos von Schuppi2010 und Crashturtle2000 kamen später dazu. Spirit wurde von der Liga aus der Wertung genommen; seine Note bewertet nur, was er gefahren ist. Strafen für ignorierte blaue Flaggen zählen weiterhin nicht.",
     "skala":  [
                   {
@@ -6476,6 +6476,347 @@
                                                           {
                                                               "t":  "Fazit",
                                                               "x":  "Vom Tempo her der stärkste Fahrer neben Spirit, mit Pole und P2 auf der Strecke. Der Sieg und P2 gingen durch zwei vermeidbare Fehler an der Boxengasse verloren. Dieselbe Schwäche hatte er schon in Abu Dhabi."
+                                                          }
+                                                      ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "xyvlfab1",
+                       "gesamt":  {
+                                      "kritik":  "Fabio war beim Mini-Saison-Auftakt in Melbourne eine Klasse für sich: Pole auf Medium mit 0,585 s Vorsprung, Sieg mit 30 s Vorsprung und die schnellste Runde. So ein Wochenende hat in der GFL bisher kaum jemand hingelegt. Abzüge gibt es nur für eine Verwarnung in der Boxengasse und ein paar Track-Limits-Warnungen gegen Ende.",
+                                      "staerken":  [
+                                                       "Quali-Tempo",
+                                                       "Rennpace im Nassen",
+                                                       "Rennen von vorne kontrollieren"
+                                                   ],
+                                      "schwaechen":  [
+                                                         "Track Limits gegen Rennende",
+                                                         "Tempolimit in der Boxengasse"
+                                                     ],
+                                      "fokus":  [
+                                                    "Track Limits auch mit großem Vorsprung einhalten",
+                                                    "Boxengasse sauber fahren"
+                                                ]
+                                  },
+                       "rennen":  [
+                                      {
+                                          "s":  "mini",
+                                          "r":  "r01",
+                                          "tempo":  39,
+                                          "rv":  21,
+                                          "kon":  18,
+                                          "sau":  13,
+                                          "kurz":  "Pole, Sieg und schnellste Runde: Fabio dominierte Melbourne. Im Quali auf Medium 0,585 s schneller als JokerFinn06, im Rennen 30 s Vorsprung und die einzige Runde unter 1:29.",
+                                          "quelle":  "Zuschauer-Stream der Ligaleitung von Melbourne (Mini-Saison, Rennen 1) mit Quali-, Ergebnis- und Ereignis-Reiter aus dem Spiel. Eigene Onboards fehlen noch, die Bewertung ist vorläufig.",
+                                          "fakten":  {
+                                                         "quali":  "P1 · 1:16.974 auf Medium (+0,585 vor JokerFinn06)",
+                                                         "start":  "P1",
+                                                         "ziel":  "P1 · Rennzeit 31:09.162, 30,095 s vor JokerFinn06",
+                                                         "runde":  "1:28.288 (schnellste Runde)",
+                                                         "stopps":  "1",
+                                                         "strafen":  "Quali: Verwarnung für Rasen in der Boxengasse und eine ungültige Runde wegen Track Limits. Rennen: Track-Limits-Verwarnungen in Runde 13 und 14, keine Zeitstrafe"
+                                                     },
+                                          "noten":  {
+                                                        "tempo":  "Pole mit 0,585 s Vorsprung, und das als Einziger auf Medium statt Soft. Im Rennen die schnellste Runde (1:28.288), 0,8 s vor JokerFinn06 und über 4 s vor allen, die nicht an die Box kamen.",
+                                                        "rv":  "Von der Pole aus das Rennen kontrolliert und den Vorsprung stetig ausgebaut. Der Boxenstopp saß, am Ende stand ein halber Minute Vorsprung.",
+                                                        "kon":  "Im Ergebnis keine Ausreißer, keine Dreher und keine Strafen. Erst gegen Ende zwei Track-Limits-Warnungen.",
+                                                        "sau":  "Keine Kollision und keine Zeitstrafe. Abzug für das Rasen in der Boxengasse im Quali und die Track-Limits-Warnungen in den Runden 13 und 14."
+                                                    },
+                                          "pos":  [
+                                                      "Pole mit 0,585 s Vorsprung, auf Medium.",
+                                                      "Sieg mit 30,095 s Vorsprung.",
+                                                      "Schnellste Rennrunde (1:28.288).",
+                                                      "Keine Kollision und keine Zeitstrafe."
+                                                  ],
+                                          "neg":  [
+                                                      "Verwarnung für Rasen in der Boxengasse im Quali.",
+                                                      "Zwei Track-Limits-Warnungen gegen Rennende."
+                                                  ],
+                                          "besser":  [
+                                                         "Mit großem Vorsprung die Kurvenausgänge etwas weiter weg vom Rand nehmen.",
+                                                         "Tempolimit vor der Boxeneinfahrt rechtzeitig einschalten."
+                                                     ],
+                                          "analyse":  [
+                                                          {
+                                                              "t":  "Qualifying",
+                                                              "x":  "Im kurzen Qualifying fuhr Fabio eine 1:16.974 und holte die Pole, 0,585 s vor JokerFinn06. Bemerkenswert: Er war der Einzige auf Medium, alle anderen setzten auf Soft. Eine Runde wurde wegen Track Limits gestrichen, dazu kam eine Verwarnung für das Rasen in der Boxengasse."
+                                                          },
+                                                          {
+                                                              "t":  "Rennen",
+                                                              "x":  "Im Regen von Melbourne fuhr er von der Pole weg und gab die Führung nicht mehr ab. Wie JokerFinn06 kam er einmal an die Box, war danach aber klar schneller: 1:28.288 als schnellste Runde und am Ende 30 s Vorsprung. Die beiden Warnungen in Runde 13 und 14 blieben folgenlos."
+                                                          }
+                                                      ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "xr691u1k",
+                       "gesamt":  {
+                                      "kritik":  "Jonas (waltherjonas28) zeigte beim Auftakt starkes Quali-Tempo: P4 und nur 0,16 s hinter Crashturtle2000. Im Rennen wurde er Vierter, verlor aber durch eine Kollisionswarnung in Runde 1, gesammelte Track-Limits-Warnungen und eine 3-s-Strafe Zeit und am Ende den dritten Platz an Crashturtle2000.",
+                                      "staerken":  [
+                                                       "Quali-Tempo",
+                                                       "Rennpace ohne Boxenstopp"
+                                                   ],
+                                      "schwaechen":  [
+                                                         "Track Limits",
+                                                         "Zweikämpfe in Runde 1"
+                                                     ],
+                                      "fokus":  [
+                                                    "Track Limits einhalten",
+                                                    "Startphase ohne Kontakt"
+                                                ]
+                                  },
+                       "rennen":  [
+                                      {
+                                          "s":  "mini",
+                                          "r":  "r01",
+                                          "tempo":  33,
+                                          "rv":  16,
+                                          "kon":  14,
+                                          "sau":  8,
+                                          "kurz":  "P4 im Quali und P4 im Rennen. Schnell, aber zu viele Warnungen: Kollision mit DON-FUCHSER88 in Runde 1, mehrfach Track Limits und eine 3-s-Strafe.",
+                                          "quelle":  "Zuschauer-Stream der Ligaleitung von Melbourne (Mini-Saison, Rennen 1) mit Quali-, Ergebnis- und Ereignis-Reiter aus dem Spiel. Eigene Onboards fehlen noch, die Bewertung ist vorläufig.",
+                                          "fakten":  {
+                                                         "quali":  "P4 · 1:17.923 (+0,949)",
+                                                         "start":  "P3 (Crashturtle2000 musste wegen einer Grid-Strafe nach hinten)",
+                                                         "ziel":  "P4 · +56,849",
+                                                         "runde":  "1:33.845 (viertschnellste Runde)",
+                                                         "stopps":  "0",
+                                                         "strafen":  "Quali: Verwarnung für Rasen in der Boxengasse und eine ungültige Runde wegen Track Limits. Rennen: Kollisionswarnung mit DON-FUCHSER88 (Runde 1), mehrere Track-Limits-Warnungen und eine abgekürzte Kurve, 3 s Zeitstrafe für mehrere Warnungen (Runde 4)"
+                                                     },
+                                          "noten":  {
+                                                        "tempo":  "Im Quali nur 0,16 s hinter Crashturtle2000 und vor Max, DON-FUCHSER88 und Spirit. Im Rennen die schnellste Runde aller Fahrer ohne Boxenstopp nach Crashturtle2000.",
+                                                        "rv":  "Von P3 gestartet und als Vierter angekommen. Den Platz verlor er an Crashturtle2000, der von P8 kam. Dahinter hielt er das Feld sicher auf Abstand.",
+                                                        "kon":  "Das Tempo war gut, aber die Warnungen häuften sich schon in den ersten Runden und kosteten 3 s.",
+                                                        "sau":  "Kollisionswarnung mit DON-FUCHSER88 in Runde 1, mehrfach Track Limits, eine abgekürzte Kurve und eine 3-s-Strafe. Im Quali dazu Rasen in der Boxengasse."
+                                                    },
+                                          "pos":  [
+                                                      "P4 im Quali, nur 0,16 s hinter Crashturtle2000.",
+                                                      "P4 im Rennen, mit großem Abstand vor dem Rest des Feldes.",
+                                                      "Viertschnellste Rennrunde."
+                                                  ],
+                                          "neg":  [
+                                                      "Kollisionswarnung mit DON-FUCHSER88 in Runde 1.",
+                                                      "3 s Zeitstrafe für mehrere Track-Limits-Warnungen.",
+                                                      "Verwarnung für Rasen in der Boxengasse im Quali."
+                                                  ],
+                                          "besser":  [
+                                                         "In Runde 1 mehr Abstand halten.",
+                                                         "Kurvenausgänge im Nassen weniger weit ausfahren.",
+                                                         "Tempolimit vor der Boxeneinfahrt rechtzeitig einschalten."
+                                                     ],
+                                          "analyse":  [
+                                                          {
+                                                              "t":  "Qualifying",
+                                                              "x":  "Jonas fuhr eine 1:17.923 und wurde Vierter, nur 0,16 s hinter Crashturtle2000. Durch dessen Grid-Strafe startete er sogar von P3. Eine Runde wurde wegen Track Limits gestrichen, dazu kam eine Verwarnung für das Rasen in der Boxengasse."
+                                                          },
+                                                          {
+                                                              "t":  "Rennen",
+                                                              "x":  "Im Regen lag er lange auf P3. Gleich in Runde 1 gab es eine Kollisionswarnung mit DON-FUCHSER88, danach sammelte er Track-Limits-Warnungen, die in Runde 4 zu 3 s Strafe führten. Crashturtle2000 kam von P8 nach vorne und schnappte ihm Platz 3 weg. Mit 1:33.845 war er trotzdem einer der Schnellsten ohne Boxenstopp."
+                                                          }
+                                                      ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "xyzfgyko",
+                       "gesamt":  {
+                                      "kritik":  "Luca (Gamertag Uwedergeile9165) machte im Rennen aus Startplatz 7 einen fünften Platz und blieb dabei bis auf eine Kollisionswarnung in Runde 1 ohne Einträge. Im Quali fehlten 2 s auf die Spitze, dazu gab es Track Limits, eine abgekürzte Kurve und Rasen in der Boxengasse.",
+                                      "staerken":  [
+                                                       "Sauberes Rennen",
+                                                       "Plätze gutmachen"
+                                                   ],
+                                      "schwaechen":  [
+                                                         "Quali-Tempo",
+                                                         "Track Limits im Quali"
+                                                     ],
+                                      "fokus":  [
+                                                    "Eine saubere Quali-Runde zusammenbringen",
+                                                    "Boxengasse sauber fahren"
+                                                ]
+                                  },
+                       "rennen":  [
+                                      {
+                                          "s":  "mini",
+                                          "r":  "r01",
+                                          "tempo":  28,
+                                          "rv":  19,
+                                          "kon":  15,
+                                          "sau":  11,
+                                          "kurz":  "Von P7 auf P5 und im Rennen bis auf eine Kollisionswarnung in Runde 1 ohne Einträge. Im Quali 2 s Rückstand und mehrere gestrichene Runden.",
+                                          "quelle":  "Zuschauer-Stream der Ligaleitung von Melbourne (Mini-Saison, Rennen 1) mit Quali-, Ergebnis- und Ereignis-Reiter aus dem Spiel. Eigene Onboards fehlen noch, die Bewertung ist vorläufig.",
+                                          "fakten":  {
+                                                         "quali":  "P8 · 1:19.051 (+2,077)",
+                                                         "start":  "P7 (nach der Grid-Strafe von Crashturtle2000)",
+                                                         "ziel":  "P5 · +1:00.909",
+                                                         "runde":  "1:34.579",
+                                                         "stopps":  "0",
+                                                         "strafen":  "Quali: abgekürzte Kurve, zwei ungültige Runden wegen Track Limits, Verwarnung für Rasen in der Boxengasse. Rennen: Kollisionswarnung mit rpd in Runde 1, sonst keine Einträge"
+                                                     },
+                                          "noten":  {
+                                                        "tempo":  "Im Quali 2,077 s hinter der Pole, im Rennen mit 1:34.579 im Mittelfeld der Fahrer ohne Boxenstopp.",
+                                                        "rv":  "Zwei Plätze gewonnen und vor Spirit, rpd, DON-FUCHSER88 und Max ins Ziel gekommen. Für ein erstes Rennen in der Liga ein starkes Ergebnis.",
+                                                        "kon":  "Im Rennen keine Ausreißer in der Ereignisliste. Im Quali dagegen mehrere ungültige Runden.",
+                                                        "sau":  "Im Rennen nur die Kollisionswarnung mit rpd in Runde 1. Im Quali eine abgekürzte Kurve, zwei Track-Limits-Verstöße und Rasen in der Boxengasse."
+                                                    },
+                                          "pos":  [
+                                                      "Von Startplatz 7 auf P5.",
+                                                      "Im Rennen nach Runde 1 ohne einen Eintrag in der Ereignisliste.",
+                                                      "Vor erfahrenen Fahrern wie Spirit, DON-FUCHSER88 und Max im Ziel."
+                                                  ],
+                                          "neg":  [
+                                                      "Kollisionswarnung mit rpd in Runde 1.",
+                                                      "Im Quali 2 s Rückstand und mehrere gestrichene Runden.",
+                                                      "Verwarnung für Rasen in der Boxengasse im Quali."
+                                                  ],
+                                          "besser":  [
+                                                         "Im Quali die Track Limits einhalten, damit die schnelle Runde zählt.",
+                                                         "Tempolimit vor der Boxeneinfahrt rechtzeitig einschalten."
+                                                     ],
+                                          "analyse":  [
+                                                          {
+                                                              "t":  "Qualifying",
+                                                              "x":  "Luca fuhr eine 1:19.051 und wurde Achter, 2,077 s hinter der Pole. Mehrere Runden zählten nicht: eine abgekürzte Kurve in Runde 1 und Track Limits in Runde 3. Dazu kam eine Verwarnung für das Rasen in der Boxengasse."
+                                                          },
+                                                          {
+                                                              "t":  "Rennen",
+                                                              "x":  "Im Rennen lief es deutlich besser. Nach einer Kollisionswarnung mit rpd in Runde 1 fuhr er ohne einen weiteren Eintrag durch und kam von P7 auf P5, eine Minute hinter dem Sieger, aber vor Spirit, rpd, DON-FUCHSER88 und Max."
+                                                          }
+                                                      ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "xlj2sgsk",
+                       "gesamt":  {
+                                      "kritik":  "rpd (TIKTOK:rpd.16) holte beim Auftakt P7 aus Startplatz 9 und hatte im Rennen ein ähnliches Tempo wie DON-FUCHSER88 und Spirit. Das Rennen war aber unruhig: zwei Kollisionswarnungen (mit Luca und Max), eine abgekürzte Kurve, mehrere Track-Limits-Warnungen und eine 3-s-Strafe.",
+                                      "staerken":  [
+                                                       "Rennpace im Mittelfeld",
+                                                       "Plätze gutmachen"
+                                                   ],
+                                      "schwaechen":  [
+                                                         "Track Limits",
+                                                         "Kontakte im Zweikampf"
+                                                     ],
+                                      "fokus":  [
+                                                    "Track Limits einhalten",
+                                                    "Zweikämpfe mit mehr Abstand"
+                                                ]
+                                  },
+                       "rennen":  [
+                                      {
+                                          "s":  "mini",
+                                          "r":  "r01",
+                                          "tempo":  27,
+                                          "rv":  17,
+                                          "kon":  13,
+                                          "sau":  6,
+                                          "kurz":  "Von P9 auf P7 mit ordentlichem Tempo, aber mit zwei Kollisionswarnungen, vielen Track-Limits-Warnungen und einer 3-s-Strafe.",
+                                          "quelle":  "Zuschauer-Stream der Ligaleitung von Melbourne (Mini-Saison, Rennen 1) mit Quali-, Ergebnis- und Ereignis-Reiter aus dem Spiel. Eigene Onboards fehlen noch, die Bewertung ist vorläufig.",
+                                          "fakten":  {
+                                                         "quali":  "P9 · 1:19.435 (+2,461)",
+                                                         "start":  "P9",
+                                                         "ziel":  "P7 · +1:14.518",
+                                                         "runde":  "1:34.803",
+                                                         "stopps":  "0",
+                                                         "strafen":  "Quali: Verwarnung für Rasen in der Boxengasse (Runde 5). Rennen: Kollisionswarnungen mit Luca (Runde 1) und Max (Runde 4), abgekürzte Kurve (Runde 2), Track Limits in den Runden 3, 4, 6 und 7, 3 s Zeitstrafe für mehrere Warnungen (Runde 4)"
+                                                     },
+                                          "noten":  {
+                                                        "tempo":  "Im Quali 2,461 s hinter der Pole. Im Rennen mit 1:34.803 fast gleich schnell wie Spirit und DON-FUCHSER88.",
+                                                        "rv":  "Zwei Plätze gewonnen und vor DON-FUCHSER88 und Max ins Ziel gekommen, trotz der 3-s-Strafe.",
+                                                        "kon":  "Die Warnungen zogen sich durch die erste Rennhälfte: Runden 2, 3, 4, 6 und 7.",
+                                                        "sau":  "Zwei Kollisionswarnungen, eine abgekürzte Kurve, mehrere Track-Limits-Warnungen und eine 3-s-Strafe. Im Quali dazu Rasen in der Boxengasse."
+                                                    },
+                                          "pos":  [
+                                                      "Von Startplatz 9 auf P7.",
+                                                      "Rennpace auf dem Niveau von Spirit und DON-FUCHSER88.",
+                                                      "Vor DON-FUCHSER88 und Max im Ziel."
+                                                  ],
+                                          "neg":  [
+                                                      "Kollisionswarnungen mit Luca (Runde 1) und Max (Runde 4).",
+                                                      "3 s Zeitstrafe für mehrere Track-Limits-Warnungen.",
+                                                      "Verwarnung für Rasen in der Boxengasse im Quali."
+                                                  ],
+                                          "besser":  [
+                                                         "Im Nassen weniger Randstein und Kurvenausgang nutzen.",
+                                                         "Im Zweikampf eine Autobreite Platz lassen.",
+                                                         "Tempolimit vor der Boxeneinfahrt rechtzeitig einschalten."
+                                                     ],
+                                          "analyse":  [
+                                                          {
+                                                              "t":  "Qualifying",
+                                                              "x":  "rpd fuhr eine 1:19.435 und wurde Neunter, 2,461 s hinter der Pole. In Runde 5 gab es eine Verwarnung für das Rasen in der Boxengasse."
+                                                          },
+                                                          {
+                                                              "t":  "Rennen",
+                                                              "x":  "Im Regen machte er zwei Plätze gut und kam als Siebter ins Ziel. Das Tempo stimmte, die Ereignisliste war aber lang: Kollisionswarnung mit Luca in Runde 1, eine abgekürzte Kurve in Runde 2, Track Limits in den Runden 3 und 4 mit 3 s Strafe, dazu eine Kollisionswarnung mit Max in Runde 4 und weitere Warnungen in den Runden 6 und 7."
+                                                          }
+                                                      ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "xwjk30td",
+                       "gesamt":  {
+                                      "kritik":  "SGYT (SGYTF1) fehlte beim Auftakt noch deutlich Tempo: Letzter im Quali mit 3,4 s Rückstand und im Rennen eine Runde zurück. Positiv: kaum Einträge in der Ereignisliste, nur zwei Track-Limits-Warnungen und keine Kollision.",
+                                      "staerken":  [
+                                                       "Sauberes Fahren",
+                                                       "Ins Ziel kommen"
+                                                   ],
+                                      "schwaechen":  [
+                                                         "Tempo im Quali",
+                                                         "Rennpace im Nassen"
+                                                     ],
+                                      "fokus":  [
+                                                    "Bremspunkte und Linie in Melbourne üben",
+                                                    "Rennpace im Nassen verbessern"
+                                                ]
+                                  },
+                       "rennen":  [
+                                      {
+                                          "s":  "mini",
+                                          "r":  "r01",
+                                          "tempo":  20,
+                                          "rv":  12,
+                                          "kon":  12,
+                                          "sau":  12,
+                                          "kurz":  "P11 im Quali und P11 im Rennen, eine Runde zurück. Kaum Einträge in der Ereignisliste, aber noch weit weg vom Tempo des Feldes.",
+                                          "quelle":  "Zuschauer-Stream der Ligaleitung von Melbourne (Mini-Saison, Rennen 1) mit Quali-, Ergebnis- und Ereignis-Reiter aus dem Spiel. Eigene Onboards fehlen noch, die Bewertung ist vorläufig.",
+                                          "fakten":  {
+                                                         "quali":  "P11 · 1:20.404 (+3,430)",
+                                                         "start":  "P11",
+                                                         "ziel":  "P11 · eine Runde zurück",
+                                                         "runde":  "1:39.227 (gut 4 s langsamer als das Mittelfeld)",
+                                                         "stopps":  "0",
+                                                         "strafen":  "Rennen: Track-Limits-Verwarnungen in Runde 4 und 5, keine Zeitstrafe"
+                                                     },
+                                          "noten":  {
+                                                        "tempo":  "Im Quali 3,430 s hinter der Pole, im Rennen 1:39.227 als beste Runde und damit gut 4 s langsamer als das Mittelfeld.",
+                                                        "rv":  "Vom letzten Startplatz aus ohne Plätze gutzumachen ins Ziel gekommen, eine Runde hinter dem Sieger.",
+                                                        "kon":  "Keine Dreher oder Strafen in der Ereignisliste, aber das Tempo reichte nicht, um am Feld dranzubleiben.",
+                                                        "sau":  "Nur zwei Track-Limits-Warnungen (Runde 4 und 5), keine Kollision und keine Strafe."
+                                                    },
+                                          "pos":  [
+                                                      "Ins Ziel gekommen, ohne Kollision und ohne Strafe.",
+                                                      "Nur zwei Einträge in der Ereignisliste."
+                                                  ],
+                                          "neg":  [
+                                                      "Letzter im Quali mit 3,4 s Rückstand.",
+                                                      "Im Rennen eine Runde zurück."
+                                                  ],
+                                          "besser":  [
+                                                         "In Time Trials an Bremspunkten und Linie in Melbourne arbeiten.",
+                                                         "Im Nassen früher ans Gas, aber ohne über den Kurvenausgang zu schießen."
+                                                     ],
+                                          "analyse":  [
+                                                          {
+                                                              "t":  "Qualifying",
+                                                              "x":  "SGYT fuhr eine 1:20.404 und wurde Elfter und Letzter, 3,430 s hinter der Pole und 0,5 s hinter DxvidNora7 (David)."
+                                                          },
+                                                          {
+                                                              "t":  "Rennen",
+                                                              "x":  "Im Regen blieb er ohne Boxenstopp draußen und kam als Elfter ins Ziel, eine Runde hinter dem Sieger. Die beste Runde von 1:39.227 lag gut 4 s hinter dem Mittelfeld. Dafür blieb er sauber: nur zwei Track-Limits-Warnungen und keine Kollision."
                                                           }
                                                       ]
                                       }
