@@ -1860,7 +1860,8 @@ function mwHist(s){
   });
   MWH={key:s.id+':'+JSON.stringify(MW.stand)+(RATE?':r':''),races:races,rows:rows};return MWH;
 }
-/* Marktwert-Entwicklung insgesamt (alle Saisons hintereinander) oder pro Saison; laufende Saison kalibriert, ältere Saisons mit der Rohformel */
+/* Marktwert-Entwicklung insgesamt (alle Saisons hintereinander) oder pro Saison; laufende Saison kalibriert,
+   ältere Saisons auf ihren offiziellen Endwert (marktwerte.json saisonEnde) geeicht, ohne Endwert mit der Rohformel */
 function mwSeasonsList(){return draft.seasons.filter(function(x){return !x.demo;});}
 function mwHistFor(scope){
   var cur=S(defaultSeason()),L=mwSeasonsList(),parts=scope==='all'?L:L.filter(function(x){return x.id===scope;}),races=[],rows={},order=[];
@@ -1870,7 +1871,7 @@ function mwHistFor(scope){
     rs.forEach(function(r){races.push({name:(L.length>1?s.name+' · ':'')+r.name,short:pre+(r.short||'')});});
     order.forEach(function(nm){var row=rows[nm],vals;
       if(H){var hr=H.rows.filter(function(x){return x.name===nm;})[0];vals=hr?hr.v:rs.map(function(){return null;});if(hr&&hr.id)row.id=hr.id;}
-      else{var id='';s.drivers.forEach(function(d){if(d.name===nm)id=d.id;});if(id&&!row.id)row.id=id;vals=rs.map(function(r,i){var x=id?mwRaw(s,id,rs.slice(0,i+1)):null;return x===null?null:Math.round(x*2)/2;});}
+      else{var id='';s.drivers.forEach(function(d){if(d.name===nm)id=d.id;});if(id&&!row.id)row.id=id;var raw=rs.map(function(r,i){return id?mwRaw(s,id,rs.slice(0,i+1)):null;}),E=MW.saisonEnde&&MW.saisonEnde[s.id]&&MW.saisonEnde[s.id][nm],last=raw.length?raw[raw.length-1]:null,off=(E!=null&&last!==null)?E-last:0;vals=raw.map(function(x){return x===null?null:Math.max(2,Math.round((x+off)*2)/2);});if(E!=null&&last!==null)vals[vals.length-1]=E;}
       row.v=row.v.concat(vals);});
   });
   return {races:races,rows:order.map(function(n){return rows[n];})};

@@ -1,6 +1,7 @@
 {
  "stand": "Nach Rennen 9 (Abu Dhabi mit Sprint in Las Vegas), 06.12.2026",
  "saison": "Saison 2 (Anfang 2027)",
+ "saisonEnde": {"s1": {"The_White_Epic": 46.5, "JokerFinn06": 42, "Mesota": 40.5, "Spirit": 38, "Mehlone": 37, "DON-FUCHSER88": 33.5, "Schuppi2010": 28.5, "Max": 28, "Crashturtle2000": 22, "Italian Gamer": 20.5, "Leokobra": 17, "David": 17, "Danolo Frenzi": 14.5, "Tore79": 6, "TomTom": 2}},
  "teams": [
   {"id": "mcl", "name": "McLaren", "min": 37.8},
   {"id": "rbr", "name": "Red Bull", "min": 36.7},
