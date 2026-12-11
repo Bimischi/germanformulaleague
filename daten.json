@@ -2174,7 +2174,7 @@
      "team": "",
      "nat": "de",
      "active": true
-    },
+    },
     {
      "id": "xr691u1k",
      "name": "Jonas",
@@ -2182,6 +2182,13 @@
      "nat": "de",
      "active": true,
      "role": "ersatz"
+    },
+    {
+     "id": "xyzfgyko",
+     "name": "Luca",
+     "team": "",
+     "nat": "",
+     "active": true
     }
    ],
    "races": [
@@ -2499,7 +2506,7 @@
      "team": "",
      "nat": "de",
      "active": true
-    },
+    },
     {
      "id": "xr691u1k",
      "name": "Jonas",
