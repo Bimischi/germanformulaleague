@@ -1,7 +1,104 @@
 {
-  "hinweis": "GFL Paddock Magazin, geschrieben von Claude: seit 06.12.2026 jeden Montag, Mittwoch und Freitag eine Ausgabe, dazu eine Vorschau vor und ein Fazit nach jedem Rennwochenende. Eine Ausgabe erscheint auf der Seite erst ab ihrem Datum. art:'titel' = Weltmeister-Look, abschnitte = eigene Abschnitte, held = großes Banner auf der Startseite und oben in den News (held.bis = optionales Enddatum).",
+  "hinweis": "GFL Paddock Magazin, geschrieben von Claude: seit 11.12.2026 alle 2 Tage eine Ausgabe, dazu eine Vorschau vor und ein Fazit nach jedem Rennwochenende. Eine Ausgabe erscheint auf der Seite erst ab ihrem Datum. art:'titel' = Weltmeister-Look, abschnitte = eigene Abschnitte, held = großes Banner auf der Startseite und oben in den News (held.bis = optionales Enddatum).",
   "takt": 2,
   "ausgaben": [
+    {
+      "id": "bf8",
+      "no": 8,
+      "date": "2026-12-11",
+      "ha": "MINI-SAISON STARTET OHNE WHITE UND MESOTA,",
+      "hb": "SIEBEN NEUE KOMMEN!",
+      "sub": "Heute um 20 Uhr geht in Melbourne die Ampel aus. Die Weltmeister sitzen in der Kommentatoren-Kabine, dafür drängen sieben neue Namen ins Fahrerlager.",
+      "intro": "Der Konstrukteursweltmeister schickt diesmal keinen seiner beiden Fahrer auf die Strecke. The_White_Epic und Mesota kommentieren die Mini-Saison, statt selbst zu fahren. Gleichzeitig ist die Fahrerliste der Mini-Saison auf 23 Namen gewachsen. Wer sitzt in welchem Auto, wer erbt den Mercedes und wer ist jetzt der Favorit? Diese Ausgabe sortiert das Fahrerlager vor dem ersten Rennen. Ab heute erscheint das Paddock Magazin übrigens alle zwei Tage.",
+      "abschnitte": [
+        {
+          "h": "Das Fahrerlager der Mini-Saison",
+          "items": [
+            {
+              "tag": "BESTÄTIGT",
+              "h": "White und Mesota greifen zum Mikrofon",
+              "t": "Fahrer-Weltmeister The_White_Epic und Mesota fahren in der Mini-Saison nicht mit. Die beiden kommentieren die Rennen. Damit fehlen ausgerechnet die zwei Fahrer, die Mercedes zum Konstrukteurstitel getragen haben."
+            },
+            {
+              "tag": "BESTÄTIGT",
+              "h": "Sieben neue Namen in der Fahrerliste",
+              "t": "Silios100, Luca, Diabloo, SGYT, Detex und Quantox stehen neu in der Fahrerliste der Mini-Saison. Dazu kommt Jonas als Ersatzfahrer. Wie schnell die Neuen sind, weiß noch niemand. Genau das macht den Auftakt so spannend."
+            },
+            {
+              "tag": "FAKTEN",
+              "h": "Wer schon sein Auto hat",
+              "t": "Laut Ligadaten fahren in der Mini-Saison: Red Bull mit Crashturtle2000 und Max, Racing Bulls mit JokerFinn06 und Leokobra, Ferrari mit DON-FUCHSER88 und Danolo Frenzi, Haas mit Schuppi2010 und Ben, Kick Sauber mit Italian Gamer und Tore79. Bei McLaren steht David, bei Williams Mehlone."
+            },
+            {
+              "tag": "BESTÄTIGT",
+              "h": "Neues Punktesystem schon ab heute",
+              "t": "Die Mini-Saison fährt bereits mit dem System von Saison 2: 25 Punkte für den Sieg, dann 22, 19, 17 und so weiter bis 1 Punkt für Platz 12. Pole, schnellste Runde, sauberster Fahrer, meiste Überholungen, Driver of the Day und das Ankommen bringen je einen Bonuspunkt. Ein perfekter Abend ist also 31 Punkte wert."
+            }
+          ]
+        },
+        {
+          "h": "Gerüchte und Theorien",
+          "items": [
+            {
+              "tag": "HEISS",
+              "h": "Acht freie Plätze, neun Kandidaten",
+              "t": "Ohne White und Mesota sind beide Mercedes frei. Dazu kommen beide Aston Martin, beide Alpine und je ein Platz bei McLaren und Williams. Für diese acht Cockpits kommen Spirit, Lewin86535, Jonas und die sechs Neuen in Frage. Einer schaut am Ende also zu, wenn alle erscheinen."
+            },
+            {
+              "tag": "GERÜCHT",
+              "h": "Spirit im Silberpfeil?",
+              "t": "Spirit war in Brasilien als Erster über der Linie, wurde dort aber nicht gewertet. Im Fahrerlager heißt es, ein so schneller Ersatzfahrer gehöre in den Mercedes des Weltmeister-Teams. Bestätigt ist das nicht."
+            },
+            {
+              "tag": "THEORIE",
+              "h": "Joker ist jetzt der Gejagte",
+              "t": "Vier Siege in Saison 1, und die beiden Weltmeister sind nicht dabei. Unsere Theorie: JokerFinn06 startet als Favorit in die Mini-Saison. Schuppi2010 mit den letzten beiden Poles, Abu-Dhabi-Sieger Max und Zandvoort-Sieger DON-FUCHSER88 werden ihm das Leben aber schwer machen."
+            },
+            {
+              "tag": "GERÜCHT",
+              "h": "Der Kommentar wird ehrlich",
+              "t": "Wer White und Mesota kennt, ahnt es schon: Jeder Verbremser in Kurve 1 wird live und ausführlich besprochen. Die Fahrer sollten sich also schon mal auf ein paar Sprüche aus der Kabine einstellen."
+            }
+          ]
+        },
+        {
+          "h": "Neu im Regelwerk",
+          "items": [
+            {
+              "tag": "BESTÄTIGT",
+              "h": "Nach einem Alleinunfall wird weitergefahren",
+              "t": "Wer sich allein abschießt und damit selbst die gelbe Flagge auslöst, darf nicht stehen bleiben. Nur wenn Verkehr kommt, wartet man, bis die anderen vorbei sind, und fährt dann sicher zurück auf die Strecke."
+            },
+            {
+              "tag": "BESTÄTIGT",
+              "h": "Acht Sekunden für ein Safety Car",
+              "t": "Nach einer Kollision mit einem anderen Fahrer, an der keiner von beiden schuld ist, darf man stehen bleiben, um ein Safety Car auszulösen. Höchstens 8 Sekunden, länger nicht. Wer länger steht, bekommt einen Strafpunkt."
+            }
+          ]
+        },
+        {
+          "h": "Vorschau: Wochenende 1",
+          "items": [
+            {
+              "tag": "AUSBLICK",
+              "h": "Australien (heute, 11.12., 20 Uhr)",
+              "t": "Albert Park ist 5,278 km lang, hat 14 Kurven und wird im Uhrzeigersinn gefahren. Die besten Chancen zum Überholen gibt es beim Anbremsen von Kurve 1 und Kurve 3 sowie in Kurve 9 und Kurve 11 nach den Geraden am See. Bei 35 % Renndistanz zählt jede Position aus der ersten Runde."
+            },
+            {
+              "tag": "AUSBLICK",
+              "h": "China (Samstag, 12.12.)",
+              "t": "Shanghai hat 16 Kurven auf 5,451 km. Die ewig lange erste Rechtskurve und die 1,2 km lange Gegengerade mit der Haarnadel am Ende sind die Schlüsselstellen. Wer dort zu spät bremst, schickt gleich mehrere Autos ins Kiesbett."
+            },
+            {
+              "tag": "AUSBLICK",
+              "h": "Miami (Sonntag, 13.12.)",
+              "t": "Der Kurs um das Stadion ist 5,412 km lang, hat 19 Kurven und wird gegen den Uhrzeigersinn gefahren. Die enge Schikane in den Kurven 14 und 15 ist die größte Falle des Wochenendes. Überholt wird vor allem am Ende der langen Geraden in Kurve 11 und Kurve 17."
+            }
+          ]
+        }
+      ],
+      "fz": "Keine Weltmeister im Auto, sieben neue Namen und ein freier Silberpfeil: Die Mini-Saison startet so offen wie keine Saison zuvor. Heute Abend um 20 Uhr wissen wir mehr. Das nächste Paddock Magazin kommt am 13.12."
+    },
     {
       "id": "bf7",
       "no": 7,
