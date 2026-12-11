@@ -2042,6 +2042,7 @@
     2,
     1
    ],
+   "noTeams": true,
    "note": "Zwischensaison vor Saison 2 · 35 % Renndistanz · Start 20 Uhr, weitere Startzeiten folgen",
    "drivers": [
     {
@@ -2718,6 +2719,69 @@
      "nat": "de",
      "active": true,
      "role": "ersatz"
+    },
+    {
+     "id": "x8rekif3",
+     "name": "Silios100",
+     "team": "",
+     "nat": "de",
+     "active": true
+    },
+    {
+     "id": "xyzfgyko",
+     "name": "Luca",
+     "team": "",
+     "nat": "",
+     "active": true
+    },
+    {
+     "id": "x1qwv06p",
+     "name": "Diabloo",
+     "team": "",
+     "nat": "",
+     "active": true
+    },
+    {
+     "id": "xwjk30td",
+     "name": "SGYT",
+     "team": "",
+     "nat": "",
+     "active": true
+    },
+    {
+     "id": "x9tl6unu",
+     "name": "Quantox",
+     "team": "",
+     "nat": "",
+     "active": true
+    },
+    {
+     "id": "xukfa7lr",
+     "name": "Blackgost",
+     "team": "",
+     "nat": "",
+     "active": true
+    },
+    {
+     "id": "xwhsogjz",
+     "name": "Mick",
+     "team": "",
+     "nat": "",
+     "active": true
+    },
+    {
+     "id": "xlj2sgsk",
+     "name": "rpd",
+     "team": "",
+     "nat": "",
+     "active": true
+    },
+    {
+     "id": "xk7e4w22",
+     "name": "Stivie",
+     "team": "",
+     "nat": "",
+     "active": true
     }
    ],
    "races": [

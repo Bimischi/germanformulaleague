@@ -1214,9 +1214,11 @@ function chRows(s,mode){
   if(mode==='teams')return teamRows(s).filter(function(r){return r.id||r.total>0;});
   return driverRows(s).filter(function(r){return r.starts>0||r.total>0||drv(s,r.id)&&drv(s,r.id).role!=='ersatz';});
 }
+/* Saisons ohne Konstrukteurswertung (My Team, z. B. Mini-Saison): noTeams */
+function champMode(s){return ui.champ==='teams'&&!(s&&s.noTeams)?'teams':'drivers';}
 function twCtx(){
   var s=S(ui.season);if(!s||!ui.chOpen)return null;
-  var teams=ui.champ==='teams',mode=teams?'teams':'drivers';
+  var mode=champMode(s),teams=mode==='teams';
   if(ui.chOpen.indexOf(mode+':')!==0)return null;
   var id=ui.chOpen.slice(mode.length+1),rows=chRows(s,mode),me=null;
   rows.forEach(function(r){if(r.id===id)me=r;});if(!me)return null;
@@ -1315,10 +1317,10 @@ function maxPerRace(s){return (+s.points[0]||0)+(+s.flPoint||0)+(+s.polePoint||0
 function viewChampionship(){
   var s=S(ui.season);
   if(!s) return emptyBox('Noch keine Saison','Lege in der Verwaltung die erste Saison an.');
-  var mode=ui.champ==='teams'?'teams':'drivers';
+  var mode=champMode(s);
   var all=sortedRaces(s),fin=all.filter(done),left=all.length-fin.length,next=all.filter(function(r){return !done(r);})[0];
   var h=filters(s,false)+demoBanner(s);
-  h+='<div class="ch-switch" role="tablist">'+[['drivers',"Drivers' Championship",'Fahrerwertung'],['teams',"Constructors' Championship",'Konstrukteurswertung']].map(function(o){
+  if(!s.noTeams)h+='<div class="ch-switch" role="tablist">'+[['drivers',"Drivers' Championship",'Fahrerwertung'],['teams',"Constructors' Championship",'Konstrukteurswertung']].map(function(o){
     return '<button class="ch-tab" role="tab" data-act="champ" data-id="'+o[0]+'" aria-selected="'+(mode===o[0])+'"><b>'+o[1]+'</b><small>'+o[2]+'</small></button>';}).join('')+'</div>';
   var meta=fin.length?'Nach '+fin.length+' von '+all.length+' Rennen':'Noch kein Rennen gefahren';
   if(next) meta+=' · Nächstes Rennen: '+flag(next.flag)+' '+esc(next.short||next.name)+' '+esc(next.slot||'')+', '+esc(dLabel(next));
@@ -2921,7 +2923,7 @@ function viewStart(){
   var lead=dr[0]&&dr[0].total?dr[0]:null,sec=lead?dr[1]:null,act=s?s.drivers.filter(function(d){return d.active!==false;}).length:0;
   function tile(cls,href,kick,title,sub,img,extra){return '<a class="st-tile '+cls+'" href="'+href+'"><span class="st-kick">'+ico({'t-ch':'flag','t-nw':'newspaper','t-dr':'users','t-me':'gauge'}[cls])+kick+'</span><b class="st-t">'+title+'</b><span class="st-sub">'+sub+'</span>'+(extra||'')+(img?'<img class="st-img" src="'+img+'" alt="" loading="lazy">':'')+'<span class="st-go">›</span></a>';}
   var h='<section class="st-hero"><img src="logo.png" alt=""><div><h1>German Formula League</h1><p>'+(s?esc(s.name)+' · F1 25 · '+dn+' von '+rs.length+' Rennen'+(nr?' · Nächstes: '+(nxs?esc(nxs.name)+', ':'')+esc(nr.name)+(nr.dateLabel?' ('+esc(nr.dateLabel)+(nr.time?', '+esc(nr.time)+' Uhr':'')+')':''):''):'')+'</p></div></section><div class="st-grid">';
-  h+=tile('t-ch','#championship','Fahrer- &amp; Konstrukteurs-WM','Championship',lead?esc(dName(s,lead.id))+(rs.length&&!nx?' ist Weltmeister mit ':' führt mit ')+fmtP(lead.total)+' Punkten'+(sec?' · '+fmtP(lead.total-sec.total)+' vor '+esc(dName(s,sec.id)):''):'Tabelle, Kalender und Ergebnisse','bereich-img/t_wdc.webp');
+  h+=tile('t-ch','#championship',s&&s.noTeams?'Fahrer-WM':'Fahrer- &amp; Konstrukteurs-WM','Championship',lead?esc(dName(s,lead.id))+(rs.length&&!nx?' ist Weltmeister mit ':' führt mit ')+fmtP(lead.total)+' Punkten'+(sec?' · '+fmtP(lead.total-sec.total)+' vor '+esc(dName(s,sec.id)):''):'Tabelle, Kalender und Ergebnisse','bereich-img/t_wdc.webp');
   h+=tile('t-nw','#news','GFL Racing News','News',n?esc(n.ha+' '+n.hb):'Nach jedem Rennen eine neue Ausgabe',n?'bereich-img/t_'+troKey(n.r)+'.webp':'');
   var guest=!me&&isGuest();if(!guest)h=h.replace('<div class="st-grid">','<div class="st-grid st-g3">');
   h=h.replace(/<div class="st-grid( st-g3)?">/,function(m){return m+genTile(s,act);});
