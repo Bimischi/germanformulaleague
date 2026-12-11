@@ -7,9 +7,9 @@
       "no": 8,
       "date": "2026-12-11",
       "ha": "MINI-SAISON STARTET OHNE WHITE UND MESOTA,",
-      "hb": "SIEBEN NEUE KOMMEN!",
-      "sub": "Heute um 20 Uhr geht in Melbourne die Ampel aus. Die Weltmeister sitzen in der Kommentatoren-Kabine, dafür drängen sieben neue Namen ins Fahrerlager.",
-      "intro": "Der Konstrukteursweltmeister schickt diesmal keinen seiner beiden Fahrer auf die Strecke. The_White_Epic und Mesota kommentieren die Mini-Saison, statt selbst zu fahren. Gleichzeitig ist die Fahrerliste der Mini-Saison auf 23 Namen gewachsen. Wer sitzt in welchem Auto, wer erbt den Mercedes und wer ist jetzt der Favorit? Diese Ausgabe sortiert das Fahrerlager vor dem ersten Rennen. Ab heute erscheint das Paddock Magazin übrigens alle zwei Tage.",
+      "hb": "NEUN NEUE KOMMEN!",
+      "sub": "Heute um 20 Uhr geht in Melbourne die Ampel aus. Die Weltmeister sitzen in der Kommentatoren-Kabine, dafür drängen neun neue Namen ins Fahrerlager.",
+      "intro": "Der Konstrukteursweltmeister schickt diesmal keinen seiner beiden Fahrer auf die Strecke. The_White_Epic und Mesota kommentieren die Mini-Saison, statt selbst zu fahren. Gleichzeitig ist die Fahrerliste der Mini-Saison auf 26 Namen gewachsen. Wer sitzt in welchem Auto, wer erbt den Mercedes und wer ist jetzt der Favorit? Diese Ausgabe sortiert das Fahrerlager vor dem ersten Rennen. Ab heute erscheint das Paddock Magazin übrigens alle zwei Tage.",
       "abschnitte": [
         {
           "h": "Das Fahrerlager der Mini-Saison",
@@ -21,8 +21,8 @@
             },
             {
               "tag": "BESTÄTIGT",
-              "h": "Sieben neue Namen in der Fahrerliste",
-              "t": "Silios100, Luca, Diabloo, SGYT, Detex und Quantox stehen neu in der Fahrerliste der Mini-Saison. Dazu kommt Jonas als Ersatzfahrer. Wie schnell die Neuen sind, weiß noch niemand. Genau das macht den Auftakt so spannend."
+              "h": "Neun neue Namen in der Fahrerliste",
+              "t": "Silios100, Luca, Diabloo, SGYT, Quantox, Blackgost, Mick, rpd und Stivie stehen neu in der Fahrerliste der Mini-Saison. Dazu kommt Jonas als Ersatzfahrer. Wie schnell die Neuen sind, weiß noch niemand. Genau das macht den Auftakt so spannend."
             },
             {
               "tag": "FAKTEN",
@@ -41,8 +41,8 @@
           "items": [
             {
               "tag": "HEISS",
-              "h": "Acht freie Plätze, neun Kandidaten",
-              "t": "Ohne White und Mesota sind beide Mercedes frei. Dazu kommen beide Aston Martin, beide Alpine und je ein Platz bei McLaren und Williams. Für diese acht Cockpits kommen Spirit, Lewin86535, Jonas und die sechs Neuen in Frage. Einer schaut am Ende also zu, wenn alle erscheinen."
+              "h": "Acht freie Plätze, zwölf Kandidaten",
+              "t": "Ohne White und Mesota sind beide Mercedes frei. Dazu kommen beide Aston Martin, beide Alpine und je ein Platz bei McLaren und Williams. Für diese acht Cockpits kommen Spirit, Lewin86535, Jonas und die neun Neuen in Frage. Erscheinen alle, bleiben vier ohne Auto, und das Gedränge um die Plätze ist eröffnet."
             },
             {
               "tag": "GERÜCHT",
@@ -97,7 +97,7 @@
           ]
         }
       ],
-      "fz": "Keine Weltmeister im Auto, sieben neue Namen und ein freier Silberpfeil: Die Mini-Saison startet so offen wie keine Saison zuvor. Heute Abend um 20 Uhr wissen wir mehr. Das nächste Paddock Magazin kommt am 13.12."
+      "fz": "Keine Weltmeister im Auto, neun neue Namen und ein freier Silberpfeil: Die Mini-Saison startet so offen wie keine Saison zuvor. Heute Abend um 20 Uhr wissen wir mehr. Das nächste Paddock Magazin kommt am 13.12."
     },
     {
       "id": "bf7",
