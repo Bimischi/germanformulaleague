@@ -1957,17 +1957,17 @@
    "game": "F1 25",
    "demo": false,
    "points": [
-    20,
-    16,
+    25,
+    22,
+    19,
+    17,
+    15,
     13,
     11,
     9,
     7,
-    6,
     5,
-    4,
     3,
-    2,
     1
    ],
    "flPoint": 1,
@@ -2030,7 +2030,8 @@
     }
    ],
    "sprintPoints": [
-    10,
+    12,
+    11,
     9,
     8,
     7,
@@ -2039,8 +2040,7 @@
     4,
     3,
     2,
-    1,
-    0
+    1
    ],
    "note": "Zwischensaison vor Saison 2 · 35 % Renndistanz · Start 20 Uhr, weitere Startzeiten folgen",
    "drivers": [
