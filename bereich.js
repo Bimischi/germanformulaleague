@@ -175,7 +175,10 @@ function pushNow(){clearTimeout(pushT);return ONLINE&&ME?rpc('save_state',{p_sta
 function save(){if(!ME)return;ls('gfl-bereich:'+ME,P);if(ONLINE){clearTimeout(pushT);pushT=setTimeout(function(){rpc('save_state',{p_state:P}).catch(function(e){console.warn('Speichern auf dem Server fehlgeschlagen',e);});},700);}}
 function pullInbox(){if(!ONLINE||!ME)return;rpc('claim_inbox').then(function(r){if(!r||!(+r.amount))return;(r.log||[]).forEach(function(x){if(!x)return;var neg=+x.amount<0;money(+x.amount,(neg?'Abbuchung durch ':'Überweisung von ')+x.from+(x.note?' („'+x.note+'“)':''));});if(+r.amount<0)toast('<b>Ablöse abgebucht:</b> '+eur(-r.amount)+((r.log||[]).filter(Boolean)[0]&&r.log.filter(Boolean)[0].note?'<br>'+esc(r.log.filter(Boolean)[0].note):''));else toast('<b>Geld erhalten:</b> '+eur(+r.amount));}).catch(function(){});}
 function loadProfiles(){return fetch(SB_URL+'/rest/v1/profiles?select=*',{headers:{apikey:SB_KEY}}).then(function(r){return r.ok?r.json():[];}).then(function(l){PROFILES={};(l||[]).forEach(function(p){PROFILES[p.name]=p;});if(V.tab==='drv')renderMain();}).catch(function(){});}
-function salary(d){var t=T(d.t0),half=t?t.tp/2:0;return {own:d.pts,half:half,team:t,sum:Math.round((d.pts+half)*RATE)};} /* nur noch fürs einmalige Startgeld */
+/* Punktegeld je Saison: Mini-Saison 10.000 € pro Punkt statt 25.000 € (Nutzer, 12.12.2026) */
+var RATES={mini:10000};
+function ptRate(){return RATES[SEA.id]||RATE;}
+function salary(d){var t=T(d.t0),half=t?t.tp/2:0;return {own:d.pts,half:half,team:t,sum:Math.round((d.pts+half)*ptRate())};} /* nur noch fürs einmalige Startgeld */
 /* Festgehalt pro Saison (ab 02.12.2026): Spanne je Team, Lage nach Ø-Fahrerbewertung (50 → Minimum, 88 → Maximum); ohne Bewertung 500.000 € */
 var SAL={mcl:[2e6,8e6],fer:[2e6,7.5e6],rbr:[2e6,7.5e6],mer:[2e6,7e6],ast:[1.2e6,5e6],wil:[1e6,4.5e6],alp:[8e5,4e6],rb:[8e5,4e6],haa:[5e5,3.5e6],sau:[5e5,3e6]},SAL_NEW=5e5;
 function rating(id){var f=((BEW&&BEW.fahrer)||[]).filter(function(x){return x.id===id;})[0],s=0,n=0;if(f&&f.rennen)f.rennen.forEach(function(r){if(r.tempo!=null){s+=(+r.tempo)+(+r.rv)+(+r.kon)+(+r.sau);n++;}});return n?s/n:null;}
@@ -235,15 +238,17 @@ function payouts(){
   /* Weltmeister-Bonus (Nutzer, 02.12.2026): Saison 1 (10 Rennen) 5 Mio., Saison 2 (20 Rennen geplant) 10 Mio.; Konstrukteurs-Weltmeister 1,5 Mio. bzw. 2,5 Mio. pro Fahrer.
      Ab 02.12.2026: Punkte nach jedem Rennen (Strafen/Änderungen werden nachträglich verrechnet), Festgehalt anteilig pro Rennen,
      am Saisonende die Hälfte der eigenen Punkte als Konstrukteurs-Bonus. Bereits gefahrene Rennen sind mit dem Startgeld abgegolten. */
-  if(!P.rp)P.rp={};if(!P.rf)P.rf={};
+  if(!P.rp)P.rp={};if(!P.rf)P.rf={};if(!P.rr)P.rr={};var R=ptRate();
   var all=sortedRaces(SEA),tn=(T(d.t0)||{}).name||'ohne Team';
-  if(!P.paid.v2){P.paid.v2=1;all.filter(counted).forEach(function(r){var k=SEA.id+':'+r.id;P.rp[k]=pts(SEA,r,d.id);if(done(r))P.rf[k]=1;});}
+  if(!P.paid.v2){P.paid.v2=1;all.filter(counted).forEach(function(r){var k=SEA.id+':'+r.id;P.rp[k]=pts(SEA,r,d.id);P.rr[k]=R;if(done(r))P.rf[k]=1;});}
   all.filter(counted).forEach(function(r){var k=SEA.id+':'+r.id,p=pts(SEA,r,d.id),o=P.rp[k],rn=r.short||r.name;
-    if(o==null){P.rp[k]=p;if(p)money(p*RATE,'Punkte '+rn+': '+fmtP(p)+' × '+eur(RATE));}
-    else if(p!==o){P.rp[k]=p;money((p-o)*RATE,(p>o?'Punkte nachgetragen ':'Korrektur (Strafe) ')+rn+': '+(p>o?'+':'')+fmtP(p-o)+' Punkte');}
+    /* vor dem 12.12.2026 noch zum alten Satz gebucht: Differenz einmalig verrechnen */
+    var alt=o&&P.rr[k]==null&&R!==RATE;P.rr[k]=R;if(alt)money(o*(R-RATE),'Korrektur '+SEA.name+' '+rn+': '+fmtP(o)+' Punkte × '+eur(R)+' statt '+eur(RATE));
+    if(o==null){P.rp[k]=p;if(p)money(p*R,'Punkte '+rn+': '+fmtP(p)+' × '+eur(R));}
+    else if(p!==o){P.rp[k]=p;money((p-o)*R,(p>o?'Punkte nachgetragen ':'Korrektur (Strafe) ')+rn+': '+(p>o?'+':'')+fmtP(p-o)+' Punkte');}
     if(done(r)&&!P.rf[k]){P.rf[k]=1;money(Math.round(fixSal(d).sum/raceCount()),'Festgehalt '+tn+' · '+rn);}});
   settleBets();payDividends();
-  if(all.length&&all.every(done)&&!P.paid[SEA.id]){P.paid[SEA.id]=1;var sp=seasonPts(d);if(sp)money(Math.round(sp/2*RATE),'Konstrukteurs-Bonus '+SEA.name+': Hälfte deiner '+fmtP(sp)+' Punkte');var wdc=driverRows(SEA)[0],wcc=teamRows(SEA)[0];var big=raceCount()>=20;if(wdc&&wdc.id===d.id)money(big?1e7:5e6,'Weltmeister-Bonus '+SEA.name);if(wcc&&wcc.id===d.t0)money(big?25e5:15e5,'Konstrukteurs-Weltmeister '+((T(d.t0)||{}).name||'')+' · '+SEA.name);}
+  if(all.length&&all.every(done)&&!P.paid[SEA.id]){P.paid[SEA.id]=1;var sp=seasonPts(d);if(sp)money(Math.round(sp/2*R),'Konstrukteurs-Bonus '+SEA.name+': Hälfte deiner '+fmtP(sp)+' Punkte');var wdc=driverRows(SEA)[0],wcc=teamRows(SEA)[0];var big=raceCount()>=20;if(wdc&&wdc.id===d.id)money(big?1e7:5e6,'Weltmeister-Bonus '+SEA.name);if(wcc&&wcc.id===d.t0)money(big?25e5:15e5,'Konstrukteurs-Weltmeister '+((T(d.t0)||{}).name||'')+' · '+SEA.name);}
   save();
 }
 function login(name,srv){ME=name;ls('gfl-bereich-me',name);
@@ -281,7 +286,7 @@ function vAcc(){
     cell('chart-candlestick','Aktien &amp; Gold',mio(dep+gv),'<span class="'+(gain>=0?'up':'dn')+'">'+(gain>=0?'+ ':'− ')+eur(Math.abs(Math.round(gain)))+'</span> Gewinn/Verlust')+
     cell('badge-euro','Marktwert',fmtP(d.w)+' Mio. €','Fahrer-Marktwert')+
     cell('banknote','Festgehalt',mio(fs.sum),eur(Math.round(fs.sum/raceCount()))+' pro Rennen','',fs.r&&fs.rt!=null?t.name+': '+eur(fs.r[0])+' bis '+eur(fs.r[1])+', Ø-Bewertung '+fmtP(Math.round(fs.rt*10)/10):'Noch keine Bewertung: Einstiegsgehalt')+
-    cell('star','Punkte-Bonus',mio(sp/2*RATE),'am Saisonende ('+fmtP(sp)+' Pkt)')+'</div></section>';
+    cell('star','Punkte-Bonus',mio(sp/2*ptRate()),'am Saisonende ('+fmtP(sp)+' Pkt)')+'</div></section>';
   var q=function(tab,ic,lb,c){return '<button class="cb-q" data-a="tab" data-id="'+tab+'"><span class="cb-qi '+c+'">'+ico(ic)+'</span>'+lb+'</button>';};
   h+='<div class="cb-quick">'+q('mkt','chart-candlestick','Börse','blue')+q('hub','trophy','Trophäen','gold')+q('bets','dices','Wetten','red')+q('home','house','Zuhause','violet')+q('shop','shopping-bag','Shop','ok')+q('drv','send','Überweisen','')+'</div>';
   var lic=function(l){return /Punkte|Bonus|Weltmeister/.test(l)?['medal','gold']:/Gehalt|Startgeld/.test(l)?['banknote','ok']:/Kauf|Verkauf|Aktie/.test(l)?['trending-up','blue']:/Dividende/.test(l)?['coins','violet']:/berweis/.test(l)?['send','']:['receipt',''];};
@@ -310,7 +315,7 @@ function cashChart(){
     '<p class="note" style="margin:6px 0 0">'+(n-1)+' Buchungen · Start '+eur(Math.round(pts[0].v))+' · jetzt '+eur(Math.round(pts[n-1].v))+'</p>';
 }function vHow(){
   return '<div class="how"><section class="panel"><h3>Anmelden</h3><ul><li>Fahrer auswählen und den Zugangscode der Ligaleitung eingeben.</li><li>Neues Gerät? Einfach wieder mit dem Code anmelden.</li><li>Dein Spielstand liegt sicher auf dem GFL-Server. Meldest du dich auf einem neuen Gerät an, wird das alte abgemeldet.</li></ul></section>'+
-    '<section class="panel"><h3>Geld</h3><ul><li>Nach jedem Rennen: deine Punkte × '+eur(RATE)+'. Ändern Strafen später die Punkte, wird das Konto angepasst (auch ins Minus).</li><li>Festgehalt je nach Team und Fahrerbewertung, anteilig nach jedem Rennen.</li><li>Am Saisonende: die Hälfte deiner Punkte als Konstrukteurs-Bonus. Weltmeister-Bonus: 5 Mio. € (ab 20 Rennen pro Saison 10 Mio. €). Konstrukteurs-Weltmeister: 1,5 Mio. € pro Fahrer (ab 20 Rennen 2,5 Mio. €).</li><li>Zum Start gibt es einmalig ein Startgeld nach dem WM-Stand.</li><li>Nur Spielgeld: nichts einzahlen, nichts auszahlen.</li></ul></section>'+
+    '<section class="panel"><h3>Geld</h3><ul><li>Nach jedem Rennen: deine Punkte × '+eur(RATE)+' (in der Mini-Saison '+eur(RATES.mini)+'). Ändern Strafen später die Punkte, wird das Konto angepasst (auch ins Minus).</li><li>Festgehalt je nach Team und Fahrerbewertung, anteilig nach jedem Rennen.</li><li>Am Saisonende: die Hälfte deiner Punkte als Konstrukteurs-Bonus. Weltmeister-Bonus: 5 Mio. € (ab 20 Rennen pro Saison 10 Mio. €). Konstrukteurs-Weltmeister: 1,5 Mio. € pro Fahrer (ab 20 Rennen 2,5 Mio. €).</li><li>Zum Start gibt es einmalig ein Startgeld nach dem WM-Stand.</li><li>Nur Spielgeld: nichts einzahlen, nichts auszahlen.</li></ul></section>'+
     '<section class="panel"><h3>Ausgeben</h3><ul><li>Börse mit Sponsor-Aktien und dem Formel 1 ETF, neue Kurse alle 2,5 Minuten, Dividenden jede Woche nach dem Rennwochenende.</li><li>Villen, Autos und Uhren im Shop.</li><li>Größeres Haus = größerer Trophäenschrank und Garage.</li></ul></section></div>';
 }
 
