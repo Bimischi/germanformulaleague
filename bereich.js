@@ -238,6 +238,12 @@ var EXTRAS=[{id:'rig',n:'Rennsimulator-Rig',p:25000,d:'Drei Monitore, Schalensit
 function payouts(){
   var d=D(ME);if(!d)return;var g=salary(d);
   if(!P.paid.start){P.paid.start=1;if(g.sum)money(g.sum,'Startgeld: Gehalt nach WM-Stand ('+fmtP(g.own+g.half)+' Punkte)');}
+  /* Beendete frühere Saisons nachholen: Wer dort schon ein Konto hatte, aber seit den letzten Rennen nicht angemeldet war, bekommt den Rest einmalig nachgezahlt */
+  if(P.paid.v2&&P.rp){var cur=SEA,rm=renderMain,old=DATA.seasons.filter(function(s){return !s.demo&&s!==cur&&!P.paid[s.id]&&(s.races||[]).length&&s.races.every(done)&&Object.keys(P.rp).some(function(k){return k.indexOf(s.id+':')===0;});});
+    if(old.length){try{renderMain=function(){};old.forEach(function(s){var x=s.drivers.filter(function(y){return y.name===ME;})[0];if(x){SEA=s;settle({n:ME,id:x.id,t0:x.team||''});}});}finally{SEA=cur;renderMain=rm;}renderMain();}}
+  settle(d);}
+/* eine Saison (SEA) abrechnen */
+function settle(d){
   /* Weltmeister-Bonus (Nutzer, 02.12.2026): Saison 1 (10 Rennen) 5 Mio., Saison 2 (20 Rennen geplant) 10 Mio.; Konstrukteurs-Weltmeister 1,5 Mio. bzw. 2,5 Mio. pro Fahrer.
      Ab 02.12.2026: Punkte nach jedem Rennen (Strafen/Änderungen werden nachträglich verrechnet), Festgehalt anteilig pro Rennen,
      am Saisonende die Hälfte der eigenen Punkte als Konstrukteurs-Bonus. Bereits gefahrene Rennen sind mit dem Startgeld abgegolten. */
@@ -473,7 +479,7 @@ function betProb(type,who,lo,hi){var s=sims(),tab=type==='race'?s.race:type==='w
 function betOdds(p){return p<=0.004?60:Math.max(1.05,Math.min(60,Math.round(0.9/p*100)/100));}
 function settleBets(){
   if(!P||!P.bets)return;var allDone=sortedRaces(SEA).every(done);
-  P.bets.forEach(function(b){if(b.st)return;var pos=null;
+  P.bets.forEach(function(b){if(b.st||(b.sea&&b.sea!==SEA.id))return;var pos=null;
     if(b.type==='race'){var r=null;SEA.races.forEach(function(x){if(x.id===b.race)r=x;});if(!r||!done(r))return;var d=D(b.who),x=d&&resOf(r,d.id);pos=x&&!x.s&&x.p?x.p:99;}
     else if(b.sea===SEA.id&&allDone){if(b.type==='wdc')driverRows(SEA).forEach(function(rw,i){if(dName(SEA,rw.id)===b.who)pos=i+1;});else teamRows(SEA).forEach(function(rw,i){if(rw.id===b.who)pos=i+1;});if(pos==null)pos=99;}
     else return;

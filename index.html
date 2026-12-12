@@ -2613,8 +2613,8 @@ function applyField(f,el){
     case 's-dotd':s.dotdPoint=Math.max(0,+v||0);break;
     case 's-fltop':s.flTop10=v;break;
     case 's-demo':s.demo=v;break;
-    case 's-ptmoney':{var pm=String(v).trim()===''?25000:Math.max(0,Math.round(+v||0));if(pm===25000)delete s.ptMoney;else s.ptMoney=pm;break;}
-    case 's-salary':if(v)delete s.noSalary;else s.noSalary=true;break;
+    case 's-ptmoney':{var pm=String(v).trim()===''?25000:Math.max(0,Math.round(+v||0));s.ptMoney=pm;break;}
+    case 's-salary':s.noSalary=!v;break;
     case 't-name':if(t&&v.trim())t.name=v.trim();break;
     case 't-color':if(t)t.color=v;break;
     case 'd-name':if(d&&v.trim())d.name=v.trim();break;
@@ -2849,10 +2849,12 @@ function login(token,remember,silent){
   });
 }
 function logout(){auth.token='';auth.user='';auth.sha='';forgetToken();ui.msg='';ui.conflict=false;draft=clone(DATA);go('tabelle');}
+/* Geld-Einstellungen, die ein älterer Entwurf noch nicht kennt, aus dem neuesten Stand übernehmen statt sie zu löschen */
+function keepMoney(remote){((remote&&remote.seasons)||[]).forEach(function(rs){var ds=S(rs.id);if(!ds)return;['noTeams','noSalary','ptMoney','wdcMoney'].forEach(function(k){if(rs[k]!=null&&ds[k]==null)ds[k]=rs[k];});});}
 function saveRemote(force){
   if(ui.busy||!auth.token)return;
   ui.busy=true;ui.msg='Wird gespeichert …';updateSavebar();
-  var pre=force?ghFetch(GH+'/contents/daten.json?ref=main').then(function(r){if(!r.ok)throw new Error('fail');return r.json();}).then(function(j){auth.sha=j.sha;}):Promise.resolve();
+  var pre=force?ghFetch(GH+'/contents/daten.json?ref=main').then(function(r){if(!r.ok)throw new Error('fail');return r.json();}).then(function(j){auth.sha=j.sha;keepMoney(JSON.parse(b64dec(j.content)));}):Promise.resolve(keepMoney(DATA));
   pre.then(function(){
     return ghFetch(GH+'/contents/daten.json',{method:'PUT',body:JSON.stringify({
       message:'Daten aktualisiert über die Verwaltung'+(auth.user?' ('+auth.user+')':''),
