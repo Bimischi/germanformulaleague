@@ -258,8 +258,10 @@ function settle(d){
       function(v){return v===Math.round(o*R)?'Punkte '+rn+': '+fmtP(o)+' × '+eur(R):'Punkte '+rn+' umgerechnet auf '+eur(R)+' pro Punkt';});
     if(o==null){P.rp[k]=p;if(p)money(p*R,'Punkte '+rn+': '+fmtP(p)+' × '+eur(R));}
     else if(p!==o){P.rp[k]=p;money((p-o)*R,(p>o?'Punkte nachgetragen ':'Korrektur (Strafe) ')+rn+': '+(p>o?'+':'')+fmtP(p-o)+' Punkte');}
+    /* Festgehalt nur für gefahrene Rennen (Nutzer, 12.12.2026): DNF zählt, DNS oder nicht dabei nicht. Wird ein Ergebnis später geändert, zieht die Buchung nach */
+    var xr=resOf(r,d.id),dabei=!!xr&&xr.s!=='DNS';
     /* Saison ohne Festgehalt (Haken in der Verwaltung, noSalary): gebuchtes Festgehalt dieses Rennens verschwindet ganz; 3 = entfernt, wird beim Einschalten neu gezahlt */
-    if(SEA.noSalary){if(P.rf[k]&&P.rf[k]!==3){var fz=function(x){return is(x,ks+'Festgehalt')||(is(x,'Festgehalt ')&&x.l.slice(-(rn.length+3))===' · '+rn);},fl=P.ledger.filter(fz);
+    if(SEA.noSalary||!dabei){if(P.rf[k]&&P.rf[k]!==3){var fz=function(x){return is(x,ks+'Festgehalt')||(is(x,'Festgehalt ')&&x.l.slice(-(rn.length+3))===' · '+rn);},fl=P.ledger.filter(fz);
       if(fl.length){P.rf[k]=3;rebook(fz,-fl.reduce(function(a,x){return a+x.v;},0),function(){return '';});}}return;}
     if(done(r)&&(!P.rf[k]||P.rf[k]===3)){P.rf[k]=1;money(Math.round(fixSal(d).sum/raceCount()),'Festgehalt '+tn+' · '+rn);}});
   settleBets();payDividends();
@@ -330,7 +332,7 @@ function cashChart(){
     '<p class="note" style="margin:6px 0 0">'+(n-1)+' Buchungen · Start '+eur(Math.round(pts[0].v))+' · jetzt '+eur(Math.round(pts[n-1].v))+'</p>';
 }function vHow(){
   return '<div class="how"><section class="panel"><h3>Anmelden</h3><ul><li>Fahrer auswählen und den Zugangscode der Ligaleitung eingeben.</li><li>Neues Gerät? Einfach wieder mit dem Code anmelden.</li><li>Dein Spielstand liegt sicher auf dem GFL-Server. Meldest du dich auf einem neuen Gerät an, wird das alte abgemeldet.</li></ul></section>'+
-    '<section class="panel"><h3>Geld</h3><ul><li>Nach jedem Rennen: deine Punkte × '+eur(ptRate())+' ('+esc(SEA.name)+'). Ändern Strafen später die Punkte, wird das Konto angepasst (auch ins Minus).</li><li>Festgehalt je nach Team und Fahrerbewertung, anteilig nach jedem Rennen.'+(SEA.noSalary?' In der laufenden Saison ('+esc(SEA.name)+') gibt es kein Festgehalt.':'')+'</li><li>Am Saisonende: die Hälfte deiner Punkte als Konstrukteurs-Bonus. Weltmeister-Bonus: 5 Mio. € (ab 20 Rennen pro Saison 10 Mio. €). Konstrukteurs-Weltmeister: 1,5 Mio. € pro Fahrer (ab 20 Rennen 2,5 Mio. €).</li>'+(SEA.noTeams?'<li>'+esc(SEA.name)+': '+eur(wdcBonus())+' für den Meister, keine Konstrukteurswertung und deshalb auch kein Konstrukteurs-Bonus.</li>':'')+'<li>Zum Start gibt es einmalig ein Startgeld nach dem WM-Stand.</li><li>Nur Spielgeld: nichts einzahlen, nichts auszahlen.</li></ul></section>'+
+    '<section class="panel"><h3>Geld</h3><ul><li>Nach jedem Rennen: deine Punkte × '+eur(ptRate())+' ('+esc(SEA.name)+'). Ändern Strafen später die Punkte, wird das Konto angepasst (auch ins Minus).</li><li>Festgehalt je nach Team und Fahrerbewertung, anteilig nach jedem Rennen, das du gefahren bist (Ausfall zählt, DNS nicht).'+(SEA.noSalary?' In der laufenden Saison ('+esc(SEA.name)+') gibt es kein Festgehalt.':'')+'</li><li>Am Saisonende: die Hälfte deiner Punkte als Konstrukteurs-Bonus. Weltmeister-Bonus: 5 Mio. € (ab 20 Rennen pro Saison 10 Mio. €). Konstrukteurs-Weltmeister: 1,5 Mio. € pro Fahrer (ab 20 Rennen 2,5 Mio. €).</li>'+(SEA.noTeams?'<li>'+esc(SEA.name)+': '+eur(wdcBonus())+' für den Meister, keine Konstrukteurswertung und deshalb auch kein Konstrukteurs-Bonus.</li>':'')+'<li>Zum Start gibt es einmalig ein Startgeld nach dem WM-Stand.</li><li>Nur Spielgeld: nichts einzahlen, nichts auszahlen.</li></ul></section>'+
     '<section class="panel"><h3>Ausgeben</h3><ul><li>Börse mit Sponsor-Aktien und dem Formel 1 ETF, neue Kurse alle 2,5 Minuten, Dividenden jede Woche nach dem Rennwochenende.</li><li>Villen, Autos und Uhren im Shop.</li><li>Größeres Haus = größerer Trophäenschrank und Garage.</li></ul></section></div>';
 }
 
