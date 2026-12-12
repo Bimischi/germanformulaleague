@@ -102,11 +102,11 @@ function build(){
     r.results.forEach(function(x){if((x.p===2||x.p===3)&&!x.s){var dd=drv(s,x.d);if(dd)WINS.push({key:'m:'+s.id+':'+r.id+':'+x.p,img:'m_'+k+'_'+x.p,l:r.name,sub:'P'+x.p+' · '+(x.p===2?'Silber':'Bronze'),n:dd.name,medal:1});}});});
   if(races.length&&races.every(done)){var champ=driverRows(s)[0],ct=teamRows(s)[0];
     if(champ)WINS.push({key:'t:'+s.id+':wdc',img:'t_wdc',l:'Fahrer-Weltmeister',sub:s.name,n:dName(s,champ.id),gold:1});
-    if(ct)s.drivers.forEach(function(d){if(d.active!==false&&d.team===ct.id)WINS.push({key:'t:'+s.id+':wcc',img:'t_wcc',l:'Konstrukteurs-Weltmeister',sub:s.name+' · '+(T(ct.id)||{}).name,n:d.name,gold:1});});
+    if(ct&&!s.noTeams)s.drivers.forEach(function(d){if(d.active!==false&&d.team===ct.id)WINS.push({key:'t:'+s.id+':wcc',img:'t_wcc',l:'Konstrukteurs-Weltmeister',sub:s.name+' · '+(T(ct.id)||{}).name,n:d.name,gold:1});});
     /* Fahrer-WM P2 und P3: eigene Pokale (Form wie der Weltmeister-Pokal, Titan bzw. Bronze) */
     driverRows(s).slice(1,3).forEach(function(r,i){WINS.push({key:'t:'+s.id+':wdc:'+(i+2),img:'t_wdc_'+(i+2),l:'Fahrer-WM P'+(i+2),sub:s.name+' · '+(i?'Dritter':'Vize-Weltmeister'),n:dName(s,r.id),wm:1});});
     /* P1 bekommt den Konstrukteurs-Pokal oben, Medaillen nur für P2 und P3 (sonst steht der Titel doppelt im Schrank) */
-    teamRows(s).slice(1,3).forEach(function(tr,i){s.drivers.forEach(function(d){if(d.active!==false&&d.team===tr.id)WINS.push({key:'m:'+s.id+':wcc:'+(i+2),img:'m_wcc_'+(i+2),l:'Konstrukteurs-WM P'+(i+2),sub:s.name+' · '+(i?'Bronze':'Silber'),n:d.name,medal:1});});});}
+    if(!s.noTeams)teamRows(s).slice(1,3).forEach(function(tr,i){s.drivers.forEach(function(d){if(d.active!==false&&d.team===tr.id)WINS.push({key:'m:'+s.id+':wcc:'+(i+2),img:'m_wcc_'+(i+2),l:'Konstrukteurs-WM P'+(i+2),sub:s.name+' · '+(i?'Bronze':'Silber'),n:d.name,medal:1});});});}
   });
   var races=sortedRaces(s);
   /* Kursverlauf: für alle gleich (fester Zufall), Rennsiege bewegen die Sponsor-Aktie */
@@ -178,11 +178,12 @@ function loadProfiles(){return fetch(SB_URL+'/rest/v1/profiles?select=*',{header
 /* Punktegeld je Saison: Mini-Saison 10.000 € pro Punkt statt 25.000 € (Nutzer, 12.12.2026) */
 var RATES={mini:10000};
 function ptRate(){return RATES[SEA.id]||RATE;}
+function seaF(){return ptRate()/RATE;} /* gilt auch für Festgehalt und Weltmeister-Bonus: Mini-Saison 0,4 */
 function salary(d){var t=T(d.t0),half=t?t.tp/2:0;return {own:d.pts,half:half,team:t,sum:Math.round((d.pts+half)*ptRate())};} /* nur noch fürs einmalige Startgeld */
 /* Festgehalt pro Saison (ab 02.12.2026): Spanne je Team, Lage nach Ø-Fahrerbewertung (50 → Minimum, 88 → Maximum); ohne Bewertung 500.000 € */
 var SAL={mcl:[2e6,8e6],fer:[2e6,7.5e6],rbr:[2e6,7.5e6],mer:[2e6,7e6],ast:[1.2e6,5e6],wil:[1e6,4.5e6],alp:[8e5,4e6],rb:[8e5,4e6],haa:[5e5,3.5e6],sau:[5e5,3e6]},SAL_NEW=5e5;
 function rating(id){var f=((BEW&&BEW.fahrer)||[]).filter(function(x){return x.id===id;})[0],s=0,n=0;if(f&&f.rennen)f.rennen.forEach(function(r){if(r.tempo!=null){s+=(+r.tempo)+(+r.rv)+(+r.kon)+(+r.sau);n++;}});return n?s/n:null;}
-function fixSal(d){var r=SAL[d.t0],rt=rating(d.id);if(!r||rt==null)return {sum:SAL_NEW,rt:rt,r:r};var f=Math.max(0,Math.min(1,(rt-50)/38));return {sum:Math.round((r[0]+(r[1]-r[0])*f)/1e4)*1e4,rt:rt,f:f,r:r};}
+function fixSal(d){var sf=seaF(),r=SAL[d.t0],rt=rating(d.id);if(r)r=[r[0]*sf,r[1]*sf];if(!r||rt==null)return {sum:SAL_NEW*sf,rt:rt,r:r};var f=Math.max(0,Math.min(1,(rt-50)/38));return {sum:Math.round((r[0]+(r[1]-r[0])*f)/1e4)*1e4,rt:rt,f:f,r:r};}
 function seasonPts(d){return sortedRaces(SEA).filter(counted).reduce(function(s,r){return s+pts(SEA,r,d.id);},0);}
 function money(delta,label){var from=P.cash;P.cash+=delta;P.ledger.unshift({l:label,v:delta,at:Date.now()});save();
   var el=document.getElementById('pops');if(el){var p=document.createElement('div');p.className='pop '+(delta>=0?'up':'dn');p.textContent=(delta>=0?'+ ':'− ')+eur(Math.abs(Math.round(delta)));el.appendChild(p);setTimeout(function(){p.remove();},2500);}
@@ -240,15 +241,17 @@ function payouts(){
      am Saisonende die Hälfte der eigenen Punkte als Konstrukteurs-Bonus. Bereits gefahrene Rennen sind mit dem Startgeld abgegolten. */
   if(!P.rp)P.rp={};if(!P.rf)P.rf={};if(!P.rr)P.rr={};var R=ptRate();
   var all=sortedRaces(SEA),tn=(T(d.t0)||{}).name||'ohne Team';
-  if(!P.paid.v2){P.paid.v2=1;all.filter(counted).forEach(function(r){var k=SEA.id+':'+r.id;P.rp[k]=pts(SEA,r,d.id);P.rr[k]=R;if(done(r))P.rf[k]=1;});}
+  if(!P.paid.v2){P.paid.v2=1;all.filter(counted).forEach(function(r){var k=SEA.id+':'+r.id;P.rp[k]=pts(SEA,r,d.id);P.rr[k]=R;if(done(r))P.rf[k]=seaF()===1?1:2;});}
   all.filter(counted).forEach(function(r){var k=SEA.id+':'+r.id,p=pts(SEA,r,d.id),o=P.rp[k],rn=r.short||r.name;
     /* vor dem 12.12.2026 noch zum alten Satz gebucht: Differenz einmalig verrechnen */
     var alt=o&&P.rr[k]==null&&R!==RATE;P.rr[k]=R;if(alt)money(o*(R-RATE),'Korrektur '+SEA.name+' '+rn+': '+fmtP(o)+' Punkte × '+eur(R)+' statt '+eur(RATE));
     if(o==null){P.rp[k]=p;if(p)money(p*R,'Punkte '+rn+': '+fmtP(p)+' × '+eur(R));}
     else if(p!==o){P.rp[k]=p;money((p-o)*R,(p>o?'Punkte nachgetragen ':'Korrektur (Strafe) ')+rn+': '+(p>o?'+':'')+fmtP(p-o)+' Punkte');}
-    if(done(r)&&!P.rf[k]){P.rf[k]=1;money(Math.round(fixSal(d).sum/raceCount()),'Festgehalt '+tn+' · '+rn);}});
+    if(P.rf[k]===1&&seaF()!==1){P.rf[k]=2;var fl=P.ledger.filter(function(x){return /^Festgehalt /.test(x.l)&&x.l.slice(-(rn.length+3))===' · '+rn&&x.at>=Date.parse(r.date);})[0];
+      if(fl)money(Math.round(fl.v*(seaF()-1)),'Korrektur '+SEA.name+' '+rn+': Festgehalt um '+Math.round((1-seaF())*100)+' % gesenkt');}
+    if(done(r)&&!P.rf[k]){P.rf[k]=seaF()===1?1:2;money(Math.round(fixSal(d).sum/raceCount()),'Festgehalt '+tn+' · '+rn);}});
   settleBets();payDividends();
-  if(all.length&&all.every(done)&&!P.paid[SEA.id]){P.paid[SEA.id]=1;var sp=seasonPts(d);if(sp)money(Math.round(sp/2*R),'Konstrukteurs-Bonus '+SEA.name+': Hälfte deiner '+fmtP(sp)+' Punkte');var wdc=driverRows(SEA)[0],wcc=teamRows(SEA)[0];var big=raceCount()>=20;if(wdc&&wdc.id===d.id)money(big?1e7:5e6,'Weltmeister-Bonus '+SEA.name);if(wcc&&wcc.id===d.t0)money(big?25e5:15e5,'Konstrukteurs-Weltmeister '+((T(d.t0)||{}).name||'')+' · '+SEA.name);}
+  if(all.length&&all.every(done)&&!P.paid[SEA.id]){P.paid[SEA.id]=1;var sp=seasonPts(d);if(sp&&!SEA.noTeams)money(Math.round(sp/2*R),'Konstrukteurs-Bonus '+SEA.name+': Hälfte deiner '+fmtP(sp)+' Punkte');var wdc=driverRows(SEA)[0],wcc=teamRows(SEA)[0];var big=raceCount()>=20;if(wdc&&wdc.id===d.id)money((big?1e7:5e6)*seaF(),'Weltmeister-Bonus '+SEA.name);if(!SEA.noTeams&&wcc&&wcc.id===d.t0)money(big?25e5:15e5,'Konstrukteurs-Weltmeister '+((T(d.t0)||{}).name||'')+' · '+SEA.name);}
   save();
 }
 function login(name,srv){ME=name;ls('gfl-bereich-me',name);
@@ -286,7 +289,7 @@ function vAcc(){
     cell('chart-candlestick','Aktien &amp; Gold',mio(dep+gv),'<span class="'+(gain>=0?'up':'dn')+'">'+(gain>=0?'+ ':'− ')+eur(Math.abs(Math.round(gain)))+'</span> Gewinn/Verlust')+
     cell('badge-euro','Marktwert',fmtP(d.w)+' Mio. €','Fahrer-Marktwert')+
     cell('banknote','Festgehalt',mio(fs.sum),eur(Math.round(fs.sum/raceCount()))+' pro Rennen','',fs.r&&fs.rt!=null?t.name+': '+eur(fs.r[0])+' bis '+eur(fs.r[1])+', Ø-Bewertung '+fmtP(Math.round(fs.rt*10)/10):'Noch keine Bewertung: Einstiegsgehalt')+
-    cell('star','Punkte-Bonus',mio(sp/2*ptRate()),'am Saisonende ('+fmtP(sp)+' Pkt)')+'</div></section>';
+    (SEA.noTeams?cell('trophy','Titelbonus',mio(5e6*seaF()),'für den Meister der '+esc(SEA.name)):cell('star','Punkte-Bonus',mio(sp/2*ptRate()),'am Saisonende ('+fmtP(sp)+' Pkt)'))+'</div></section>';
   var q=function(tab,ic,lb,c){return '<button class="cb-q" data-a="tab" data-id="'+tab+'"><span class="cb-qi '+c+'">'+ico(ic)+'</span>'+lb+'</button>';};
   h+='<div class="cb-quick">'+q('mkt','chart-candlestick','Börse','blue')+q('hub','trophy','Trophäen','gold')+q('bets','dices','Wetten','red')+q('home','house','Zuhause','violet')+q('shop','shopping-bag','Shop','ok')+q('drv','send','Überweisen','')+'</div>';
   var lic=function(l){return /Punkte|Bonus|Weltmeister/.test(l)?['medal','gold']:/Gehalt|Startgeld/.test(l)?['banknote','ok']:/Kauf|Verkauf|Aktie/.test(l)?['trending-up','blue']:/Dividende/.test(l)?['coins','violet']:/berweis/.test(l)?['send','']:['receipt',''];};
@@ -315,7 +318,7 @@ function cashChart(){
     '<p class="note" style="margin:6px 0 0">'+(n-1)+' Buchungen · Start '+eur(Math.round(pts[0].v))+' · jetzt '+eur(Math.round(pts[n-1].v))+'</p>';
 }function vHow(){
   return '<div class="how"><section class="panel"><h3>Anmelden</h3><ul><li>Fahrer auswählen und den Zugangscode der Ligaleitung eingeben.</li><li>Neues Gerät? Einfach wieder mit dem Code anmelden.</li><li>Dein Spielstand liegt sicher auf dem GFL-Server. Meldest du dich auf einem neuen Gerät an, wird das alte abgemeldet.</li></ul></section>'+
-    '<section class="panel"><h3>Geld</h3><ul><li>Nach jedem Rennen: deine Punkte × '+eur(RATE)+' (in der Mini-Saison '+eur(RATES.mini)+'). Ändern Strafen später die Punkte, wird das Konto angepasst (auch ins Minus).</li><li>Festgehalt je nach Team und Fahrerbewertung, anteilig nach jedem Rennen.</li><li>Am Saisonende: die Hälfte deiner Punkte als Konstrukteurs-Bonus. Weltmeister-Bonus: 5 Mio. € (ab 20 Rennen pro Saison 10 Mio. €). Konstrukteurs-Weltmeister: 1,5 Mio. € pro Fahrer (ab 20 Rennen 2,5 Mio. €).</li><li>Zum Start gibt es einmalig ein Startgeld nach dem WM-Stand.</li><li>Nur Spielgeld: nichts einzahlen, nichts auszahlen.</li></ul></section>'+
+    '<section class="panel"><h3>Geld</h3><ul><li>Nach jedem Rennen: deine Punkte × '+eur(RATE)+' (in der Mini-Saison '+eur(RATES.mini)+'). Ändern Strafen später die Punkte, wird das Konto angepasst (auch ins Minus).</li><li>Festgehalt je nach Team und Fahrerbewertung, anteilig nach jedem Rennen.</li><li>Am Saisonende: die Hälfte deiner Punkte als Konstrukteurs-Bonus. Weltmeister-Bonus: 5 Mio. € (ab 20 Rennen pro Saison 10 Mio. €). Konstrukteurs-Weltmeister: 1,5 Mio. € pro Fahrer (ab 20 Rennen 2,5 Mio. €).</li><li>Mini-Saison: Festgehalt 60 % niedriger, 2 Mio. € für den Meister, keine Konstrukteurswertung und deshalb auch kein Konstrukteurs-Bonus.</li><li>Zum Start gibt es einmalig ein Startgeld nach dem WM-Stand.</li><li>Nur Spielgeld: nichts einzahlen, nichts auszahlen.</li></ul></section>'+
     '<section class="panel"><h3>Ausgeben</h3><ul><li>Börse mit Sponsor-Aktien und dem Formel 1 ETF, neue Kurse alle 2,5 Minuten, Dividenden jede Woche nach dem Rennwochenende.</li><li>Villen, Autos und Uhren im Shop.</li><li>Größeres Haus = größerer Trophäenschrank und Garage.</li></ul></section></div>';
 }
 
@@ -480,7 +483,7 @@ function vBets(){
   var lr=B.rg.split('-'),lo=+lr[0],hi=+lr[1],p=betProb(B.type,B.who,lo,hi),odds=betOdds(p),closed=B.type==='race'?!nr:allDone;
   var tl={race:'Nächstes Rennen'+(nr?' · '+(nr.name||''):''),wdc:'Fahrer-WM · '+SEA.name,wcc:'Konstrukteurs-WM · '+SEA.name};
   var h='<div class="sec-head"><div><p class="eyebrow">Mein Bereich · nur Spielgeld</p><h2>Fahrerwetten</h2></div></div><div class="grid2"><section class="panel bet-new"><h3>Neue Wette</h3>'+
-    '<label class="bf">Worauf?<select class="bet-f" data-k="type">'+[['race','Nächstes Rennen'],['wdc','Fahrer-Weltmeisterschaft'],['wcc','Konstrukteurs-Weltmeisterschaft']].map(function(o){return '<option value="'+o[0]+'"'+(B.type===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></label>'+
+    '<label class="bf">Worauf?<select class="bet-f" data-k="type">'+[['race','Nächstes Rennen'],['wdc','Fahrer-Weltmeisterschaft'],['wcc','Konstrukteurs-Weltmeisterschaft']].filter(function(o){return o[0]!=='wcc'||!SEA.noTeams;}).map(function(o){return '<option value="'+o[0]+'"'+(B.type===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></label>'+
     '<label class="bf">'+(B.type==='wcc'?'Team':'Fahrer')+'<select class="bet-f" data-k="who">'+opts.map(function(o){return '<option value="'+esc(o[0])+'"'+(B.who===o[0]?' selected':'')+'>'+esc(o[1])+'</option>';}).join('')+'</select></label>'+
     '<label class="bf">Tipp<select class="bet-f" data-k="rg">'+RANGES.map(function(o){return '<option value="'+o[0]+'"'+(B.rg===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></label>'+
     '<label class="bf">Einsatz<input class="bet-f" data-k="stake" type="number" min="1000" step="1000" value="'+B.stake+'" inputmode="numeric"></label>'+
