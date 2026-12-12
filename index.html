@@ -2379,8 +2379,11 @@ function viewAdmin(){
     '<label class="f">Punkte für meiste Überholungen<input type="number" min="0" step="1" id="s-ot" data-f="s-ot" value="'+esc(s.otPoint||0)+'"></label>'+
     '<label class="f">Punkte für Driver of the Day<input type="number" min="0" step="1" id="s-dotd" data-f="s-dotd" value="'+esc(s.dotdPoint||0)+'"></label>'+
     '<label class="f">Punkte für Anwesenheit bis Rennende<input type="number" min="0" step="1" id="s-attend" data-f="s-attend" value="'+esc(s.attendPoint||0)+'"></label>'+
+    '<label class="f">Geld pro Punkt in € (Mein Bereich)<input type="number" min="0" step="1000" id="s-ptmoney" data-f="s-ptmoney" value="'+esc(s.ptMoney!=null?s.ptMoney:25000)+'" placeholder="25000"></label>'+
     '</div><div class="acts"><label class="chk"><input type="checkbox" id="s-fltop" data-f="s-fltop"'+(s.flTop10?' checked':'')+'> Punkt für schnellste Runde nur bei Platz 1–10</label>'+
-    '<label class="chk"><input type="checkbox" id="s-demo" data-f="s-demo"'+(s.demo?' checked':'')+'> Als Demo mit Beispieldaten kennzeichnen</label></div>'+
+    '<label class="chk"><input type="checkbox" id="s-demo" data-f="s-demo"'+(s.demo?' checked':'')+'> Als Demo mit Beispieldaten kennzeichnen</label>'+
+    '<label class="chk"><input type="checkbox" id="s-salary" data-f="s-salary"'+(s.noSalary?'':' checked')+'> Festgehälter für Teams zahlen (Mein Bereich)</label></div>'+
+    '<p class="muted">Geld pro Punkt: normal 25.000 €. Änderst du den Betrag, werden schon gebuchte Rennen dieser Saison auf den neuen Betrag umgerechnet.</p><p class="muted">Festgehälter sind in jeder neuen Saison automatisch an. Ohne Haken gibt es in dieser Saison kein Festgehalt, und schon gezahltes Festgehalt dieser Saison wird zurückgebucht. Mit Haken wird es für gefahrene Rennen nachgezahlt.</p>'+
     '<div class="acts">'+askBtn('delSeason:'+s.id,'Saison löschen')+'</div></section>';
   // Teams
   h+='<section class="panel"><h3>Teams</h3><div class="erows">'+s.teams.map(function(t){
@@ -2610,6 +2613,8 @@ function applyField(f,el){
     case 's-dotd':s.dotdPoint=Math.max(0,+v||0);break;
     case 's-fltop':s.flTop10=v;break;
     case 's-demo':s.demo=v;break;
+    case 's-ptmoney':{var pm=String(v).trim()===''?25000:Math.max(0,Math.round(+v||0));if(pm===25000)delete s.ptMoney;else s.ptMoney=pm;break;}
+    case 's-salary':if(v)delete s.noSalary;else s.noSalary=true;break;
     case 't-name':if(t&&v.trim())t.name=v.trim();break;
     case 't-color':if(t)t.color=v;break;
     case 'd-name':if(d&&v.trim())d.name=v.trim();break;

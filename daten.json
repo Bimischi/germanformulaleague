@@ -2043,6 +2043,9 @@
     1
    ],
    "noTeams": true,
+   "noSalary": true,
+   "ptMoney": 10000,
+   "wdcMoney": 2000000,
    "note": "Zwischensaison vor Saison 2 · 35 % Renndistanz · Start 20 Uhr, weitere Startzeiten folgen",
    "drivers": [
     {
