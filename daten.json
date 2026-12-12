@@ -2431,8 +2431,55 @@
      "time": "",
      "weather": "",
      "laps": "",
-     "results": [],
-     "weLabel": "11.–13. Dezember"
+     "results": [
+      {
+       "d": "xyvlfab1",
+       "t": "",
+       "a": true,
+       "p": 1
+      },
+      {
+       "d": "joker",
+       "t": "rb",
+       "a": true,
+       "p": 2
+      },
+      {
+       "d": "xr691u1k",
+       "t": "",
+       "a": true,
+       "p": 3
+      },
+      {
+       "d": "crash",
+       "t": "rbr",
+       "a": true,
+       "p": 5
+      },
+      {
+       "d": "fuchs",
+       "t": "fer",
+       "a": true,
+       "p": 4
+      },
+      {
+       "d": "x0ts2jvy",
+       "t": "rbr",
+       "a": true,
+       "p": 6
+      },
+      {
+       "d": "xlj2sgsk",
+       "t": "",
+       "a": true,
+       "p": 7
+      }
+     ],
+     "weLabel": "11.–13. Dezember",
+     "dotd": "xr691u1k",
+     "ot": "joker",
+     "fl": "xyvlfab1",
+     "pole": "xyvlfab1"
     },
     {
      "id": "r03",
