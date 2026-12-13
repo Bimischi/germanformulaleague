@@ -306,16 +306,52 @@ function vAcc(){
     (SEA.noSalary?cell('banknote','Festgehalt','–','in der '+esc(SEA.name)+' ausgesetzt'):cell('banknote','Festgehalt',mio(fs.sum),eur(Math.round(fs.sum/raceCount()))+' pro Rennen','',fs.r&&fs.rt!=null?t.name+': '+eur(fs.r[0])+' bis '+eur(fs.r[1])+', Ø-Bewertung '+fmtP(Math.round(fs.rt*10)/10):'Noch keine Bewertung: Einstiegsgehalt'))+
     (SEA.noTeams?cell('trophy','Titelbonus',mio(wdcBonus()),'für den Meister der '+esc(SEA.name)):cell('star','Punkte-Bonus',mio(sp/2*ptRate()),'am Saisonende ('+fmtP(sp)+' Pkt)'))+'</div></section>';
   var q=function(tab,ic,lb,c){return '<button class="cb-q" data-a="tab" data-id="'+tab+'"><span class="cb-qi '+c+'">'+ico(ic)+'</span>'+lb+'</button>';};
-  h+='<div class="cb-quick">'+q('mkt','chart-candlestick','Börse','blue')+q('hub','trophy','Trophäen','gold')+q('casino','dices','Glücksspiel','red')+q('home','house','Zuhause','violet')+q('shop','shopping-bag','Shop','ok')+q('drv','send','Überweisen','')+'</div>';
+  h+='<div class="cb-quick">'+q('mkt','chart-candlestick','Börse','blue')+q('hub','trophy','Trophäen','gold')+q('casino','dices','Glücksspiel','red')+q('home','house','Zuhause','violet')+q('shop','shopping-bag','Shop','ok')+q('drv','send','Überweisen','')+'<button class="cb-q" onclick="mgGo()"><span class="cb-qi blue">'+ico('gamepad-2')+'</span>Minigames</button></div>';
   h+=achStrip();
   var lic=function(l){return /Punkte|Bonus|Weltmeister/.test(l)?['medal','gold']:/Gehalt|Startgeld/.test(l)?['banknote','ok']:/Kauf|Verkauf|Aktie/.test(l)?['trending-up','blue']:/Dividende/.test(l)?['coins','violet']:/berweis/.test(l)?['send','']:['receipt',''];};
   var rt=nr&&nr.date?new Date(nr.date+'T'+(nr.time||'20:00')+':00').getTime():0;
   h+='<div class="cb-grid"><section class="panel cb-card" style="--c:var(--red)"><h3>'+ico('timer')+'Nächstes Rennen</h3>'+(nr?'<div class="cb-race">'+esc(nr.name)+'</div><div class="muted" style="font-size:14px">'+esc(nr.dateLabel||nr.date||'')+'</div><div class="cb-cd" id="cbcd" data-t="'+rt+'">'+cbcd(rt)+'</div>':'<p class="muted" style="margin:0">Die Saison ist vorbei.</p>')+'</section>'+
     '<section class="panel depot cb-card" style="--c:#7aa2ff"><h3>'+ico('chart-candlestick')+'Mein Depot</h3>'+depotTable(true)+'</section>'+
     '<section class="panel cb-card" style="--c:var(--ok)"><h3>'+ico('receipt')+'Letzte Buchungen</h3>'+(P.ledger.length?P.ledger.slice(0,4).map(function(l){var c=lic(l.l);return '<div class="cb-ln"><span class="cb-qi sm '+c[1]+'">'+ico(c[0])+'</span><span class="t">'+esc(l.l)+'</span><b class="'+(l.v>=0?'up':'dn')+'">'+(l.v>=0?'+ ':'− ')+eur(Math.abs(Math.round(l.v)))+'</b></div>';}).join(''):'<p class="muted" style="margin:0">Noch keine Buchungen.</p>')+'</section></div>';
+  h+=vMini();
   h+=
     '<section class="panel" style="margin-top:18px"><h3>Konto</h3><div class="grid2 acc-split"><div><p class="eyebrow">Kontobewegungen</p>'+(P.ledger.length?'<ul class="ledger" style="max-height:420px;overflow:auto">'+P.ledger.map(function(l){return '<li><span>'+esc(l.l)+'</span><b class="'+(l.v>=0?'up':'dn')+'">'+(l.v>=0?'+ ':'− ')+eur(Math.abs(Math.round(l.v)))+'</b></li>';}).join('')+'</ul>':'<p class="muted" style="margin:0">Noch keine Buchungen.</p>')+'</div><div><p class="eyebrow">Kontostand im Verlauf</p>'+cashChart()+'</div></div></section>'+vHow();
   return h;
+}
+/* ---------- Minigames (Übersicht): Spiele-Kacheln + eigene Bestenliste, getrennt von den Garagen-Autos (minigames.js) ---------- */
+var MG={sp:'teamchef',st:'melbourne',kl:'F1',art:'runde',sort:'platz',dir:1,L:null,t:0,load:false};
+function mgGo(){var e=document.getElementById('mg');if(e)window.scrollTo(0,Math.max(0,e.getBoundingClientRect().top+window.pageYOffset-170));}
+function mgLoad(){if(!window.GFLMini||MG.load)return;MG.load=true;GFLMini.alle().then(function(L){MG.L=L||[];MG.t=Date.now();MG.load=false;mgDraw();},function(){MG.L=[];MG.load=false;mgDraw();});}
+function mgDraw(){var b=document.getElementById('mgbox');if(b)b.innerHTML=mgBoard();}
+function mgSet(k,v){if(k==='sort'){if(MG.sort===v)MG.dir=-MG.dir;else{MG.sort=v;MG.dir=1;}}else MG[k]=v;mgDraw();}
+window.mgGo=mgGo;window.mgSet=mgSet;
+function vMini(){
+  if(!MG.L||Date.now()-MG.t>60000)setTimeout(mgLoad,0);
+  var tile=function(href,ic,c,tt,tx,badge){return '<a class="mg-tile" href="'+href+'" style="--c:'+c+'"><span class="cb-qi">'+ico(ic)+'</span><span><b>'+tt+(badge?' <em>'+badge+'</em>':'')+'</b><small>'+tx+'</small></span>'+ico('chevron-right')+'</a>';};
+  return '<section class="panel cb-card mg" id="mg" style="--c:#7aa2ff;margin-top:18px"><h3>'+ico('gamepad-2')+'Minigames</h3>'+
+    '<div class="mg-tiles">'+tile('teamchef/index.html','flag','var(--red)','Teamchef','Du führst zwei Fahrer durchs Rennen in Melbourne: Reifen, Boxenstopps, Ansagen.')+
+    tile('rennspiel3d/','car','var(--gold)','3D-Rennspiel','Selbst fahren in Melbourne. Die Minigame-Wertung kommt bald.','bald')+'</div>'+
+    '<p class="note" style="margin:10px 0 14px">Eigene Wertung für die Minigames, unabhängig von deinen Garagen-Autos. Gespeichert wird nur dein bestes Ergebnis je Spiel, Klasse und Wertung.</p>'+
+    '<div id="mgbox">'+(MG.L?mgBoard():'<p class="muted" style="margin:0">Bestenliste lädt …</p>')+'</div></section>';
+}
+function mgBoard(){
+  var all=MG.L||[],G=window.GFLMini;if(!G)return '<p class="muted" style="margin:0">Bestenliste nicht verfügbar.</p>';
+  var kls=['F1','GT3','GT4'];all.forEach(function(r){if(r.spiel===MG.sp&&kls.indexOf(r.klasse)<0)kls.push(r.klasse);});kls.sort();
+  var sts=['melbourne'];all.forEach(function(r){if(sts.indexOf(r.strecke)<0)sts.push(r.strecke);});
+  var sel=function(k,opts){return '<select onchange="mgSet(\''+k+'\',this.value)">'+opts.map(function(o){return '<option value="'+esc(o[0])+'"'+(MG[k]===o[0]?' selected':'')+'>'+esc(o[1])+'</option>';}).join('')+'</select>';};
+  var cap=function(s){return s.charAt(0).toUpperCase()+s.slice(1);};
+  var h='<div class="mg-flt">'+sel('sp',Object.keys(G.SPIELE).map(function(k){return [k,G.SPIELE[k]];}))+sel('st',sts.map(function(s){return [s,cap(s)];}))+
+    sel('kl',kls.map(function(k){return [k,k];}))+sel('art',Object.keys(G.ARTEN).map(function(k){return [k,G.ARTEN[k]];}))+'</div>';
+  var L=all.filter(function(r){return r.spiel===MG.sp&&r.strecke===MG.st&&r.klasse===MG.kl&&r.art===MG.art;});
+  var asc=MG.art==='runde';L.sort(function(a,b){return (asc?a.wert-b.wert:b.wert-a.wert)||a.at-b.at;});L.forEach(function(r,i){r.platz=i+1;});
+  var det=function(r){var i=r.info||{},p=[];if(i.teamName)p.push(i.teamName);if(i.platz)p.push('P'+i.platz);if(i.runden)p.push(i.runden+' Runden');if(i.reifen)p.push(i.reifen);if(i.fahrer)p.push(i.fahrer);return p.join(' · ');};
+  var key={platz:function(r){return r.platz;},name:function(r){return String(r.name).toLowerCase();},wert:function(r){return r.platz;},det:function(r){return det(r).toLowerCase();},at:function(r){return -r.at;}}[MG.sort]||function(r){return r.platz;};
+  L.sort(function(a,b){var x=key(a),y=key(b);return (x<y?-1:x>y?1:0)*MG.dir||a.platz-b.platz;});
+  var th=function(k,t,cl){return '<th class="'+(cl||'')+'"><button onclick="mgSet(\'sort\',\''+k+'\')">'+t+(MG.sort===k?(MG.dir>0?' ▲':' ▼'):'')+'</button></th>';};
+  if(!L.length)return h+'<p class="muted" style="margin:0">Noch keine Einträge in dieser Wertung. Fahr das erste Ergebnis ein!</p>';
+  var dt=function(ms){if(!ms)return '';var x=new Date(ms);return ('0'+x.getDate()).slice(-2)+'.'+('0'+(x.getMonth()+1)).slice(-2)+'.';};
+  return h+'<div class="mg-wrap"><table class="mg-tab"><thead><tr>'+th('platz','Pos.')+th('name','Fahrer')+th('wert',asc?'Rundenzeit':'Punkte','r')+th('det','Details')+th('at','Datum','r')+'</tr></thead><tbody>'+
+    L.map(function(r){return '<tr'+(r.ich?' class="ich"':'')+'><td><b>'+r.platz+'</b></td><td>'+esc(r.name)+(r.lokal?' <small class="muted">nur lokal</small>':'')+'</td><td class="r mono">'+G.fmt(r.wert,r.art)+'</td><td class="muted">'+esc(det(r))+'</td><td class="r muted">'+dt(r.at)+'</td></tr>';}).join('')+'</tbody></table></div>';
 }
 /* Kontostand-Verlauf: aus den Buchungen rückwärts gerechnet (neueste zuerst gespeichert) */
 function cashChart(){
