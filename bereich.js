@@ -174,13 +174,13 @@ function rpc(fn,args){return sb('/rest/v1/rpc/'+fn,args||{});}
 function pushNow(){clearTimeout(pushT);return ONLINE&&ME?rpc('save_state',{p_state:P}):Promise.resolve();}
 function save(){if(!ME)return;ls('gfl-bereich:'+ME,P);if(ONLINE){clearTimeout(pushT);pushT=setTimeout(function(){rpc('save_state',{p_state:P}).catch(function(e){console.warn('Speichern auf dem Server fehlgeschlagen',e);});},700);}}
 function pullInbox(){if(!ONLINE||!ME)return;rpc('claim_inbox').then(function(r){if(!r||!(+r.amount))return;(r.log||[]).forEach(function(x){if(!x)return;var neg=+x.amount<0;money(+x.amount,(neg?'Abbuchung durch ':'Überweisung von ')+x.from+(x.note?' („'+x.note+'“)':''));});if(+r.amount<0)toast('<b>Ablöse abgebucht:</b> '+eur(-r.amount)+((r.log||[]).filter(Boolean)[0]&&r.log.filter(Boolean)[0].note?'<br>'+esc(r.log.filter(Boolean)[0].note):''));else toast('<b>Geld erhalten:</b> '+eur(+r.amount));}).catch(function(){});}
-function loadProfiles(){return fetch(SB_URL+'/rest/v1/profiles?select=*',{headers:{apikey:SB_KEY}}).then(function(r){return r.ok?r.json():[];}).then(function(l){PROFILES={};(l||[]).forEach(function(p){PROFILES[p.name]=p;});if(V.tab==='drv')renderMain();}).catch(function(){});}
+function loadProfiles(){return fetch(SB_URL+'/rest/v1/profiles?select=*',{headers:{apikey:SB_KEY}}).then(function(r){return r.ok?r.json():[];}).then(function(l){PROFILES={};(l||[]).forEach(function(p){PROFILES[p.name]=p;});if(V.tab==='drv'||V.tab==='rank'||V.tab==='acc')renderMain();}).catch(function(){});}
 /* Punktegeld je Saison: ptMoney aus der Verwaltung, sonst 25.000 € (Nutzer, 12.12.2026); wdcMoney = eigener Meister-Bonus */
 function ptRate(){return SEA.ptMoney!=null?+SEA.ptMoney:RATE;}
 function wdcBonus(){return SEA.wdcMoney!=null?+SEA.wdcMoney:raceCount()>=20?1e7:5e6;}
 /* Buchungen umrechnen statt eine Abzugszeile anzuhängen: alle passenden Zeilen werden zu einer (v=0: keine), das Konto ändert sich um delta */
 function rebook(hit,delta,label){var from=P.cash,sum=0,n=0,kept=0,pos=0,at=null;P.ledger=P.ledger.filter(function(x){if(hit(x)){sum+=x.v;n++;pos=kept;at=x.at;return false;}kept++;return true;});
-  var v=Math.round(sum+delta);if(v)P.ledger.splice(n?pos:0,0,{l:label(v),v:v,at:n?at:Date.now()});P.cash+=delta;if(n||delta){save();countTo(from,P.cash);renderMain();}}
+  var v=Math.round(sum+delta);if(v){var o={l:label(v),v:v,at:n?at:Date.now()};if(n){o.chg=Date.now();o.dv=delta;}P.ledger.splice(n?pos:0,0,o);}P.cash+=delta;if(n||delta){save();countTo(from,P.cash);renderMain();}}
 function salary(d){var t=T(d.t0),half=t?t.tp/2:0;return {own:d.pts,half:half,team:t,sum:Math.round((d.pts+half)*ptRate())};} /* nur noch fürs einmalige Startgeld */
 /* Festgehalt pro Saison (ab 02.12.2026): Spanne je Team, Lage nach Ø-Fahrerbewertung (50 → Minimum, 88 → Maximum); ohne Bewertung 500.000 € */
 var SAL={mcl:[2e6,8e6],fer:[2e6,7.5e6],rbr:[2e6,7.5e6],mer:[2e6,7e6],ast:[1.2e6,5e6],wil:[1e6,4.5e6],alp:[8e5,4e6],rb:[8e5,4e6],haa:[5e5,3.5e6],sau:[5e5,3e6]},SAL_NEW=5e5;
@@ -272,14 +272,14 @@ function login(name,srv){ME=name;ls('gfl-bereich-me',name);
   var fresh=!(srv&&typeof srv==='object'&&Object.keys(srv).length);P=fresh?(ls('gfl-bereich:'+name)||blank()):srv;
   var b=blank();Object.keys(b).forEach(function(k){if(P[k]==null)P[k]=b[k];});Object.keys(b.life).forEach(function(k){if(P.life[k]==null)P.life[k]=b.life[k];});
   Object.keys(OLDTK).forEach(function(o){var h=P.hold[o];if(h){var n=OLDTK[o],x=P.hold[n]||{n:0,cost:0};x.n+=h.n;x.cost+=h.cost;P.hold[n]=x;delete P.hold[o];}});
-  shown=P.cash;syncShelf();ls('gfl-bereich:'+name,P);if(ONLINE&&fresh)pushNow().catch(function(){});ob();render();payouts();pullInbox();}
+  shown=P.cash;V.prevVisit=P.seen||(P.use&&P.use.last)||0;V.wnDone=false;V.achReady=false;syncShelf();ls('gfl-bereich:'+name,P);if(ONLINE&&fresh)pushNow().catch(function(){});ob();render();payouts();pullInbox();setTimeout(function(){V.achReady=true;if(V.tab==='acc')whatsNew();},900);}
 
 /* ---------- Kopfzeile ---------- */
 function hud(){
   var h=document.getElementById('hud');
   if(!ME){h.innerHTML='<button class="login-btn" data-a="who">Anmelden</button>';return;}
   var d=D(ME),t=d&&T(d.t0)||{color:'#4A505C',name:'ohne Team'};
-  var L=[['acc','Übersicht'],['hub','Trophäen'],['mkt','Börse'],['bets','Wetten'],['drv','Fahrer'],['home','Zuhause & Garage'],['vault','Tresor & Gold'],['shop','Shop']];
+  var L=[['acc','Übersicht'],['hub','Trophäen'],['mkt','Börse'],['bets','Wetten'],['drv','Fahrer'],['rank','Rangliste'],['home','Zuhause & Garage'],['vault','Tresor & Gold'],['shop','Shop']];
   h.innerHTML='<details class="my-menu"><summary class="me-chip" title="Mein Bereich"><span class="ava" style="--tc:'+t.color+'">'+ini(ME)+'</span><div><em>Mein Bereich</em><b>'+esc(ME)+'</b></div><span class="caret">▾</span></summary>'+
     '<div class="my-drop"><div class="my-hd"><b>'+esc(ME)+'</b><span>Konto '+eur(Math.round(P.cash))+'</span></div>'+L.map(function(l){return '<button data-a="tab" data-id="'+l[0]+'"'+(V.tab===l[0]?' class="on"':'')+'>'+esc(l[1])+'</button>';}).join('')+
     '<a href="index.html#championship">Zur Website</a><button class="out" data-a="logout">Abmelden</button></div></details>'+
@@ -297,7 +297,7 @@ function vAcc(){
   var mio=function(v){return (v<0?'− ':'')+'€ '+fmtP(Math.round(Math.abs(v)/1e4)/100)+' Mio.';};
   var h='<div class="sec-head"><div><p class="eyebrow">Mein Bereich · '+esc(SEA.name)+'</p><h2>Übersicht</h2></div><button class="btn sec" data-a="logout">'+ico('log-out')+' Abmelden</button></div>';
   h+='<section class="cb" style="--tc:'+t.color+'"><div class="cb-drv"><span class="cb-num">'+(me?me.pos:'')+'</span><p class="eyebrow">'+esc(SEA.name)+' · Fahrer</p><h1>'+esc(d.n)+'</h1><div class="cb-team">'+ico('shirt')+esc(t.name)+'</div>'+
-    '<span class="cb-pill">'+ico('medal')+'P'+(me?me.pos:'–')+' · '+fmtP(me?me.total:0)+' Pkt</span><span class="cb-pill">'+ico('arrow-right')+'Nächste Saison: '+(nt?esc(nt.name):'offen')+'</span></div>';
+    '<span class="cb-pill">'+ico('medal')+'P'+(me?me.pos:'–')+' · '+fmtP(me?me.total:0)+' Pkt</span><span class="cb-pill">'+ico('arrow-right')+'Nächste Saison: '+(nt?esc(nt.name):'offen')+'</span>'+rankPill()+'</div>';
   var cell=function(ic,lb,v,sub,cls,tip){return '<div class="cb-c"'+(tip?' title="'+esc(tip)+'"':'')+'><span class="cb-l">'+ico(ic)+lb+'</span><b class="'+(cls||'')+'">'+v+'</b><small>'+sub+'</small></div>';};
   h+='<div class="cb-tele">'+cell('landmark','Gesamtvermögen',mio(tot),eur(Math.round(tot)))+cell('wallet','Kontostand',mio(P.cash),'frei verfügbar','up')+
     cell('chart-candlestick','Aktien &amp; Gold',mio(dep+gv),'<span class="'+(gain>=0?'up':'dn')+'">'+(gain>=0?'+ ':'− ')+eur(Math.abs(Math.round(gain)))+'</span> Gewinn/Verlust')+
@@ -306,6 +306,7 @@ function vAcc(){
     (SEA.noTeams?cell('trophy','Titelbonus',mio(wdcBonus()),'für den Meister der '+esc(SEA.name)):cell('star','Punkte-Bonus',mio(sp/2*ptRate()),'am Saisonende ('+fmtP(sp)+' Pkt)'))+'</div></section>';
   var q=function(tab,ic,lb,c){return '<button class="cb-q" data-a="tab" data-id="'+tab+'"><span class="cb-qi '+c+'">'+ico(ic)+'</span>'+lb+'</button>';};
   h+='<div class="cb-quick">'+q('mkt','chart-candlestick','Börse','blue')+q('hub','trophy','Trophäen','gold')+q('bets','dices','Wetten','red')+q('home','house','Zuhause','violet')+q('shop','shopping-bag','Shop','ok')+q('drv','send','Überweisen','')+'</div>';
+  h+=achStrip();
   var lic=function(l){return /Punkte|Bonus|Weltmeister/.test(l)?['medal','gold']:/Gehalt|Startgeld/.test(l)?['banknote','ok']:/Kauf|Verkauf|Aktie/.test(l)?['trending-up','blue']:/Dividende/.test(l)?['coins','violet']:/berweis/.test(l)?['send','']:['receipt',''];};
   var rt=nr&&nr.date?new Date(nr.date+'T'+(nr.time||'20:00')+':00').getTime():0;
   h+='<div class="cb-grid"><section class="panel cb-card" style="--c:var(--red)"><h3>'+ico('timer')+'Nächstes Rennen</h3>'+(nr?'<div class="cb-race">'+esc(nr.name)+'</div><div class="muted" style="font-size:14px">'+esc(nr.dateLabel||nr.date||'')+'</div><div class="cb-cd" id="cbcd" data-t="'+rt+'">'+cbcd(rt)+'</div>':'<p class="muted" style="margin:0">Die Saison ist vorbei.</p>')+'</section>'+
@@ -402,6 +403,7 @@ function vDrivers(){
         if(pr&&pr.house){var hh=byId(HOUSES,pr.house);if(hh)x+='<div class="house-hero" style="height:230px;margin-top:14px;background-image:url('+img('h_'+hh.id+'_ext')+')"><div class="room-tag"><b>'+esc(hh.n)+'</b><small>'+esc(sel.n)+' wohnt hier</small></div></div>';}
         if(cars.length)x+='<p class="eyebrow" style="margin-top:12px">Garage ('+cars.length+')</p><div class="dmini">'+cars.map(function(c){var cc=byId(CARS,c);return cc?'<img src="'+img('c_'+c)+'" alt="" title="'+esc(cc.n)+'" style="height:58px">':'';}).join('')+'</div>';
         if(wa.length)x+='<p class="eyebrow" style="margin-top:12px">Uhren ('+wa.length+')</p><div class="dmini">'+wa.map(function(c){return '<img src="'+img('w_'+c)+'" alt="" style="height:58px">';}).join('')+'</div>';
+        var pa=sel.n===ME&&P?P.ach:pr&&pr.ach;if(pa){var ak=ACHL.filter(function(a){return pa[a.id];}).sort(function(a,b){return 'psgb'.indexOf(a.t)-'psgb'.indexOf(b.t);});if(ak.length)x+='<p class="eyebrow" style="margin-top:12px">Erfolge ('+ak.length+' von '+ACHL.length+')</p><div class="ach-row sm">'+ak.slice(0,12).map(function(a){return badge(a,true);}).join('')+'</div>';}
         if(pr&&pr.gold)x+='<p class="muted" style="margin-top:10px">Im Tresor: <b style="color:#ffe08a">'+pr.gold+' Goldbarren</b></p>';
         if(!pr)x+='<p class="muted" style="margin-top:12px">'+esc(sel.n)+' hat „Mein Bereich“ noch nicht genutzt.</p>';else if(!pr.house&&!cars.length)x+='<p class="muted" style="margin-top:12px">Noch keine Villa und keine Autos.</p>';
         if(sel.n!==ME)x+=ME&&ONLINE?'<div class="lockbox" style="margin-top:14px"><h3 style="margin-bottom:8px">Geld überweisen</h3><div class="qty"><input id="tamt" type="number" min="1" step="1" placeholder="Betrag in €" inputmode="numeric"><input id="tnote" type="text" maxlength="120" placeholder="Nachricht (optional)" style="flex:1;min-width:150px;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:7px 10px"></div><button class="btn gold" data-a="send" data-id="'+esc(sel.n)+'">An '+esc(sel.n)+' überweisen</button><p class="note">Kommt sofort an, auch wenn '+esc(sel.n)+' gerade nicht online ist. Dein Konto: '+eur(Math.round(P.cash))+'</p></div>':'<p class="note">Zum Überweisen bitte anmelden.</p>';
@@ -485,29 +487,43 @@ function settleBets(){
     if(b.type==='race'){var r=null;SEA.races.forEach(function(x){if(x.id===b.race)r=x;});if(!r||!done(r))return;var d=D(b.who),x=d&&resOf(r,d.id);pos=x&&!x.s&&x.p?x.p:99;}
     else if(b.sea===SEA.id&&allDone){if(b.type==='wdc')driverRows(SEA).forEach(function(rw,i){if(dName(SEA,rw.id)===b.who)pos=i+1;});else teamRows(SEA).forEach(function(rw,i){if(rw.id===b.who)pos=i+1;});if(pos==null)pos=99;}
     else return;
-    b.pos=pos;b.st=pos>=b.lo&&pos<=b.hi?'win':'lost';
+    b.pos=pos;b.at=Date.now();b.st=pos>=b.lo&&pos<=b.hi?'win':'lost';
     if(b.st==='win')money(Math.round(b.stake*b.odds),'Wette gewonnen: '+b.label);});
   save();
 }
 function vBets(){
   if(!ME)return needMe();
   var B=V.bet||(V.bet={type:'race',who:'',rg:'1-3',stake:100000}),nr=nextRace(),allDone=!nr;
-  var opts=B.type==='wcc'?TEAMS.map(function(t){return [t.id,t.name];}):sims().field.slice().sort(function(a,b){return b.w-a.w;}).map(function(d){return [d.n,d.n];});
-  if(!B.who||!opts.some(function(o){return o[0]===B.who;}))B.who=opts[0]&&opts[0][0];
-  var lr=B.rg.split('-'),lo=+lr[0],hi=+lr[1],p=betProb(B.type,B.who,lo,hi),odds=betOdds(p),closed=B.type==='race'?!nr:allDone;
-  var tl={race:'Nächstes Rennen'+(nr?' · '+(nr.name||''):''),wdc:'Fahrer-WM · '+SEA.name,wcc:'Konstrukteurs-WM · '+SEA.name};
-  var h='<div class="sec-head"><div><p class="eyebrow">Mein Bereich · nur Spielgeld</p><h2>Fahrerwetten</h2></div></div><div class="grid2"><section class="panel bet-new"><h3>Neue Wette</h3>'+
-    '<label class="bf">Worauf?<select class="bet-f" data-k="type">'+[['race','Nächstes Rennen'],['wdc','Fahrer-Weltmeisterschaft'],['wcc','Konstrukteurs-Weltmeisterschaft']].filter(function(o){return o[0]!=='wcc'||!SEA.noTeams;}).map(function(o){return '<option value="'+o[0]+'"'+(B.type===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></label>'+
-    '<label class="bf">'+(B.type==='wcc'?'Team':'Fahrer')+'<select class="bet-f" data-k="who">'+opts.map(function(o){return '<option value="'+esc(o[0])+'"'+(B.who===o[0]?' selected':'')+'>'+esc(o[1])+'</option>';}).join('')+'</select></label>'+
-    '<label class="bf">Tipp<select class="bet-f" data-k="rg">'+RANGES.map(function(o){return '<option value="'+o[0]+'"'+(B.rg===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></label>'+
-    '<label class="bf">Einsatz<input class="bet-f" data-k="stake" type="number" min="1000" step="1000" value="'+B.stake+'" inputmode="numeric"></label>'+
-    '<div class="qty">'+[10000,100000,500000,1000000].map(function(v){return '<button data-a="bstake" data-id="'+v+'">'+eur(v)+'</button>';}).join('')+'</div>'+
-    '<div class="bet-q"><div><span>Chance</span><b>'+(p*100).toLocaleString('de-DE',{maximumFractionDigits:1})+' %</b></div><div><span>Quote</span><b>'+odds.toLocaleString('de-DE',{minimumFractionDigits:2})+'</b></div><div><span>Möglicher Gewinn</span><b class="up">'+eur(Math.round(B.stake*odds))+'</b></div></div>'+
-    '<p class="note" style="margin:0 0 10px">'+esc(tl[B.type])+'. '+(B.type==='race'?'Ausgewertet wird das Hauptrennen.':'Ausgewertet wird am Saisonende ('+sims().left+' Rennen offen).')+'</p>'+
-    '<button class="btn green" style="width:100%" data-a="bplace"'+(closed||P.cash<B.stake?' disabled':'')+'>'+(closed?'Keine Wette möglich':'Wette platzieren')+'</button></section>';
-  var L=(P.bets||[]).slice().reverse();
-  h+='<section class="panel"><h3>Meine Wetten</h3>'+(L.length?'<ul class="ledger">'+L.map(function(b){return '<li><span>'+esc(b.label)+'<br><small class="muted">'+eur(b.stake)+' zu '+b.odds.toLocaleString('de-DE',{minimumFractionDigits:2})+(b.pos?' · Ergebnis: '+(b.pos===99?'nicht gewertet':'Platz '+b.pos):'')+'</small></span><b class="'+(b.st==='win'?'up':b.st==='lost'?'dn':'')+'">'+(b.st==='win'?'+ '+eur(Math.round(b.stake*b.odds)):b.st==='lost'?'verloren':'offen')+'</b></li>';}).join('')+'</ul>':'<p class="muted" style="margin:0">Noch keine Wetten.</p>')+
-    '<p class="note">Die Quoten kommen aus '+sims().N.toLocaleString('de-DE')+' simulierten Rennen (Marktwerte) und dem aktuellen WM-Stand. Gewinne werden automatisch gutgeschrieben, sobald das Ergebnis feststeht.</p></section></div>';
+  if(B.type==='wcc'&&SEA.noTeams)B.type='race';
+  var lr=B.rg.split('-'),lo=+lr[0],hi=+lr[1];
+  var opts=(B.type==='wcc'?TEAMS.map(function(t){return [t.id,t.name,t.color,''];}):sims().field.map(function(d){var t=T(d.t0)||{color:'#4A505C',name:''};return [d.n,d.n,t.color,t.name];}))
+    .map(function(o){var p=betProb(B.type,o[0],lo,hi);return {id:o[0],n:o[1],c:o[2],tn:o[3],p:p,odds:betOdds(p)};}).sort(function(a,b){return a.odds-b.odds||(a.n<b.n?-1:1);});
+  if(!B.who||!opts.some(function(o){return o.id===B.who;}))B.who=opts[0]&&opts[0].id;
+  var sel=opts.filter(function(o){return o.id===B.who;})[0]||{n:'',p:0,odds:1},closed=B.type==='race'?!nr:allDone;
+  var bets=P.bets||[],open=bets.filter(function(b){return !b.st;}),fin=bets.filter(function(b){return b.st;}),won=fin.filter(function(b){return b.st==='win';});
+  var stOpen=open.reduce(function(s,b){return s+b.stake;},0),bil=won.reduce(function(s,b){return s+Math.round(b.stake*b.odds);},0)-fin.reduce(function(s,b){return s+b.stake;},0);
+  var types=[['race','flag','Nächstes Rennen',nr?(nr.name||''):'kein Rennen offen'],['wdc','trophy','Fahrer-WM',SEA.name],['wcc','shirt','Konstrukteurs-WM',SEA.name]].filter(function(o){return o[0]!=='wcc'||!SEA.noTeams;});
+  var tname=types.filter(function(o){return o[0]===B.type;})[0][2],rname=(RANGES.filter(function(o){return o[0]===B.rg;})[0]||['',''])[1];
+  var cell=function(ic,lb,v,sub){return '<div class="cb-c"><span class="cb-l">'+ico(ic)+lb+'</span><b>'+v+'</b><small>'+sub+'</small></div>';};
+  var brow=function(b){var w=b.st==='win',l=b.st==='lost';return '<div class="cb-ln"><span class="cb-qi sm '+(w?'ok':l?'red':'gold')+'">'+ico(w?'check':l?'x':'dices')+'</span><span class="t">'+esc(b.label)+'<small class="muted">'+eur(b.stake)+' zu '+oddsS(b.odds)+(b.pos?' · '+(b.pos===99?'nicht gewertet':'Platz '+b.pos):'')+'</small></span>'+
+    '<b class="'+(w?'up':l?'dn':'')+'">'+(w?'+ '+eur(Math.round(b.stake*b.odds)):l?'− '+eur(b.stake):'<small class="muted">bis zu</small> '+eur(Math.round(b.stake*b.odds)))+'</b></div>';};
+  var h='<div class="sec-head"><div><p class="eyebrow">Mein Bereich · nur Spielgeld</p><h2>Wetten</h2></div></div>';
+  h+='<div class="bt-stats">'+cell('timer','Offene Wetten',open.length,open.length?eur(stOpen)+' im Spiel':'gerade nichts offen')+
+    cell('check','Gewonnen',won.length+' von '+fin.length,fin.length?Math.round(won.length/fin.length*100)+' % Trefferquote':'noch nichts ausgewertet')+
+    cell('wallet','Bilanz','<span class="'+(bil>=0?'up':'dn')+'">'+(bil>=0?'+ ':'− ')+eur(Math.abs(bil))+'</span>','Gewinne minus Einsätze')+'</div>';
+  h+='<div class="bt-grid"><section class="panel cb-card" style="--c:var(--red)"><h3>'+ico('dices')+'Neue Wette</h3>'+
+    '<p class="bt-step"><span>1</span>Worauf wettest du?</p><div class="bt-seg">'+types.map(function(o){return '<button class="'+(B.type===o[0]?'on':'')+'" data-a="btype" data-id="'+o[0]+'">'+ico(o[1])+'<span><b>'+esc(o[2])+'</b><small>'+esc(o[3])+'</small></span></button>';}).join('')+'</div>'+
+    '<p class="bt-step"><span>2</span>Dein Tipp</p><div class="bt-pills">'+RANGES.map(function(o){return '<button class="'+(B.rg===o[0]?'on':'')+'" data-a="brg" data-id="'+o[0]+'">'+esc(o[1])+'</button>';}).join('')+'</div>'+
+    '<p class="bt-step"><span>3</span>'+(B.type==='wcc'?'Team':'Fahrer')+' wählen<small class="muted">Chance und Quote für „'+esc(rname)+'“</small></p><div class="bt-list">'+opts.map(function(o){
+      return '<button class="bt-o'+(o.id===B.who?' on':'')+'" style="--tc:'+o.c+'" data-a="bwho" data-id="'+esc(o.id)+'"><i></i><span><b>'+esc(o.n)+(o.n===ME?' (du)':'')+'</b>'+(o.tn?'<small>'+esc(o.tn)+'</small>':'')+'</span><span class="bt-p">'+(o.p*100).toLocaleString('de-DE',{maximumFractionDigits:1})+' %</span><span class="bt-od">'+oddsS(o.odds)+'</span></button>';}).join('')+'</div>'+
+    '<p class="bt-step"><span>4</span>Einsatz</p><div class="bt-stake"><input class="bet-f" data-k="stake" type="number" min="1000" step="1000" value="'+B.stake+'" inputmode="numeric">'+[10000,100000,500000,1000000].map(function(v){return '<button class="'+(B.stake===v?'on':'')+'" data-a="bstake" data-id="'+v+'">'+mio(v)+'</button>';}).join('')+'</div>'+
+    '<div class="bt-slip"><p class="eyebrow" style="margin:0 0 4px">Dein Wettschein</p><div class="bt-slip-t"><b>'+esc(sel.n)+'</b> · '+esc(rname)+' · '+esc(tname)+'</div>'+
+    '<div class="bet-q"><div><span>Chance</span><b>'+(sel.p*100).toLocaleString('de-DE',{maximumFractionDigits:1})+' %</b></div><div><span>Quote</span><b>'+oddsS(sel.odds)+'</b></div><div><span>Möglicher Gewinn</span><b class="up">'+eur(Math.round(B.stake*sel.odds))+'</b></div></div>'+
+    '<button class="btn green" style="width:100%;padding:12px" data-a="bplace"'+(closed||P.cash<B.stake||!B.stake?' disabled':'')+'>'+(closed?'Keine Wette möglich':P.cash<B.stake?'Nicht genug Geld auf dem Konto':'Wette platzieren · '+eur(B.stake))+'</button>'+
+    '<p class="note" style="margin:8px 0 0">'+(B.type==='race'?'Ausgewertet wird das Hauptrennen'+(nr?' ('+esc(nr.name||'')+')':'')+'.':'Ausgewertet wird am Saisonende ('+sims().left+' Rennen offen).')+'</p></div></section>';
+  h+='<div class="bt-side"><section class="panel cb-card" style="--c:var(--gold)"><h3>'+ico('timer')+'Offene Wetten</h3>'+(open.length?open.slice().reverse().map(brow).join(''):'<p class="muted" style="margin:0">Keine offenen Wetten.</p>')+'</section>'+
+    '<section class="panel cb-card" style="--c:var(--ok)"><h3>'+ico('receipt')+'Ausgewertet</h3>'+(fin.length?fin.slice().reverse().slice(0,15).map(brow).join(''):'<p class="muted" style="margin:0">Noch keine ausgewerteten Wetten.</p>')+'</section>'+
+    '<p class="note" style="margin:0">Die Quoten kommen aus '+sims().N.toLocaleString('de-DE')+' simulierten Rennen (Marktwerte) und dem aktuellen WM-Stand. Gewinne werden automatisch gutgeschrieben, sobald das Ergebnis feststeht.</p></div></div>';
   return h;
 }
 
@@ -606,6 +622,11 @@ function act(a,id){track(a,id);
   if(a==='who'){ob('who');return;}
   if(a==='guest'){ob('guest');return;}
   if(a==='close'){ob();return;}
+  if(ME&&a==='achall'){achAll();return;}
+  if(a==='rkgo'){V.tab='drv';V.dsel=id;V.visit=null;V.edit=false;render();var rp=document.getElementById('dprof');if(rp){var rh=(document.querySelector('header.top')||{offsetHeight:0}).offsetHeight;window.scrollTo(0,rp.getBoundingClientRect().top+scrollY-rh-10);}return;}
+  if(ME&&V.bet&&a==='btype'){V.bet.type=id;V.bet.who='';renderMain();return;}
+  if(ME&&V.bet&&a==='brg'){V.bet.rg=id;renderMain();return;}
+  if(ME&&V.bet&&a==='bwho'){V.bet.who=id;renderMain();return;}
   if(a==='dsel'){V.dsel=V.dsel===id?null:id;renderMain();var dp=document.getElementById('dprof');if(dp){var hh=(document.querySelector('header.top')||{offsetHeight:0}).offsetHeight;window.scrollTo(0,dp.getBoundingClientRect().top+scrollY-hh-10);}return;}
   if(a==='visit'){V.tab='hub';V.visit=id===ME?null:id;render();scrollTo(0,0);return;}
   if(a==='cabth'){ls('gfl-bereich-cab',id);renderMain();return;}
@@ -639,7 +660,7 @@ function act(a,id){track(a,id);
   if(a==='logout'){ME=null;P=null;ls('gfl-bereich-me',null);try{localStorage.setItem('gfl-gast','1');}catch(e){}V.tab='acc';render();return;}
   if(a==='area'){V.tab='acc';V.visit=null;render();scrollTo(0,0);return;}
   if(a==='tabsel'){V.sel=id;V.tab='mkt';V.visit=null;V.edit=false;render();scrollTo(0,0);if(innerWidth<980){var dh0=document.querySelector('.det-head');if(dh0){var hh0=(document.querySelector('header.top')||{offsetHeight:0}).offsetHeight;window.scrollTo(0,dh0.getBoundingClientRect().top+scrollY-hh0-10);}}return;}
-  if(a==='tab'){V.tab=id;V.visit=null;V.edit=false;render();scrollTo(0,0);return;}
+  if(a==='tab'){V.tab=id;V.visit=null;V.edit=false;render();scrollTo(0,0);if(id==='acc')whatsNew();return;}
   if(a==='sel'){V.sel=id;render();if(innerWidth<980){var dh=document.querySelector('.det-head');if(dh){var hh=(document.querySelector('header.top')||{offsetHeight:0}).offsetHeight;window.scrollTo(0,dh.getBoundingClientRect().top+scrollY-hh-10);}}return;}
   if(a==='cat'){V.cat=id;}
   if(a==='goshop'){V.cat=id;V.tab='shop';V.visit=null;}
@@ -684,15 +705,15 @@ function act(a,id){track(a,id);
 
 /* ---------- Rendern ---------- */
 function render(){document.querySelectorAll('#pnav button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===V.tab);});hud();renderMain();}
-function renderMain(){
-  var M={acc:vAcc,hub:vHub,home:vHome,vault:vVault,mkt:vMkt,shop:vShop,bets:vBets,drv:vDrivers};
+function renderMain(){if(ME&&P)achCheck();
+  var M={acc:vAcc,hub:vHub,home:vHome,vault:vVault,mkt:vMkt,shop:vShop,bets:vBets,drv:vDrivers,rank:vRank};
   document.getElementById('main').innerHTML=(M[V.tab]||vAcc)();
   document.querySelectorAll('.bet-f').forEach(function(el){el.addEventListener('change',function(){var k=el.dataset.k;V.bet[k]=k==='stake'?Math.max(0,Math.floor(+el.value||0)):el.value;if(k==='type')V.bet.who='';renderMain();});});
   var gq=document.getElementById('gq');if(gq)gq.addEventListener('change',function(){V.gq=Math.max(1,Math.floor(+gq.value||1));renderMain();});
   var q=document.getElementById('qty');if(q)q.addEventListener('input',function(){V.qty=Math.max(0,Math.floor(+q.value||0));document.getElementById('sum').innerHTML=sumHtml(selT());});
   var vs=document.getElementById('visitSel');if(vs)vs.addEventListener('change',function(){V.visit=vs.value||null;V.edit=false;renderMain();});
 }
-window.addEventListener('hashchange',function(){var t=(location.hash||'').slice(1);if(t==='logout')act('logout');else if(['acc','hub','home','vault','mkt','shop','bets','drv'].indexOf(t)>=0&&t!==V.tab)act('tab',t);});
+window.addEventListener('hashchange',function(){var t=(location.hash||'').slice(1);if(t==='logout')act('logout');else if(['acc','hub','home','vault','mkt','shop','bets','drv','rank'].indexOf(t)>=0&&t!==V.tab)act('tab',t);});
 document.addEventListener('click',function(e){
   var o=document.querySelectorAll('details.my-menu[open]');for(var i=0;i<o.length;i++)if(!o[i].contains(e.target)||e.target.closest('.my-drop button'))o[i].removeAttribute('open');
   var tb=e.target.closest('#pnav button');if(tb){act('tab',tb.dataset.tab);return;}
@@ -701,11 +722,159 @@ document.addEventListener('click',function(e){
 setInterval(function(){var cbc=document.getElementById('cbcd');if(cbc)cbc.innerHTML=cbcd(+cbc.dataset.t);var c=document.getElementById('cd');if(c)c.textContent=cd();var gc=document.getElementById('gcd');if(gc)gc.textContent=gcd();var sl=Math.floor(Date.now()/TICK);if(sl!==slot){slot=sl;if(V.tab==='mkt')renderMain();hud();}var gs=Math.floor(Date.now()/GTICK);if(gs!==gslot){gslot=gs;var ae=document.activeElement;if(V.tab==='vault'&&!(ae&&ae.tagName==='INPUT'))renderMain();}},1000);
 setInterval(pullInbox,60000);window.addEventListener('focus',function(){pullInbox();loadProfiles();});
 
+/* ---------- Erfolge, Vermögens-Rangliste, „Seit deinem letzten Besuch“ (13.12.2026) ---------- */
+var TIERS={b:'Bronze',s:'Silber',g:'Gold',p:'Platin'};
+var ACH=[
+ ['Rennsport',[
+  ['start1','b','flag','Startaufstellung','Erstes GFL-Rennen gefahren','starts',1],
+  ['start10','s','flag','Stammgast','10 Rennen gefahren','starts',10],
+  ['start25','g','flag','Dauerbrenner','25 Rennen gefahren','starts',25],
+  ['pts1','b','star','Erste Punkte','Zum ersten Mal in die Punkte gefahren','pts',1],
+  ['pod1','b','medal','Erstes Podium','Zum ersten Mal unter den ersten drei','pod',1],
+  ['pod5','s','medal','5 Podien','Fünfmal auf dem Podium','pod',5],
+  ['pod10','g','medal','10 Podien','Zehnmal auf dem Podium','pod',10],
+  ['pod25','p','medal','25 Podien','25-mal auf dem Podium','pod',25],
+  ['win1','s','trophy','Erster Sieg','Ein GFL-Rennen gewonnen','win',1],
+  ['win5','g','trophy','5 Siege','Fünf GFL-Rennen gewonnen','win',5],
+  ['win10','p','trophy','10 Siege','Zehn GFL-Rennen gewonnen','win',10],
+  ['pole1','s','timer','Pole-Position','Von ganz vorne gestartet','pole',1],
+  ['fl1','s','timer','Schnellste Runde','Die schnellste Rennrunde gefahren','fl',1],
+  ['dotd1','s','star','Fahrer des Tages','Zum Fahrer des Tages gewählt','dotd',1],
+  ['ot1','b','arrow-right','Überhol-Award','Das Überholmanöver des Rennens','ot',1],
+  ['clean1','b','check','Saubere Weste','Den Clean-Driver-Award bekommen','clean',1],
+  ['hat','p','crown','Hattrick','Pole, Sieg und schnellste Runde in einem Rennen','hat',1],
+  ['champ','p','crown','Weltmeister','Eine GFL-Saison gewonnen','champ',1]]],
+ ['Vermögen',[
+  ['mil1','b','landmark','Millionär','1 Mio. € Vermögen','nw',1e6],
+  ['mil10','s','landmark','Zehnfacher Millionär','10 Mio. € Vermögen','nw',1e7],
+  ['mil50','g','landmark','Großinvestor','50 Mio. € Vermögen','nw',5e7],
+  ['mil100','p','landmark','Hundert Millionen','100 Mio. € Vermögen','nw',1e8]]],
+ ['Börse',[
+  ['stk1','b','chart-candlestick','Erste Aktie','Die erste Aktie gekauft','buy',1],
+  ['stk10','s','chart-candlestick','Breit aufgestellt','10 verschiedene Aktien im Depot','kinds',10],
+  ['dep1','s','trending-up','Depot-Millionär','Aktien im Wert von 1 Mio. €','dep',1e6],
+  ['div1','b','coins','Erste Dividende','Die erste Dividende kassiert','div',1]]],
+ ['Wetten',[
+  ['bet1','b','dices','Erste Wette','Die erste Wette platziert','bets',1],
+  ['betw1','b','dices','Volltreffer','Die erste Wette gewonnen','betw',1],
+  ['betw5','s','dices','Wettkönig','5 Wetten gewonnen','betw',5],
+  ['betw10','g','dices','Buchmacher-Schreck','10 Wetten gewonnen','betw',10],
+  ['betx','g','target','Glückspilz','Eine Wette mit Quote ab 5,00 gewonnen','betx',1]]],
+ ['Lifestyle',[
+  ['house1','b','house','Eigenheim','Das erste Haus gekauft','houses',1],
+  ['house3','g','house','Immobilien-Mogul','3 Häuser besessen','houses',3],
+  ['car1','b','gauge','Erstes Auto','Das erste Auto in der Garage','cars',1],
+  ['car5','s','gauge','Sammler','5 Autos in der Garage','cars',5],
+  ['car10','g','gauge','Fuhrpark','10 Autos in der Garage','cars',10],
+  ['watch1','b','timer','Zeitmesser','Die erste Luxusuhr','watches',1],
+  ['gold1','b','coins','Goldreserve','Den ersten Goldbarren im Tresor','gold',1],
+  ['gold10','g','coins','Fort Knox','10 Goldbarren im Tresor','gold',10],
+  ['jet','g','send','Jetset','Hubschrauber, Yacht oder Privatjet gekauft','jet',1]]],
+ ['Liga',[
+  ['send1','b','send','Spendabel','Einem anderen Fahrer Geld überwiesen','sent',1]]]
+].map(function(c){return [c[0],c[1].map(function(a){return {id:a[0],t:a[1],ic:a[2],n:a[3],d:a[4],k:a[5],goal:a[6],cat:c[0]};})];});
+var ACHL=[].concat.apply([],ACH.map(function(c){return c[1];}));
+function mioS(v){return (v<0?'− ':'')+'€ '+fmtP(Math.round(Math.abs(v)/1e4)/100)+' Mio.';}
+function oddsS(o){return (+o).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});}
+/* Vermögen: Konto + Aktien + Gold + Sachwerte (Häuser, Autos, Uhren, Extras zum Wiederverkaufswert 80 %) */
+function sachOf(o){var v=0;function add(L,arr){(arr||[]).forEach(function(id){var x=byId(L,id);if(x)v+=x.p*0.8;});}add(HOUSES,o.houses);add(CARS,o.cars);add(WATCHES,o.watches);add(EXTRAS,o.extras);return v;}
+function nwOf(o){var dep=0;Object.keys(o.hold||{}).forEach(function(k){var h=o.hold[k];if(h&&h.n>0&&byTk(k))dep+=h.n*price(k);});var c=+o.cash||0,g=(+o.gold||0)*goldPrice(),s=sachOf(o);return {cash:c,dep:dep,gold:g,sach:s,tot:c+dep+g+s};}
+function myNw(){var L=P.life;return nwOf({cash:P.cash,hold:P.hold,gold:P.gold?P.gold.n:0,houses:L.houses,cars:L.cars,watches:L.watches,extras:L.extras});}
+function rankRows(){var out=[];DRV.forEach(function(d){var o=null,ac=0,pr=PROFILES[d.n];
+    if(d.n===ME&&P){o=myNw();ac=Object.keys(P.ach||{}).length;}else if(pr&&pr.cash!=null){o=nwOf(pr);ac=pr.ach?Object.keys(pr.ach).length:0;}
+    if(o)out.push({n:d.n,d:d,v:o,ach:ac});});
+  out.sort(function(a,b){return b.v.tot-a.v.tot;});out.forEach(function(r,i){r.pos=i+1;});return out;}
+function myRank(){var r=rankRows(),m=null;r.forEach(function(x){if(x.n===ME)m=x;});return m&&r.length>1?{pos:m.pos,of:r.length}:null;}
+/* Rennsport-Erfolge aus allen echten Saisons (Fahrer per Name) */
+function raceStats(name){var st={starts:0,pts:0,pod:0,win:0,pole:0,fl:0,dotd:0,ot:0,clean:0,hat:0,champ:0};
+  (DATA.seasons||[]).forEach(function(s){if(s.demo)return;var me=(s.drivers||[]).filter(function(x){return x.name===name;})[0];if(!me)return;var id=me.id,rs=s.races||[];
+    rs.forEach(function(r){if(!done(r))return;var x=resOf(r,id),ok=x&&!x.s&&x.p;if(x&&x.s!=='DNS')st.starts++;if(x&&pts(s,r,id)>0)st.pts++;if(ok&&x.p<=3)st.pod++;if(ok&&x.p===1)st.win++;
+      if(r.pole===id)st.pole++;if(r.fl===id)st.fl++;if(r.dotd===id)st.dotd++;if(r.ot===id)st.ot++;if(r.clean===id)st.clean++;if(ok&&x.p===1&&r.pole===id&&r.fl===id)st.hat++;});
+    if(rs.length&&rs.every(done)){var rw=driverRows(s);if(rw[0]&&rw[0].id===id)st.champ++;}});
+  return st;}
+function achVals(){var s=raceStats(ME),L=P.life,b=P.bets||[],nw=myNw();
+  function has(re){return P.ledger.some(function(x){return re.test(x.l);})?1:0;}
+  var kinds=Object.keys(P.hold).filter(function(k){return P.hold[k].n>0&&byTk(k);}).length;
+  return {starts:s.starts,pts:s.pts,pod:s.pod,win:s.win,pole:s.pole,fl:s.fl,dotd:s.dotd,ot:s.ot,clean:s.clean,hat:s.hat,champ:s.champ,
+    nw:nw.tot,buy:(has(/^Kauf \d/)||kinds)?1:0,kinds:kinds,dep:nw.dep,div:has(/^Dividende/),
+    bets:b.length,betw:b.filter(function(x){return x.st==='win';}).length,betx:b.some(function(x){return x.st==='win'&&x.odds>=5;})?1:0,
+    houses:(L.houses||[]).length,cars:(L.cars||[]).length,watches:(L.watches||[]).length,gold:P.gold?P.gold.n:0,
+    jet:(L.extras||[]).some(function(id){return id!=='rig';})?1:0,sent:has(/^Überweisung an/)};}
+function achCheck(){if(!ME||!P)return;var v;try{v=achVals();}catch(e){return;}var A=P.ach||(P.ach={}),nu=[];V.achV=v;
+  ACHL.forEach(function(a){if(!A[a.id]&&v[a.k]>=a.goal){A[a.id]=Date.now();nu.push(a);}});
+  if(nu.length){save();if(V.achReady)nu.forEach(function(a){toast('<b>Erfolg freigeschaltet: '+esc(a.n)+'</b><br>'+esc(a.d));});}}
+function fmtGoal(a,v){return a.k==='nw'||a.k==='dep'?mio(Math.max(0,v))+' / '+mio(a.goal):fmtP(Math.min(v,a.goal))+' / '+fmtP(a.goal);}
+function badge(a,on,v){var prog=!on&&v!=null&&a.goal>1;
+  return '<div class="ach '+a.t+(on?'':' off')+'" title="'+esc(TIERS[a.t]+' · '+a.d)+'"><i>'+ico(a.ic)+'</i><b>'+esc(a.n)+'</b><small>'+esc(a.d)+'</small>'+
+    (prog?'<span class="pg"><span style="width:'+Math.round(Math.min(1,Math.max(0,v)/a.goal)*100)+'%"></span></span><small>'+fmtGoal(a,v)+'</small>':'')+'</div>';}
+function achStrip(){var A=P.ach||{},v=V.achV||{},got=ACHL.filter(function(a){return A[a.id];}).sort(function(x,y){return A[y.id]-A[x.id];});
+  var nx=ACHL.filter(function(a){return !A[a.id];}).map(function(a){return {a:a,p:Math.min(1,(v[a.k]||0)/a.goal)};}).sort(function(x,y){return y.p-x.p;}).slice(0,3);
+  return '<section class="panel cb-card ach-card" style="--c:var(--gold);margin-bottom:18px"><div class="ach-hd"><h3>'+ico('award')+'Erfolge</h3><span class="muted">'+got.length+' von '+ACHL.length+'</span><button class="btn sec" data-a="achall">Alle ansehen</button></div>'+
+    '<div class="ach-bar"><span style="width:'+Math.round(got.length/ACHL.length*100)+'%"></span></div><div class="ach-two"><div><p class="eyebrow">Zuletzt freigeschaltet</p><div class="ach-row">'+
+    (got.length?got.slice(0,5).map(function(a){return badge(a,true);}).join(''):'<p class="muted" style="margin:0">Noch keine Erfolge. Fahr Rennen, handle an der Börse oder platziere eine Wette.</p>')+'</div></div>'+
+    (nx.length?'<div><p class="eyebrow">Als Nächstes</p><div class="ach-row">'+nx.map(function(x){return badge(x.a,false,v[x.a.k]||0);}).join('')+'</div></div>':'')+'</div></section>';}
+function ovBind(){var o=document.querySelector('#ov .ov');if(o)o.addEventListener('click',function(e){if(e.target===o)ob();});}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.querySelector('#ov .wn'))ob();});
+function achAll(){var A=P.ach||{},v=V.achV||{},d=D(ME),t=T(d&&d.t0)||{color:'#4A505C'},n=ACHL.filter(function(a){return A[a.id];}).length;
+  document.getElementById('ov').innerHTML='<div class="ov"><div class="wn ach-all" style="--tc:'+t.color+'"><div class="wn-hd"><button class="wn-x" data-a="close" aria-label="Schließen">✕</button><p class="eyebrow">Mein Bereich · '+esc(ME)+'</p><h2>Erfolge</h2>'+
+    '<div class="ach-bar lt"><span style="width:'+Math.round(n/ACHL.length*100)+'%"></span></div><p style="margin:0">'+n+' von '+ACHL.length+' freigeschaltet · Bronze, Silber, Gold und Platin</p></div><div class="wn-bd">'+
+    ACH.map(function(c){return '<h4>'+esc(c[0])+'</h4><div class="ach-grid">'+c[1].map(function(a){return badge(a,!!A[a.id],v[a.k]||0);}).join('')+'</div>';}).join('')+
+    '</div><div class="wn-ft"><button class="btn gold" data-a="close">Schließen</button></div></div></div>';ovBind();}
+/* „Seit deinem letzten Besuch“: nur Dinge, die ohne eigenes Zutun passiert sind (Rennen, Umrechnungen, Dividenden, Überweisungen, Wetten, Erfolge) */
+var PASSIVE=/^(Punkte|Korrektur|Festgehalt|Startgeld|Konstrukteurs|Weltmeister|Dividende|Überweisung von|Abbuchung|Wette gewonnen)/;
+function licon(l){return /Punkte|Bonus|Weltmeister/.test(l)?['medal','gold']:/Gehalt|Startgeld/.test(l)?['banknote','ok']:/Dividende/.test(l)?['coins','violet']:/berweis|Abbuchung/.test(l)?['send','']:/Wette/.test(l)?['dices','red']:['receipt',''];}
+function whatsNew(){
+  if(!ME||!P||V.wnDone)return;V.wnDone=true;
+  var base=V.prevVisit||0,now=Date.now(),A=P.ach||{};
+  var L=P.ledger.filter(function(x){return (x.chg&&x.chg>base)||(x.at>base&&PASSIVE.test(x.l));});
+  var bets=(P.bets||[]).filter(function(b){return b.st&&b.at>base;});
+  var ach=ACHL.filter(function(a){return A[a.id]>base;});
+  var rk=Object.keys(PROFILES).length?myRank():null,prk=P.seenRank;
+  P.seen=now;if(rk)P.seenRank=rk.pos;save();
+  if(!base||!(L.length||bets.length||ach.length))return;
+  var dc=L.reduce(function(s,x){return s+(x.at>base?x.v:(+x.dv||0));},0),Ld=L.filter(function(x){return !/^Wette gewonnen/.test(x.l);});
+  var d=D(ME),t=T(d&&d.t0)||{color:'#4A505C'},nr=nextRace();
+  var when=new Date(base).toLocaleString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+  var cell=function(ic,lb,v,sub,cls){return '<div><span>'+ico(ic)+lb+'</span><b class="'+(cls||'')+'">'+v+'</b><small>'+sub+'</small></div>';};
+  var row=function(x){var c=licon(x.l),ch=x.chg&&x.chg>base&&!(x.at>base),v=ch?(+x.dv||0):x.v;
+    return '<div class="cb-ln"><span class="cb-qi sm '+c[1]+'">'+ico(c[0])+'</span><span class="t">'+esc(x.l)+(ch?' <span class="tag chg">geändert</span>':'')+'</span><b class="'+(v>=0?'up':'dn')+'">'+(v>=0?'+ ':'− ')+eur(Math.abs(Math.round(v)))+'</b></div>';};
+  var brow=function(b){var w=b.st==='win';return '<div class="cb-ln"><span class="cb-qi sm '+(w?'ok':'red')+'">'+ico(w?'check':'x')+'</span><span class="t">'+esc(b.label)+'<small class="muted">'+eur(b.stake)+' zu '+oddsS(b.odds)+(b.pos?' · '+(b.pos===99?'nicht gewertet':'Platz '+b.pos):'')+'</small></span><b class="'+(w?'up':'dn')+'">'+(w?'+ '+eur(Math.round(b.stake*b.odds)):'verloren')+'</b></div>';};
+  var rsub=!rk?'':prk&&prk>rk.pos?'▲ '+(prk-rk.pos)+(prk-rk.pos===1?' Platz':' Plätze')+' besser':prk&&prk<rk.pos?'▼ '+(rk.pos-prk)+(rk.pos-prk===1?' Platz':' Plätze')+' schlechter':'von '+rk.of+' Fahrern';
+  var h='<div class="ov"><div class="wn" style="--tc:'+t.color+'"><div class="wn-hd"><button class="wn-x" data-a="close" aria-label="Schließen">✕</button><p class="eyebrow">Seit deinem letzten Besuch · '+esc(when)+' Uhr</p><h2>Willkommen zurück, '+esc(ME)+'</h2><div class="wn-sum">'+
+    cell('wallet','Kontostand',(dc>=0?'+ ':'− ')+eur(Math.abs(Math.round(dc))),'durch Rennen, Dividenden &amp; Co.',dc>=0?'up':'dn')+
+    (rk?cell('crown','Rangliste','Platz '+rk.pos,rsub):cell('landmark','Vermögen',mioS(myNw().tot),'Konto, Aktien, Gold, Sachwerte'))+
+    cell('award','Erfolge',ach.length?'+ '+ach.length:Object.keys(A).length,ach.length?'neu freigeschaltet':'von '+ACHL.length+' freigeschaltet')+'</div></div><div class="wn-bd">'+
+    (Ld.length?'<h4>'+ico('receipt')+'Kontobewegungen</h4>'+Ld.slice(0,8).map(row).join('')+(Ld.length>8?'<p class="muted wn-more">und '+(Ld.length-8)+' weitere Buchungen in der Übersicht</p>':''):'')+
+    (bets.length?'<h4>'+ico('dices')+'Wetten ausgewertet</h4>'+bets.map(brow).join(''):'')+
+    (ach.length?'<h4>'+ico('award')+'Neue Erfolge</h4><div class="ach-row">'+ach.slice(0,10).map(function(a){return badge(a,true);}).join('')+'</div>'+(ach.length>10?'<p class="muted wn-more">und '+(ach.length-10)+' weitere: alle unter Übersicht, Erfolge</p>':''):'')+
+    (nr?'<div class="wn-next">'+ico('timer')+'<span>Nächstes Rennen: <b>'+esc(nr.name||'')+'</b>'+(nr.dateLabel||nr.date?' · '+esc(nr.dateLabel||nr.date):'')+'</span></div>':'')+
+    '</div><div class="wn-ft"><button class="btn gold" data-a="close">Alles klar</button></div></div></div>';
+  document.getElementById('ov').innerHTML=h;ovBind();
+}
+function rankPill(){var r=Object.keys(PROFILES).length?myRank():null;return r?'<span class="cb-pill" data-a="tab" data-id="rank" style="cursor:pointer">'+ico('crown')+'Vermögen: Platz '+r.pos+' von '+r.of+'</span>':'';}
+function vRank(){
+  var R=ME?rankRows():rankRows(),miss=DRV.filter(function(d){return !R.some(function(r){return r.n===d.n;});}),max=1;
+  R.forEach(function(r){max=Math.max(max,r.v.tot);});
+  var h='<div class="sec-head"><div><p class="eyebrow">Mein Bereich · alle Fahrer</p><h2>Rangliste</h2><p class="muted" style="margin:6px 0 0">Wer ist der reichste GFL-Fahrer? Gezählt wird das ganze Vermögen: Konto, Aktien, Gold und Sachwerte (Häuser, Autos, Uhren und Extras zum Wiederverkaufswert).</p></div></div>';
+  if(!R.length)return h+'<div class="panel"><p class="muted" style="margin:0">Die Rangliste wird geladen …</p></div>';
+  var C=[['cash','Konto','#3DDC84'],['dep','Aktien','#7aa2ff'],['gold','Gold','#FFCC00'],['sach','Sachwerte','#c39bff']];
+  h+='<div class="rk-pod">'+[1,0,2].map(function(i){var r=R[i];if(!r)return '<div></div>';var t=T(r.d.t0)||{color:'#4A505C',name:'ohne Team'};
+    return '<button class="rk-p p'+(i+1)+(r.n===ME?' me':'')+'" style="--tc:'+t.color+'" data-a="rkgo" data-id="'+esc(r.n)+'"><span class="rk-medal">'+(i+1)+'</span><span class="ava" style="--tc:'+t.color+'">'+ini(r.n)+'</span><b>'+esc(r.n)+'</b><small>'+esc(t.name)+'</small><em>'+mioS(r.v.tot)+'</em></button>';}).join('')+'</div>';
+  h+='<section class="panel"><div class="rk-h"><span>#</span><span>Fahrer</span><span>Aufteilung</span><span>Erfolge</span><span style="text-align:right">Vermögen</span></div>'+R.map(function(r){var t=T(r.d.t0)||{color:'#4A505C',name:'ohne Team'},pos=0;
+      C.forEach(function(c){pos+=Math.max(0,r.v[c[0]]);});var w=Math.max(0,r.v.tot)/max;
+      return '<button class="rk-row'+(r.n===ME?' me':'')+'" data-a="rkgo" data-id="'+esc(r.n)+'"><span class="rk-pos">'+r.pos+'</span><span class="rk-who"><span class="ava" style="--tc:'+t.color+'">'+ini(r.n)+'</span><span><b>'+esc(r.n)+(r.n===ME?' (du)':'')+'</b><small>'+esc(t.name)+'</small></span></span>'+
+        '<span class="rk-split" title="'+esc(C.map(function(c){return c[1]+': '+mio(r.v[c[0]]);}).join(' · '))+'"><span style="width:'+Math.round(w*100)+'%">'+C.map(function(c){var x=Math.max(0,r.v[c[0]]);return x&&pos?'<i style="width:'+(x/pos*100).toFixed(1)+'%;background:'+c[2]+'"></i>':'';}).join('')+'</span></span>'+
+        '<span class="rk-ach">'+ico('award')+r.ach+'</span><span class="rk-tot'+(r.v.tot<0?' dn':'')+'">'+mioS(r.v.tot)+'</span></button>';}).join('')+
+    '<div class="rk-leg">'+C.map(function(c){return '<span><i style="background:'+c[2]+'"></i>'+c[1]+'</span>';}).join('')+'</div></section>';
+  if(miss.length)h+='<p class="note" style="margin-top:14px">Noch nicht in der Rangliste, weil „Mein Bereich“ noch nicht genutzt: '+miss.map(function(d){return esc(d.n);}).join(', ')+'.</p>';
+  return h;
+}
+
 function start(){
   var bust='?t='+Date.now();
   Promise.all([fetch('daten.json'+bust).then(function(r){return r.json();}),fetch('marktwerte.json'+bust).then(function(r){return r.json();}),fetch('bereich-codes.json'+bust).then(function(r){return r.json();}).catch(function(){return {};}),fetch('bewertung.json'+bust).then(function(r){return r.json();}).catch(function(){return {};})])
   .then(function(res){DATA=res[0];MWD=res[1];CODES=res[2];BEW=res[3]||{};build();
-    var m=ls('gfl-bereich-me');var tab=(location.hash||'').slice(1);if(['acc','hub','home','vault','mkt','shop','bets','drv'].indexOf(tab)>=0)V.tab=tab;
+    var m=ls('gfl-bereich-me');var tab=(location.hash||'').slice(1);if(['acc','hub','home','vault','mkt','shop','bets','drv','rank'].indexOf(tab)>=0)V.tab=tab;
     loadProfiles();
     if(m&&D(m)){sb('/rest/v1/players?select=state&name=eq.'+encodeURIComponent(m)).then(function(rows){if(rows&&rows.length){ONLINE=true;login(m,rows[0].state);}else{ME=null;ls('gfl-bereich-me',null);render();ob('code',m);var e=document.getElementById('codeerr');if(e)e.textContent='Bitte einmal deinen Code eingeben: Mein Bereich speichert jetzt auf dem GFL-Server. Bist du auf einem anderen Gerät angemeldet, wird dieses dort abgemeldet.';}})
       .catch(function(){login(m);toast('Server gerade nicht erreichbar, Spielstand nur auf diesem Gerät.');});}
