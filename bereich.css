@@ -586,3 +586,21 @@ svg.ico{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
 /* Breiter und etwas größer auf großen Bildschirmen (13.12.2026) */
 @media (min-width:1500px){.top-in,main,.pnav-in,.bfoot{max-width:1560px}body{zoom:1.08}}
 @media (min-width:2200px){.top-in,main,.pnav-in,.bfoot{max-width:1760px}body{zoom:1.15}}
+/* Seltenheit der Erfolge (Anteil der Fahrer), wie bei Steam */
+.ach .hx{display:block;line-height:0}
+.ach .rar{font:700 10.5px/1 var(--f-display);font-style:normal;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:10px;white-space:nowrap;margin-top:1px}
+.rar.rw{color:#e9ecf0;border:1px solid #ffffff40}
+.rar.rb{color:#2a1606;background:linear-gradient(135deg,#f3bd8a,#a86532)}
+.rar.rs{color:#1f242b;background:linear-gradient(135deg,#ffffff,#9aa3ad)}
+.rar.rg{color:#3a2600;background:linear-gradient(110deg,#b8860b 0%,#ffe680 30%,#fff6c8 45%,#ffd34d 60%,#b8860b 100%);background-size:220% 100%;animation:rarShine 2.6s linear infinite;box-shadow:0 0 10px #ffc94d88}
+.ach.rb:not(.off) .hx{filter:drop-shadow(0 0 5px #e0915080)}
+.ach.rs:not(.off) .hx{filter:drop-shadow(0 0 6px #e6ecf2aa)}
+.ach.rg:not(.off) .hx{animation:rarGlow 2.4s ease-in-out infinite}
+.ach.rg:not(.off) i{position:relative;overflow:hidden}
+.ach.rg:not(.off) i:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffffb0 50%,transparent 70%);transform:translateX(-130%);animation:rarSweep 3.2s ease-in-out infinite}
+@keyframes rarShine{to{background-position:-220% 0}}
+@keyframes rarGlow{0%,100%{filter:drop-shadow(0 0 5px #ffd76a99) drop-shadow(0 0 12px #ffb40044)}50%{filter:drop-shadow(0 0 9px #ffe08aee) drop-shadow(0 0 22px #ffb40088)}}
+@keyframes rarSweep{0%,55%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+.ach-row.sm .rar{display:none}
+@media (prefers-reduced-motion:reduce){.rar.rg,.ach.rg .hx,.ach.rg i:after{animation:none}}
+

@@ -835,8 +835,13 @@ function achCheck(){if(!ME||!P)return;var v;try{v=achVals();}catch(e){return;}va
   ACHL.forEach(function(a){if(!A[a.id]&&v[a.k]>=a.goal){A[a.id]=Date.now();nu.push(a);}});
   if(nu.length){save();if(V.achReady)nu.forEach(function(a){toast('<b>Erfolg freigeschaltet: '+esc(a.n)+'</b><br>'+esc(a.d));});}}
 function fmtGoal(a,v){return a.k==='nw'||a.k==='dep'?mio(Math.max(0,v))+' / '+mio(a.goal):fmtP(Math.min(v,a.goal))+' / '+fmtP(a.goal);}
-function badge(a,on,v){var prog=!on&&v!=null&&a.goal>1;
-  return '<div class="ach '+a.t+(on?'':' off')+'" title="'+esc(TIERS[a.t]+' · '+a.d)+'"><i>'+ico(a.ic)+'</i><b>'+esc(a.n)+'</b><small>'+esc(a.d)+'</small>'+
+/* Seltenheit wie bei Steam: Anteil der Fahrer, deren Erfolge schon berechnet sind (öffentliche Profile mit Erfolgen, eigener Stand direkt aus P) */
+function achPct(id){var t=0,n=0;Object.keys(PROFILES).forEach(function(k){var x=k===ME&&P?P.ach:PROFILES[k].ach;if(!x||typeof x!=='object')return;t++;if(x[id])n++;});if(ME&&P&&P.ach&&!PROFILES[ME]){t++;if(P.ach[id])n++;}return t>1?n/t:null;}
+function rarCls(p){return p==null?'':p<=.10?'rg':p<=.25?'rs':p<=.40?'rb':'rw';}
+function rarTxt(p){var v=p*100;return (v<10&&v>0?v.toLocaleString('de-DE',{maximumFractionDigits:1}):Math.round(v))+' %';}
+function rarLbl(p){return p===0?'Noch niemand':rarTxt(p)+' der Fahrer';}
+function badge(a,on,v){var prog=!on&&v!=null&&a.goal>1,pc=achPct(a.id),rc=rarCls(pc);
+  return '<div class="ach '+a.t+(on?'':' off')+(rc?' '+rc:'')+'" title="'+esc(TIERS[a.t]+' · '+a.d+(pc!=null?' · '+rarTxt(pc)+' der Fahrer haben diesen Erfolg':''))+'"><span class="hx"><i>'+ico(a.ic)+'</i></span><b>'+esc(a.n)+'</b><small>'+esc(a.d)+'</small>'+(pc!=null?'<em class="rar '+rc+'">'+rarLbl(pc)+'</em>':'')+
     (prog?'<span class="pg"><span style="width:'+Math.round(Math.min(1,Math.max(0,v)/a.goal)*100)+'%"></span></span><small>'+fmtGoal(a,v)+'</small>':'')+'</div>';}
 function achStrip(){var A=P.ach||{},v=V.achV||{},got=ACHL.filter(function(a){return A[a.id];}).sort(function(x,y){return A[y.id]-A[x.id];});
   var nx=ACHL.filter(function(a){return !A[a.id];}).map(function(a){return {a:a,p:Math.min(1,(v[a.k]||0)/a.goal)};}).sort(function(x,y){return y.p-x.p;}).slice(0,3);
@@ -848,7 +853,7 @@ function ovBind(){var o=document.querySelector('#ov .ov');if(o)o.addEventListene
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.querySelector('#ov .wn'))ob();});
 function achAll(){var A=P.ach||{},v=V.achV||{},d=D(ME),t=T(d&&d.t0)||{color:'#4A505C'},n=ACHL.filter(function(a){return A[a.id];}).length;
   document.getElementById('ov').innerHTML='<div class="ov"><div class="wn ach-all" style="--tc:'+t.color+'"><div class="wn-hd"><button class="wn-x" data-a="close" aria-label="Schließen">✕</button><p class="eyebrow">Mein Bereich · '+esc(ME)+'</p><h2>Erfolge</h2>'+
-    '<div class="ach-bar lt"><span style="width:'+Math.round(n/ACHL.length*100)+'%"></span></div><p style="margin:0">'+n+' von '+ACHL.length+' freigeschaltet · Bronze, Silber, Gold und Platin</p></div><div class="wn-bd">'+
+    '<div class="ach-bar lt"><span style="width:'+Math.round(n/ACHL.length*100)+'%"></span></div><p style="margin:0">'+n+' von '+ACHL.length+' freigeschaltet · Bronze, Silber, Gold und Platin<br><small style="opacity:.8">Seltenheit: golden schimmernd bis 10 % der Fahrer, Silber bis 25 %, Bronze bis 40 %, Weiß darüber</small></p></div><div class="wn-bd">'+
     ACH.map(function(c){return '<h4>'+esc(c[0])+'</h4><div class="ach-grid">'+c[1].map(function(a){return badge(a,!!A[a.id],v[a.k]||0);}).join('')+'</div>';}).join('')+
     '</div><div class="wn-ft"><button class="btn gold" data-a="close">Schließen</button></div></div></div>';ovBind();}
 /* „Seit deinem letzten Besuch“: nur Dinge, die ohne eigenes Zutun passiert sind (Rennen, Umrechnungen, Dividenden, Überweisungen, Wetten, Erfolge) */
@@ -901,7 +906,7 @@ function vRank(){
   return h;
 }
 
-window.GB={team:function(){var d=ME&&D(ME);return d?T(d.t0):null;},P:function(){return P;},ME:function(){return ME;},V:V,money:money,save:save,toast:toast,esc:esc,eur:eur,render:render,renderMain:renderMain,vBets:vBets,ob:ob};
+window.GB={prof:function(){return PROFILES;},team:function(){var d=ME&&D(ME);return d?T(d.t0):null;},P:function(){return P;},ME:function(){return ME;},V:V,money:money,save:save,toast:toast,esc:esc,eur:eur,render:render,renderMain:renderMain,vBets:vBets,ob:ob};
 function start(){
   var bust='?t='+Date.now();
   Promise.all([fetch('daten.json'+bust).then(function(r){return r.json();}),fetch('marktwerte.json'+bust).then(function(r){return r.json();}),fetch('bereich-codes.json'+bust).then(function(r){return r.json();}).catch(function(){return {};}),fetch('bewertung.json'+bust).then(function(r){return r.json();}).catch(function(){return {};})])
