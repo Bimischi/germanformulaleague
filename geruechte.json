@@ -3,6 +3,70 @@
   "takt": 2,
   "ausgaben": [
     {
+      "id": "bf9",
+      "no": 9,
+      "date": "2026-12-13",
+      "ha": "FABIO ÜBERRASCHT ALLE:",
+      "hb": "ZWEI RENNEN, ZWEI SIEGE!",
+      "sub": "Vor drei Tagen kannte ihn kaum jemand im Fahrerlager. Jetzt führt Fabio die Mini-Saison an und kann heute in Miami das perfekte Wochenende vollmachen.",
+      "intro": "In Ausgabe 8 stand sein Name noch nicht einmal auf unserer Liste. Dann kam Melbourne, dann Shanghai, und zweimal hieß der Sieger Fabio. Dahinter sammelt JokerFinn06 fleißig zweite Plätze, und ein Ersatzfahrer steht plötzlich auf dem Podium. Dazu gibt es den ersten neuen Fahrer mit festem Platz für Saison 2 und das offizielle Format für das neue Jahr. Hier ist alles, was seit Freitag passiert ist.",
+      "items": [
+        {
+          "tag": "BESTÄTIGT",
+          "h": "Fabio gewinnt Melbourne und Shanghai",
+          "t": "In Australien holte Fabio die Pole, gewann mit 30,095 Sekunden Vorsprung auf JokerFinn06 und fuhr mit 1:28.288 die schnellste Runde. In China wiederholte er das Kunststück: Pole, Sieg und schnellste Runde. Zwei Rennen, zwei perfekte Abende."
+        },
+        {
+          "tag": "BESTÄTIGT",
+          "h": "Die Tabelle nach zwei von sechs Rennen",
+          "t": "Fabio führt mit 55 Punkten vor JokerFinn06 mit 47, Jonas mit 39, Crashturtle2000 mit 38 und DON-FUCHSER88 mit 28. Acht Punkte trennen die beiden Ersten. Mit einem Sieg in Miami kann Joker also wieder bis auf Schlagdistanz heranrücken."
+        },
+        {
+          "tag": "THEORIE",
+          "h": "Joker ist jetzt der Jäger",
+          "t": "In Ausgabe 8 hatten wir JokerFinn06 als Gejagten gesehen. Das hat nur halb gestimmt. Er wurde zweimal Zweiter und holte in China die meisten Überholungen, aber an Fabio kam er nicht vorbei. Unsere neue Theorie: Miami entscheidet, ob daraus ein echtes Duell wird."
+        },
+        {
+          "tag": "BESTÄTIGT",
+          "h": "Ersatzmann Jonas auf dem Podium",
+          "t": "Ersatzfahrer Jonas wurde in Melbourne Vierter und stand in Shanghai als Dritter auf dem Podium, dazu wählten ihn die Zuschauer zum Driver of the Day. Crashturtle2000 holte in Australien Platz 3, die meisten Überholungen und ebenfalls den Driver of the Day."
+        },
+        {
+          "tag": "BESTÄTIGT",
+          "h": "Luca fährt in Saison 2 für Alpine",
+          "t": "Laut Transfermarkt hat Luca seinen Platz für Saison 2 sicher: Er fährt für Alpine. Damit ist er der erste der neuen Fahrer mit festem Cockpit. In Melbourne wurde er bei seinem ersten Start Fünfter."
+        },
+        {
+          "tag": "HEISS",
+          "h": "Wer holt sich den Tabellenführer?",
+          "t": "Fabio hat noch keinen Platz für Saison 2. Frei sind laut Transfermarkt noch der Mercedes neben Max, der Alpine neben Luca sowie beide Autos bei McLaren, Aston Martin, Williams und Kick Sauber. Auch Spirit, in Melbourne Sechster, wartet weiter auf sein Silberpfeil-Cockpit. Bestätigt ist für beide nichts."
+        },
+        {
+          "tag": "BESTÄTIGT",
+          "h": "Jeder Punkt bringt 10.000 Euro",
+          "t": "In der Mini-Saison gibt es kein Festgehalt. Dafür bringt jeder Punkt 10.000 Euro aufs GFL-Konto, und der Meister der Mini-Saison kassiert 2 Millionen Euro Titelbonus. Fabio hat sich mit 55 Punkten also schon 550.000 Euro erfahren."
+        }
+      ],
+      "strecken": [
+        {
+          "tag": "FINALE",
+          "n": "Miami (heute, 13.12.)",
+          "t": "Das Wochenend-Finale auf dem 5,412 km langen Kurs um das Stadion, 19 Kurven gegen den Uhrzeigersinn. Überholt wird vor allem am Ende der langen Geraden in Kurve 11 und Kurve 17. Die enge Schikane in Kurve 14 und 15 entscheidet, ob Fabio den Hattrick schafft."
+        },
+        {
+          "tag": "AUSBLICK",
+          "n": "Barcelona (Freitag, 18.12.)",
+          "t": "Der Circuit de Barcelona-Catalunya ist 4,657 km lang, hat 14 Kurven und wird im Uhrzeigersinn gefahren. Die beste Überholchance ist das Anbremsen von Kurve 1 nach der langen Start-Ziel-Geraden. Die schnelle letzte Kurve ohne Schikane entscheidet, wer auf der Geraden im Windschatten hängt."
+        },
+        {
+          "tag": "BESTÄTIGT",
+          "n": "Saison 2: volle Distanz an vier Orten",
+          "t": "Österreich, Spa, Monza und Interlagos fährt die Liga in Saison 2 über 100 % Renndistanz. An den übrigen Wochenenden gibt es samstags ein zusätzliches Sprintrennen, zum Auftakt am 9. Januar etwa Shanghai vor Melbourne. Der Red Bull Ring ist mit 4,318 km und 10 Kurven der kürzeste Volldistanz-Kurs, überholt wird dort bergauf in Kurve 3 und Kurve 4."
+        }
+      ],
+      "fz": "Ein Neuer räumt ab, Joker jagt und Saison 2 hat ihr Format: Die Mini-Saison liefert mehr Geschichten als gedacht. Heute Abend in Miami zeigt sich, ob Fabio drei von drei holt. Das nächste Paddock Magazin kommt am 15.12."
+    },
+    {
       "id": "bf8",
       "no": 8,
       "date": "2026-12-11",
