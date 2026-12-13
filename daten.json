@@ -2614,8 +2614,67 @@
      "time": "",
      "weather": "",
      "laps": "",
-     "results": [],
-     "weLabel": "11.–13. Dezember"
+     "results": [
+      {
+       "d": "xyvlfab1",
+       "t": "",
+       "a": true,
+       "p": 1
+      },
+      {
+       "d": "schuppi",
+       "t": "haa",
+       "a": true,
+       "p": 3
+      },
+      {
+       "d": "fuchs",
+       "t": "fer",
+       "a": true,
+       "p": 4
+      },
+      {
+       "d": "xdqaca26",
+       "t": "fer",
+       "a": true,
+       "p": 5
+      },
+      {
+       "d": "joker",
+       "t": "rb",
+       "a": true,
+       "p": 6
+      },
+      {
+       "d": "xr691u1k",
+       "t": "",
+       "a": true,
+       "p": 7
+      },
+      {
+       "d": "x0ts2jvy",
+       "t": "rbr",
+       "a": true,
+       "p": 8
+      },
+      {
+       "d": "xlj2sgsk",
+       "t": "",
+       "a": true,
+       "p": 9
+      },
+      {
+       "d": "xyzfgyko",
+       "t": "",
+       "a": true,
+       "s": "DNF"
+      }
+     ],
+     "weLabel": "11.–13. Dezember",
+     "ot": "x0ts2jvy",
+     "dotd": "xr691u1k",
+     "pole": "xyvlfab1",
+     "fl": "xyvlfab1"
     },
     {
      "id": "r04",
