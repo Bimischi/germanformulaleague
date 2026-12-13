@@ -2209,13 +2209,6 @@
      "active": true
     },
     {
-     "id": "x9tl6unu",
-     "name": "Quantox",
-     "team": "",
-     "nat": "",
-     "active": true
-    },
-    {
      "id": "xukfa7lr",
      "name": "Blackgost",
      "team": "",
@@ -2579,12 +2572,6 @@
       },
       {
        "d": "xwjk30td",
-       "t": "",
-       "a": true,
-       "s": "DNS"
-      },
-      {
-       "d": "x9tl6unu",
        "t": "",
        "a": true,
        "s": "DNS"
