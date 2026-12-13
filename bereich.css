@@ -603,4 +603,4 @@ svg.ico{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
 @keyframes rarSweep{0%,55%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
 .ach-row.sm .rar{display:none}
 @media (prefers-reduced-motion:reduce){.rar.rg,.ach.rg .hx,.ach.rg i:after{animation:none}}
-
+html{scrollbar-gutter:stable}

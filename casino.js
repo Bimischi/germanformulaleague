@@ -25,7 +25,8 @@ const plq=(n,c,sub,cls)=>`<div class="kpl ${cls||''}"><div class="kav" style="ba
 const ab=(x,y,h,tf,st)=>`<div class="kab" style="left:${x}px;top:${y}px;transform:${tf==null?'translate(-50%,-50%)':tf};${st||''}">${h}</div>`;
 const btn=(t,a,id,cls)=>`<div class="kbtn ${cls||''}" data-a="${a}"${id!=null?` data-id="${id}"`:''}>${t}</div>`;
 const chipSel=(vals,sel,act,s)=>`<div class="kchips">${vals.map(v=>`<div class="${v===sel?'on':''}" data-a="${act}" data-id="${v}">${chip(v,s||60)}</div>`).join('')}</div>`;
-const stage=(inner,bg)=>`<div class="kfit"><div class="kstage" ${bg?`style="background:${bg}"`:''}>${inner}</div></div>`;
+let FS=0,FH=0;
+const stage=(inner,bg)=>`<div class="kfit"${FH?` style="height:${FH}px"`:''}><div class="kstage" style="${FS?`transform:scale(${FS});`:''}${bg?`background:${bg}`:''}">${inner}</div></div>`;
 function arcs(W,list,line,y0){y0=y0||0;return `<svg class="kab" style="left:0;top:0;overflow:visible" width="${W}" height="10">${list.map(([rx,ry,t,fs,o],i)=>`<path id="kp${i}" d="M ${W/2-rx} ${y0} A ${rx} ${ry} 0 0 0 ${W/2+rx} ${y0}" fill="none"/><text font-family="Palatino Linotype,Palatino,Georgia,serif" font-size="${fs}" fill="#e3c26f" fill-opacity="${o}" letter-spacing="${fs/6}"><textPath href="#kp${i}" startOffset="50%" text-anchor="middle">${t}</textPath></text>`).join('')}${line?`<path d="M ${W/2-line[0]} ${y0} A ${line[0]} ${line[1]} 0 0 0 ${W/2+line[0]} ${y0}" fill="none" stroke="#e3c26f" stroke-width="2.5" stroke-opacity=".7"/>`:''}</svg>`;}
 const ORD=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26],RED=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
 const col=n=>n===0?'#13804a':RED.includes(n)?'#b3201c':'#161616';
@@ -65,14 +66,15 @@ window.czAct=function(a,id){
 let inCz=false;
 const LIV={rbr:'#1b2a5e',fer:'#dc0000',mcl:'#ff8000',mer:'#c8cdd2',ast:'#00665e',alp:'#0090d0',wil:'#0b3d91',rb:'#6692ff',haa:'#e6e8ea',sau:'#52e252'};
 function teamCar(){const b=document.querySelector('#pnav button[data-tab="acc"]'),t=GB.team&&GB.team();if(!b)return;if(t){b.style.setProperty('--hc',t.color);b.style.setProperty('--car',LIV[t.id]||t.color);}else{b.style.removeProperty('--car');}}
-window.czAfter=function(){teamCar();const on=V().tab==='casino';document.body.classList.toggle('cz-on',on);if(on&&!inCz)intro();inCz=on;if(!on)return;fit();
+window.czAfter=function(){teamCar();const on=V().tab==='casino';document.body.classList.toggle('cz-on',on);if(on&&!inCz)intro();inCz=on;if(!on)return;fit();if(RO&&!roOn){const mn=document.getElementById('main');if(mn){RO.observe(mn);roOn=true;}}
   const r=document.getElementById('pkr');if(r)r.oninput=()=>{const l=document.getElementById('pkrl');if(l)l.textContent=nf(+r.value);};
   const lb=document.getElementById('lobet');if(lb)lb.onchange=()=>{LO.bet=Math.max(1,Math.min(1000,Math.floor(+lb.value||0)));};
   const la=document.getElementById('loauto');if(la)la.onchange=()=>{const x=+String(la.value).replace(',','.');LO.auto=x>0?1+x/100:0;};
   if(RL.anim!=null){const w=document.getElementById('rlw');const t=RL.anim;RL.anim=null;if(w){w.getBoundingClientRect();later(()=>{w.style.transition='transform 4.6s cubic-bezier(.12,.6,.18,1)';w.style.transform='rotate('+t+'deg)';},40);}}
   if(LO.ph==='run')loPaint();};
-function fit(){document.querySelectorAll('.kfit').forEach(f=>{const s=f.clientWidth/SW,st=f.firstElementChild;st.style.transform='scale('+s+')';f.style.height=SH*s+'px';});}
+function fit(){document.querySelectorAll('.kfit').forEach(f=>{const s=f.clientWidth/SW,st=f.firstElementChild;if(!s)return;FS=s;FH=SH*s;st.style.transform='scale('+s+')';f.style.height=FH+'px';});}
 addEventListener('resize',()=>{if(V()&&V().tab==='casino')fit();});
+const RO=window.ResizeObserver?new ResizeObserver(()=>{if(V()&&V().tab==='casino')fit();}):null;let roOn=false;
 function intro(){const o=document.createElement('div');o.className='cz-intro';o.innerHTML='<div class="cur l"></div><div class="cur r"></div><div class="lg"><img src="logo.png" alt=""><b>Grand Casino</b><span>GFL · SALLE PRIVÉE</span></div>';document.body.appendChild(o);later(()=>o.remove(),2400);}
 /* ---------- Kasse und Lobby ---------- */
 function kasse(a,id){const s=S();if(s.day!==today()){s.day=today();s.buy=0;}
