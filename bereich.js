@@ -293,7 +293,7 @@ function vAcc(){
   if(!ME)return '<div class="panel"><h3>Willkommen in Mein Bereich</h3><p class="muted">Hier haben alle GFL-Fahrer ihr Konto, ihren Trophäenschrank, ihre Häuser, Autos und Uhren und können an der Börse handeln. Melde dich mit deinem Zugangscode von der Ligaleitung an.</p><button class="btn" data-a="who">Anmelden</button></div>'+vHow();
   var d=D(ME)||{n:ME,w:0,pts:0,t0:'',t:''},t=T(d.t0)||{color:'#4A505C',name:'ohne Team'},g=salary(d),nt=T(d.t);
   var me=null;driverRows(SEA).forEach(function(r){if(r.id===d.id)me=r;});
-  var nr=nextRace(),fs=fixSal(d),sp=seasonPts(d),dep=depot(),gv=goldVal(),tot=P.cash+dep+gv;
+  var nr=nextRace(),fs=fixSal(d),sp=seasonPts(d),dep=depot(),gv=goldVal()+btcVal(),tot=P.cash+dep+gv;
   var gain=Object.keys(P.hold).reduce(function(s,k){var o=P.hold[k];return o.n>0&&byTk(k)?s+o.n*price(k)-o.cost:s;},0);
   var mio=function(v){return (v<0?'− ':'')+'€ '+fmtP(Math.round(Math.abs(v)/1e4)/100)+' Mio.';};
   var h='<div class="sec-head"><div><p class="eyebrow">Mein Bereich · '+esc(SEA.name)+'</p><h2>Übersicht</h2></div><button class="btn sec" data-a="logout">'+ico('log-out')+' Abmelden</button></div>';
@@ -301,7 +301,7 @@ function vAcc(){
     '<span class="cb-pill">'+ico('medal')+'P'+(me?me.pos:'–')+' · '+fmtP(me?me.total:0)+' Pkt</span><span class="cb-pill">'+ico('arrow-right')+'Nächste Saison: '+(nt?esc(nt.name):'offen')+'</span>'+rankPill()+'</div>';
   var cell=function(ic,lb,v,sub,cls,tip){return '<div class="cb-c"'+(tip?' title="'+esc(tip)+'"':'')+'><span class="cb-l">'+ico(ic)+lb+'</span><b class="'+(cls||'')+'">'+v+'</b><small>'+sub+'</small></div>';};
   h+='<div class="cb-tele">'+cell('landmark','Gesamtvermögen',mio(tot),eur(Math.round(tot)))+cell('wallet','Kontostand',mio(P.cash),'frei verfügbar','up')+
-    cell('chart-candlestick','Aktien &amp; Gold',mio(dep+gv),'<span class="'+(gain>=0?'up':'dn')+'">'+(gain>=0?'+ ':'− ')+eur(Math.abs(Math.round(gain)))+'</span> Gewinn/Verlust')+
+    cell('chart-candlestick','Aktien, Gold &amp; Bitcoin',mio(dep+gv),'<span class="'+(gain>=0?'up':'dn')+'">'+(gain>=0?'+ ':'− ')+eur(Math.abs(Math.round(gain)))+'</span> Gewinn/Verlust')+
     cell('badge-euro','Marktwert',fmtP(d.w)+' Mio. €','Fahrer-Marktwert')+
     (SEA.noSalary?cell('banknote','Festgehalt','–','in der '+esc(SEA.name)+' ausgesetzt'):cell('banknote','Festgehalt',mio(fs.sum),eur(Math.round(fs.sum/raceCount()))+' pro Rennen','',fs.r&&fs.rt!=null?t.name+': '+eur(fs.r[0])+' bis '+eur(fs.r[1])+', Ø-Bewertung '+fmtP(Math.round(fs.rt*10)/10):'Noch keine Bewertung: Einstiegsgehalt'))+
     (SEA.noTeams?cell('trophy','Titelbonus',mio(wdcBonus()),'für den Meister der '+esc(SEA.name)):cell('star','Punkte-Bonus',mio(sp/2*ptRate()),'am Saisonende ('+fmtP(sp)+' Pkt)'))+'</div></section>';
@@ -426,19 +426,24 @@ function vHome(){
   x+='<h3 class="pen-h" style="margin-top:22px">Garage · '+L.cars.length+' von '+c.gar+' Plätzen</h3><div class="garage"><div class="bays">'+bays+'</div></div><p style="margin-top:14px"><button class="btn" data-a="goshop" data-id="car">Zum Autohaus</button></p>';var ex=L.extras||[];x+='<h3 class="pen-h" style="margin-top:22px">Extras</h3>'+(ex.length?'<div class="bays">'+ex.map(function(id){var e=byId(EXTRAS,id);return '<div class="bay"><img src="'+img('x_'+e.id)+'" alt=""><b>'+esc(e.n)+'</b><button class="btn sec" style="margin-top:8px;padding:4px 10px;font-size:12px" data-a="sell" data-id="x:'+e.id+'">Verkaufen ('+eur(Math.round(e.p*0.8))+')</button></div>';}).join('')+'</div>':'<p class="muted">Noch keine Extras. Rennsimulator, Hubschrauber, Yacht oder Privatjet gibt es im Shop.</p>')+'<p style="margin-top:14px"><button class="btn" data-a="goshop" data-id="extra">Extras ansehen</button></p>';
   return x;
 }
+function vBtc(){var B=P.btc||{n:0,cost:0},bp=btcPrice(),a=aHist('BTC'),b30=bp/a[Math.max(0,a.length-31)]-1,bn=B.n,bq=V.bq||1;
+  return '<section class="panel"><h3>Bitcoin kaufen &amp; verkaufen</h3><div class="det-head"><div><p class="eyebrow">Kurs je Bitcoin</p><b style="font-family:var(--f-display);font-size:30px">'+eur(bp)+'</b></div><div class="'+(b30>=0?'up':'dn')+'" style="font-weight:700;align-self:center">'+pct(b30)+' in 30 Tagen</div></div>'+aspark(a,bp,'#f7931a')+
+    '<div class="qty"><input id="bq" type="number" min="0.01" step="0.01" value="'+bq+'" inputmode="decimal"><button data-a="bq" data-id="0.1">0,1</button><button data-a="bq" data-id="1">1</button><button data-a="bq" data-id="5">5</button><button data-a="bq" data-id="max">Max</button></div>'+
+    '<div class="sum"><div><span>In der Wallet</span><b>'+btcFmt(bn)+' BTC</b></div><div><span>Gewinn/Verlust</span><b class="'+(bn*bp-B.cost>=0?'up':'dn')+'">'+(bn?eur(Math.round(bn*bp-B.cost)):'–')+'</b></div></div>'+
+    '<div class="tbtns"><button class="btn gold" data-a="bbuy">Bitcoin kaufen</button><button class="btn" data-a="bsell"'+(bn?'':' disabled')+'>Verkaufen</button></div><p class="note">Bitcoin schwankt deutlich stärker als Gold, neuer Kurs alle 30 Sekunden. Nur Spielgeld, kein echter Bitcoin.</p></section>';}
 function vVault(){
   if(!ME)return needMe();var G=P.gold||{n:0,cost:0},gp=goldPrice(),a=goldHist(),g30=gp/a[Math.max(0,a.length-31)]-1,n=G.n,show=Math.min(n,60),bars='';
   var rows=[12,11,10,9,8,7,3];var k=0,stack='';rows.forEach(function(w,ri){if(k>=show)return;var c=Math.min(w,show-k);k+=c;var row='';for(var i=0;i<c;i++)row+='<i class="bar"></i>';stack='<div class="brow" style="z-index:'+(10-ri)+'">'+row+'</div>'+stack;});
   var wv=P.life.watches.reduce(function(s,id){return s+byId(WATCHES,id).p;},0),gq=V.gq||1;
-  var h='<div class="sec-head"><div><p class="eyebrow">Mein Bereich</p><h2>Tresor</h2><p class="muted" style="margin:6px 0 0">Gold '+eur(n*gp)+' · Uhren '+eur(wv)+'</p></div><div class="upd">Nächster Goldpreis in <b id="gcd">'+gcd()+'</b><br><span style="letter-spacing:.04em;text-transform:none;font-family:var(--f-body);font-weight:400">Börse: nächstes Kurs-Update in <b id="cd">'+cd()+'</b></span></div></div>';
+  var h='<div class="sec-head"><div><p class="eyebrow">Mein Bereich</p><h2>Tresor</h2><p class="muted" style="margin:6px 0 0">Gold '+eur(n*gp)+' · Bitcoin '+eur(Math.round(btcVal()))+' · Uhren '+eur(wv)+'</p></div><div class="upd">Nächster Gold- und Bitcoin-Kurs in <b id="gcd">'+gcd()+'</b><br><span style="letter-spacing:.04em;text-transform:none;font-family:var(--f-body);font-weight:400">Börse: nächstes Kurs-Update in <b id="cd">'+cd()+'</b></span></div></div>';
   h+='<div class="vroom"><div class="vr-wall"><div class="vr-door"><span></span></div></div><div class="vr-floor"></div>'+
     '<div class="vr-pallet">'+(n?stack:'<p class="vr-empty">Noch kein Gold. Kauf deinen ersten Barren!</p>')+'</div>'+(n>show?'<div class="vr-more">+ '+(n-show)+' weitere Barren</div>':'')+
     '<div class="vr-tag"><b>'+n+' × 1 kg Gold</b><small>999,9 Feingold · Wert '+eur(n*gp)+'</small></div></div>';
-  h+='<div class="grid2" style="margin-top:18px"><section class="panel"><h3>Gold kaufen &amp; verkaufen</h3><div class="det-head"><div><p class="eyebrow">Kurs je 1-kg-Barren</p><b style="font-family:var(--f-display);font-size:30px">'+eur(gp)+'</b></div><div class="'+(g30>=0?'up':'dn')+'" style="font-weight:700;align-self:center">'+pct(g30)+' in 30 Tagen</div></div>'+
+  h+='<div class="grid2" style="margin-top:18px"><section class="panel"><h3>Gold kaufen &amp; verkaufen</h3><div class="det-head"><div><p class="eyebrow">Kurs je 1-kg-Barren</p><b style="font-family:var(--f-display);font-size:30px">'+eur(gp)+'</b></div><div class="'+(g30>=0?'up':'dn')+'" style="font-weight:700;align-self:center">'+pct(g30)+' in 30 Tagen</div></div>'+aspark(a,gp,'#e6c879')+
     '<div class="qty"><input id="gq" type="number" min="1" step="1" value="'+gq+'" inputmode="numeric"><button data-a="gq" data-id="1">1</button><button data-a="gq" data-id="5">5</button><button data-a="gq" data-id="10">10</button><button data-a="gq" data-id="max">Max</button></div>'+
     '<div class="sum"><div><span>Im Tresor</span><b>'+n+' Barren</b></div><div><span>Gewinn/Verlust</span><b class="'+(n*gp-G.cost>=0?'up':'dn')+'">'+(n?eur(Math.round(n*gp-G.cost)):'–')+'</b></div></div>'+
-    '<div class="tbtns"><button class="btn gold" data-a="gbuy">Barren kaufen</button><button class="btn" data-a="gsell"'+(n?'':' disabled')+'>Verkaufen</button></div><p class="note">Gold steigt langfristig und schwankt kaum, neuer Kurs alle 30 Sekunden. Nur Spielgeld.</p></section>'+
-    '<section class="panel"><h3>Uhren im Tresor</h3>'+vWatchList()+'</section></div>';
+    '<div class="tbtns"><button class="btn gold" data-a="gbuy">Barren kaufen</button><button class="btn" data-a="gsell"'+(n?'':' disabled')+'>Verkaufen</button></div><p class="note">Gold steigt langfristig und schwankt wenig, neuer Kurs alle 30 Sekunden. Nur Spielgeld.</p></section>'+vBtc()+'</div>'+
+    '<section class="panel" style="margin-top:18px"><h3>Uhren im Tresor</h3>'+vWatchList()+'</section>';
   return h;
 }
 function vWatchList(){
@@ -529,10 +534,26 @@ function vBets(){
 }
 
 /* ---------- Gold: Kurs je 1-kg-Barren, steigt langfristig, neue Kurse alle 2,5 Minuten, Dividenden jede Woche nach dem Rennwochenende ---------- */
-function goldHist(){if(HIST.GOLD)return HIST.GOLD;var r=rng(hash('GOLD')),p=82000,tr=82000,a=[];for(var i=0;i<NDAYS;i++){tr*=1.0009;p+=(tr-p)*0.2+p*0.006*(r()*2-1);a.push(Math.round(p));}HIST.GOLD=a;return a;}
+/* Gold und Bitcoin: eigener Kurs, für alle gleich (fester Zufallsgenerator), kein echter Kurs. Jeden Tag ein Zufallsschritt mit realistischer Schwankung,
+   leichtem Aufwärtstrend und Trendphasen; der Tagesschritt ist begrenzt (Gold höchstens ±3 %, Bitcoin ±9 %). Die Gold-Historie bis 13.12.2026 bleibt wie vorher. */
+var ASSET={GOLD:{p:82000,vol:.007,dr:.00035,pull:.05,mo:.25,cap:.03,tick:.0006,wig:.002,from:'2026-12-14',up:1.02},BTC:{p:78000,vol:.024,dr:.0011,pull:.025,mo:.35,cap:.09,tick:.0025,wig:.0065}};
+function oldGold(){var r=rng(hash('GOLD')),p=82000,tr=82000,a=[];for(var i=0;i<NDAYS;i++){tr*=1.0009;p+=(tr-p)*0.2+p*0.006*(r()*2-1);a.push(Math.round(p));}return a;}
+function aHist(k){if(HIST[k])return HIST[k];var c=ASSET[k],r=rng(hash(k+':v2')),a=[],old=c.from?oldGold():null,cut=c.from?dIdx(c.from):0,p=c.p,tr=c.p,m=0;
+  for(var i=0;i<NDAYS;i++){if(old&&i<cut){p=old[i];a.push(p);tr=p*c.up;continue;}
+    var g=(r()+r()+r()-1.5)*2;m=m*.8+c.vol*c.mo*(r()*2-1);tr*=1+c.dr;
+    var x=Math.max(-c.cap,Math.min(c.cap,c.dr+m+c.vol*g+c.pull*Math.log(tr/p)));p*=Math.exp(x);a.push(Math.round(p));}
+  HIST[k]=a;return a;}
+function goldHist(){return aHist('GOLD');}
 /* Gold: stetig über den Tag vom gestrigen zum heutigen Schlusskurs, neue Kurse alle 30 Sekunden (für alle gleich) */
 var gslot=Math.floor(Date.now()/GTICK);
-function goldPrice(){var a=goldHist(),p0=a[Math.max(0,a.length-2)],p1=a[a.length-1],d=new Date(),fr=(d-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5;return Math.round((p0+(p1-p0)*fr)*(1+0.0006*(rng(hash('GOLD:'+gslot))()*2-1)));}
+function aPrice(k){var c=ASSET[k],a=aHist(k),p0=a[Math.max(0,a.length-2)],p1=a[a.length-1],d=new Date(),fr=(d-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5,
+  w=k==='GOLD'&&a.length<=dIdx(c.from)?0:c.wig*Math.sin(Math.PI*fr*3)*(rng(hash(k+':w'+a.length))()*2-1);
+  return Math.round((p0+(p1-p0)*fr)*(1+w)*(1+c.tick*(rng(hash(k+':'+gslot))()*2-1)));}
+function goldPrice(){return aPrice('GOLD');}
+function btcPrice(){return aPrice('BTC');}
+function btcFmt(n){return (+n||0).toLocaleString('de-DE',{maximumFractionDigits:2});}
+function aspark(a,now,c){var s=a.slice(0,-1).concat([now]).slice(-61),mn=Math.min.apply(0,s),mx=Math.max.apply(0,s),w=300,h=56;
+  return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" width="100%" height="'+h+'" style="display:block;margin:6px 0 10px"><polyline points="'+s.map(function(v,i){return (i/(s.length-1)*w).toFixed(1)+','+(h-4-(v-mn)/((mx-mn)||1)*(h-8)).toFixed(1);}).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>';}
 /* Dividenden (% pro Rennwochenende, ab 02.12.2026; vorher pro Saison): einmal je Woche, sobald alle Rennen des Wochenendes (Feld weekend, sonst gleiches Datum) gewertet sind: nur Formel-1-Index und Sponsor-Aktien, keine Team-Anteile.
    Start nach echtem Vorbild: Aramco als Hochdividenden-Wert mit 5 %. Jede abgeschlossene Saison passt die Rendite leicht an
    (Team in den Top 3 +8 %, Top 5 +4 %, letzte 3 -3 % relativ), maximal 8 %. */
@@ -551,6 +572,7 @@ function payDividends(){
     Object.keys(P.hold).forEach(function(k){var t=byTk(k),o=P.hold[k],y=divY(t);if(!o||o.n<=0||!y)return;var amt=Math.round(o.n*price(k)*y/100);if(amt>0)money(amt,'Dividende '+k+' · '+wkLabel(w));});});
 }
 function goldVal(){return P&&P.gold?P.gold.n*goldPrice():0;}
+function btcVal(){return P&&P.btc?P.btc.n*btcPrice():0;}
 
 /* ---------- Börse ---------- */
 function spark(tk,col){var a=HIST[tk].slice(-30),tt=byTk(tk);if(tt&&tt.gen)a[a.length-1]=price(tk);var _n=0,mn=Math.min.apply(null,a),mx=Math.max.apply(null,a),w=92,h=30;
@@ -639,6 +661,11 @@ function act(a,id){track(a,id);
     var lab=tn+' · '+rl+' · '+(B.type==='race'?(nr.short||nr.name):B.type==='wdc'?'Fahrer-WM':'Konstrukteurs-WM');
     (P.bets=P.bets||[]).push({id:Date.now(),type:B.type,who:B.who,lo:lo,hi:hi,stake:st,odds:od,race:B.type==='race'?nr.id:null,sea:SEA.id,label:lab});
     save();money(-st,'Wette: '+lab);toast('<b>Wette platziert.</b> '+esc(lab)+' zu '+od.toLocaleString('de-DE')+'.');return;}
+  if(ME&&a==='bq'){V.bq=id==='max'?Math.max(0,Math.floor(P.cash/btcPrice()*100)/100):+id;renderMain();return;}
+  if(ME&&(a==='bbuy'||a==='bsell')){var B=P.btc||(P.btc={n:0,cost:0}),bp=btcPrice(),bq=Math.round(Math.max(.01,+V.bq||1)*100)/100;
+    if(a==='bbuy'){if(bq*bp>P.cash){toast('Nicht genug Geld für '+btcFmt(bq)+' Bitcoin.');return;}B.n=Math.round((B.n+bq)*100)/100;B.cost+=bq*bp;save();money(-Math.round(bq*bp),'Bitcoin: '+btcFmt(bq)+' BTC gekauft');toast('<b>'+btcFmt(bq)+' Bitcoin</b> liegen jetzt in deiner Wallet.');}
+    else{bq=Math.min(bq,B.n);if(bq<=0)return;B.cost-=B.cost*(bq/B.n);B.n=Math.round((B.n-bq)*100)/100;if(B.n<=0){B.n=0;B.cost=0;}save();money(Math.round(bq*bp),'Bitcoin: '+btcFmt(bq)+' BTC verkauft');}
+    return;}
   if(ME&&a==='gq'){V.gq=id==='max'?Math.max(0,Math.floor(P.cash/goldPrice())):+id;renderMain();return;}
   if(ME&&(a==='gbuy'||a==='gsell')){var G=P.gold||(P.gold={n:0,cost:0}),gp=goldPrice(),q=Math.max(1,Math.floor(V.gq||1));
     if(a==='gbuy'){if(q*gp>P.cash){toast('Nicht genug Geld für '+q+' Barren.');return;}G.n+=q;G.cost+=q*gp;save();money(-q*gp,'Gold: '+q+' Barren gekauft');toast('<b>'+q+' Goldbarren</b> liegen jetzt im Tresor.');}
@@ -711,6 +738,7 @@ function renderMain(){if(ME&&P)achCheck();
   var M={acc:vAcc,hub:vHub,home:vHome,vault:vVault,mkt:vMkt,shop:vShop,bets:function(){V.tab='casino';V.cz='bets';return window.vCasino?vCasino():vBets();},casino:function(){return window.vCasino?vCasino():'';},drv:vDrivers,rank:vRank};
   document.getElementById('main').innerHTML=(M[V.tab]||vAcc)();
   document.querySelectorAll('.bet-f').forEach(function(el){el.addEventListener('change',function(){var k=el.dataset.k;V.bet[k]=k==='stake'?Math.max(0,Math.floor(+el.value||0)):el.value;if(k==='type')V.bet.who='';renderMain();});});
+  var bqi=document.getElementById('bq');if(bqi)bqi.addEventListener('change',function(){V.bq=Math.max(.01,Math.round((+String(bqi.value).replace(',','.')||1)*100)/100);renderMain();});
   var gq=document.getElementById('gq');if(gq)gq.addEventListener('change',function(){V.gq=Math.max(1,Math.floor(+gq.value||1));renderMain();});
   var q=document.getElementById('qty');if(q)q.addEventListener('input',function(){V.qty=Math.max(0,Math.floor(+q.value||0));document.getElementById('sum').innerHTML=sumHtml(selT());});
   if(window.czAfter)czAfter();
@@ -781,8 +809,8 @@ function mioS(v){return (v<0?'− ':'')+'€ '+fmtP(Math.round(Math.abs(v)/1e4)/
 function oddsS(o){return (+o).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});}
 /* Vermögen: Konto + Aktien + Gold + Sachwerte (Häuser, Autos, Uhren, Extras zum Wiederverkaufswert 80 %) */
 function sachOf(o){var v=0;function add(L,arr){(arr||[]).forEach(function(id){var x=byId(L,id);if(x)v+=x.p*0.8;});}add(HOUSES,o.houses);add(CARS,o.cars);add(WATCHES,o.watches);add(EXTRAS,o.extras);return v;}
-function nwOf(o){var dep=0;Object.keys(o.hold||{}).forEach(function(k){var h=o.hold[k];if(h&&h.n>0&&byTk(k))dep+=h.n*price(k);});var c=+o.cash||0,g=(+o.gold||0)*goldPrice(),s=sachOf(o);return {cash:c,dep:dep,gold:g,sach:s,tot:c+dep+g+s};}
-function myNw(){var L=P.life;return nwOf({cash:P.cash,hold:P.hold,gold:P.gold?P.gold.n:0,houses:L.houses,cars:L.cars,watches:L.watches,extras:L.extras});}
+function nwOf(o){var dep=0;Object.keys(o.hold||{}).forEach(function(k){var h=o.hold[k];if(h&&h.n>0&&byTk(k))dep+=h.n*price(k);});var c=+o.cash||0,g=(+o.gold||0)*goldPrice()+(+o.btc||0)*btcPrice(),s=sachOf(o);return {cash:c,dep:dep,gold:g,sach:s,tot:c+dep+g+s};}
+function myNw(){var L=P.life;return nwOf({cash:P.cash,hold:P.hold,gold:P.gold?P.gold.n:0,btc:P.btc?P.btc.n:0,houses:L.houses,cars:L.cars,watches:L.watches,extras:L.extras});}
 function rankRows(){var out=[];DRV.forEach(function(d){var o=null,ac=0,pr=PROFILES[d.n];
     if(d.n===ME&&P){o=myNw();ac=Object.keys(P.ach||{}).length;}else if(pr&&pr.cash!=null){o=nwOf(pr);ac=pr.ach?Object.keys(pr.ach).length:0;}
     if(o)out.push({n:d.n,d:d,v:o,ach:ac});});
@@ -873,7 +901,7 @@ function vRank(){
   return h;
 }
 
-window.GB={P:function(){return P;},ME:function(){return ME;},V:V,money:money,save:save,toast:toast,esc:esc,eur:eur,render:render,renderMain:renderMain,vBets:vBets,ob:ob};
+window.GB={team:function(){var d=ME&&D(ME);return d?T(d.t0):null;},P:function(){return P;},ME:function(){return ME;},V:V,money:money,save:save,toast:toast,esc:esc,eur:eur,render:render,renderMain:renderMain,vBets:vBets,ob:ob};
 function start(){
   var bust='?t='+Date.now();
   Promise.all([fetch('daten.json'+bust).then(function(r){return r.json();}),fetch('marktwerte.json'+bust).then(function(r){return r.json();}),fetch('bereich-codes.json'+bust).then(function(r){return r.json();}).catch(function(){return {};}),fetch('bewertung.json'+bust).then(function(r){return r.json();}).catch(function(){return {};})])

@@ -42,10 +42,10 @@ const CAR='<svg viewBox="0 0 60 16" fill="currentColor"><path d="M2 3h9v2H8v5H5V
 /* ---------- Rahmen ---------- */
 const NAV=[['lobby','Kasse & Lobby'],['bj','Blackjack'],['pk','Poker'],['rl','Roulette'],['lo','Lights Out'],['bets','Rennwetten']];
 function top(){const j=S().j,v=V().cz||'lobby';return `<div class="cz-top"><div class="cz-brand"><img src="logo.png" alt=""><div><b>Grand Casino</b><span>GFL · Salle Privée · Beta</span></div></div><nav class="cz-nav">${NAV.map(n=>`<button data-a="czgo" data-id="${n[0]}" class="${v===n[0]?'on':''}">${n[1]}</button>`).join('')}</nav><div class="cz-bal">${chip(100,34)}<div><b id="czj">${nf(j)} Jetons</b><span>1 Jeton = 100 € Spielgeld</span></div></div></div>`;}
-const NOTE='<p class="cz-note"><b>Beta.</b> Reines Spielgeld ohne echten Wert: Jetons gibt es nur gegen Spielgeld aus „Mein Bereich“, nie gegen echtes Geld, und sie werden nie ausgezahlt. Kein Zusammenhang mit Ko-fi oder Spenden. Ab 18 Jahren oder mit Erlaubnis der Eltern. Hilfe bei Glücksspielproblemen: <a href="https://www.check-dein-spiel.de" target="_blank" rel="noopener">check-dein-spiel.de</a> · 0800 1 37 27 00 (kostenlos, anonym).</p>';
-function gate(guest){return `<div class="czs"><div class="cz-gate"><div class="cz-gate-box"><img src="logo.png" alt=""><h2>Grand Casino</h2><p style="font:700 18px var(--f-display);letter-spacing:2px;color:#f3e6bf;text-transform:uppercase">Der Glücksspiel-Bereich ist erst ab 18 Jahren</p>
-<ul><li>Hier wird nur mit Spielgeld gespielt. Es gibt keine Ein- oder Auszahlung von echtem Geld.</li><li>Jetons kaufst du nur mit dem Spielgeld aus „Mein Bereich“ (1 Jeton = 100 €). Echtes Geld, Ko-fi oder Spenden haben damit nichts zu tun.</li><li>Unter 18 Jahren darfst du nur rein, wenn deine Eltern es erlauben.</li><li>Gespeichert wird nur deine Auswahl mit Datum, kein Geburtsdatum.</li></ul>
-${guest?btn('Anmelden','who',null,'g'):btn('Ich bin 18 Jahre oder älter','czage','18','g')+btn('Ich bin unter 18, meine Eltern erlauben es','czage','eltern')}${btn('Zurück zur Übersicht','tab','acc')}
+const NOTE='<p class="cz-note"><b>Beta.</b> Reines Spielgeld ohne echten Wert: Jetons gibt es nur gegen Spielgeld aus „Mein Bereich“, nie gegen echtes Geld, und sie werden nie ausgezahlt. Kein Zusammenhang mit Ko-fi oder Spenden. Hilfe bei Glücksspielproblemen: <a href="https://www.check-dein-spiel.de" target="_blank" rel="noopener">check-dein-spiel.de</a> · 0800 1 37 27 00 (kostenlos, anonym).</p>';
+function gate(guest){return `<div class="czs"><div class="cz-gate"><div class="cz-gate-box"><img src="logo.png" alt=""><h2>Grand Casino</h2><p style="font:700 18px var(--f-display);letter-spacing:2px;color:#f3e6bf;text-transform:uppercase">Bitte gib vorher kurz dein Alter an</p>
+<ul><li>Hier wird nur mit Spielgeld gespielt. Es gibt keine Ein- oder Auszahlung von echtem Geld.</li><li>Jetons kaufst du nur mit dem Spielgeld aus „Mein Bereich“ (1 Jeton = 100 €). Echtes Geld, Ko-fi oder Spenden haben damit nichts zu tun.</li><li>Gespeichert wird nur deine Auswahl mit Datum, kein Geburtsdatum. Mehr dazu in der <a href="index.html#datenschutz" style="color:#e6c879">Datenschutzerklärung</a>.</li></ul>
+${guest?btn('Anmelden','who',null,'g'):btn('Ich bin 18 Jahre oder älter','czage','18','g')+btn('Ich bin unter 18','czage','u18')}${btn('Zurück zur Übersicht','tab','acc')}
 <p class="cz-sm">Hilfe bei Glücksspielproblemen: <a href="https://www.check-dein-spiel.de" target="_blank" rel="noopener" style="color:#e6c879">check-dein-spiel.de</a> · 0800 1 37 27 00 (kostenlos, anonym)</p></div></div></div>`;}
 let restored=false;
 window.vCasino=function(){if(!GB.ME())return gate(true);if(!S().age)return gate(false);
@@ -63,10 +63,12 @@ window.czAct=function(a,id){
   if(a.startsWith('czlo'))return loAct(a,id);
   if(a.startsWith('czpk'))return pkAct(a,id);};
 let inCz=false;
-window.czAfter=function(){const on=V().tab==='casino';document.body.classList.toggle('cz-on',on);if(on&&!inCz)intro();inCz=on;if(!on)return;fit();
+const LIV={rbr:'#1b2a5e',fer:'#dc0000',mcl:'#ff8000',mer:'#c8cdd2',ast:'#00665e',alp:'#0090d0',wil:'#0b3d91',rb:'#6692ff',haa:'#e6e8ea',sau:'#52e252'};
+function teamCar(){const b=document.querySelector('#pnav button[data-tab="acc"]'),t=GB.team&&GB.team();if(!b)return;if(t){b.style.setProperty('--hc',t.color);b.style.setProperty('--car',LIV[t.id]||t.color);}else{b.style.removeProperty('--car');}}
+window.czAfter=function(){teamCar();const on=V().tab==='casino';document.body.classList.toggle('cz-on',on);if(on&&!inCz)intro();inCz=on;if(!on)return;fit();
   const r=document.getElementById('pkr');if(r)r.oninput=()=>{const l=document.getElementById('pkrl');if(l)l.textContent=nf(+r.value);};
   const lb=document.getElementById('lobet');if(lb)lb.onchange=()=>{LO.bet=Math.max(1,Math.min(1000,Math.floor(+lb.value||0)));};
-  const la=document.getElementById('loauto');if(la)la.onchange=()=>{const x=+String(la.value).replace(',','.');LO.auto=x>1?x:0;};
+  const la=document.getElementById('loauto');if(la)la.onchange=()=>{const x=+String(la.value).replace(',','.');LO.auto=x>0?1+x/100:0;};
   if(RL.anim!=null){const w=document.getElementById('rlw');const t=RL.anim;RL.anim=null;if(w){w.getBoundingClientRect();later(()=>{w.style.transition='transform 4.6s cubic-bezier(.12,.6,.18,1)';w.style.transform='rotate('+t+'deg)';},40);}}
   if(LO.ph==='run')loPaint();};
 function fit(){document.querySelectorAll('.kfit').forEach(f=>{const s=f.clientWidth/SW,st=f.firstElementChild;st.style.transform='scale('+s+')';f.style.height=SH*s+'px';});}
@@ -91,7 +93,7 @@ function vLobby(){const s=S();if(s.day!==today()){s.day=today();s.buy=0;}
   ${tile('pk',"Texas Hold'em",'Blinds 10/20 · gegen 5 Croupier-Spieler',`${['Kh','7s','2s'].map(k=>card(k,54)).join('')}${stack(255,38)}`)}
   ${tile('rl','Roulette','Europäisch, eine Null · Einsatz ab 1',`<div style="margin-top:80px">${wheel(220,0,0)}</div>`)}
   ${tile('lo','Lights Out','Startampel-Spiel · steig aus, bevor es dunkel wird',lights(5,.36),'linear-gradient(#1a0d0a,#070302)')}
-  ${tile('bets','Rennwetten','Wetten auf GFL-Rennen und die WM',`<div style="width:120px;color:#e6c879">${CAR}</div>`)}</div></div>`;}
+  ${tile('bets','Rennwetten','Wetten auf GFL-Rennen und die WM','<img src="bereich-img/cz_rennwetten.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">','#0b0c10')}</div></div>`;}
 /* ---------- Blackjack ---------- */
 const BJ={ph:'bet',bet:0,sel:25,shoe:[],d:[],h:[],hi:0,paid:0,msg:'Setz deine Jetons auf den Kreis und teil aus.'};
 const bv=c=>{let t=0,a=0;c.forEach(k=>{const r=rv(k);if(r===14){a++;t+=11;}else t+=r>10?10:r;});while(t>21&&a){t-=10;a--;}return {t,soft:a>0};};
@@ -168,35 +170,43 @@ function vRL(){const t=rlTot(RL.b);
   h+=`<div class="kab kpanel" style="left:820px;top:660px;width:1060px;height:300px;padding:24px 30px;display:flex;justify-content:space-between"><div><span class="klb">Jeton wählen</span><div style="margin-top:24px">${chipSel([1,5,25,100,500],RL.sel,'czrlsel',66)}</div><div class="ksa" style="margin-top:22px;font-size:30px;font-weight:700;color:#f3e6bf">${res}</div><div class="ksub" style="margin-top:6px">Dein Einsatz: ${nf(t)} Jetons · Zahl zahlt 35 zu 1, Dutzend und Kolonne 2 zu 1, Farbe 1 zu 1</div></div>
   <div style="display:grid;gap:12px;align-content:start;width:290px">${btn('Drehen','czrlspin',null,'g'+(RL.spin?' off':''))}${btn('Wiederholen','czrlrep',null,RL.spin?'off':'')}${btn('Verdoppeln','czrldbl',null,RL.spin?'off':'')}${btn('Löschen','czrlclr',null,RL.spin?'off':'')}</div></div>`;
   return stage(h);}
-/* ---------- Lights Out ---------- */
-const LO={ph:'bet',bet:100,auto:0,m:1,cr:1,t0:0,cash:0,hist:[],mine:[],pts:[]};
-const K=.00016;
+/* ---------- Lights Out: erst gehen die fünf Lichter schnell an (−100 % bis 0 %), danach steigt der Gewinn und die Lichter können jederzeit ausgehen ---------- */
+const LO={ph:'bet',bet:100,auto:0,m:0,cr:1,t0:0,cash:0,b:0,hist:[],mine:[],pts:[]};
+const K=.00016,LT=420,PH1=LT*5;
+const pf=m=>{const v=Math.round((m-1)*1000)/10;return (v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1).replace('.',',')+' %';};
 function loAct(a,id){const j=S().j;
   if(a==='czlob'){if(LO.ph==='run')return;LO.bet=+id;}
   else if(a==='czlostart'){if(LO.ph==='run')return;const b=Math.floor(LO.bet);if(b<1||b>1000)return GB.toast('Einsatz 1 bis 1.000 Jetons.');if(b>j)return GB.toast('Nicht genug Jetons.');
-    J(-b);LO.cr=Math.max(1,Math.floor(.97/(1-rf())*100)/100);LO.ph='run';LO.t0=performance.now();LO.cash=0;LO.m=1;LO.pts=[[0,1]];LO.b=b;GB.renderMain();later(loTick,33);return;}
+    J(-b);LO.cr=Math.max(1,Math.floor(.97/(1-rf())*100)/100);LO.ph='run';LO.t0=performance.now();LO.cash=0;LO.m=0;LO.pts=[];LO.b=b;GB.renderMain();later(loTick,33);return;}
   else if(a==='czlocash'){loCash();return;}
   GB.renderMain();}
-function loCash(){if(LO.ph!=='run'||LO.cash)return;LO.cash=LO.m;J(Math.floor(LO.b*LO.m));loPaint();}
-function loTick(){if(LO.ph!=='run')return;const t=performance.now()-LO.t0;let m=Math.exp(K*t);
+const loLive=()=>LO.ph==='run'&&performance.now()-LO.t0>=PH1;
+function loCash(){if(!loLive()||LO.cash)return;LO.cash=LO.m;J(Math.floor(LO.b*LO.m));loPaint();}
+function loTick(){if(LO.ph!=='run')return;const t=performance.now()-LO.t0;
+  if(t<PH1){LO.m=t/PH1;loPaint();later(loTick,33);return;}
+  const tt=t-PH1,m=Math.exp(K*tt);
   if(m>=LO.cr){LO.m=LO.cr;LO.ph='out';const w=LO.cash?Math.floor(LO.b*LO.cash):0;stat('lo',LO.b,w);LO.hist.unshift(LO.cr);LO.hist=LO.hist.slice(0,10);LO.mine.unshift({b:LO.b,cr:LO.cr,c:LO.cash,w});LO.mine=LO.mine.slice(0,6);GB.renderMain();return;}
-  LO.m=m;LO.pts.push([t,m]);if(LO.auto>1&&!LO.cash&&m>=LO.auto)loCash();loPaint();later(loTick,33);}
-function loPath(){const pts=LO.pts,tm=Math.max(6000,pts[pts.length-1][0]),mm=Math.max(2,LO.m);return pts.map(([t,m])=>(40+t/tm*940).toFixed(1)+','+(300-(m-1)/(mm-1)*260).toFixed(1)).join(' ');}
-function loPaint(){const e=document.getElementById('lom');if(!e)return;e.textContent=xf(LO.m);const t=performance.now()-LO.t0,on=Math.min(5,Math.floor(t/600)+1);
-  document.querySelectorAll('#lol .klt').forEach((l,i)=>l.classList.toggle('on',Math.floor(i/2)<on));
-  const pl=document.getElementById('lop');if(pl){const d=loPath();pl.setAttribute('points',d);document.getElementById('lof').setAttribute('points','40,300 '+d+' '+d.split(' ').pop().split(',')[0]+',300');const lp=d.split(' ').pop().split(',');const c=document.getElementById('loc');c.setAttribute('cx',lp[0]);c.setAttribute('cy',lp[1]);}
-  const b=document.getElementById('lobtn');if(b){b.textContent=LO.cash?'Ausgestiegen bei '+xf(LO.cash)+' · '+nf(Math.floor(LO.b*LO.cash))+' J':'Aussteigen · '+nf(Math.floor(LO.b*LO.m))+' Jetons';b.classList.toggle('off',!!LO.cash);}}
-function vLO(){const run=LO.ph==='run',out=LO.ph==='out';
+  LO.m=m;LO.pts.push([tt,m]);if(LO.auto>1&&!LO.cash&&m>=LO.auto)loCash();loPaint();later(loTick,33);}
+function loPath(){const pts=LO.pts;if(!pts.length)return '40,300';const tm=Math.max(6000,pts[pts.length-1][0]),mm=Math.max(2,LO.m);return '40,300 '+pts.map(([t,m])=>(40+t/tm*940).toFixed(1)+','+(300-(m-1)/(mm-1)*260).toFixed(1)).join(' ');}
+function loOn(){if(LO.ph!=='run')return 0;const t=performance.now()-LO.t0;return t>=PH1?5:Math.min(5,Math.floor(t/LT)+1);}
+function loPaint(){const e=document.getElementById('lom');if(!e)return;const live=loLive();
+  e.textContent=pf(LO.m);e.style.color=live?'#f0d07a':'#ff8a7a';
+  const su=document.getElementById('los');if(su)su.textContent=live?(LO.cash?'Ausgestiegen bei '+pf(LO.cash)+' · '+nf(Math.floor(LO.b*LO.cash))+' Jetons gesichert':'Alle Lichter an! Ab jetzt können sie jederzeit ausgehen · '+xf(LO.m)):'Die Ampel geht an … du bist noch im Minus';
+  const on=loOn();document.querySelectorAll('#lol .klt').forEach((l,i)=>l.classList.toggle('on',Math.floor(i/2)<on));
+  const pl=document.getElementById('lop');if(pl){const d=loPath(),lp=d.split(' ').pop().split(',');pl.setAttribute('points',d);document.getElementById('lof').setAttribute('points',d+' '+lp[0]+',300');const c=document.getElementById('loc');c.setAttribute('cx',lp[0]);c.setAttribute('cy',lp[1]);}
+  const b=document.getElementById('lobtn');if(b){b.textContent=!live?'Ampel geht an …':LO.cash?'Ausgestiegen · '+nf(Math.floor(LO.b*LO.cash))+' J':'Aussteigen · '+nf(Math.floor(LO.b*LO.m))+' Jetons';b.classList.toggle('off',!live||!!LO.cash);}}
+function vLO(){const run=LO.ph==='run',out=LO.ph==='out',live=loLive();
   let h=`<div class="kab" style="left:390px;top:20px;width:1140px;height:960px;border-radius:22px;border:1.5px solid #c9a24a88;background:radial-gradient(ellipse at 50% 30%,#2a1310,#0b0605 70%);box-shadow:0 30px 70px #000c"></div>`;
-  h+=ab(960,50,lights(run?Math.min(5,Math.floor((performance.now()-LO.t0)/600)+1):0,1),'translateX(-50%)');
-  h+=ab(960,380,`<div id="lom" class="ksa" style="font-size:190px;font-weight:800;line-height:1;color:${out?'#ff4a3d':'#f0d07a'};text-shadow:0 0 60px ${out?'#ff2a1a55':'#e6c87955'}">${out?xf(LO.cr):xf(LO.m)}</div>`);
-  h+=ab(960,500,`<div class="ksub" style="font-size:22px;letter-spacing:2px;color:${out?'#ff8a7a':'#b9a77a'}">${out?(LO.cash?'Lights out! Du bist rechtzeitig bei '+xf(LO.cash)+' ausgestiegen: +'+nf(Math.floor(LO.b*LO.cash)-LO.b)+' J':'Lights out! Zu spät, der Einsatz ist weg.'):run?'Die Lichter können jederzeit ausgehen · steig vorher aus':'Setz deinen Einsatz und starte die Ampel'}</div>`);
-  const d=LO.pts.length?loPath():'40,300';
-  h+=`<svg class="kab" style="left:440px;top:540px" width="1040" height="310"><defs><linearGradient id="logf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6c879" stop-opacity=".35"/><stop offset="1" stop-color="#e6c879" stop-opacity="0"/></linearGradient></defs>${[0,1,2,3].map(i=>`<line x1="40" x2="1000" y1="${40+i*86.6}" y2="${40+i*86.6}" stroke="#ffffff14"/>`).join('')}<polygon id="lof" points="40,300 ${d} ${d.split(' ').pop().split(',')[0]},300" fill="url(#logf)"/><polyline id="lop" points="${d}" fill="none" stroke="${out?'#ff4a3d':'#f0d07a'}" stroke-width="5" stroke-linecap="round"/><circle id="loc" cx="${d.split(' ').pop().split(',')[0]}" cy="${d.split(' ').pop().split(',')[1]}" r="11" fill="#fff6dc" stroke="#e6c879" stroke-width="4"/></svg>`;
-  h+=ab(960,915,run?`<div id="lobtn" class="kbtn g ${LO.cash?'off':''}" data-a="czlocash" style="font-size:34px;padding:18px 70px;letter-spacing:3px">Aussteigen</div>`:`<div class="kbtn g" data-a="czlostart" style="font-size:34px;padding:18px 70px;letter-spacing:3px">Ampel starten · ${nf(LO.bet)} J</div>`);
+  h+=ab(960,50,lights(loOn(),1),'translateX(-50%)');
+  if(out)h+=ab(960,262,`<div class="kpal" style="font-size:40px;letter-spacing:10px;color:#ff6a5a">LIGHTS OUT</div>`);
+  h+=ab(960,385,`<div id="lom" class="ksa" style="font-size:170px;font-weight:800;line-height:1;color:${out?'#ff4a3d':run&&!live?'#ff8a7a':run?'#f0d07a':'#8f7f5a'};text-shadow:0 0 60px ${out?'#ff2a1a55':'#e6c87955'}">${out?pf(LO.cr):run?pf(LO.m):'0,0 %'}</div>`);
+  h+=ab(960,500,`<div id="los" class="ksub" style="font-size:22px;letter-spacing:2px;color:${out?'#ff8a7a':'#b9a77a'}">${out?(LO.cash?'Rechtzeitig ausgestiegen bei '+pf(LO.cash)+': +'+nf(Math.floor(LO.b*LO.cash)-LO.b)+' Jetons':'Die Lichter sind bei '+pf(LO.cr)+' ausgegangen. Zu spät, der Einsatz ist weg.'):run?(live?'Alle Lichter an! Ab jetzt können sie jederzeit ausgehen':'Die Ampel geht an … du bist noch im Minus'):'Setz deinen Einsatz und starte die Ampel'}</div>`);
+  const d=loPath(),lp=d.split(' ').pop().split(',');
+  h+=`<svg class="kab" style="left:440px;top:540px" width="1040" height="310"><defs><linearGradient id="logf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6c879" stop-opacity=".35"/><stop offset="1" stop-color="#e6c879" stop-opacity="0"/></linearGradient></defs>${[0,1,2,3].map(i=>`<line x1="40" x2="1000" y1="${40+i*86.6}" y2="${40+i*86.6}" stroke="#ffffff14"/>`).join('')}<text x="1000" y="294" text-anchor="end" font-size="16" fill="#8f7f5a" font-family="var(--f-display)">0,0 %</text><polygon id="lof" points="${d} ${lp[0]},300" fill="url(#logf)"/><polyline id="lop" points="${d}" fill="none" stroke="${out?'#ff4a3d':'#f0d07a'}" stroke-width="5" stroke-linecap="round"/><circle id="loc" cx="${lp[0]}" cy="${lp[1]}" r="11" fill="#fff6dc" stroke="#e6c879" stroke-width="4"/></svg>`;
+  h+=ab(960,915,run?`<div id="lobtn" class="kbtn g ${!live||LO.cash?'off':''}" data-a="czlocash" style="font-size:34px;padding:18px 70px;letter-spacing:3px">${live?'Aussteigen':'Ampel geht an …'}</div>`:`<div class="kbtn g" data-a="czlostart" style="font-size:34px;padding:18px 70px;letter-spacing:3px">Ampel starten · ${nf(LO.bet)} J</div>`);
   h+=`<div class="kab kpanel" style="left:20px;top:20px;width:350px;padding:24px"><span class="klb">Dein Einsatz</span><input id="lobet" class="kin" type="number" min="1" max="1000" value="${LO.bet}" ${run?'disabled':''} style="margin:8px 0 14px"><div style="margin-bottom:22px">${chipSel([5,25,100,500],LO.bet,'czlob',54)}</div>
-  <span class="klb">Auto-Ausstieg bei</span><input id="loauto" class="kin" placeholder="aus" value="${LO.auto?String(LO.auto).replace('.',','):''}" style="margin:8px 0 22px"><span class="klb">Letzte Runden</span><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">${LO.hist.map(v=>`<span class="kbt" style="background:${v<1.5?'#5a1515':v<3?'#2a2016':'#1f5a35'}">${xf(v)}</span>`).join('')||'<span class="ksub">noch keine</span>'}</div></div>`;
-  h+=`<div class="kab kpanel" style="right:20px;top:20px;width:350px;padding:24px"><span class="klb">So geht's</span><p class="ksub" style="line-height:1.5;margin:8px 0 18px">Die Startampel geht an, der Multiplikator steigt. Steig aus, bevor die Lichter ausgehen. Wer drin bleibt, verliert den Einsatz.</p><span class="klb">Deine letzten Runden</span>${LO.mine.map(r=>`<div style="display:flex;justify-content:space-between;margin-top:10px;font:700 20px var(--f-display)"><span style="color:#b9a77a">${nf(r.b)} J · aus bei ${xf(r.cr)}</span><span style="color:${r.w?'#5fd38d':'#ff6a5a'}">${r.w?'+'+nf(r.w-r.b):'−'+nf(r.b)}</span></div>`).join('')||'<p class="ksub">noch keine</p>'}</div>`;
+  <span class="klb">Auto-Ausstieg bei + %</span><input id="loauto" class="kin" type="number" min="1" placeholder="aus" value="${LO.auto?Math.round((LO.auto-1)*100):''}" style="margin:8px 0 22px"><span class="klb">Lichter aus bei</span><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">${LO.hist.map(v=>`<span class="kbt" style="background:${v<1.5?'#5a1515':v<3?'#2a2016':'#1f5a35'}">${pf(v)}</span>`).join('')||'<span class="ksub">noch keine</span>'}</div></div>`;
+  h+=`<div class="kab kpanel" style="right:20px;top:20px;width:350px;padding:24px"><span class="klb">So geht's</span><p class="ksub" style="line-height:1.5;margin:8px 0 18px">Die fünf Lichter gehen schnell nacheinander an, dabei läuft dein Ergebnis von −100 % auf 0,0 %. Sind alle Lichter an, steigt dein Gewinn, und die Lichter können jederzeit ausgehen. Steig vorher aus. Wer drin bleibt, verliert den Einsatz.</p><span class="klb">Deine letzten Runden</span>${LO.mine.map(r=>`<div style="display:flex;justify-content:space-between;margin-top:10px;font:700 20px var(--f-display)"><span style="color:#b9a77a">${nf(r.b)} J · aus bei ${pf(r.cr)}</span><span style="color:${r.w?'#5fd38d':'#ff6a5a'}">${r.w?'+'+nf(r.w-r.b):'−'+nf(r.b)}</span></div>`).join('')||'<p class="ksub">noch keine</p>'}</div>`;
   return stage(h,'radial-gradient(ellipse at 50% 30%,#2a1310 0%,#120807 60%,#070302 100%)');}
 /* ---------- Poker (Texas Hold'em gegen 5 Croupier-Spieler) ---------- */
 const BOTN=['Lucien','Margaux','Henri','Céline','Marcel'],BOTC=['#b5651d','#8e44ad','#2e86c1','#c0392b','#16a085'];

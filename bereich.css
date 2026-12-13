@@ -583,3 +583,6 @@ svg.ico{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
 .bt-slip-t{font-size:15px;margin-bottom:6px}
 @media (max-width:980px){.bt-grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.bt-stats{grid-template-columns:1fr}.bt-stats .cb-c{border-left:0;border-top:1px solid var(--line)}.bt-stats .cb-c:first-child{border-top:0}.bt-o{grid-template-columns:4px minmax(0,1fr) 50px 52px;gap:8px}}
+/* Breiter und etwas größer auf großen Bildschirmen (13.12.2026) */
+@media (min-width:1500px){.top-in,main,.pnav-in,.bfoot{max-width:1560px}body{zoom:1.08}}
+@media (min-width:2200px){.top-in,main,.pnav-in,.bfoot{max-width:1760px}body{zoom:1.15}}
