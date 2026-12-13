@@ -1,0 +1,292 @@
+/* GFL Grand Casino (Beta). Reines Spielgeld: Jetons werden nur mit Spielgeld aus „Mein Bereich“ gekauft, nie mit echtem Geld, und nie ausgezahlt. */
+(function(){
+'use strict';
+const RATE=100,DAYMAX=5000,SW=1920,SH=1000;
+const V=()=>GB.V,P=()=>GB.P(),esc=s=>GB.esc(s),nf=n=>Math.round(n).toLocaleString('de-DE'),xf=m=>m.toFixed(2).replace('.',',')+'×';
+const today=()=>new Date().toISOString().slice(0,10);
+function S(){const p=P();if(!p.cz)p.cz={j:0,day:'',buy:0,s:{}};if(!p.cz.s)p.cz.s={};return p.cz;}
+function stat(k,i,o){const s=S().s,x=s[k]||(s[k]={n:0,i:0,o:0});x.n++;x.i+=i;x.o+=o;GB.save();}
+function J(d){S().j=Math.max(0,Math.round(S().j+d));GB.save();const e=document.getElementById('czj');if(e)e.textContent=nf(S().j)+' Jetons';}
+function rnd(n){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n;}
+function rf(){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296;}
+const later=(f,ms)=>setTimeout(f,ms);
+/* ---------- Bausteine ---------- */
+const SU={s:'♠',h:'♥',d:'♦',c:'♣'},RK=['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
+const rv=k=>{const r=k.slice(0,-1);return r==='A'?14:r==='K'?13:r==='Q'?12:r==='J'?11:+r;};
+function deck(n){const d=[];for(let i=0;i<n;i++)for(const s of 'shdc')for(const r of RK)d.push(r+s);for(let i=d.length-1;i>0;i--){const j=rnd(i+1);[d[i],d[j]]=[d[j],d[i]];}return d;}
+function card(k,w,rot,cls,dl){const st=`--w:${w}px;transform:rotate(${rot||0}deg)${dl?';animation-delay:'+dl+'s':''}`;if(k==='??')return `<div class="kc bk ${cls||''}" style="${st}"></div>`;const s=k.slice(-1);return `<div class="kc ${'hd'.includes(s)?'r':''} ${cls||''}" style="${st}"><b>${k.slice(0,-1)}<i>${SU[s]}</i></b><em>${SU[s]}</em></div>`;}
+const SEEN={};
+function hand(a,w,fan,key){let nw=0;if(key){if(a.length<(SEEN[key]||0))SEEN[key]=0;nw=a.length-(SEEN[key]||0);SEEN[key]=a.length;}const f=fan||0;return `<div class="khand">${a.map((k,i)=>{const n=i>=a.length-nw;return card(k,w,f*(i-(a.length-1)/2),n?'nw':'',n?(i-(a.length-nw))*.16:0);}).join('')}</div>`;}
+const JC={1:['#ece6d6','#2a2016','#2d6fb5'],5:['#a8211d','#fff','#f3ead2'],25:['#1f6b3a','#fff','#f3ead2'],100:['#151515','#fff','#f3ead2'],500:['#5b2a86','#fff','#f3ead2'],1000:['#c99a2e','#1d1208','#fff6dc']};
+const chip=(v,s)=>{const[b,t,st]=JC[v];return `<div class="kj" style="--s:${s||44}px;--b:${b};--t:${t};--st:${st}"><span>${v>=1000?v/1000+'K':v}</span></div>`;};
+function chipsOf(n){const o=[];for(const v of [1000,500,100,25,5,1])while(n>=v&&o.length<10){o.push(v);n-=v;}return o;}
+function stack(n,s){s=s||44;const v=chipsOf(n);if(!v.length)return '';return `<div class="kstk" style="width:${s}px;height:${s+(v.length-1)*s*.13}px">${v.map((x,i)=>`<div style="bottom:${i*s*.13}px">${chip(x,s)}</div>`).join('')}</div>`;}
+const plq=(n,c,sub,cls)=>`<div class="kpl ${cls||''}"><div class="kav" style="background:${c}">${esc(n[0])}</div><div><b>${esc(n)}</b>${sub?`<span>${sub}</span>`:''}</div></div>`;
+const ab=(x,y,h,tf,st)=>`<div class="kab" style="left:${x}px;top:${y}px;transform:${tf==null?'translate(-50%,-50%)':tf};${st||''}">${h}</div>`;
+const btn=(t,a,id,cls)=>`<div class="kbtn ${cls||''}" data-a="${a}"${id!=null?` data-id="${id}"`:''}>${t}</div>`;
+const chipSel=(vals,sel,act,s)=>`<div class="kchips">${vals.map(v=>`<div class="${v===sel?'on':''}" data-a="${act}" data-id="${v}">${chip(v,s||60)}</div>`).join('')}</div>`;
+const stage=(inner,bg)=>`<div class="kfit"><div class="kstage" ${bg?`style="background:${bg}"`:''}>${inner}</div></div>`;
+function arcs(W,list,line,y0){y0=y0||0;return `<svg class="kab" style="left:0;top:0;overflow:visible" width="${W}" height="10">${list.map(([rx,ry,t,fs,o],i)=>`<path id="kp${i}" d="M ${W/2-rx} ${y0} A ${rx} ${ry} 0 0 0 ${W/2+rx} ${y0}" fill="none"/><text font-family="Palatino Linotype,Palatino,Georgia,serif" font-size="${fs}" fill="#e3c26f" fill-opacity="${o}" letter-spacing="${fs/6}"><textPath href="#kp${i}" startOffset="50%" text-anchor="middle">${t}</textPath></text>`).join('')}${line?`<path d="M ${W/2-line[0]} ${y0} A ${line[0]} ${line[1]} 0 0 0 ${W/2+line[0]} ${y0}" fill="none" stroke="#e3c26f" stroke-width="2.5" stroke-opacity=".7"/>`:''}</svg>`;}
+const ORD=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26],RED=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
+const col=n=>n===0?'#13804a':RED.includes(n)?'#b3201c':'#161616';
+function wheel(S,rot,ball,id){const a=360/37,g=ORD.map((n,i)=>`${col(n)} ${i*a}deg ${(i+1)*a}deg`).join(',');
+  const nums=ORD.map((n,i)=>`<div class="kab" style="left:50%;top:0;height:50%;transform-origin:50% 100%;transform:translateX(-50%) rotate(${(i+.5)*a}deg);font:700 ${S*.036}px var(--f-display);color:#f6ecd2;padding-top:${S*.022}px">${n}</div>`).join('');
+  return `<div style="position:relative;width:${S}px;height:${S}px;flex:none"><div class="kab" style="inset:0;border-radius:50%;background:radial-gradient(circle,#6b3420 62%,#2b1209 100%);box-shadow:0 24px 60px #000b,inset 0 0 0 ${S*.018}px #c9a24a"></div>
+  <div class="kab" ${id?`id="${id}"`:''} style="inset:0;transform:rotate(${rot||0}deg)"><div class="kab" style="inset:${S*.07}px;border-radius:50%;background:conic-gradient(${g});box-shadow:inset 0 0 0 ${S*.006}px #e3c26f">${nums}</div>
+  <div class="kab" style="inset:${S*.2}px;border-radius:50%;background:radial-gradient(circle,#8a4a26,#3a1a0c);box-shadow:0 0 0 ${S*.008}px #e3c26f"></div>
+  ${[0,45,90,135].map(r=>`<div class="kab" style="left:${S*.488}px;top:${S*.3}px;width:${S*.024}px;height:${S*.4}px;border-radius:${S*.01}px;background:linear-gradient(#f6dc94,#9a7424);transform:rotate(${r}deg)"></div>`).join('')}
+  <div class="kab" style="inset:${S*.43}px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff2c0,#c9a24a 50%,#6b4f17)"></div></div>
+  ${ball?`<div class="kab" style="left:${S*.5-S*.017}px;top:${S*.185-S*.017}px;width:${S*.034}px;height:${S*.034}px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#aaa);box-shadow:0 2px 4px #000"></div>`:''}</div>`;}
+const lights=(on,sz)=>{sz=sz||1;return `<div id="lol" style="display:inline-flex;gap:${18*sz}px;padding:${18*sz}px ${24*sz}px;background:linear-gradient(#1c1c1c,#050505);border-radius:${14*sz}px;box-shadow:0 20px 40px #000b">${[0,1,2,3,4].map(i=>`<div style="display:grid;gap:${12*sz}px;padding:${10*sz}px;background:#0b0b0b;border-radius:${10*sz}px">${`<i class="klt ${i<on?'on':''}" style="width:${62*sz}px;height:${62*sz}px"></i>`.repeat(2)}</div>`).join('')}</div>`;};
+const CAR='<svg viewBox="0 0 60 16" fill="currentColor"><path d="M2 3h9v2H8v5H5V5H2z"/><path d="M5 10l8-2 9-1 6-3h5l3 3 14 1 8 2v2H5z"/><path d="M26 6q5-5 10 0" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="51" y="11" width="9" height="2"/><circle cx="13" cy="12" r="4" fill="#111" stroke="#777" stroke-width="1"/><circle cx="48" cy="12.4" r="3.6" fill="#111" stroke="#777" stroke-width="1"/></svg>';
+/* ---------- Rahmen ---------- */
+const NAV=[['lobby','Kasse & Lobby'],['bj','Blackjack'],['pk','Poker'],['rl','Roulette'],['lo','Lights Out'],['bets','Rennwetten']];
+function top(){const j=S().j,v=V().cz||'lobby';return `<div class="cz-top"><div class="cz-brand"><img src="logo.png" alt=""><div><b>Grand Casino</b><span>GFL · Salle Privée · Beta</span></div></div><nav class="cz-nav">${NAV.map(n=>`<button data-a="czgo" data-id="${n[0]}" class="${v===n[0]?'on':''}">${n[1]}</button>`).join('')}</nav><div class="cz-bal">${chip(100,34)}<div><b id="czj">${nf(j)} Jetons</b><span>1 Jeton = 100 € Spielgeld</span></div></div></div>`;}
+const NOTE='<p class="cz-note"><b>Beta.</b> Reines Spielgeld ohne echten Wert: Jetons gibt es nur gegen Spielgeld aus „Mein Bereich“, nie gegen echtes Geld, und sie werden nie ausgezahlt. Kein Zusammenhang mit Ko-fi oder Spenden. Ab 18 Jahren oder mit Erlaubnis der Eltern. Hilfe bei Glücksspielproblemen: <a href="https://www.check-dein-spiel.de" target="_blank" rel="noopener">check-dein-spiel.de</a> · 0800 1 37 27 00 (kostenlos, anonym).</p>';
+function gate(guest){return `<div class="czs"><div class="cz-gate"><div class="cz-gate-box"><img src="logo.png" alt=""><h2>Grand Casino</h2><p style="font:700 18px var(--f-display);letter-spacing:2px;color:#f3e6bf;text-transform:uppercase">Der Glücksspiel-Bereich ist erst ab 18 Jahren</p>
+<ul><li>Hier wird nur mit Spielgeld gespielt. Es gibt keine Ein- oder Auszahlung von echtem Geld.</li><li>Jetons kaufst du nur mit dem Spielgeld aus „Mein Bereich“ (1 Jeton = 100 €). Echtes Geld, Ko-fi oder Spenden haben damit nichts zu tun.</li><li>Unter 18 Jahren darfst du nur rein, wenn deine Eltern es erlauben.</li><li>Gespeichert wird nur deine Auswahl mit Datum, kein Geburtsdatum.</li></ul>
+${guest?btn('Anmelden','who',null,'g'):btn('Ich bin 18 Jahre oder älter','czage','18','g')+btn('Ich bin unter 18, meine Eltern erlauben es','czage','eltern')}${btn('Zurück zur Übersicht','tab','acc')}
+<p class="cz-sm">Hilfe bei Glücksspielproblemen: <a href="https://www.check-dein-spiel.de" target="_blank" rel="noopener" style="color:#e6c879">check-dein-spiel.de</a> · 0800 1 37 27 00 (kostenlos, anonym)</p></div></div></div>`;}
+let restored=false;
+window.vCasino=function(){if(!GB.ME())return gate(true);if(!S().age)return gate(false);
+  if(!restored){restored=true;if(S().pk>0&&!PK.seated){const n=S().pk;S().pk=0;J(n);}}
+  const c=V().cz||'lobby';
+  const body=c==='bj'?vBJ():c==='pk'?vPK():c==='rl'?vRL():c==='lo'?vLO():c==='bets'?`<div class="cz-bets">${GB.vBets()}</div>`:vLobby();
+  return `<div class="czs">${top()}${body}${NOTE}</div>`;};
+window.czAct=function(a,id){
+  if(a==='czage'){if(!GB.ME()){GB.ob('who');return;}S().age={t:id,at:Date.now()};GB.save();intro();GB.renderMain();return;}
+  if(!GB.ME()||!S().age){GB.renderMain();return;}
+  if(a==='czgo'){V().cz=id;GB.renderMain();scrollTo(0,0);return;}
+  if(a==='czbuy'||a==='czsell')return kasse(a,id);
+  if(a.startsWith('czbj'))return bjAct(a,id);
+  if(a.startsWith('czrl'))return rlAct(a,id);
+  if(a.startsWith('czlo'))return loAct(a,id);
+  if(a.startsWith('czpk'))return pkAct(a,id);};
+let inCz=false;
+window.czAfter=function(){const on=V().tab==='casino';document.body.classList.toggle('cz-on',on);if(on&&!inCz)intro();inCz=on;if(!on)return;fit();
+  const r=document.getElementById('pkr');if(r)r.oninput=()=>{const l=document.getElementById('pkrl');if(l)l.textContent=nf(+r.value);};
+  const lb=document.getElementById('lobet');if(lb)lb.onchange=()=>{LO.bet=Math.max(1,Math.min(1000,Math.floor(+lb.value||0)));};
+  const la=document.getElementById('loauto');if(la)la.onchange=()=>{const x=+String(la.value).replace(',','.');LO.auto=x>1?x:0;};
+  if(RL.anim!=null){const w=document.getElementById('rlw');const t=RL.anim;RL.anim=null;if(w){w.getBoundingClientRect();later(()=>{w.style.transition='transform 4.6s cubic-bezier(.12,.6,.18,1)';w.style.transform='rotate('+t+'deg)';},40);}}
+  if(LO.ph==='run')loPaint();};
+function fit(){document.querySelectorAll('.kfit').forEach(f=>{const s=f.clientWidth/SW,st=f.firstElementChild;st.style.transform='scale('+s+')';f.style.height=SH*s+'px';});}
+addEventListener('resize',()=>{if(V()&&V().tab==='casino')fit();});
+function intro(){const o=document.createElement('div');o.className='cz-intro';o.innerHTML='<div class="cur l"></div><div class="cur r"></div><div class="lg"><img src="logo.png" alt=""><b>Grand Casino</b><span>GFL · SALLE PRIVÉE</span></div>';document.body.appendChild(o);later(()=>o.remove(),2400);}
+/* ---------- Kasse und Lobby ---------- */
+function kasse(a,id){const s=S();if(s.day!==today()){s.day=today();s.buy=0;}
+  let n=id==='inp'?Math.floor(+((document.getElementById('czn')||{}).value)||0):id==='all'?s.j:+id;
+  if(a==='czbuy'){if(n<1)return GB.toast('Bitte eine Anzahl Jetons eingeben.');if(s.buy+n>DAYMAX)return GB.toast('Tageslimit erreicht: heute noch '+nf(DAYMAX-s.buy)+' Jetons.');if(n*RATE>P().cash)return GB.toast('Nicht genug Spielgeld auf dem Konto.');
+    s.buy+=n;s.j+=n;GB.money(-n*RATE,'Casino: '+nf(n)+' Jetons gekauft');GB.toast('<b>'+nf(n)+' Jetons</b> gekauft. Viel Glück!');}
+  else{if(n<1||n>s.j)return GB.toast('So viele Jetons hast du nicht.');s.j-=n;GB.money(n*RATE,'Casino: '+nf(n)+' Jetons zurückgetauscht');GB.toast('<b>'+nf(n)+' Jetons</b> zurück aufs Konto.');}}
+function vLobby(){const s=S();if(s.day!==today()){s.day=today();s.buy=0;}
+  const packs=[[100,25],[500,100],[1000,500],[5000,1000]],st=s.s,tot=Object.keys(st).reduce((a,k)=>({n:a.n+st[k].n,net:a.net+st[k].o-st[k].i}),{n:0,net:0});
+  const tile=(id,t,sub,art,bg)=>`<button class="cz-tile" data-a="czgo" data-id="${id}"><div class="art kfelt" style="position:relative;border-radius:0${bg?';background:'+bg:''}">${art}</div><div class="tx"><h4>${t}</h4><p>${sub}</p></div></button>`;
+  return `<div class="cz-lobby"><div class="cz-kasse"><h3>Kasse</h3><div style="color:#b9a77a;font-size:14px">Tausche Spielgeld aus „Mein Bereich“ gegen Jetons</div>
+  <div class="cz-two"><div class="cz-box"><span class="klb">Kontostand</span><b>${GB.eur(Math.round(P().cash))}</b></div><div class="cz-box"><span class="klb">Deine Jetons</span><b>${nf(s.j)}</b></div></div>
+  <div class="cz-rate">1 JETON = 100 €</div>
+  <div class="cz-packs">${packs.map(([n,v])=>`<div class="cz-pack" data-a="czbuy" data-id="${n}"><div style="display:flex;gap:2px">${stack(n,36)}</div><div><b>${nf(n)} Jetons</b><span>${GB.eur(n*RATE)}</span></div></div>`).join('')}</div>
+  <div class="cz-row"><input id="czn" type="number" min="1" step="1" placeholder="Anzahl">${btn('Kaufen','czbuy','inp','g s')}${btn('Zurücktauschen','czsell','inp','s')}${btn('Alle zurück','czsell','all','s')}</div>
+  <div class="cz-sm">Tageslimit beim Kauf: ${nf(DAYMAX)} Jetons (heute noch ${nf(DAYMAX-s.buy)}). Zurücktauschen geht jederzeit 1:1.<br>Deine Bilanz: ${nf(tot.n)} Runden gespielt, ${tot.net>=0?'+':''}${nf(tot.net)} Jetons.</div></div>
+  <div class="cz-tiles">${tile('bj','Blackjack','Einsatz 5 bis 500 · zahlt 3 zu 2',`<div style="transform:rotate(-6deg)">${hand(['As','Kh'],70,8)}</div>${stack(625,40)}`)}
+  ${tile('pk',"Texas Hold'em",'Blinds 10/20 · gegen 5 Croupier-Spieler',`${['Kh','7s','2s'].map(k=>card(k,54)).join('')}${stack(255,38)}`)}
+  ${tile('rl','Roulette','Europäisch, eine Null · Einsatz ab 1',`<div style="margin-top:80px">${wheel(220,0,0)}</div>`)}
+  ${tile('lo','Lights Out','Startampel-Spiel · steig aus, bevor es dunkel wird',lights(5,.36),'linear-gradient(#1a0d0a,#070302)')}
+  ${tile('bets','Rennwetten','Wetten auf GFL-Rennen und die WM',`<div style="width:120px;color:#e6c879">${CAR}</div>`)}</div></div>`;}
+/* ---------- Blackjack ---------- */
+const BJ={ph:'bet',bet:0,sel:25,shoe:[],d:[],h:[],hi:0,paid:0,msg:'Setz deine Jetons auf den Kreis und teil aus.'};
+const bv=c=>{let t=0,a=0;c.forEach(k=>{const r=rv(k);if(r===14){a++;t+=11;}else t+=r>10?10:r;});while(t>21&&a){t-=10;a--;}return {t,soft:a>0};};
+const v10=k=>Math.min(rv(k)===14?11:rv(k),10);
+function draw(){if(BJ.shoe.length<60)BJ.shoe=deck(6);return BJ.shoe.pop();}
+function bjNew(){BJ.ph='bet';BJ.d=[];BJ.h=[];BJ.msg='Setz deine Jetons auf den Kreis und teil aus.';if(BJ.bet>S().j)BJ.bet=0;}
+function bjAct(a,id){const s=S();
+  if(a==='czbjsel')BJ.sel=+id;
+  else if(a==='czbjadd'){if(BJ.ph==='done')bjNew();if(BJ.ph!=='bet')return;if(BJ.bet+BJ.sel>500)return GB.toast('Höchsteinsatz 500 Jetons.');if(BJ.bet+BJ.sel>s.j)return GB.toast('Nicht genug Jetons. Hol dir welche an der Kasse.');BJ.bet+=BJ.sel;}
+  else if(a==='czbjclr'){if(BJ.ph==='play'||BJ.ph==='dealer')return;bjNew();BJ.bet=0;}
+  else if(a==='czbjdeal'){if(BJ.ph==='done')bjNew();if(BJ.ph!=='bet')return;if(BJ.bet<5)return GB.toast('Mindesteinsatz 5 Jetons.');if(BJ.bet>s.j)return GB.toast('Nicht genug Jetons.');bjDeal();}
+  else if(BJ.ph==='play'){const h=BJ.h[BJ.hi];
+    if(a==='czbjhit'){h.c.push(draw());if(bv(h.c).t>=21){h.done=1;bjNext();}}
+    else if(a==='czbjstand'){h.done=1;bjNext();}
+    else if(a==='czbjdbl'){if(h.c.length!==2||s.j<h.b)return GB.toast('Verdoppeln geht nur mit zwei Karten und genug Jetons.');J(-h.b);BJ.paid+=h.b;h.b*=2;h.c.push(draw());h.done=1;bjNext();}
+    else if(a==='czbjsplit'){if(BJ.h.length>1||h.c.length!==2||v10(h.c[0])!==v10(h.c[1])||s.j<h.b)return GB.toast('Teilen geht nur mit zwei gleichwertigen Karten und genug Jetons.');
+      J(-h.b);BJ.paid+=h.b;const h2={c:[h.c.pop()],b:h.b,sp:1};h.sp=1;h.c.push(draw());h2.c.push(draw());BJ.h.push(h2);if(rv(h.c[0])===14){h.done=h2.done=1;}if(h.done||bv(h.c).t===21){h.done=1;bjNext();}}}
+  GB.renderMain();}
+function bjDeal(){J(-BJ.bet);BJ.paid=BJ.bet;BJ.h=[{c:[draw()],b:BJ.bet}];BJ.d=[draw()];BJ.h[0].c.push(draw());BJ.d.push(draw());BJ.hi=0;BJ.ph='play';BJ.msg='';
+  if(bv(BJ.h[0].c).t===21||bv(BJ.d).t===21){BJ.ph='dealer';bjSettle();}}
+function bjNext(){const i=BJ.h.findIndex(h=>!h.done);if(i>=0){BJ.hi=i;return;}BJ.ph='dealer';const bust=BJ.h.every(h=>bv(h.c).t>21);
+  const step=()=>{if(!bust&&bv(BJ.d).t<17){BJ.d.push(draw());GB.renderMain();later(step,700);}else bjSettle();};later(step,750);}
+function bjSettle(){const d=bv(BJ.d).t,dbj=d===21&&BJ.d.length===2;let out=0;
+  BJ.h.forEach(h=>{const p=bv(h.c).t,pbj=p===21&&h.c.length===2&&!h.sp;let w=0,m;
+    if(p>21)m='Überkauft';else if(pbj&&!dbj){w=Math.floor(h.b*2.5);m='Blackjack!';}else if(dbj&&!pbj)m='Dealer hat Blackjack';else if(d>21||p>d){w=h.b*2;m='Gewonnen';}else if(p===d){w=h.b;m='Unentschieden';}else m='Verloren';
+    h.res=m;h.w=w;out+=w;});
+  if(out)J(out);stat('bj',BJ.paid,out);BJ.ph='done';const net=out-BJ.paid;BJ.msg=net>0?'Gewinn: +'+nf(net)+' Jetons':net<0?'Verlust: '+nf(net)+' Jetons':'Einsatz zurück';GB.renderMain();}
+function vBJ(){const W=1640,H=800,cx=W/2,play=BJ.ph==='play',dealerShow=BJ.ph==='dealer'||BJ.ph==='done';
+  let f=`<div class="kab ktray" style="left:${cx-300}px;top:0">${[1000,1000,500,500,100,100,100,25,25,5,5,1,1].map(v=>`<div class="col">${chip(v,40).repeat(5)}</div>`).join('')}</div><div class="kab kshoe" style="left:${cx+350}px;top:18px">${card('??',60)}</div>`;
+  if(BJ.d.length){const dv=dealerShow?BJ.d:[BJ.d[0],'??'];f+=ab(cx,140,hand(dv,104,0,'bjd'),'translateX(-50%)')+ab(cx+80+BJ.d.length*44,200,`<span class="kvb">${dealerShow?bv(BJ.d).t:bv([BJ.d[0]]).t}</span>`,'none');}
+  f+=arcs(W,[[520,350,'BLACKJACK ZAHLT 3 ZU 2',42,1],[455,290,'Dealer zieht bis 16 und steht auf allen 17',22,.8]],[585,420]);
+  const pos=[152,121,90,59,28].map(t=>{const r=t*Math.PI/180;return [cx+690*Math.cos(r),640*Math.sin(r)];});
+  pos.forEach(([x,y],i)=>{const me=i===2,h2=i===3&&BJ.h[1];
+    if(me||h2){const h=me?BJ.h[0]:BJ.h[1],amt=h?h.b:BJ.bet;f+=`<div class="kab kspot ${me?'me':''}" ${me?'data-a="czbjadd"':''} style="left:${x-62}px;top:${y-62}px">${stack(amt,54)}</div>`;
+      if(h){const t=bv(h.c).t,cur=play&&BJ.h.length>1&&BJ.hi===(me?0:1);f+=ab(x,y-225,hand(h.c,86,0,'bjh'+(me?0:1)),'translateX(-50%)')+ab(x+56+h.c.length*26,y-150,`<span class="kvb ${h.res?(h.w>h.b||h.res==='Blackjack!'?'ok':h.w===h.b?'':'bad'):t>21?'bad':''}">${h.res?esc(h.res):t+(bv(h.c).soft&&t<21?' / '+(t-10):'')}</span>`,'none')+(cur?ab(x,y-250,'<span class="kvb">Am Zug</span>'):'');}
+      f+=`<div class="kup" style="left:${x}px;top:${y+150}px">${me?plq(GB.ME(),'#00a19c','Du · '+nf(S().j)+' Jetons'):plq('Hand 2','#00a19c','geteilt')}</div>`;}
+    else f+=`<div class="kab kspot" style="left:${x-62}px;top:${y-62}px;opacity:.5"></div><div class="kup" style="left:${x}px;top:${y+150}px"><div class="kpl free">Platz frei · Mehrspieler folgt</div></div>`;});
+  f+=`<div class="kup" style="left:${cx}px;top:4px">${plq('Croupier','#5a1515','Margaux')}</div>`;
+  const h=BJ.h[BJ.hi],t=h?bv(h.c):null;
+  let center=BJ.ph==='bet'?btn('Austeilen','czbjdeal',null,'g')+btn('Einsatz löschen','czbjclr'):play?btn('Karte','czbjhit',null,'g')+btn('Halten','czbjstand')+btn('Verdoppeln','czbjdbl',null,h.c.length===2&&S().j>=h.b?'':'off')+btn('Teilen','czbjsplit',null,BJ.h.length===1&&h.c.length===2&&v10(h.c[0])===v10(h.c[1])&&S().j>=h.b?'':'off'):BJ.ph==='done'?btn('Nochmal mit '+nf(BJ.bet)+' J','czbjdeal',null,'g')+btn('Neuer Einsatz','czbjclr'):'<span class="ksub" style="font-size:22px">Dealer spielt …</span>';
+  const left=t&&BJ.ph!=='bet'?`<span class="klb">Dein Blatt</span><div class="ksa" style="font-size:52px;font-weight:800;color:#f3e6bf;line-height:1">${t.t}${t.soft&&t.t<21?` <span style="font-size:26px;color:#b9a77a">/ ${t.t-10} weich</span>`:''}</div><div class="ksub" style="margin-top:6px;font-size:20px;color:${BJ.ph==='done'?'#f0d07a':'#b9a77a'}">${esc(BJ.msg||'Du bist dran')}</div>`:`<span class="klb">Einsatz</span><div class="ksa" style="font-size:52px;font-weight:800;color:#f3e6bf;line-height:1">${nf(BJ.bet)} J</div><div class="ksub" style="margin-top:6px">${esc(BJ.msg)}</div>`;
+  return stage(`<div class="kscene"><div class="kplane" style="--t:42deg;--sc:1.3;width:${W+70}px;height:${H+35}px;left:${(SW-W-70)/2}px;top:150px"><div class="krail" style="left:0;top:0;width:${W+70}px;height:${H+35}px;border-radius:0 0 50% 50%/0 0 100% 100%"><div class="kfelt" style="left:35px;top:0;width:${W}px;height:${H}px;border-radius:0 0 50% 50%/0 0 100% 100%">${f}</div></div></div></div>
+  <div class="khud"><div style="width:460px">${left}</div><div style="display:flex;gap:14px">${center}</div><div style="text-align:right">${chipSel([5,25,100,500],BJ.sel,'czbjsel')}<div class="ksub" style="margin-top:8px">Jeton wählen, dann auf deinen Kreis tippen</div></div></div>`);}
+/* ---------- Roulette ---------- */
+const RL={sel:5,b:{},prev:{},rot:0,spin:false,last:[],res:null,win:0,anim:null};
+const rlTot=b=>Object.values(b).reduce((a,x)=>a+x,0);
+function rlHit(k,n){if(k[0]==='n')return +k.slice(1)===n;if(n===0)return false;const i=+k.slice(1);
+  if(k[0]==='c')return n%3===[0,2,1][i];if(k[0]==='d')return Math.floor((n-1)/12)===i;return [n<=18,n%2===0,RED.includes(n),!RED.includes(n),n%2===1,n>=19][i];}
+const rlMul=k=>k[0]==='n'?36:k[0]==='c'||k[0]==='d'?3:2;
+function rlAct(a,id){if(RL.spin)return;const j=S().j;
+  if(a==='czrlsel')RL.sel=+id;
+  else if(a==='czrlb'){if(RL.res!=null){RL.res=null;}const t=rlTot(RL.b)+RL.sel;if(t>1000)return GB.toast('Höchstens 1.000 Jetons pro Drehung.');if(t>j)return GB.toast('Nicht genug Jetons.');RL.b[id]=(RL.b[id]||0)+RL.sel;}
+  else if(a==='czrlclr'){RL.b={};}
+  else if(a==='czrlrep'){const t=rlTot(RL.prev);if(!t)return;if(t>j)return GB.toast('Nicht genug Jetons.');RL.b=Object.assign({},RL.prev);RL.res=null;}
+  else if(a==='czrldbl'){const t=rlTot(RL.b)*2;if(!t)return;if(t>1000||t>j)return GB.toast('Das geht über dein Limit.');Object.keys(RL.b).forEach(k=>RL.b[k]*=2);}
+  else if(a==='czrlspin'){const t=rlTot(RL.b);if(!t)return GB.toast('Setz zuerst Jetons auf das Tableau.');if(t>j)return GB.toast('Nicht genug Jetons.');
+    J(-t);RL.prev=Object.assign({},RL.b);const n=rnd(37),i=ORD.indexOf(n),a2=360/37,p=(i+.5)*a2;const tgt=Math.ceil((RL.rot+1800+p)/360)*360-p;
+    RL.spin=true;RL.res=null;RL.anim=tgt;RL.from=RL.rot;RL.rot=tgt;
+    later(()=>{let w=0;Object.keys(RL.b).forEach(k=>{if(rlHit(k,n))w+=RL.b[k]*rlMul(k);});if(w)J(w);stat('rl',t,w);RL.last.unshift(n);RL.last=RL.last.slice(0,12);RL.res=n;RL.win=w;RL.lastBet=t;RL.b={};RL.spin=false;GB.renderMain();},4800);}
+  GB.renderMain();}
+function rlLayout(cw,ch){const b=RL.b,c=k=>b[k]?`<div class="kab" style="left:50%;top:50%;transform:translate(-30%,-30%)">${stack(b[k],40)}</div>`:'',w=k=>RL.res!=null&&rlHit(k,RL.res)?' win':'';
+  let h=`<div class="krl" style="width:${cw*14}px;height:${ch*4.4}px"><div class="cell${w('n0')}" data-a="czrlb" data-id="n0" style="left:0;top:0;width:${cw}px;height:${ch*3}px;background:#13804a66">0${c('n0')}</div>`;
+  for(let cc=0;cc<12;cc++)for(let r=0;r<3;r++){const n=3*(cc+1)-r;h+=`<div class="cell${w('n'+n)}" data-a="czrlb" data-id="n${n}" style="left:${(cc+1)*cw}px;top:${r*ch}px;width:${cw}px;height:${ch}px"><i style="background:${col(n)}">${n}</i>${c('n'+n)}</div>`;}
+  for(let r=0;r<3;r++)h+=`<div class="cell s${w('c'+r)}" data-a="czrlb" data-id="c${r}" style="left:${13*cw}px;top:${r*ch}px;width:${cw}px;height:${ch}px">2 zu 1${c('c'+r)}</div>`;
+  ['1–12','13–24','25–36'].forEach((t,i)=>h+=`<div class="cell s${w('d'+i)}" data-a="czrlb" data-id="d${i}" style="left:${(1+4*i)*cw}px;top:${3*ch}px;width:${4*cw}px;height:${ch*.7}px">${t}${c('d'+i)}</div>`);
+  ['1–18','Gerade','<span class="kdia" style="background:#b3201c"></span>','<span class="kdia" style="background:#161616"></span>','Ungerade','19–36'].forEach((t,i)=>h+=`<div class="cell s${w('o'+i)}" data-a="czrlb" data-id="o${i}" style="left:${(1+2*i)*cw}px;top:${3.7*ch}px;width:${2*cw}px;height:${ch*.7}px">${t}${c('o'+i)}</div>`);
+  return h+'</div>';}
+function vRL(){const t=rlTot(RL.b);
+  let h=ab(80,30,`<div style="display:flex;align-items:center;gap:10px"><span class="klb" style="margin-right:8px">Letzte Zahlen</span>${RL.last.length?RL.last.map((n,i)=>`<span class="knum" style="background:${col(n)};${i?'opacity:.8':'width:58px;height:58px;font-size:27px;box-shadow:0 0 0 3px #e3c26f'}">${n}</span>`).join(''):'<span class="ksub">noch keine</span>'}</div>`,'none');
+  h+=ab(70,110,wheel(700,RL.anim!=null?RL.from:RL.rot,!RL.spin,'rlw'),'none');
+  if(RL.res!=null&&!RL.spin)h+=ab(420,460,`<div style="text-align:center"><span class="knum" style="width:120px;height:120px;font-size:64px;background:${col(RL.res)};box-shadow:0 0 0 5px #e3c26f,0 20px 40px #000c">${RL.res}</span></div>`);
+  h+=`<div class="krail" style="left:820px;top:110px;width:1060px;height:520px;border-radius:28px"><div class="kfelt" style="left:22px;top:22px;width:1016px;height:476px;border-radius:16px">${ab(18,30,rlLayout(70,92),'none')}</div></div>`;
+  const res=RL.spin?'<span style="color:#f0d07a">Die Kugel rollt …</span>':RL.res!=null?(RL.win?`<span style="color:#5fd38d">${RL.res} · Gewinn ${nf(RL.win)} Jetons</span>`:`<span>${RL.res} · leider nichts</span>`):'Setz deine Jetons und dreh den Kessel';
+  h+=`<div class="kab kpanel" style="left:820px;top:660px;width:1060px;height:300px;padding:24px 30px;display:flex;justify-content:space-between"><div><span class="klb">Jeton wählen</span><div style="margin-top:24px">${chipSel([1,5,25,100,500],RL.sel,'czrlsel',66)}</div><div class="ksa" style="margin-top:22px;font-size:30px;font-weight:700;color:#f3e6bf">${res}</div><div class="ksub" style="margin-top:6px">Dein Einsatz: ${nf(t)} Jetons · Zahl zahlt 35 zu 1, Dutzend und Kolonne 2 zu 1, Farbe 1 zu 1</div></div>
+  <div style="display:grid;gap:12px;align-content:start;width:290px">${btn('Drehen','czrlspin',null,'g'+(RL.spin?' off':''))}${btn('Wiederholen','czrlrep',null,RL.spin?'off':'')}${btn('Verdoppeln','czrldbl',null,RL.spin?'off':'')}${btn('Löschen','czrlclr',null,RL.spin?'off':'')}</div></div>`;
+  return stage(h);}
+/* ---------- Lights Out ---------- */
+const LO={ph:'bet',bet:100,auto:0,m:1,cr:1,t0:0,cash:0,hist:[],mine:[],pts:[]};
+const K=.00016;
+function loAct(a,id){const j=S().j;
+  if(a==='czlob'){if(LO.ph==='run')return;LO.bet=+id;}
+  else if(a==='czlostart'){if(LO.ph==='run')return;const b=Math.floor(LO.bet);if(b<1||b>1000)return GB.toast('Einsatz 1 bis 1.000 Jetons.');if(b>j)return GB.toast('Nicht genug Jetons.');
+    J(-b);LO.cr=Math.max(1,Math.floor(.97/(1-rf())*100)/100);LO.ph='run';LO.t0=performance.now();LO.cash=0;LO.m=1;LO.pts=[[0,1]];LO.b=b;GB.renderMain();later(loTick,33);return;}
+  else if(a==='czlocash'){loCash();return;}
+  GB.renderMain();}
+function loCash(){if(LO.ph!=='run'||LO.cash)return;LO.cash=LO.m;J(Math.floor(LO.b*LO.m));loPaint();}
+function loTick(){if(LO.ph!=='run')return;const t=performance.now()-LO.t0;let m=Math.exp(K*t);
+  if(m>=LO.cr){LO.m=LO.cr;LO.ph='out';const w=LO.cash?Math.floor(LO.b*LO.cash):0;stat('lo',LO.b,w);LO.hist.unshift(LO.cr);LO.hist=LO.hist.slice(0,10);LO.mine.unshift({b:LO.b,cr:LO.cr,c:LO.cash,w});LO.mine=LO.mine.slice(0,6);GB.renderMain();return;}
+  LO.m=m;LO.pts.push([t,m]);if(LO.auto>1&&!LO.cash&&m>=LO.auto)loCash();loPaint();later(loTick,33);}
+function loPath(){const pts=LO.pts,tm=Math.max(6000,pts[pts.length-1][0]),mm=Math.max(2,LO.m);return pts.map(([t,m])=>(40+t/tm*940).toFixed(1)+','+(300-(m-1)/(mm-1)*260).toFixed(1)).join(' ');}
+function loPaint(){const e=document.getElementById('lom');if(!e)return;e.textContent=xf(LO.m);const t=performance.now()-LO.t0,on=Math.min(5,Math.floor(t/600)+1);
+  document.querySelectorAll('#lol .klt').forEach((l,i)=>l.classList.toggle('on',Math.floor(i/2)<on));
+  const pl=document.getElementById('lop');if(pl){const d=loPath();pl.setAttribute('points',d);document.getElementById('lof').setAttribute('points','40,300 '+d+' '+d.split(' ').pop().split(',')[0]+',300');const lp=d.split(' ').pop().split(',');const c=document.getElementById('loc');c.setAttribute('cx',lp[0]);c.setAttribute('cy',lp[1]);}
+  const b=document.getElementById('lobtn');if(b){b.textContent=LO.cash?'Ausgestiegen bei '+xf(LO.cash)+' · '+nf(Math.floor(LO.b*LO.cash))+' J':'Aussteigen · '+nf(Math.floor(LO.b*LO.m))+' Jetons';b.classList.toggle('off',!!LO.cash);}}
+function vLO(){const run=LO.ph==='run',out=LO.ph==='out';
+  let h=`<div class="kab" style="left:390px;top:20px;width:1140px;height:960px;border-radius:22px;border:1.5px solid #c9a24a88;background:radial-gradient(ellipse at 50% 30%,#2a1310,#0b0605 70%);box-shadow:0 30px 70px #000c"></div>`;
+  h+=ab(960,50,lights(run?Math.min(5,Math.floor((performance.now()-LO.t0)/600)+1):0,1),'translateX(-50%)');
+  h+=ab(960,380,`<div id="lom" class="ksa" style="font-size:190px;font-weight:800;line-height:1;color:${out?'#ff4a3d':'#f0d07a'};text-shadow:0 0 60px ${out?'#ff2a1a55':'#e6c87955'}">${out?xf(LO.cr):xf(LO.m)}</div>`);
+  h+=ab(960,500,`<div class="ksub" style="font-size:22px;letter-spacing:2px;color:${out?'#ff8a7a':'#b9a77a'}">${out?(LO.cash?'Lights out! Du bist rechtzeitig bei '+xf(LO.cash)+' ausgestiegen: +'+nf(Math.floor(LO.b*LO.cash)-LO.b)+' J':'Lights out! Zu spät, der Einsatz ist weg.'):run?'Die Lichter können jederzeit ausgehen · steig vorher aus':'Setz deinen Einsatz und starte die Ampel'}</div>`);
+  const d=LO.pts.length?loPath():'40,300';
+  h+=`<svg class="kab" style="left:440px;top:540px" width="1040" height="310"><defs><linearGradient id="logf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6c879" stop-opacity=".35"/><stop offset="1" stop-color="#e6c879" stop-opacity="0"/></linearGradient></defs>${[0,1,2,3].map(i=>`<line x1="40" x2="1000" y1="${40+i*86.6}" y2="${40+i*86.6}" stroke="#ffffff14"/>`).join('')}<polygon id="lof" points="40,300 ${d} ${d.split(' ').pop().split(',')[0]},300" fill="url(#logf)"/><polyline id="lop" points="${d}" fill="none" stroke="${out?'#ff4a3d':'#f0d07a'}" stroke-width="5" stroke-linecap="round"/><circle id="loc" cx="${d.split(' ').pop().split(',')[0]}" cy="${d.split(' ').pop().split(',')[1]}" r="11" fill="#fff6dc" stroke="#e6c879" stroke-width="4"/></svg>`;
+  h+=ab(960,915,run?`<div id="lobtn" class="kbtn g ${LO.cash?'off':''}" data-a="czlocash" style="font-size:34px;padding:18px 70px;letter-spacing:3px">Aussteigen</div>`:`<div class="kbtn g" data-a="czlostart" style="font-size:34px;padding:18px 70px;letter-spacing:3px">Ampel starten · ${nf(LO.bet)} J</div>`);
+  h+=`<div class="kab kpanel" style="left:20px;top:20px;width:350px;padding:24px"><span class="klb">Dein Einsatz</span><input id="lobet" class="kin" type="number" min="1" max="1000" value="${LO.bet}" ${run?'disabled':''} style="margin:8px 0 14px"><div style="margin-bottom:22px">${chipSel([5,25,100,500],LO.bet,'czlob',54)}</div>
+  <span class="klb">Auto-Ausstieg bei</span><input id="loauto" class="kin" placeholder="aus" value="${LO.auto?String(LO.auto).replace('.',','):''}" style="margin:8px 0 22px"><span class="klb">Letzte Runden</span><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">${LO.hist.map(v=>`<span class="kbt" style="background:${v<1.5?'#5a1515':v<3?'#2a2016':'#1f5a35'}">${xf(v)}</span>`).join('')||'<span class="ksub">noch keine</span>'}</div></div>`;
+  h+=`<div class="kab kpanel" style="right:20px;top:20px;width:350px;padding:24px"><span class="klb">So geht's</span><p class="ksub" style="line-height:1.5;margin:8px 0 18px">Die Startampel geht an, der Multiplikator steigt. Steig aus, bevor die Lichter ausgehen. Wer drin bleibt, verliert den Einsatz.</p><span class="klb">Deine letzten Runden</span>${LO.mine.map(r=>`<div style="display:flex;justify-content:space-between;margin-top:10px;font:700 20px var(--f-display)"><span style="color:#b9a77a">${nf(r.b)} J · aus bei ${xf(r.cr)}</span><span style="color:${r.w?'#5fd38d':'#ff6a5a'}">${r.w?'+'+nf(r.w-r.b):'−'+nf(r.b)}</span></div>`).join('')||'<p class="ksub">noch keine</p>'}</div>`;
+  return stage(h,'radial-gradient(ellipse at 50% 30%,#2a1310 0%,#120807 60%,#070302 100%)');}
+/* ---------- Poker (Texas Hold'em gegen 5 Croupier-Spieler) ---------- */
+const BOTN=['Lucien','Margaux','Henri','Céline','Marcel'],BOTC=['#b5651d','#8e44ad','#2e86c1','#c0392b','#16a085'];
+const PK={seated:false,seats:[],btn:0,deck:[],board:[],street:0,cur:-1,cb:0,minR:20,pot:0,ph:'idle',log:'',sb:10,bb:20,buy:1000,timer:null};
+const CAT=['Höchste Karte','Ein Paar','Zwei Paare','Drilling','Straße','Flush','Full House','Vierling','Straight Flush'],B5=759375;
+function ev5(c){const r=c.map(rv).sort((a,b)=>b-a),fl=c.every(x=>x.slice(-1)===c[0].slice(-1)),cnt={};r.forEach(x=>cnt[x]=(cnt[x]||0)+1);
+  const g=Object.keys(cnt).map(Number).sort((a,b)=>cnt[b]-cnt[a]||b-a),u=[...new Set(r)];let st=0;
+  if(u.length===5){if(u[0]-u[4]===4)st=u[0];else if(u.join()==='14,5,4,3,2')st=5;}
+  let cat,tb;if(st&&fl){cat=8;tb=[st];}else if(cnt[g[0]]===4){cat=7;tb=g;}else if(cnt[g[0]]===3&&cnt[g[1]]===2){cat=6;tb=g;}else if(fl){cat=5;tb=r;}else if(st){cat=4;tb=[st];}else if(cnt[g[0]]===3){cat=3;tb=g;}else if(cnt[g[0]]===2&&cnt[g[1]]===2){cat=2;tb=g;}else if(cnt[g[0]]===2){cat=1;tb=g;}else{cat=0;tb=r;}
+  let s=cat;for(let i=0;i<5;i++)s=s*15+(tb[i]||0);return s;}
+function best(c){if(c.length<5)return 0;let b=0;const n=c.length;for(let m=0;m<(1<<n);m++){let k=0;for(let i=0;i<n;i++)if(m>>i&1)k++;if(k!==5)continue;const f=[];for(let i=0;i<n;i++)if(m>>i&1)f.push(c[i]);b=Math.max(b,ev5(f));}return b;}
+const me=()=>PK.seats[0];
+function nx(i){for(let k=1;k<=6;k++){const j=(i+k)%6,p=PK.seats[j];if(!p.fold&&!p.allin)return j;}return -1;}
+function post(i,a){const p=PK.seats[i],x=Math.max(0,Math.min(a,p.st));p.st-=x;p.bet+=x;p.inn+=x;PK.pot+=x;if(p.st===0)p.allin=true;}
+function pkSync(){S().pk=PK.seated?me().st:0;GB.save();}
+function pkSit(){const n=PK.buy;if(n>S().j)return GB.toast('Nicht genug Jetons für '+nf(n)+'. Hol dir welche an der Kasse.');J(-n);PK.seats=[{n:GB.ME(),me:1,st:n,col:'#00a19c'}].concat(BOTN.map((x,i)=>({n:x,st:2000,col:BOTC[i]})));PK.seated=true;PK.btn=rnd(6);pkSync();pkHand();}
+function pkHand(){clearTimeout(PK.timer);PK.seats.forEach(p=>{if(!p.me&&p.st<PK.bb*2)p.st=2000;Object.assign(p,{c:[],bet:0,inn:0,fold:false,allin:false,acted:false,best:0,win:0,last:''});});
+  if(me().st<=0){PK.ph='bust';GB.renderMain();return;}
+  PK.deck=deck(1);PK.board=[];PK.street=0;PK.pot=0;PK.ph='hand';PK.btn=(PK.btn+1)%6;const sb=(PK.btn+1)%6,bb=(sb+1)%6;post(sb,PK.sb);post(bb,PK.bb);PK.seats[sb].last='Small Blind';PK.seats[bb].last='Big Blind';PK.cb=PK.bb;PK.minR=PK.bb;PK.nr=0;
+  for(let r=0;r<2;r++)PK.seats.forEach(p=>p.c.push(PK.deck.pop()));PK.log='Neue Hand · Blinds 10/20';PK.cur=nx(bb);pkSync();pkRun();}
+function pkRun(){GB.renderMain();const p=PK.seats[PK.cur];if(PK.ph==='hand'&&p&&!p.me){clearTimeout(PK.timer);PK.timer=later(()=>pkBot(PK.cur),800);}}
+function pkDo(i,t,to){const p=PK.seats[i];let msg;
+  if(t==='fold'){p.fold=true;msg='passt';}
+  else if(t==='call'){const need=PK.cb-p.bet;post(i,need);msg=need?(p.allin?'geht all-in':'geht mit '+nf(need)):'checkt';}
+  else{to=Math.min(to,p.bet+p.st);const by=to-PK.cb;if(by>=PK.minR)PK.minR=by;post(i,to-p.bet);if(p.bet>PK.cb){PK.cb=p.bet;PK.nr=(PK.nr||0)+1;PK.seats.forEach(q=>{if(q!==p)q.acted=false;});}msg=p.allin?'geht all-in ('+nf(p.bet)+')':'erhöht auf '+nf(p.bet);}
+  p.acted=true;p.last=msg;PK.log=p.n+' '+msg;if(p.me)pkSync();pkNext();}
+function pkNext(){const live=PK.seats.filter(p=>!p.fold);if(live.length===1)return pkEnd(live[0]);
+  const can=live.filter(p=>!p.allin),done=can.every(p=>p.acted&&p.bet===PK.cb)||(can.length<=1&&can.every(p=>p.bet>=PK.cb));
+  if(!done){PK.cur=nx(PK.cur);return pkRun();}
+  PK.seats.forEach(p=>{p.bet=0;p.acted=false;if(!p.fold&&!p.allin)p.last='';});PK.cb=0;PK.minR=PK.bb;PK.nr=0;
+  if(PK.street===3)return pkShow();
+  PK.street++;PK.board.push(...PK.deck.splice(-(PK.street===1?3:1)));PK.log=['','Flop','Turn','River'][PK.street];
+  if(can.length<=1){PK.cur=-1;GB.renderMain();PK.timer=later(pkNext,1200);return;}
+  PK.cur=nx(PK.btn);pkRun();}
+function pkEnd(w){clearTimeout(PK.timer);w.st+=PK.pot;w.win=PK.pot;PK.log=w.n+' gewinnt '+nf(PK.pot)+' Jetons, alle anderen haben gepasst';PK.ph='show';PK.cur=-1;pkFin();}
+function pkShow(){const live=PK.seats.filter(p=>!p.fold);live.forEach(p=>p.best=best(p.c.concat(PK.board)));
+  const lv=[...new Set(PK.seats.map(p=>p.inn).filter(x=>x>0))].sort((a,b)=>a-b);let prev=0;
+  lv.forEach(L=>{const part=PK.seats.reduce((s,p)=>s+Math.max(0,Math.min(p.inn,L)-prev),0),el=live.filter(p=>p.inn>=L);if(el.length&&part){const tp=Math.max(...el.map(p=>p.best)),ws=el.filter(p=>p.best===tp),sh=Math.floor(part/ws.length);ws.forEach((x,i)=>x.win+=sh+(i===0?part-sh*ws.length:0));}prev=L;});
+  PK.seats.forEach(p=>p.st+=p.win);const ws=PK.seats.filter(p=>p.win>0);PK.log=ws.map(p=>p.n+' gewinnt '+nf(p.win)+' mit '+CAT[Math.floor(p.best/B5)]).join(' · ');PK.ph='show';PK.cur=-1;pkFin();}
+function pkFin(){stat('pk',me().inn,me().win);pkSync();GB.renderMain();}
+function pkBot(i){if(PK.ph!=='hand'||PK.cur!==i)return;const p=PK.seats[i],call=PK.cb-p.bet,pot=PK.pot;let s;
+  if(PK.street===0){const r=p.c.map(rv).sort((a,b)=>b-a),pr=r[0]===r[1],su=p.c[0].slice(-1)===p.c[1].slice(-1);s=(r[0]+r[1]-4)/24+(pr?.3:0)+(su?.05:0)+(r[0]-r[1]<3?.03:0);}
+  else{const cat=Math.floor(best(p.c.concat(PK.board))/B5),bc=PK.board.length===5?Math.floor(ev5(PK.board)/B5):0;s=[.12,.4,.6,.72,.8,.84,.9,.96,1][cat]-(cat===bc&&cat>0?.25:0);}
+  s+=(rf()-.5)*.24;const rz=(PK.nr||0)<2;
+  if(call===0){if(rz&&s>.62&&rf()<.55)return pkDo(i,'raise',PK.cb+Math.max(PK.minR,Math.round(pot*(.4+rf()*.4))));return pkDo(i,'call');}
+  if(s<call/(pot+call)+.08&&s<.5&&rf()<.85)return pkDo(i,'fold');
+  if(call>p.st*.35&&s<.75&&rf()<.8)return pkDo(i,'fold');
+  if(rz&&s>.78&&rf()<.45)return pkDo(i,'raise',PK.cb+Math.max(PK.minR,Math.round(pot*.7)));
+  pkDo(i,'call');}
+function pkAct(a,id){const m=PK.seated?me():null;
+  if(a==='czpkbuy'){PK.buy=+id;GB.renderMain();return;}
+  if(a==='czpksit'){if(!PK.seated)pkSit();return;}
+  if(a==='czpkleave'){if(PK.ph==='hand'&&!m.fold)return GB.toast('Erst nach der Hand aufstehen oder vorher passen.');clearTimeout(PK.timer);J(m.st);PK.seated=false;PK.ph='idle';pkSync();GB.renderMain();return;}
+  if(a==='czpknext'){if(PK.seated&&PK.ph!=='hand')pkHand();return;}
+  if(a==='czpkrebuy'){if(PK.buy>S().j)return GB.toast('Nicht genug Jetons.');J(-PK.buy);m.st+=PK.buy;pkSync();pkHand();return;}
+  if(PK.ph!=='hand'||PK.cur!==0)return;
+  if(a==='czpkf')pkDo(0,'fold');else if(a==='czpkc')pkDo(0,'call');
+  else if(a==='czpkr'){let to=id==='inp'?+((document.getElementById('pkr')||{}).value||0):+id;to=Math.min(Math.max(to,PK.cb+PK.minR),m.bet+m.st);pkDo(0,'raise',to);}}
+function vPK(){const cx=960,cy=480;let h=`<div class="krail" style="left:${cx-760}px;top:${cy-380}px;width:1520px;height:760px;border-radius:50%"><div class="kfelt" style="left:36px;top:36px;width:1448px;height:688px;border-radius:50%"></div></div>`;
+  h+=ab(cx,cy+165,`<div class="kpal" style="font-size:25px;letter-spacing:9px;color:#e3c26f99;white-space:nowrap">TEXAS HOLD'EM · BLINDS 10/20</div>`);
+  if(!PK.seated){h+=ab(cx,cy,`<div class="kpanel" style="padding:30px 40px;text-align:center"><div class="kpal" style="font-size:40px;color:#e6c879;letter-spacing:3px">Platz nehmen</div><p class="ksub" style="margin:8px 0 20px">Du spielst gegen fünf Croupier-Spieler. Wähle, wie viele Jetons du an den Tisch mitnimmst.</p><div style="display:flex;gap:12px;justify-content:center;margin-bottom:18px">${[400,1000,2000].map(n=>btn(nf(n)+' J','czpkbuy',n,PK.buy===n?'g':'')).join('')}</div>${btn('Hinsetzen mit '+nf(PK.buy)+' Jetons','czpksit',null,'g')}<p class="ksub" style="margin-top:14px">Beim Aufstehen gehen deine Jetons vom Tisch zurück in deinen Bestand.</p></div>`);return stage(h);}
+  const show=PK.ph!=='hand',board=PK.board;
+  h+=ab(cx,cy-120,`<div style="display:flex;align-items:flex-end;gap:12px">${stack(PK.pot,44)}<div style="margin-left:6px"><span class="klb">Pot</span><div class="ksa" style="font-size:34px;font-weight:800;color:#f3e6bf;line-height:1">${nf(PK.pot)} J</div></div></div>`);
+  h+=ab(cx,cy+25,`<div style="display:flex;gap:14px">${[0,1,2,3,4].map(i=>board[i]?card(board[i],100,0,i>=(SEEN.pkb||0)?'nw':'',(i-(SEEN.pkb||0))*.15):'<div class="kslot" style="--w:100px"></div>').join('')}</div>`);SEEN.pkb=board.length;
+  h+=ab(cx,cy+108,`<div class="kpal" style="font-size:22px;font-style:italic;color:#f3e6bf;white-space:nowrap;max-width:1100px;overflow:hidden;text-overflow:ellipsis">${esc(PK.log)}</div>`);
+  [90,150,210,270,330,30].forEach((ang,i)=>{const p=PK.seats[i],r=ang*Math.PI/180,x=cx+830*Math.cos(r),y=cy+430*Math.sin(r),g=k=>[cx+(x-cx)*k,cy+(y-cy)*k];
+    const sub=p.fold?'Passt':p.allin&&!show?'All-in':PK.cur===i?(p.me?'Du bist dran':'Denkt nach …'):p.win?'+'+nf(p.win)+' J':nf(p.st)+' J'+(p.last?' · '+p.last:'');
+    h+=ab(x,y,plq(p.me?p.n:p.n,p.col,esc(sub),(PK.cur===i?'cur ':'')+(p.fold?'dim':'')));
+    if(!p.me&&!p.fold&&p.c.length){const[q1,q2]=g(.66);h+=ab(q1,q2,hand(show&&PK.seats.filter(z=>!z.fold).length>1?p.c:['??','??'],60),`translate(-50%,-50%) rotate(${ang-90}deg)`);}
+    if(p.bet){const[q1,q2]=g(.45);h+=ab(q1,q2,`<div style="display:flex;align-items:center;gap:8px">${stack(p.bet,34)}<span class="kbt">${nf(p.bet)}</span></div>`);}
+    if(i===PK.btn){const[q1,q2]=g(.56);h+=ab(q1+70,q2,'<div class="kdbtn">D</div>');}});
+  const m=me();if(m.c.length)h+=ab(cx,cy+300,hand(m.c,118,6,'pkme'),'translate(-50%,-50%)',m.fold?'opacity:.4':'');
+  if(m.c.length&&board.length&&!m.fold)h+=ab(cx-150,cy+300,`<span class="kvb">${CAT[Math.floor(best(m.c.concat(board))/B5)]}</span>`,'translate(-100%,-50%)');
+  let panel='';
+  if(PK.ph==='hand'&&PK.cur===0){const call=PK.cb-m.bet,mn=Math.min(PK.cb+PK.minR,m.bet+m.st),mx=m.bet+m.st,half=Math.min(mx,Math.max(mn,PK.cb+Math.round(PK.pot/2))),pot=Math.min(mx,Math.max(mn,PK.cb+PK.pot));
+    panel=`<div style="display:flex;justify-content:space-between;align-items:center"><div class="ksa" style="font-size:22px;font-weight:700;color:#f3e6bf">Erhöhen auf <span id="pkrl">${nf(mn)}</span> J</div><div style="display:flex;gap:8px">${btn('½ Pot','czpkr',half,'s')}${btn('Pot','czpkr',pot,'s')}${btn('All-in','czpkr',mx,'s')}</div></div><input id="pkr" type="range" min="${mn}" max="${mx}" step="10" value="${mn}" style="width:100%;margin:14px 0;accent-color:#e6c879"><div style="display:flex;gap:12px">${btn('Passen','czpkf',null,'')}${btn(call?'Mitgehen '+nf(Math.min(call,m.st)):'Checken','czpkc',null,'')}${btn('Erhöhen','czpkr','inp','g')}</div>`;}
+  else if(PK.ph==='show')panel=`<div class="ksa" style="font-size:22px;font-weight:700;color:#f3e6bf;margin-bottom:12px">Hand vorbei · du hast ${nf(m.st)} J am Tisch</div><div style="display:flex;gap:12px">${btn('Nächste Hand','czpknext',null,'g')}${btn('Aufstehen','czpkleave')}</div>`;
+  else if(PK.ph==='bust')panel=`<div class="ksa" style="font-size:22px;font-weight:700;color:#f3e6bf;margin-bottom:12px">Keine Jetons mehr am Tisch</div><div style="display:flex;gap:12px">${btn('Nachkaufen '+nf(PK.buy)+' J','czpkrebuy',null,'g')}${btn('Aufstehen','czpkleave')}</div>`;
+  else panel=`<div class="ksub" style="font-size:20px;margin-bottom:12px">Warte auf die anderen …</div>${btn('Aufstehen','czpkleave',null,m.fold?'':'off')}`;
+  h+=`<div class="kab kpanel" style="right:24px;bottom:20px;width:560px;padding:18px 20px">${panel}</div>`;
+  h+=ab(30,960,`<div class="kpanel" style="padding:12px 18px"><span class="klb">Am Tisch</span><div class="ksa" style="font-size:30px;font-weight:800;color:#f3e6bf">${nf(m.st)} J</div></div>`,'translate(0,-100%)');
+  return stage(h);}
+/* ---------- Hover-Animationen der Tabs ---------- */
+const HEL='<svg viewBox="0 0 24 20" fill="currentColor"><path d="M2 13C2 6 7 2 13 2c6 0 9 4 9 8v3c0 1.5-1 2-2 2H4c-1 0-2-.6-2-2z"/><path d="M11 7h10c.8 0 1 .6 1 1.4V10H12.5C11 10 10.5 8.5 11 7z" fill="#111"/><path d="M3 12h9" stroke="#fff" stroke-width="1.2" opacity=".6"/></svg>';
+function fxOf(t){const ic=n=>window.ico?ico(n):'';
+  return {acc:['#00d2be',`<span class="fx-car">${CAR}</span>`],hub:['#ffd34d',`<span class="fx-pop">${ic('trophy')}</span><span class="fx-spark" style="left:18%;top:20%"></span><span class="fx-spark" style="left:55%;top:12%;animation-delay:.3s"></span><span class="fx-spark" style="left:80%;top:55%;animation-delay:.6s"></span>`],
+  mkt:['#3ddc84','<span class="fx-bars"><i></i><i></i><i></i><i></i><i></i><i></i></span>'],drv:['#ff5a4e',`<span class="fx-pop">${HEL}</span>`],rank:['#ffb400',`<span class="fx-drop">${ic('crown')}</span>`],
+  home:['#6cb6ff',`<span class="fx-pop">${ic('house')}</span>`],vault:['#f0c14b','<span class="fx-coin">€</span>'],shop:['#ff7ab6',`<span class="fx-swing">${ic('shopping-bag')}</span>`],
+  casino:['#ffd36b','<span class="fx-shine"></span><span class="fx-die" style="--x:46px;--r:380deg"><i style="left:3px;top:3px"></i><i style="left:7.2px;top:7.2px"></i><i style="right:3px;bottom:3px"></i></span><span class="fx-die d2" style="--x:24px;--r:-290deg"><i style="left:3px;top:3px"></i><i style="right:3px;top:3px"></i><i style="left:3px;bottom:3px"></i><i style="right:3px;bottom:3px"></i></span>']}[t];}
+function navFx(){document.querySelectorAll('#pnav button').forEach(b=>{if(b.querySelector('.pfx'))return;const f=fxOf(b.dataset.tab);if(!f)return;b.style.setProperty('--hc',f[0]);b.insertAdjacentHTML('beforeend','<span class="pfx" aria-hidden="true">'+f[1]+'</span>');});
+  if(!document.getElementById('czbg')){const d=document.createElement('div');d.id='czbg';document.body.prepend(d);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',navFx);else navFx();
+})();

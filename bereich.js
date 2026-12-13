@@ -161,6 +161,7 @@ function blank(){return {cash:0,ledger:[],hold:{},life:{houses:[],house:null,car
 /* ---------- Server (Supabase, Frankfurt): Spielstand, Überweisungen, öffentliche Profile ----------
    Anonyme Anmeldung je Gerät, Fahrer wird per Zugangscode verknüpft (claim_driver). Der Schlüssel unten ist der öffentliche „publishable“-Key. */
 var SB_URL='https://vrcofsvkwnauopitufbi.supabase.co',SB_KEY='sb_publishable_zoC5b-PDcL0FT6MnL7FMNw_kNTcREWl',ONLINE=false,PROFILES={},pushT=null;
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&localStorage.getItem('gfl-offline'))SB_URL='http://127.0.0.1:9';
 function sbAuth(){
   var s=ls('gfl-sb');if(s&&s.at&&s.exp>Date.now()+60000)return Promise.resolve(s);
   var H={apikey:SB_KEY,'Content-Type':'application/json'};
@@ -279,7 +280,7 @@ function hud(){
   var h=document.getElementById('hud');
   if(!ME){h.innerHTML='<button class="login-btn" data-a="who">Anmelden</button>';return;}
   var d=D(ME),t=d&&T(d.t0)||{color:'#4A505C',name:'ohne Team'};
-  var L=[['acc','Übersicht'],['hub','Trophäen'],['mkt','Börse'],['bets','Wetten'],['drv','Fahrer'],['rank','Rangliste'],['home','Zuhause & Garage'],['vault','Tresor & Gold'],['shop','Shop']];
+  var L=[['acc','Übersicht'],['hub','Trophäen'],['mkt','Börse'],['drv','Fahrer'],['rank','Rangliste'],['home','Zuhause & Garage'],['vault','Tresor & Gold'],['shop','Shop'],['casino','Glücksspiel']];
   h.innerHTML='<details class="my-menu"><summary class="me-chip" title="Mein Bereich"><span class="ava" style="--tc:'+t.color+'">'+ini(ME)+'</span><div><em>Mein Bereich</em><b>'+esc(ME)+'</b></div><span class="caret">▾</span></summary>'+
     '<div class="my-drop"><div class="my-hd"><b>'+esc(ME)+'</b><span>Konto '+eur(Math.round(P.cash))+'</span></div>'+L.map(function(l){return '<button data-a="tab" data-id="'+l[0]+'"'+(V.tab===l[0]?' class="on"':'')+'>'+esc(l[1])+'</button>';}).join('')+
     '<a href="index.html#championship">Zur Website</a><button class="out" data-a="logout">Abmelden</button></div></details>'+
@@ -305,7 +306,7 @@ function vAcc(){
     (SEA.noSalary?cell('banknote','Festgehalt','–','in der '+esc(SEA.name)+' ausgesetzt'):cell('banknote','Festgehalt',mio(fs.sum),eur(Math.round(fs.sum/raceCount()))+' pro Rennen','',fs.r&&fs.rt!=null?t.name+': '+eur(fs.r[0])+' bis '+eur(fs.r[1])+', Ø-Bewertung '+fmtP(Math.round(fs.rt*10)/10):'Noch keine Bewertung: Einstiegsgehalt'))+
     (SEA.noTeams?cell('trophy','Titelbonus',mio(wdcBonus()),'für den Meister der '+esc(SEA.name)):cell('star','Punkte-Bonus',mio(sp/2*ptRate()),'am Saisonende ('+fmtP(sp)+' Pkt)'))+'</div></section>';
   var q=function(tab,ic,lb,c){return '<button class="cb-q" data-a="tab" data-id="'+tab+'"><span class="cb-qi '+c+'">'+ico(ic)+'</span>'+lb+'</button>';};
-  h+='<div class="cb-quick">'+q('mkt','chart-candlestick','Börse','blue')+q('hub','trophy','Trophäen','gold')+q('bets','dices','Wetten','red')+q('home','house','Zuhause','violet')+q('shop','shopping-bag','Shop','ok')+q('drv','send','Überweisen','')+'</div>';
+  h+='<div class="cb-quick">'+q('mkt','chart-candlestick','Börse','blue')+q('hub','trophy','Trophäen','gold')+q('casino','dices','Glücksspiel','red')+q('home','house','Zuhause','violet')+q('shop','shopping-bag','Shop','ok')+q('drv','send','Überweisen','')+'</div>';
   h+=achStrip();
   var lic=function(l){return /Punkte|Bonus|Weltmeister/.test(l)?['medal','gold']:/Gehalt|Startgeld/.test(l)?['banknote','ok']:/Kauf|Verkauf|Aktie/.test(l)?['trending-up','blue']:/Dividende/.test(l)?['coins','violet']:/berweis/.test(l)?['send','']:['receipt',''];};
   var rt=nr&&nr.date?new Date(nr.date+'T'+(nr.time||'20:00')+':00').getTime():0;
@@ -619,6 +620,7 @@ function ob(step,who){
 /* ---------- Aktionen ---------- */
 function track(a,id){if(!ME||!P)return;var u=P.use||(P.use={t:{},a:{},d:{}});if(a==='tab')u.t[id]=(u.t[id]||0)+1;else u.a[a]=(u.a[a]||0)+1;var dk=new Date().toISOString().slice(0,10);u.d[dk]=(u.d[dk]||0)+1;var ks=Object.keys(u.d).sort();while(ks.length>90)delete u.d[ks.shift()];u.last=Date.now();save();}
 function act(a,id){track(a,id);
+  if(a.slice(0,2)==='cz'&&window.czAct){czAct(a,id);return;}
   if(a==='who'){ob('who');return;}
   if(a==='guest'){ob('guest');return;}
   if(a==='close'){ob();return;}
@@ -660,7 +662,7 @@ function act(a,id){track(a,id);
   if(a==='logout'){ME=null;P=null;ls('gfl-bereich-me',null);try{localStorage.setItem('gfl-gast','1');}catch(e){}V.tab='acc';render();return;}
   if(a==='area'){V.tab='acc';V.visit=null;render();scrollTo(0,0);return;}
   if(a==='tabsel'){V.sel=id;V.tab='mkt';V.visit=null;V.edit=false;render();scrollTo(0,0);if(innerWidth<980){var dh0=document.querySelector('.det-head');if(dh0){var hh0=(document.querySelector('header.top')||{offsetHeight:0}).offsetHeight;window.scrollTo(0,dh0.getBoundingClientRect().top+scrollY-hh0-10);}}return;}
-  if(a==='tab'){V.tab=id;V.visit=null;V.edit=false;render();scrollTo(0,0);if(id==='acc')whatsNew();return;}
+  if(a==='tab'){if(id==='bets'){id='casino';V.cz='bets';}V.tab=id;V.visit=null;V.edit=false;render();scrollTo(0,0);if(id==='acc')whatsNew();return;}
   if(a==='sel'){V.sel=id;render();if(innerWidth<980){var dh=document.querySelector('.det-head');if(dh){var hh=(document.querySelector('header.top')||{offsetHeight:0}).offsetHeight;window.scrollTo(0,dh.getBoundingClientRect().top+scrollY-hh-10);}}return;}
   if(a==='cat'){V.cat=id;}
   if(a==='goshop'){V.cat=id;V.tab='shop';V.visit=null;}
@@ -706,14 +708,15 @@ function act(a,id){track(a,id);
 /* ---------- Rendern ---------- */
 function render(){document.querySelectorAll('#pnav button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===V.tab);});hud();renderMain();}
 function renderMain(){if(ME&&P)achCheck();
-  var M={acc:vAcc,hub:vHub,home:vHome,vault:vVault,mkt:vMkt,shop:vShop,bets:vBets,drv:vDrivers,rank:vRank};
+  var M={acc:vAcc,hub:vHub,home:vHome,vault:vVault,mkt:vMkt,shop:vShop,bets:function(){V.tab='casino';V.cz='bets';return window.vCasino?vCasino():vBets();},casino:function(){return window.vCasino?vCasino():'';},drv:vDrivers,rank:vRank};
   document.getElementById('main').innerHTML=(M[V.tab]||vAcc)();
   document.querySelectorAll('.bet-f').forEach(function(el){el.addEventListener('change',function(){var k=el.dataset.k;V.bet[k]=k==='stake'?Math.max(0,Math.floor(+el.value||0)):el.value;if(k==='type')V.bet.who='';renderMain();});});
   var gq=document.getElementById('gq');if(gq)gq.addEventListener('change',function(){V.gq=Math.max(1,Math.floor(+gq.value||1));renderMain();});
   var q=document.getElementById('qty');if(q)q.addEventListener('input',function(){V.qty=Math.max(0,Math.floor(+q.value||0));document.getElementById('sum').innerHTML=sumHtml(selT());});
+  if(window.czAfter)czAfter();
   var vs=document.getElementById('visitSel');if(vs)vs.addEventListener('change',function(){V.visit=vs.value||null;V.edit=false;renderMain();});
 }
-window.addEventListener('hashchange',function(){var t=(location.hash||'').slice(1);if(t==='logout')act('logout');else if(['acc','hub','home','vault','mkt','shop','bets','drv','rank'].indexOf(t)>=0&&t!==V.tab)act('tab',t);});
+window.addEventListener('hashchange',function(){var t=(location.hash||'').slice(1);if(t==='logout')act('logout');else if(['acc','hub','home','vault','mkt','shop','bets','drv','rank','casino'].indexOf(t)>=0&&t!==V.tab)act('tab',t);});
 document.addEventListener('click',function(e){
   var o=document.querySelectorAll('details.my-menu[open]');for(var i=0;i<o.length;i++)if(!o[i].contains(e.target)||e.target.closest('.my-drop button'))o[i].removeAttribute('open');
   var tb=e.target.closest('#pnav button');if(tb){act('tab',tb.dataset.tab);return;}
@@ -870,11 +873,12 @@ function vRank(){
   return h;
 }
 
+window.GB={P:function(){return P;},ME:function(){return ME;},V:V,money:money,save:save,toast:toast,esc:esc,eur:eur,render:render,renderMain:renderMain,vBets:vBets,ob:ob};
 function start(){
   var bust='?t='+Date.now();
   Promise.all([fetch('daten.json'+bust).then(function(r){return r.json();}),fetch('marktwerte.json'+bust).then(function(r){return r.json();}),fetch('bereich-codes.json'+bust).then(function(r){return r.json();}).catch(function(){return {};}),fetch('bewertung.json'+bust).then(function(r){return r.json();}).catch(function(){return {};})])
   .then(function(res){DATA=res[0];MWD=res[1];CODES=res[2];BEW=res[3]||{};build();
-    var m=ls('gfl-bereich-me');var tab=(location.hash||'').slice(1);if(['acc','hub','home','vault','mkt','shop','bets','drv','rank'].indexOf(tab)>=0)V.tab=tab;
+    var m=ls('gfl-bereich-me');var tab=(location.hash||'').slice(1);if(['acc','hub','home','vault','mkt','shop','bets','drv','rank','casino'].indexOf(tab)>=0)V.tab=tab==='bets'?'casino':tab;if(tab==='bets')V.cz='bets';
     loadProfiles();
     if(m&&D(m)){sb('/rest/v1/players?select=state&name=eq.'+encodeURIComponent(m)).then(function(rows){if(rows&&rows.length){ONLINE=true;login(m,rows[0].state);}else{ME=null;ls('gfl-bereich-me',null);render();ob('code',m);var e=document.getElementById('codeerr');if(e)e.textContent='Bitte einmal deinen Code eingeben: Mein Bereich speichert jetzt auf dem GFL-Server. Bist du auf einem anderen Gerät angemeldet, wird dieses dort abgemeldet.';}})
       .catch(function(){login(m);toast('Server gerade nicht erreichbar, Spielstand nur auf diesem Gerät.');});}
