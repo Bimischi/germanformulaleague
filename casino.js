@@ -41,7 +41,7 @@ function wheel(S,rot,ball,id){const a=360/37,g=ORD.map((n,i)=>`${col(n)} ${i*a}d
 const lights=(on,sz)=>{sz=sz||1;return `<div id="lol" style="display:inline-flex;gap:${18*sz}px;padding:${18*sz}px ${24*sz}px;background:linear-gradient(#1c1c1c,#050505);border-radius:${14*sz}px;box-shadow:0 20px 40px #000b">${[0,1,2,3,4].map(i=>`<div style="display:grid;gap:${12*sz}px;padding:${10*sz}px;background:#0b0b0b;border-radius:${10*sz}px">${`<i class="klt ${i<on?'on':''}" style="width:${62*sz}px;height:${62*sz}px"></i>`.repeat(2)}</div>`).join('')}</div>`;};
 const CAR='<svg viewBox="0 0 60 16" fill="currentColor"><path d="M2 3h9v2H8v5H5V5H2z"/><path d="M5 10l8-2 9-1 6-3h5l3 3 14 1 8 2v2H5z"/><path d="M26 6q5-5 10 0" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="51" y="11" width="9" height="2"/><circle cx="13" cy="12" r="4" fill="#111" stroke="#777" stroke-width="1"/><circle cx="48" cy="12.4" r="3.6" fill="#111" stroke="#777" stroke-width="1"/></svg>';
 /* ---------- Rahmen ---------- */
-const NAV=[['lobby','Kasse & Lobby'],['bj','Blackjack'],['pk','Poker'],['rl','Roulette'],['lo','Lights Out'],['bets','Rennwetten']];
+const NAV=[['lobby','Kasse & Lobby'],['bj','Blackjack'],['pk','Poker'],['rl','Roulette'],['bets','Rennwetten']];
 function top(){const j=S().j,v=V().cz||'lobby';return `<div class="cz-top"><div class="cz-brand"><img src="logo.png" alt=""><div><b>Grand Casino</b><span>GFL · Salle Privée · Beta</span></div></div><nav class="cz-nav">${NAV.map(n=>`<button data-a="czgo" data-id="${n[0]}" class="${v===n[0]?'on':''}">${n[1]}</button>`).join('')}</nav><div class="cz-bal">${chip(100,34)}<div><b id="czj">${nf(j)} Jetons</b><span>1 Jeton = 100 € Spielgeld</span></div></div></div>`;}
 const NOTE='<p class="cz-note"><b>Beta.</b> Reines Spielgeld ohne echten Wert: Jetons gibt es nur gegen Spielgeld aus „Mein Bereich“, nie gegen echtes Geld, und sie werden nie ausgezahlt. Kein Zusammenhang mit Ko-fi oder Spenden. Hilfe bei Glücksspielproblemen: <a href="https://www.check-dein-spiel.de" target="_blank" rel="noopener">check-dein-spiel.de</a> · 0800 1 37 27 00 (kostenlos, anonym).</p>';
 function gate(guest){return `<div class="czs"><div class="cz-gate"><div class="cz-gate-box"><img src="logo.png" alt=""><h2>Grand Casino</h2><p style="font:700 18px var(--f-display);letter-spacing:2px;color:#f3e6bf;text-transform:uppercase">Bitte gib vorher kurz dein Alter an</p>
@@ -52,7 +52,7 @@ let restored=false;
 window.vCasino=function(){if(!GB.ME())return gate(true);if(!S().age)return gate(false);
   if(!restored){restored=true;if(S().pk>0&&!PK.seated){const n=S().pk;S().pk=0;J(n);}}
   const c=V().cz||'lobby';
-  const body=c==='bj'?vBJ():c==='pk'?vPK():c==='rl'?vRL():c==='lo'?vLO():c==='bets'?`<div class="cz-bets">${GB.vBets()}</div>`:vLobby();
+  const body=c==='bj'?vBJ():c==='pk'?vPK():c==='rl'?vRL():c==='bets'?`<div class="cz-bets">${GB.vBets()}</div>`:vLobby();
   return `<div class="czs">${top()}${body}${NOTE}</div>`;};
 window.czAct=function(a,id){
   if(a==='czage'){if(!GB.ME()){GB.ob('who');return;}S().age={t:id,at:Date.now()};GB.save();intro();GB.renderMain();return;}
@@ -94,7 +94,6 @@ function vLobby(){const s=S();if(s.day!==today()){s.day=today();s.buy=0;}
   <div class="cz-tiles">${tile('bj','Blackjack','Einsatz 5 bis 500 · zahlt 3 zu 2',`<div style="transform:rotate(-6deg)">${hand(['As','Kh'],70,8)}</div>${stack(625,40)}`)}
   ${tile('pk',"Texas Hold'em",'Blinds 10/20 · gegen 5 Croupier-Spieler',`${['Kh','7s','2s'].map(k=>card(k,54)).join('')}${stack(255,38)}`)}
   ${tile('rl','Roulette','Europäisch, eine Null · Einsatz ab 1',`<div style="margin-top:80px">${wheel(220,0,0)}</div>`)}
-  ${tile('lo','Lights Out','Startampel-Spiel · steig aus, bevor es dunkel wird',lights(5,.36),'linear-gradient(#1a0d0a,#070302)')}
   ${tile('bets','Rennwetten','Wetten auf GFL-Rennen und die WM','<img src="bereich-img/cz_rennwetten.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">','#0b0c10')}</div></div>`;}
 /* ---------- Blackjack ---------- */
 const BJ={ph:'bet',bet:0,sel:25,shoe:[],d:[],h:[],hi:0,paid:0,msg:'Setz deine Jetons auf den Kreis und teil aus.'};

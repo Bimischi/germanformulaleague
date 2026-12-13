@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GFL Teamchef · Melbourne</title>
+<link rel="icon" href="../logo.png">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="teamchef.css?v=2">
+</head><body>
+<canvas id="cv"></canvas>
+<header class="top">
+  <a class="brand" href="../index.html" title="Zur GFL-Startseite"><img src="../logo.png" alt=""><div><b>Teamchef</b><span>Melbourne · Beta</span></div></a>
+  <div class="lap" id="lap">—</div>
+  <div class="clk" id="clk"></div>
+  <div class="sp"></div>
+  <div class="grp" id="spd" title="Tempo (Taste 1 bis 5, Leertaste = Pause)"></div>
+  <div class="grp"><button class="btn" data-a="zo" title="Herauszoomen (−)">−</button><button class="btn" data-a="zi" title="Hineinzoomen (+)">+</button><button class="btn" data-a="zf" title="Ganze Strecke (0)">Ganze Strecke</button><button class="btn" data-a="fol" id="folb" title="Ausgewähltes Auto verfolgen (F)">Folgen</button><button class="btn" data-a="lbl" id="lblb" title="Namen an den Autos">Namen</button></div>
+  <button class="btn" data-a="menu">Menü</button>
+</header>
+<aside id="tower"></aside>
+<div id="feed"></div>
+<div id="lights"></div>
+<section id="cards"></section>
+<canvas id="mini" width="300" height="220"></canvas>
+<div id="hint">Mausrad: zoomen · Ziehen: verschieben · Doppelklick: ganze Strecke · Auto oder Zeile anklicken: auswählen</div>
+<div class="md" id="md"></div>
+<script src="track-melbourne.js"></script>
+<script src="linie-melbourne.js"></script>
+<script src="strecke.js?v=1"></script>
+<script src="teamchef.js?v=2"></script>
+</body></html>
