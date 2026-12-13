@@ -8042,7 +8042,7 @@
                    {
                        "id":  "xwjk30td",
                        "gesamt":  {
-                                      "kritik":  "SGYT (SGYTF1) fehlte beim Auftakt noch deutlich Tempo: Letzter im Quali mit 3,4 s Rückstand und im Rennen eine Runde zurück. In der Schlussphase verlor er zweimal auf einen Schlag mehrere Sekunden. Positiv: Er hatte keinen Kontakt, keine Strafe und nur zwei Track-Limits-Warnungen.",
+                                      "kritik":  "SGYT (SGYTF1) fehlte beim Auftakt noch deutlich Tempo: Letzter im Quali mit 3,4 s Rückstand und im Rennen eine Runde zurück. Seine Onboard zeigt drei eigene Ausritte, einmal ins Kiesbett in Runde 5 und zweimal in Kurve 3, als er Überrundende vorbeiließ. Positiv: Er hatte keinen Kontakt, keine Strafe und nur zwei Track-Limits-Warnungen, und in Kurve 1 wich er dem drehenden DON-FUCHSER88 sauber aus. In China und Miami war er nicht am Start.",
                                       "staerken":  [
                                                        "Sauberes Fahren",
                                                        "Übersicht im Startgetümmel"
@@ -8050,11 +8050,11 @@
                                       "schwaechen":  [
                                                          "Tempo im Quali",
                                                          "Rennpace im Nassen",
-                                                         "Konzentration über die Distanz"
+                                                         "Konzentration beim Überrundetwerden"
                                                      ],
                                       "fokus":  [
                                                     "Bremspunkte und Linie üben",
-                                                    "Rennpace im Nassen verbessern"
+                                                    "Bei blauer Flagge die eigene Linie halten"
                                                 ]
                                   },
                        "rennen":  [
@@ -8063,10 +8063,10 @@
                                           "r":  "r01",
                                           "tempo":  20,
                                           "rv":  11,
-                                          "kon":  10,
+                                          "kon":  9,
                                           "sau":  12,
-                                          "kurz":  "P11 im Quali und im Rennen, eine Runde zurück. Sehr sauber und ohne Kontakt, aber pro Runde rund 3 bis 4 s zu langsam und mit zwei großen Zeitverlusten in der Schlussphase.",
-                                          "quelle":  "Zuschauer-Stream der Ligaleitung über das ganze Rennen von Melbourne (Mini-Saison, Rennen 1) mit Quali-, Ergebnis- und Ereignis-Reiter, dazu die Onboards von JokerFinn06, Spirit und DON-FUCHSER88. Ein eigenes Video fehlt noch.",
+                                          "kurz":  "P11 im Quali und im Rennen, eine Runde zurück. Sehr sauber und ohne Kontakt, aber pro Runde rund 3 bis 4 s zu langsam. Seine Onboard zeigt drei eigene Ausritte: ins Kiesbett in Runde 5 und zweimal in Kurve 3 (Runde 15 und 19), jeweils während er Überrundende vorbeiließ.",
+                                          "quelle":  "Eigene Onboard-Aufnahme von SGYT über Qualifying und Rennen in Melbourne (Mini-Saison, Rennen 1), dazu der Zuschauer-Stream der Ligaleitung mit Quali-, Ergebnis- und Ereignis-Reiter und die Onboards von JokerFinn06, Spirit und DON-FUCHSER88.",
                                           "fakten":  {
                                                          "quali":  "P11 · 1:20.404 (+3,430)",
                                                          "start":  "P11",
@@ -8078,23 +8078,25 @@
                                           "noten":  {
                                                         "tempo":  "Im Quali 3,430 s hinter der Pole, im Rennen 1:39.227 als beste Runde und damit gut 4 s langsamer als das Mittelfeld.",
                                                         "rv":  "Vom letzten Startplatz aus hielt er sich aus dem Chaos in Kurve 1 heraus. DON-FUCHSER88 war nach seinem Dreher kurz hinter ihm und kam schon in Runde 2 wieder vorbei. Danach war er in keinem Zweikampf mehr.",
-                                                        "kon":  "Er verlor von Runde 5 an 2 bis 4 s pro Runde. Etwa bei drei Vierteln der Distanz sprang der Rückstand zweimal deutlich, rund 3 s und rund 8 s, jeweils bei gelber Flagge. Das spricht für Dreher oder Ausritte, im Bild waren sie nicht zu sehen.",
+                                                        "kon":  "Er verlor von Runde 5 an 2 bis 4 s pro Runde. Seine Onboard zeigt drei eigene Fehler: In Runde 5 rutschte er in Sektor 3 mit gut 40 km/h ins Kiesbett, in Runde 15 und 19 verbremste er sich jeweils in Kurve 3, kam fast zum Stehen und löste eine gelbe Flagge aus. Beide Male war er gerade dabei, Überrundende vorbeizulassen, und verlor dabei die Konzentration auf den eigenen Bremspunkt.",
                                                         "sau":  "Nur zwei Track-Limits-Warnungen (Runde 4 und 5), keine Kollision und keine Strafe."
                                                     },
                                           "pos":  [
                                                       "Ins Ziel gekommen, ohne Kollision und ohne Strafe.",
                                                       "Nur zwei Einträge in der Ereignisliste.",
-                                                      "In Kurve 1 aus allen Kontakten herausgehalten."
+                                                      "In Kurve 1 aus allen Kontakten herausgehalten.",
+                                                      "In Kurve 1 bremste er neben dem drehenden DON-FUCHSER88 fast bis zum Stillstand ab und blieb ohne Berührung."
                                                   ],
                                           "neg":  [
                                                       "Letzter im Quali mit 3,4 s Rückstand.",
                                                       "Im Rennen eine Runde zurück.",
-                                                      "Zwei größere Zeitverluste in der Schlussphase."
+                                                      "Ausritt ins Kiesbett in Runde 5.",
+                                                      "Zweimal in Kurve 3 verbremst (Runde 15 und 19), fast bis zum Stillstand."
                                                   ],
                                           "besser":  [
                                                          "In Time Trials an Bremspunkten und Linie arbeiten.",
-                                                         "Im Nassen früher ans Gas, aber ohne über den Kurvenausgang zu schießen.",
-                                                         "Auch ohne Gegner in der Nähe bis zum Schluss konzentriert bleiben."
+                                                         "Beim Vorbeilassen von Überrundenden die eigene Linie und den Bremspunkt halten, statt im Bremsbereich auszuweichen.",
+                                                         "Im Nassen früher ans Gas, aber ohne über den Kurvenausgang zu schießen."
                                                      ],
                                           "analyse":  [
                                                           {
@@ -8103,15 +8105,19 @@
                                                           },
                                                           {
                                                               "t":  "Start und erste Runden",
-                                                              "x":  "Vom letzten Platz aus blieb er vorsichtig und kam ohne Kontakt durch die erste Runde. Durch den Dreher von DON-FUCHSER88 war er kurz Zehnter. In Runde 2 ging DON-FUCHSER88 wieder vorbei. Bis Runde 4 konnte SGYT noch einigermaßen folgen."
+                                                              "x":  "Vom letzten Platz aus blieb er vorsichtig. In Kurve 1 drehte sich DON-FUCHSER88 direkt neben ihm, SGYT bremste fast bis zum Stillstand ab und kam ohne Berührung vorbei. So war er kurz Zehnter, in Runde 2 ging DON-FUCHSER88 wieder vorbei. Bis Runde 4 konnte SGYT noch einigermaßen folgen."
                                                           },
                                                           {
                                                               "t":  "Rennpace",
-                                                              "x":  "Ab Runde 5 wuchs der Abstand nach vorne stetig: 13 s auf DON-FUCHSER88 nach fünf Runden, 25 s in Runde 8 und 56 s in Runde 13. Die beste Runde war mit 1:39.227 knapp 4 s langsamer als die von David. In der Schlussphase kamen zwei größere Zeitverluste dazu, am Ende wurde er überrundet."
+                                                              "x":  "In Runde 5 rutschte er in Sektor 3 ins Kiesbett, kam aber ohne Schaden zurück. Danach wuchs der Abstand nach vorne stetig: 13 s auf DON-FUCHSER88 nach fünf Runden, 25 s in Runde 8 und 56 s in Runde 13. Die beste Runde war mit 1:39.227 knapp 4 s langsamer als die von David."
+                                                          },
+                                                          {
+                                                              "t":  "Überrundung und Fehler",
+                                                              "x":  "Ab Runde 11 wurde er überrundet und ließ die Spitze jeweils vorbei, wie es die blaue Flagge verlangt. In Runde 15 und 19 passierte ihm dabei derselbe Fehler: Er verbremste sich in Kurve 3, fuhr geradeaus, kam fast zum Stehen und löste eine gelbe Flagge aus. Runde 15 dauerte dadurch 1:53 statt rund 1:45. Getroffen hat er dabei niemanden."
                                                           },
                                                           {
                                                               "t":  "Sauberkeit",
-                                                              "x":  "Zwei Track-Limits-Warnungen in Runde 4 und 5, sonst nichts. Für ein erstes Ligarennen im Regen ist das gut. Auf dieser Grundlage kann er jetzt am Tempo arbeiten."
+                                                              "x":  "Zwei Track-Limits-Warnungen in Runde 4 und 5, sonst nichts in der Ereignisliste. Die Ausritte kosteten nur ihn selbst Zeit. Für ein erstes Ligarennen im Regen ist das gut. Woran er arbeiten muss, sind Tempo und Konzentration, wenn schnellere Autos von hinten kommen."
                                                           }
                                                       ]
                                       }
