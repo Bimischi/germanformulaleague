@@ -1818,62 +1818,25 @@ function mwFmt(v){return fmtP(v)+' Mio. €';}
    Ein Fahrer kann für ein Team fahren, wenn sein Marktwert mindestens den Mindestwert erreicht. */
 var MW_SEATS=2;
 function mwAssign(){return draft.marktZuteilung||{};}
-/* Marktwert-Verlauf: dieselbe Formel wie marktwerte.json, aber je Rennen nur mit den Daten bis dahin.
-   60 % Können: (Bewertung − 40) Mio. € · 40 % Ergebnis: Punkte pro Start × 2,5 Mio. € · mind. 2 Mio. €, auf 0,5 gerundet.
-   Der Wert soll über die ganze Saison entstehen, nicht durch einzelne Siege (Wunsch des Nutzers, 06.12.2026):
-   - Wenige Rennen: Liegen Bewertung oder Punkte pro Start über dem Ligaschnitt, werden sie zum Schnitt gezogen
-     (wie 2 zusätzliche Rennen beim Schnitt für die Bewertung, 3 für die Punkte). Unter dem Schnitt bleibt es beim eigenen Wert.
-   - Anwesenheit: Faktor 0,7 + 0,3 × (Starts / Rennen der Saison bis dahin); bei allen Rennen dabei zusätzlich ×1,05.
-   Der letzte Punkt wird auf den offiziellen Wert aus marktwerte.json geeicht, die Differenz gilt für den ganzen Verlauf. */
-function mwRaw(s,id,races){
-  var rids={},tot=0,st=0;races.forEach(function(r){rids[r.id]=1;tot+=pts(s,r,id);var x=resOf(r,id);if(x&&x.s!=='DNS')st++;});
-  if(!st)return null;
-  var f=rateF(id),es=f?(f.rennen||[]).filter(function(e){return e.s===s.id&&rids[e.r];}):[];
-  var rt=null;if(es.length){rt=0;es.forEach(function(e){RK.forEach(function(k){rt+=(+e[k]||0)/es.length;});});}
-  var L=mwLeague(s,races),pps=tot/st;
-  if(pps>L.pps)pps=(tot+3*L.pps)/(st+3);
-  if(rt!==null&&rt>L.rt)rt=(rt*es.length+2*L.rt)/(es.length+2);
-  var v=(rt===null?0:0.6*(rt-40))+0.4*(pps*2.5);
-  v*=0.7+0.3*st/races.length;if(st===races.length)v*=1.05;
-  return Math.max(2,v);
+/* Marktwerte sind seit 13.12.2026 von der Bewertung getrennt (Wunsch des Nutzers): Die Liga-Leitung legt sie mit Claude
+   (Sitzung „GFL-Fahreranalyse“) in marktwerte.json fest, Bewertungen ändern sie nicht mehr automatisch.
+   Verlauf: marktwerte.json "verlauf" {Saison: {Fahrer: [Wert je Rennen]}}; Saison 1 ist so eingefroren, wie sie bis dahin angezeigt wurde.
+   Ohne Verlauf gilt ab dem ersten Start der offizielle Wert (beendete Saison: saisonEnde, sonst der aktuelle Wert).
+   Ändert sich ein Wert nach einem Rennen, wird der Verlauf der laufenden Saison bis dahin in marktwerte.json eingetragen. */
+function mwVals(s,name,rs){
+  var VL=MW.verlauf&&MW.verlauf[s.id]&&MW.verlauf[s.id][name],id='',on=false;s.drivers.forEach(function(d){if(d.name===name)id=d.id;});
+  var f=MW.fahrer.filter(function(x){return x.name===name;})[0],E=MW.saisonEnde&&MW.saisonEnde[s.id]&&MW.saisonEnde[s.id][name],base=E!=null?E:(f?f.wert:null);
+  return {id:id,v:rs.map(function(r,i){var x=id&&resOf(r,id);if(x&&x.s!=='DNS')on=true;if(VL&&i<VL.length)return VL[i]==null?null:+VL[i];return on&&base!=null?base:null;})};
 }
-/* Ligaschnitt bis zu diesen Rennen: Punkte pro Start und Bewertung pro Rennen, über alle Fahrer */
-function mwLeague(s,races){
-  var ids={},rids={},T=0,St=0,R=0,Rn=0;
-  races.forEach(function(r){rids[r.id]=1;(r.results||[]).concat(r.sprint&&r.sprint.results||[]).forEach(function(x){ids[x.d]=1;});});
-  Object.keys(ids).forEach(function(id){
-    races.forEach(function(r){T+=pts(s,r,id);var x=resOf(r,id);if(x&&x.s!=='DNS')St++;});
-    var f=rateF(id);if(f)(f.rennen||[]).forEach(function(e){if(e.s===s.id&&rids[e.r]){var t=0;RK.forEach(function(k){t+=+e[k]||0;});R+=t;Rn++;}});
-  });
-  return {pps:St?T/St:0,rt:Rn?R/Rn:60};
-}
-var MWH=null;
-function mwHist(s){
-  if(MWH&&MWH.key===s.id+':'+JSON.stringify(MW.stand)+(RATE?':r':''))return MWH;
-  var races=sortedRaces(s).filter(counted),rows=[];
-  MW.fahrer.forEach(function(f){
-    var id=f.id||'';if(!id)s.drivers.forEach(function(d){if(d.name===f.name)id=d.id;});
-    var raw=races.map(function(r,i){return id?mwRaw(s,id,races.slice(0,i+1)):null;}),last=raw[raw.length-1],off=last===null?0:f.wert-last;
-    var v=raw.map(function(x){return x===null?null:Math.max(2,Math.round((x+off)*2)/2);});
-    if(v.length)v[v.length-1]=f.wert;
-    rows.push({name:f.name,id:id,v:v});
-  });
-  MWH={key:s.id+':'+JSON.stringify(MW.stand)+(RATE?':r':''),races:races,rows:rows};return MWH;
-}
-/* Marktwert-Entwicklung insgesamt (alle Saisons hintereinander) oder pro Saison; laufende Saison kalibriert,
-   ältere Saisons auf ihren offiziellen Endwert (marktwerte.json saisonEnde) geeicht, ohne Endwert mit der Rohformel */
+function mwHist(s){var rs=sortedRaces(s).filter(counted);return {races:rs,rows:MW.fahrer.map(function(f){var m=mwVals(s,f.name,rs);return {name:f.name,id:m.id,v:m.v};})};}
+/* Marktwert-Entwicklung insgesamt (alle Saisons hintereinander) oder pro Saison */
 function mwSeasonsList(){return draft.seasons.filter(function(x){return !x.demo;});}
 function mwHistFor(scope){
-  var cur=S(defaultSeason()),L=mwSeasonsList(),parts=scope==='all'?L:L.filter(function(x){return x.id===scope;}),races=[],rows={},order=[];
+  var L=mwSeasonsList(),parts=scope==='all'?L:L.filter(function(x){return x.id===scope;}),races=[],rows={},order=[];
   MW.fahrer.forEach(function(f){rows[f.name]={name:f.name,id:'',v:[]};order.push(f.name);});
-  parts.forEach(function(s){
-    var H=s===cur?mwHist(s):null,rs=sortedRaces(s).filter(counted),pre=L.length>1&&scope==='all'?'S'+(L.indexOf(s)+1)+' ':'';
+  parts.forEach(function(s){var rs=sortedRaces(s).filter(counted),pre=L.length>1&&scope==='all'?'S'+(L.indexOf(s)+1)+' ':'';
     rs.forEach(function(r){races.push({name:(L.length>1?s.name+' · ':'')+r.name,short:pre+(r.short||'')});});
-    order.forEach(function(nm){var row=rows[nm],vals;
-      if(H){var hr=H.rows.filter(function(x){return x.name===nm;})[0];vals=hr?hr.v:rs.map(function(){return null;});if(hr&&hr.id)row.id=hr.id;}
-      else{var id='';s.drivers.forEach(function(d){if(d.name===nm)id=d.id;});if(id&&!row.id)row.id=id;var raw=rs.map(function(r,i){return id?mwRaw(s,id,rs.slice(0,i+1)):null;}),E=MW.saisonEnde&&MW.saisonEnde[s.id]&&MW.saisonEnde[s.id][nm],last=raw.length?raw[raw.length-1]:null,off=(E!=null&&last!==null)?E-last:0;vals=raw.map(function(x){return x===null?null:Math.max(2,Math.round((x+off)*2)/2);});if(E!=null&&last!==null)vals[vals.length-1]=E;}
-      row.v=row.v.concat(vals);});
-  });
+    order.forEach(function(nm){var m=mwVals(s,nm,rs),row=rows[nm];if(m.id&&!row.id)row.id=m.id;row.v=row.v.concat(m.v);});});
   return {races:races,rows:order.map(function(n){return rows[n];})};
 }
 function mwScopeSection(s,tm){
@@ -1924,7 +1887,7 @@ function viewMarktwerte(){
   function nat(id){var d=s&&id?drv(s,id):null;return d&&d.nat?flag(d.nat)+' ':'';}
   function tname(id){var n='';MW.teams.forEach(function(t){if(t.id===id)n=t.name;});return n;}
   function inTeam(id){return MW.fahrer.filter(function(f){return A[f.name]===id;});}
-  h+='<section class="panel mw-info"><p>Zur neuen Saison werden die Teams neu zusammengestellt. Jeder Fahrer hat einen <b>Marktwert</b>, der aus seinen bisherigen Leistungen in der Liga berechnet wird. Jedes Team hat einen <b>Mindestwert</b>: Ein Fahrer kann für ein Team fahren, wenn sein Marktwert mindestens so hoch ist. Pro Team gibt es '+MW_SEATS+' Plätze.</p><p class="muted">Fahrer anklicken: Für welche Teams reicht der Marktwert? Die Werte werden nach den Rennwochenenden neu berechnet.'+(owner?' Als Liga-Leitung teilst du die Fahrer beim Aufklappen einem Team zu und speicherst dann wie gewohnt.':'')+'</p></section>';
+  h+='<section class="panel mw-info"><p>Zur neuen Saison werden die Teams neu zusammengestellt. Jeder Fahrer hat einen <b>Marktwert</b>, den die Liga-Leitung nach seinen Leistungen in der Liga festlegt. Jedes Team hat einen <b>Mindestwert</b>: Ein Fahrer kann für ein Team fahren, wenn sein Marktwert mindestens so hoch ist. Pro Team gibt es '+MW_SEATS+' Plätze.</p><p class="muted">Fahrer anklicken: Für welche Teams reicht der Marktwert? Die Liga-Leitung passt die Werte nach den Rennwochenenden an.'+(owner?' Als Liga-Leitung teilst du die Fahrer beim Aufklappen einem Team zu und speicherst dann wie gewohnt.':'')+'</p></section>';
   h+='<h3 class="pen-h">Teams und Mindestwerte</h3><div class="mw-teams">'+MW.teams.map(function(t){
     var ds=inTeam(t.id),full=ds.length>=MW_SEATS;
     return '<div class="mw-team'+(ds.length>MW_SEATS?' over':'')+'" style="--tc:'+esc(tm(t.id).color)+'"><b>'+esc(t.name)+'</b><span>'+(t.min>0?'ab '+mwFmt(t.min):'kein Mindestwert')+'</span>'+
@@ -2712,7 +2675,7 @@ function doAction(act,el){
     case 'newsOpen':ui.newsId=id||null;if(ui.view!=='news'){location.hash='news';}window.scrollTo(0,0);break;
     case 'myLogout':try{localStorage.removeItem('gfl-bereich-me');localStorage.setItem('gfl-gast','1');}catch(e){}break;
     case 'gateSkip':try{localStorage.setItem('gfl-gast','1');}catch(e){}break;
-    case 'mwSel':(function(){var H=MWH,all=H?H.rows.map(function(r){return r.name;}):[],cur=(ui.mwSel||all.slice(0,5)).slice();
+    case 'mwSel':(function(){var H=MW?mwHistFor(ui.mwScope||'all'):null,all=H?H.rows.map(function(r){return r.name;}):[],cur=(ui.mwSel||all.slice(0,5)).slice();
       if(id==='*top')cur=all.slice(0,5);else if(id==='*all')cur=all;else{var k=cur.indexOf(id);if(k>=0)cur.splice(k,1);else cur.push(id);}ui.mwSel=cur;})();break;
     case 'mwOpen':ui.mwOpen=ui.mwOpen===id?null:id;break;
     case 'mwScope':ui.mwScope=id;break;
