@@ -308,12 +308,12 @@ function vAcc(){
   var q=function(tab,ic,lb,c){return '<button class="cb-q" data-a="tab" data-id="'+tab+'"><span class="cb-qi '+c+'">'+ico(ic)+'</span>'+lb+'</button>';};
   h+='<div class="cb-quick">'+q('mkt','chart-candlestick','Börse','blue')+q('hub','trophy','Trophäen','gold')+q('casino','dices','Glücksspiel','red')+q('home','house','Zuhause','violet')+q('shop','shopping-bag','Shop','ok')+q('drv','send','Überweisen','')+'<button class="cb-q" onclick="mgGo()"><span class="cb-qi blue">'+ico('gamepad-2')+'</span>Minigames</button></div>';
   h+=achStrip();
+  h+=vMini();
   var lic=function(l){return /Punkte|Bonus|Weltmeister/.test(l)?['medal','gold']:/Gehalt|Startgeld/.test(l)?['banknote','ok']:/Kauf|Verkauf|Aktie/.test(l)?['trending-up','blue']:/Dividende/.test(l)?['coins','violet']:/berweis/.test(l)?['send','']:['receipt',''];};
   var rt=nr&&nr.date?new Date(nr.date+'T'+(nr.time||'20:00')+':00').getTime():0;
   h+='<div class="cb-grid"><section class="panel cb-card" style="--c:var(--red)"><h3>'+ico('timer')+'Nächstes Rennen</h3>'+(nr?'<div class="cb-race">'+esc(nr.name)+'</div><div class="muted" style="font-size:14px">'+esc(nr.dateLabel||nr.date||'')+'</div><div class="cb-cd" id="cbcd" data-t="'+rt+'">'+cbcd(rt)+'</div>':'<p class="muted" style="margin:0">Die Saison ist vorbei.</p>')+'</section>'+
     '<section class="panel depot cb-card" style="--c:#7aa2ff"><h3>'+ico('chart-candlestick')+'Mein Depot</h3>'+depotTable(true)+'</section>'+
     '<section class="panel cb-card" style="--c:var(--ok)"><h3>'+ico('receipt')+'Letzte Buchungen</h3>'+(P.ledger.length?P.ledger.slice(0,4).map(function(l){var c=lic(l.l);return '<div class="cb-ln"><span class="cb-qi sm '+c[1]+'">'+ico(c[0])+'</span><span class="t">'+esc(l.l)+'</span><b class="'+(l.v>=0?'up':'dn')+'">'+(l.v>=0?'+ ':'− ')+eur(Math.abs(Math.round(l.v)))+'</b></div>';}).join(''):'<p class="muted" style="margin:0">Noch keine Buchungen.</p>')+'</section></div>';
-  h+=vMini();
   h+=
     '<section class="panel" style="margin-top:18px"><h3>Konto</h3><div class="grid2 acc-split"><div><p class="eyebrow">Kontobewegungen</p>'+(P.ledger.length?'<ul class="ledger" style="max-height:420px;overflow:auto">'+P.ledger.map(function(l){return '<li><span>'+esc(l.l)+'</span><b class="'+(l.v>=0?'up':'dn')+'">'+(l.v>=0?'+ ':'− ')+eur(Math.abs(Math.round(l.v)))+'</b></li>';}).join('')+'</ul>':'<p class="muted" style="margin:0">Noch keine Buchungen.</p>')+'</div><div><p class="eyebrow">Kontostand im Verlauf</p>'+cashChart()+'</div></div></section>'+vHow();
   return h;
@@ -328,7 +328,7 @@ window.mgGo=mgGo;window.mgSet=mgSet;
 function vMini(){
   if(!MG.L||Date.now()-MG.t>60000)setTimeout(mgLoad,0);
   var tile=function(href,ic,c,tt,tx,badge){return '<a class="mg-tile" href="'+href+'" style="--c:'+c+'"><span class="cb-qi">'+ico(ic)+'</span><span><b>'+tt+(badge?' <em>'+badge+'</em>':'')+'</b><small>'+tx+'</small></span>'+ico('chevron-right')+'</a>';};
-  return '<section class="panel cb-card mg" id="mg" style="--c:#7aa2ff;margin-top:18px"><h3>'+ico('gamepad-2')+'Minigames</h3>'+
+  return '<section class="panel cb-card mg" id="mg" style="--c:#7aa2ff;margin-bottom:18px"><h3>'+ico('gamepad-2')+'Minigames</h3>'+
     '<div class="mg-tiles">'+tile('teamchef/index.html','flag','var(--red)','Teamchef','Du führst zwei Fahrer durchs Rennen in Melbourne: Reifen, Boxenstopps, Ansagen.')+
     tile('rennspiel3d/','car','var(--gold)','3D-Rennspiel','Selbst fahren in Melbourne. Die Minigame-Wertung kommt bald.','bald')+'</div>'+
     '<p class="note" style="margin:10px 0 14px">Eigene Wertung für die Minigames, unabhängig von deinen Garagen-Autos. Gespeichert wird nur dein bestes Ergebnis je Spiel, Klasse und Wertung.</p>'+
