@@ -942,7 +942,7 @@ function vRank(){
   return h;
 }
 
-window.GB={prof:function(){return PROFILES;},team:function(){var d=ME&&D(ME);return d?T(d.t0):null;},P:function(){return P;},ME:function(){return ME;},V:V,money:money,save:save,toast:toast,esc:esc,eur:eur,render:render,renderMain:renderMain,vBets:vBets,ob:ob};
+window.GB={rpc:rpc,online:function(){return ONLINE;},prof:function(){return PROFILES;},team:function(){var d=ME&&D(ME);return d?T(d.t0):null;},P:function(){return P;},ME:function(){return ME;},V:V,money:money,save:save,toast:toast,esc:esc,eur:eur,render:render,renderMain:renderMain,vBets:vBets,ob:ob};
 function start(){
   var bust='?t='+Date.now();
   Promise.all([fetch('daten.json'+bust).then(function(r){return r.json();}),fetch('marktwerte.json'+bust).then(function(r){return r.json();}),fetch('bereich-codes.json'+bust).then(function(r){return r.json();}).catch(function(){return {};}),fetch('bewertung.json'+bust).then(function(r){return r.json();}).catch(function(){return {};})])
