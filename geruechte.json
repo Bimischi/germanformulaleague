@@ -3,6 +3,75 @@
   "takt": 2,
   "ausgaben": [
     {
+      "id": "bf10",
+      "no": 10,
+      "date": "2026-12-15",
+      "ha": "FABIO MACHT DEN HATTRICK,",
+      "hb": "MIAMI VERSINKT IM STRAFENCHAOS!",
+      "sub": "Drei Rennen, drei Siege, drei schnellste Runden: Fabio fährt der Mini-Saison davon. Dahinter überrascht ein Debütant, und die Stewards haben in Miami so viel zu tun wie noch nie.",
+      "intro": "Das erste Wochenende der Mini-Saison ist vorbei, und es hat genau einen Namen hervorgebracht: Fabio. In Miami holte er im Regen die Pole, gewann im Trockenen und fuhr wieder die schnellste Runde. Hinter ihm stand ein Fahrer auf dem Podium, der vorher noch nie ein Ligarennen gefahren war. Und weiter hinten im Feld verteilten die Stewards Durchfahrtsstrafen, als gäbe es sie im Sonderangebot. Hier ist alles, was am Sonntag passiert ist, und was am Freitag in Barcelona auf dem Spiel steht.",
+      "items": [
+        {
+          "tag": "STERNSTUNDE",
+          "h": "Fabio holt drei von drei",
+          "t": "Im nassen Qualifying fuhr Fabio eine 1:38.884, 0,384 Sekunden schneller als alle anderen. Im Rennen verlor er die Führung in Runde 2, lag aber am Ende der Safety-Car-Phase wieder vorne und gewann mit 5,978 Sekunden Vorsprung. Mit 1:29.287 fuhr er auch die schnellste Runde. Drei Rennen, drei Siege, drei schnellste Runden: So hat noch niemand eine GFL-Saison begonnen."
+        },
+        {
+          "tag": "BESTÄTIGT",
+          "h": "Debütant Vipex sofort auf Platz 2",
+          "t": "Vipex fuhr in Miami sein erstes Ligarennen und stellte sein Auto im Regen direkt in die erste Reihe. Ab Runde 2 führte er das Rennen an, bis das Safety-Car kam. Am Ende wurde er Zweiter mit der zweitschnellsten Runde und nur einer einzigen Track-Limits-Warnung. In unserer Fahrerbewertung steigt er mit 83 Punkten direkt in die Spitzengruppe ein."
+        },
+        {
+          "tag": "PANNE",
+          "h": "Vier Durchfahrtsstrafen in einem Rennen",
+          "t": "Das virtuelle Safety-Car in Runde 4 wurde für drei Fahrer teuer: Max, Jonas und Schuppi2010 waren zu schnell unterwegs und mussten zur Durchfahrt in die Boxengasse. Max schaffte das Kunststück unter dem Safety-Car in Runde 8 gleich noch einmal. Mit zwei Durchfahrten, zwei 3-Sekunden-Strafen und zwei Kollisionswarnungen fiel er von Platz 3 auf Platz 8 zurück, obwohl er die drittschnellste Runde fuhr und die meisten Überholungen sammelte."
+        },
+        {
+          "tag": "PANNE",
+          "h": "Lucas Rennen endet in Runde 3",
+          "t": "Luca stand auf Startplatz 5 und lag nach zwei Runden noch auf Kurs. Dann kam es zur schweren Kollision mit JokerFinn06 und Danolo Frenzi, sein Auto war ein Totalschaden. Beide bekamen dafür 10 Sekunden. Joker musste mit kaputtem Frontflügel an die Box und wurde am Ende nur Sechster, Danolo kämpfte sich trotzdem auf Platz 5 vor, so weit vorne war er zuletzt in Kanada."
+        },
+        {
+          "tag": "FAKTEN",
+          "h": "Schuppi auf dem Podium, Fuchser mit 13 Sekunden Strafe",
+          "t": "Schuppi2010 wurde trotz Durchfahrtsstrafe und 10 Sekunden für Rasen in der Boxengasse Dritter. DON-FUCHSER88 lag lange auf Platz 3, bekam aber 10 Sekunden für eine schwere Kollision mit Fabio unter dem Safety-Car und weitere Strafen. Er wurde Vierter. Jonas fuhr vom letzten Startplatz auf Platz 7 und wurde von den Zuschauern zum Driver of the Day gewählt."
+        },
+        {
+          "tag": "BESTÄTIGT",
+          "h": "Die Tabelle nach drei von sechs Rennen",
+          "t": "Fabio führt mit 82 Punkten vor JokerFinn06 mit 62, Jonas mit 52, DON-FUCHSER88 mit 46 und Crashturtle2000 mit 38. Pro Fahrer sind noch 93 Punkte zu holen. Weil Fabio höchstens 31 Punkte pro Rennen dazugewinnen kann, ist der Titel in Barcelona noch nicht zu entscheiden, frühestens in Spa."
+        },
+        {
+          "tag": "BESTÄTIGT",
+          "h": "Max verliert vier Millionen Marktwert",
+          "t": "Die Strafen haben Folgen auf dem Transfermarkt: Der Marktwert von Max fällt von 28 auf 24 Millionen. Fabio steigt auf 26 Millionen, Vipex steigt mit 7 Millionen ein. In der Fahrerbewertung rutscht Max in der Mini-Saison auf Niveau D."
+        },
+        {
+          "tag": "BESTÄTIGT",
+          "h": "Neu auf der Seite: Casino und Teamchef",
+          "t": "Seit dem Wochenende gibt es das Grand Casino als Beta mit Blackjack, Poker, Roulette und Rennwetten, bezahlt wird mit Jetons vom GFL-Konto. Dazu kommt Teamchef, ein Rennmanager in Melbourne, in dem man zwei Autos durch das Rennen führt. Die besten Ergebnisse aus den Minigames stehen in einer eigenen Bestenliste unter Mein Bereich."
+        }
+      ],
+      "strecken": [
+        {
+          "tag": "AUSBLICK",
+          "n": "Barcelona (Freitag, 18.12.)",
+          "t": "Der Circuit de Barcelona-Catalunya ist 4,657 km lang und hat 14 Kurven. Überholt wird fast nur beim Anbremsen von Kurve 1 nach der langen Start-Ziel-Geraden. Wer im Qualifying vorne steht, hat hier einen großen Vorteil."
+        },
+        {
+          "tag": "AUSBLICK",
+          "n": "Spa-Francorchamps (Samstag, 19.12.)",
+          "t": "Mit 7,004 km und 19 Kurven die längste Strecke im Kalender. Nach Eau Rouge und Raidillon geht es die lange Kemmel-Gerade hinauf, am Ende in Les Combes liegt die beste Überholchance. Hier kann Fabio frühestens Meister werden."
+        },
+        {
+          "tag": "FINALE",
+          "n": "Mexiko-Stadt (Sonntag, 20.12.)",
+          "t": "Das Autódromo Hermanos Rodríguez liegt auf über 2.200 Metern Höhe, die Autos haben dort weniger Abtrieb. Die Gerade bis Kurve 1 ist eine der längsten der Saison, dort fällt beim Anbremsen die Entscheidung. Danach geht es durch das Stadion zum Saisonfinale."
+        }
+      ],
+      "fz": "Fabio scheint nicht zu stoppen zu sein, Vipex ist die Entdeckung des Wochenendes, und einige Fahrer müssen sich das Regelbuch noch einmal genauer ansehen. Am Freitag in Barcelona geht die Mini-Saison weiter. Das nächste Paddock Magazin mit der Vorschau kommt am 17.12."
+    },
+    {
       "id": "bf9",
       "no": 9,
       "date": "2026-12-13",
