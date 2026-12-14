@@ -303,3 +303,68 @@ button{font:inherit;color:inherit}
 .md .kh b{font-size:28px}.md .kh span{font-size:13px}.md .kh small{font-size:13px}
 .lnk{background:none;border:0;padding:0;color:#7cc4ff;font:inherit;cursor:pointer;text-decoration:underline}
 @media (max-width:1100px){.md .md-b.s2{grid-template-columns:1fr}.md .hks.n4{grid-template-columns:repeat(2,1fr)}.md .hk{min-height:200px}.mnav{margin-left:0;width:100%}}
+
+/* Fahrzeug-Stats */
+.fzs{background:#12151c;border:1px solid #262b36;border-radius:10px;padding:12px 14px;margin:10px 0 6px;max-width:560px}
+.fzs-h{display:flex;align-items:baseline;gap:10px}.fzs-h b{font:800 20px 'Saira Condensed',sans-serif;letter-spacing:.3px;text-transform:uppercase}.fzs-h span{color:#9aa3b2;font-size:13px}
+.fzs p{margin:6px 0 10px;color:#c9d0db;font-size:14px;line-height:1.4}
+.fzs-r{display:grid;grid-template-columns:140px 1fr 22px;align-items:center;gap:10px;margin:4px 0;font-size:14px}.fzs-r span{color:#aab2c0}.fzs-r b{text-align:right}
+.fzs-r i{display:flex;gap:3px}.fzs-r u,.fzs-r s{flex:1;height:9px;border-radius:2px;background:#ffd400;text-decoration:none}.fzs-r s{background:#2a2f3a}
+/* Karriere: Spielgeld (GFL-Gulden), Aufstiegsleiter, Investoren */
+.coin{display:inline-grid;place-items:center;width:1.05em;height:1.05em;margin-right:.28em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#f4c430 45%,#b8860b);color:#5a3d00;font:800 .72em/1 var(--f-d);box-shadow:0 0 0 2px #7a5600 inset,0 2px 6px #0008;vertical-align:-.08em;font-style:normal}
+.kgeld{display:flex!important;align-items:center;justify-content:flex-end}
+.kleiter .chip.kauf{cursor:pointer;border-color:#f4c430;background:linear-gradient(180deg,#3a2e08,#1d1806);color:#ffe27a;animation:kauf 1.6s ease-in-out infinite}
+@keyframes kauf{50%{box-shadow:0 0 14px #f4c43066}}
+.kleiter .chip.bereit{border-color:#f4c43088}
+.kinv{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.kinv-k{background:linear-gradient(180deg,#1a1f28,#12161c);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.kinv-k.an{border-color:#3ddc84;box-shadow:0 0 0 1px #3ddc8444 inset}.kinv-k.zu{opacity:.6}
+.kinv-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.kinv-h b{font:700 16px var(--f-d);letter-spacing:.04em}.kinv-h span{font:700 15px var(--f-d);color:#ffd54a}
+.kinv-k p{margin:0;font-size:13px;color:var(--mu)}
+.kinv-d{display:grid;grid-template-columns:auto auto 1fr;gap:10px}.kinv-d span{font:700 10.5px var(--f-d);letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}.kinv-d b{display:block;font:600 13px var(--f-b);letter-spacing:0;text-transform:none;color:#fff;margin-top:2px}
+/* ---------- Hauptmenü wie im Rennspiel: Strecken-Hologramm im Hintergrund, Menü links, Status rechts ---------- */
+#mbg{position:fixed;inset:0;width:100vw;height:100vh;z-index:9;display:none;pointer-events:none}
+body.mbg .md{background:transparent}
+body.mbg .md .md-in{background:linear-gradient(90deg,rgba(6,8,12,.93),rgba(6,8,12,.84) 55%,rgba(6,8,12,.9))}
+body.mbg .md .md-in.hm2{background:linear-gradient(90deg,rgba(4,6,9,.88) 0%,rgba(4,6,9,.55) 38%,rgba(4,6,9,0) 62%),linear-gradient(0deg,rgba(4,6,9,.85),rgba(4,6,9,0) 22%)}
+.hm2{display:flex;flex-direction:column;position:relative;overflow:hidden}
+.hm2::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
+.hm-top{display:flex;align-items:center;gap:20px;padding:34px max(36px,calc((100vw - 1560px)/2)) 0}
+.hm-top img{height:84px;filter:drop-shadow(0 0 18px rgba(225,6,0,.45))}
+.hm-top b{display:block;font:800 italic 64px/.9 var(--f-d);letter-spacing:.02em;text-transform:uppercase;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.7)}
+.hm-top b em{color:var(--ac);font-style:italic}
+.hm-top span{display:block;margin-top:8px;font:700 15px var(--f-d);letter-spacing:.32em;text-transform:uppercase;color:#aab2c0}
+.hm-mitte{flex:1;display:flex;align-items:center;justify-content:space-between;gap:40px;padding:20px max(36px,calc((100vw - 1560px)/2))}
+.hm-nav{display:flex;flex-direction:column;gap:12px;width:min(560px,100%)}
+.hm2 .hk{position:relative;display:grid;grid-template-columns:64px 1fr 30px;align-items:center;gap:18px;min-height:0;padding:16px 22px 16px 18px;border:0;border-radius:0;
+  background:linear-gradient(90deg,rgba(20,24,32,.92),rgba(20,24,32,.55));clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%);transition:transform .18s,background .18s;text-align:left}
+.hm2 .hk::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--ac);transform:scaleY(.35);transition:transform .18s}
+.hm2 .hk:hover,.hm2 .hk:focus-visible{transform:translateX(14px);background:linear-gradient(90deg,rgba(225,6,0,.38),rgba(120,10,16,.28) 60%,rgba(20,24,32,.4));outline:0}
+.hm2 .hk:hover::before,.hm2 .hk:focus-visible::before{transform:scaleY(1)}
+.hm2 .hk-i svg{width:52px;height:52px;stroke:#fff;opacity:.9}
+.hm2 .hk:hover .hk-i svg{stroke:#fff;filter:drop-shadow(0 0 8px rgba(255,80,60,.8))}
+.hm2 .hk-t b{display:block;font:800 italic 34px/1 var(--f-d);letter-spacing:.04em;text-transform:uppercase;color:#fff}
+.hm2 .hk-t small{display:block;margin-top:5px;font:500 14.5px/1.35 var(--f-b);color:#aeb6c4}
+.hm2 .hk-p{width:14px;height:14px;border-right:3px solid #fff;border-top:3px solid #fff;transform:rotate(45deg);opacity:.35;transition:opacity .18s}
+.hm2 .hk:hover .hk-p{opacity:1}
+.hm2 .hk-z{grid-template-columns:1fr;padding:10px 22px;background:rgba(20,24,32,.6);width:60%}.hm2 .hk-z .hk-t b{font-size:22px}
+.hm-hud{display:flex;flex-direction:column;gap:12px;width:330px;align-self:flex-end;margin-bottom:10px}
+.hud-k{background:rgba(8,10,14,.72);border:1px solid rgba(255,255,255,.08);border-left:3px solid var(--ac);padding:12px 16px;backdrop-filter:blur(6px)}
+.hud-k span{display:block;font:700 11px var(--f-d);letter-spacing:.22em;text-transform:uppercase;color:#8b93a1}
+.hud-k b{display:flex;align-items:center;gap:8px;margin-top:4px;font:800 26px/1.05 var(--f-d);letter-spacing:.03em;color:#fff}
+.hud-k small{display:block;margin-top:4px;font:500 13px var(--f-b);color:#aeb6c4}
+.tfarb{display:inline-block;width:14px;height:26px;transform:skewX(-14deg);box-shadow:0 0 10px currentColor}
+.hm-fuss{display:flex;align-items:center;gap:20px;padding:16px max(36px,calc((100vw - 1560px)/2)) 26px}
+.hm-fuss p{flex:1;margin:0;font:500 15px/1.4 var(--f-b);color:#c3cad6}
+.hm-fuss p b{display:inline-block;margin-right:10px;padding:2px 8px;background:var(--ac);color:#fff;font:800 italic 13px var(--f-d);letter-spacing:.14em;text-transform:uppercase}
+@media (max-width:900px){.hm-top b{font-size:42px}.hm-top img{height:58px}.hm-mitte{flex-direction:column;align-items:stretch}.hm-hud{width:auto;align-self:stretch}.hm2 .hk-t b{font-size:26px}}
+/* Zeitenturm größer (Wunsch: Fahrerliste oben links besser lesbar); auf niedrigen Bildschirmen kompakter */
+#tower{width:452px}
+.tw-h{font-size:14px;padding:9px 12px}
+.row{height:33px;padding:0 12px;grid-template-columns:28px 5px minmax(0,1fr) auto 78px 26px;font-size:15.5px}
+.row .p{font-size:19px}.row .bar{height:20px}
+.row .c b{font-size:20px}.row .c .nm{font-size:15.5px}
+.row .g{font-size:15.5px}
+@media (max-height:900px){.row{height:29px}.row .p{font-size:17px}.row .c b{font-size:18px}}
+@media (max-height:760px){.row{height:25px}.row .c b{font-size:16px}.row .c .nm,.row .g{font-size:14px}}
+@media (max-width:1100px){#tower{width:320px}.row{grid-template-columns:22px 4px 48px 1fr 64px 22px}}
