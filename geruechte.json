@@ -444,6 +444,7 @@
     {
       "id": "bf5",
       "live": true,
+      "season": "s1",
       "no": 5,
       "date": "2026-12-06",
       "team": "rbr",
@@ -477,6 +478,7 @@
     {
       "id": "bf4",
       "live": true,
+      "season": "s1",
       "no": 4,
       "date": "2026-12-06",
       "art": "titel",

@@ -2983,9 +2983,9 @@ function allNews(){var s=S(newsSeason());if(!s)return [];return sortedRaces(s).m
 var BF=[],BFT=5,BF_RHY='erscheint montags, mittwochs und freitags, dazu Vorschau und Fazit zu jedem Rennwochenende';
 function isoToday(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
 function deDate(iso){var p=String(iso||'').split('-');return p.length===3?p[2]+'.'+p[1]+'.'+p[0]:iso;}
-/* Ausgaben mit live:true bekommen Platzhalter aus der aktuellen Wertung: {mpts} {mgap} {t2n} {t2p} {t3n} {t3p} {t23} {d1n} {d1p} {d2n} {d2p} {d3n} {d3p} {d12} {d23} */
+/* Ausgaben mit live:true bekommen Platzhalter aus der aktuellen Wertung (oder aus season:'s1', wenn angegeben): {mpts} {mgap} {t2n} {t2p} {t3n} {t3p} {t23} {d1n} {d1p} {d2n} {d2p} {d3n} {d3p} {d12} {d23} */
 function bfFill(b){
-  if(!b||!b.live)return b;var s=S(newsSeason());if(!s)return b;var T=teamRows(s),D=driverRows(s),me=null;T.forEach(function(x){if(x.id===b.team)me=x;});
+  if(!b||!b.live)return b;var s=S(b.season||newsSeason());if(!s)return b;var T=teamRows(s),D=driverRows(s),me=null;T.forEach(function(x){if(x.id===b.team)me=x;});
   var o=T.filter(function(x){return x!==me;}),tn=function(x){var tt=x&&team(s,x.id);return tt?tt.name:'';},P=function(x){return x?fmtP(x.total):'';};
   var V={mpts:P(me),mgap:me&&o[0]?fmtP(me.total-o[0].total):'',t2n:tn(o[0]),t2p:P(o[0]),t3n:tn(o[1]),t3p:P(o[1]),t23:o[0]&&o[1]?fmtP(o[0].total-o[1].total):'',
     d1n:D[0]?dName(s,D[0].id):'',d1p:P(D[0]),d2n:D[1]?dName(s,D[1].id):'',d2p:P(D[1]),d3n:D[2]?dName(s,D[2].id):'',d3p:P(D[2]),d12:D[0]&&D[1]?fmtP(D[0].total-D[1].total):'',d23:D[1]&&D[2]?fmtP(D[1].total-D[2].total):''};
