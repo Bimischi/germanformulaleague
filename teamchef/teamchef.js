@@ -425,9 +425,10 @@ function step(){R.t+=DT;R.tick++;
   if(R.go&&R.tick%60===3)for(const t of R.teams){if(!t.hum)aiBoss(t);else if(R.cars.some(c=>c.team===t&&c.auto))aiBoss(t,1);}
   if(R.go&&R.tick%60===31)funk();
   if(R.tick%120===0){const l=R.ord[0];R.gum=.985+.015*Math.min(1,Math.max(0,l?l.ld:0)/Math.max(2,R.L*.6));}
-  for(const c of R.cars){drive(c);c.s=sMod(c.dist);c.i=idx(c.s);c.P=pose(c.dist,c.d);c.hd=c.P[2]+(c.spin||c.dnf?0:Math.atan2(c.vd,Math.max(c.v,3)))+c.yaw;}
+  // Ausrichtung mit geglätteter Quergeschwindigkeit: die Ideallinie ist ein Polygonzug, roh springt vd an jedem Stützpunkt (Zittern)
+  for(const c of R.cars){drive(c);c.vdS=(c.vdS||0)+(c.vd-(c.vdS||0))*.12;c.s=sMod(c.dist);c.i=idx(c.s);c.P=pose(c.dist,c.d);c.hd=c.P[2]+(c.spin||c.dnf?0:Math.atan2(c.vdS,Math.max(c.v,3)))+c.yaw;}
   if(R.go)collide();
-  for(const c of R.cars){c.s=sMod(c.dist);c.i=idx(c.s);c.P=pose(c.dist,c.d);c.hd=c.P[2]+(c.spin||c.dnf?0:Math.atan2(c.vd,Math.max(c.v,3)))+c.yaw;}
+  for(const c of R.cars){c.s=sMod(c.dist);c.i=idx(c.s);c.P=pose(c.dist,c.d);c.hd=c.P[2]+(c.spin||c.dnf?0:Math.atan2(c.vdS,Math.max(c.v,3)))+c.yaw;}
   timing();fxStep();
   if(R.tick%30===0)watchOrder();}
 /* ---------- Druck, virtuelles Safety Car, Funk ---------- */
@@ -811,12 +812,19 @@ addEventListener('resize',resize);
 
 /* ---------- Hauptschleife ---------- */
 let last=performance.now(),uiT=0;
+// Bild zwischen zwei Rechenschritten (120 pro Sekunde): bei 144-Hz-Bildschirmen oder 1,5× Tempo sonst ungleichmäßige Sprünge
+function merke(){for(const c of R.cars){c.P0=c.P;c.hd0=c.hd;}}
+let ZW=null;
+function zwischen(a){ZW=null;if(!R||a<0)return;a=clamp(a,0,1);ZW=[];
+  for(const c of R.cars){const p0=c.P0,p=c.P;if(!p0||!p)continue;const dx=p[0]-p0[0],dy=p[1]-p0[1];if(dx*dx+dy*dy>900)continue;
+    ZW.push([c,p,c.hd]);c.P=[p0[0]+dx*a,p0[1]+dy*a,p[2],p[3]];c.hd=c.hd0+adiff(c.hd,c.hd0)*a;}}
+function zurueck(){if(ZW)for(const [c,p,h] of ZW){c.P=p;c.hd=h;}ZW=null;}
 function frame(now){const fdt=Math.min(.1,(now-last)/1000);last=now;
   if(R&&R.net==='c'){if(window.TCK)TCK.frame(fdt);}
-  else if(R&&!R.paused&&!R.done){R.acc+=fdt*R.speed;let n=Math.floor(R.acc/DT);R.acc-=n*DT;n=Math.min(n,260);for(let k=0;k<n;k++)step();}
-  else if(R&&R.done&&!R.paused){R.acc+=fdt;let n=Math.floor(R.acc/DT);R.acc-=n*DT;for(let k=0;k<Math.min(n,20);k++)step();}
+  else if(R&&!R.paused&&!R.done){R.acc+=fdt*R.speed;let n=Math.floor(R.acc/DT);R.acc-=n*DT;n=Math.min(n,260);for(let k=0;k<n;k++){if(k===n-1)merke();step();}}
+  else if(R&&R.done&&!R.paused){R.acc+=fdt;let n=Math.floor(R.acc/DT);R.acc-=n*DT;n=Math.min(n,20);for(let k=0;k<n;k++){if(k===n-1)merke();step();}}
   if(R&&R.net==='h'&&window.TCK)TCK.frame(fdt);
-  render();uiT+=fdt;if(uiT>.25&&R){uiT=0;if(!R.ord.length)R.ord=rank();tower();cardsUI();topUI();}
+  zwischen(R&&R.net!=='c'?R.acc/DT:-1);render();zurueck();uiT+=fdt;if(uiT>.25&&R){uiT=0;if(!R.ord.length)R.ord=rank();tower();cardsUI();topUI();}
   requestAnimationFrame(frame);}
 // Fahrer aus der GFL laden (Namen aller Saisons, aktive zuerst)
 fetch('../daten.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{const a=[],b=[];(d.seasons||[]).slice().reverse().forEach(s=>(s.drivers||[]).forEach(x=>{if(!x||!x.name)return;(x.active!==false?a:b).push(x.name);}));
@@ -830,6 +838,6 @@ if(SET.gfx==='m'||SET.gfx==='h')ladeG3().then(()=>TC3D.status(SET.gfx)).then(s=>
 window.TCC={get R(){return R;},newRace,pose,rank,watchOrder,tower,cardsUI,topUI,buildCards,feed,note,lightsUI,flBanner,showResults,speedUI,fit,openSetup,cmd,
   fmt,fmtC,esc,clamp,sMod,idx,adiff,CLS,SER,PTS,MUSTER,PAL,AIT,TYC,MODE,SET,V,LEN,NS,TEAMS,AUTOS,saveSet,hauptmenu,garage,menuNeu,get DRV(){return DRV;},defPlan,planOf};
 // Test-Haken
-window.__tc={get R(){return R;},V,optLine,setLine:e=>{RL0.set(e);RK0.set(lineK(RL0));for(const k in VPC)delete VPC[k];},raw:n=>{for(let k=0;k<n;k++)step();},look,RK,RL,gripAct,step:n=>{for(let k=0;k<n;k++)step();render();tower();cardsUI();topUI();},newRace,SET,CLS,
+window.__tc={get R(){return R;},fr:t=>frame(t),V,optLine,setLine:e=>{RL0.set(e);RK0.set(lineK(RL0));for(const k in VPC)delete VPC[k];},raw:n=>{for(let k=0;k<n;k++)step();},look,RK,RL,gripAct,step:n=>{for(let k=0;k<n;k++)step();render();tower();cardsUI();topUI();},newRace,SET,CLS,
   lap:(cls,laps)=>{SET.ser=cls;SET.laps=laps||3;newRace();R.cars.forEach((c,k)=>{if(k)c.dnf='test',c.park=0,c.dist=-5000-k*50;});const c=R.cars[0];c.plan=[{c:'M'}];let n=0;while(!R.done&&n<120*600){step();n++;}return c.laps.map(fmt);}};
 })();
