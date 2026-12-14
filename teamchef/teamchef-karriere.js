@@ -239,6 +239,7 @@ function onBc(e,b){
   else if(e==='cmd'){if(istHost())fremdBefehl(b);}
   else if(e==='p')applyP(b);else if(e==='s')applyS(b);
   else if(e==='ev')fremdMeldung(b);
+  else if(e==='qr'){const R=C.R;if(R&&R.net==='c'&&R.rid===b.r&&R.phase==='q')C.zumRennen(b.ids);}
   else if(e==='e')endeClient(b);}
 
 /* ---------- Liga-Rennen ---------- */
@@ -246,7 +247,7 @@ function starten(){const L=CUR;if(!L||!istHost()||L.state==='fertig'||rennen())r
   const i=L.teams.findIndex(t=>t.pid===PID);if(i>=0){L.teams[i]=spec(L.cls);fixNamen(L,i);}
   const on=[PID].concat(Object.keys(N.P).filter(k=>L.teams.some(t=>t.pid===k)));
   if(L.state==='offen')L.state='laeuft';L.ver++;ligaSpeichern(L);
-  const cfg={rid:L.code+'-'+(L.res.length+1)+'-'+Date.now().toString(36),seed:(Math.random()*4294967296)>>>0,laps:L.laps,cls:L.cls,teams:L.teams,on,nr:L.res.length+1};
+  const cfg={rid:L.code+'-'+(L.res.length+1)+'-'+Date.now().toString(36),seed:(Math.random()*4294967296)>>>0,laps:L.laps,cls:L.cls,teams:L.teams,on,nr:L.res.length+1,wx:C.wetter(),q:L.qu===0?0:1};
   bc('liga',L);bc('start',cfg);los(cfg,'h');}
 function los(cfg,net){LIVE={cfg,L:CUR};$('#md').classList.remove('on');C.newRace(Object.assign({},cfg,{me:PID,net}));
   C.speedUI();C.V.user=0;C.fit(true);if(net==='c')C.feed('Live beim Gastgeber. Tempo und Pause bestimmt der Gastgeber, deine Befehle gehen direkt an ihn.','g');}
@@ -257,10 +258,14 @@ function fremdMeldung(b){const R=C.R;if(!R||R.net!=='c'||b.r!==R.rid||!b.a)retur
   if(a[0]==='f')C.feed(a[1],a[2],1);else if(a[0]==='n'&&R.cars[a[1]])C.note(R.cars[a[1]],a[2],a[3],a[4]);}
 // Gastgeber: Zustand verschicken (Positionen schnell, Rest langsamer)
 const r1=x=>Math.round(x*10)/10,r2=x=>Math.round(x*100)/100,r3=x=>Math.round(x*1000)/1000;
-function packP(R){const a=[r3(R.t),R.speed,R.paused?1:0,R.go?1:0,R.lon];for(const c of R.cars)a.push(r1(c.dist),r2(c.d),r3(c.hd),r1(c.v),Math.round(c.ac||0));return a;}
+function packP(R){const a=[r3(R.t),R.speed,R.paused?1:0,R.go?1:0,R.lon,R.phase==='q'?1:0];for(const c of R.cars)a.push(r1(c.dist),r2(c.d),r3(c.hd),r1(c.v),Math.round(c.ac||0));
+  const S_=R.sc;if(S_&&S_.P)a.push(r1(S_.dist),r2(S_.d),r3(S_.hd),r1(S_.v));return a;}
+const QS=['box','out','fly','in'];
 function packS(R){return {t:r3(R.t),goT:r3(R.goT),flag:R.flag,flagT:r3(R.flagT),fc:R.fc,fl:[R.fl.c?R.fl.c.id:-1,R.fl.t<1e8?r3(R.fl.t):0],vsc:R.vsc?1:0,vscId:R.vscId|0,gum:r3(R.gum||1),
+  ph:R.phase||'r',qEnd:r3(R.qEnd||0),qFlag:R.qFlag?1:0,qDone:R.qDone?1:0,qres:R.qres||0,sc:R.sc?R.sc.st:'',scId:R.scId|0,trk:R.wx?R.wx.trk:0,
   c:R.cars.map(c=>[c.ld,c.fin,r2(c.ft||0),r1(c.rd||0),c.dnf||0,r2(c.dnfT||0),c.ps|0,r1(c.pt||0),c.boxReq?1:0,c.boxC||'',c.stops|0,c.ty.c,r3(c.ty.w),c.ty.age|0,r2(c.ty.cold||0),
-    r2(c.dm.fw),r2(c.dm.rw),r2(c.dm.fd),c.dm.pn?1:0,c.mode,r3(c.last||0),c.best<1e8?r3(c.best):0,c.pen|0,c.spin?1:0,c.offT?1:0,c.blue?1:0,c.pi|0,Object.keys(c.used).join(''),r2(c.dr||0),c.auto?1:0])};}
+    r2(c.dm.fw),r2(c.dm.rw),r2(c.dm.fd),c.dm.pn?1:0,c.mode,r3(c.last||0),c.best<1e8?r3(c.best):0,c.pen|0,c.spin?1:0,c.offT?1:0,c.blue?1:0,c.pi|0,Object.keys(c.used).join(''),r2(c.dr||0),c.auto?1:0,
+    r2(c.en==null?1:c.en),c.em|0,Math.max(0,QS.indexOf(c.qs)),c.qBest<1e8?r3(c.qBest):0,c.qRuns|0,c.air?[r3(c.air.t0),r3(c.air.T),r2(c.air.vz),c.air.k,r2(c.air.rl)]:0,c.qFl|0,c.qOk?1:0])};}
 let tP=0,tS=0,tPb=0,tSb=0,woT=0;
 function hostFrame(){const R=C.R;if(!N.joined||!R.rid)return;const now=performance.now(),ks=Object.keys(N.P);if(!ks.length)return;
   const dcs=ks.map(k=>N.P[k]).filter(p=>p.open&&p.dc&&p.dc.readyState==='open').map(p=>p.dc),slow=dcs.length<ks.length;
@@ -274,25 +279,39 @@ function ende(){const R=C.R;if(!R||!LIVE||R.net!=='h')return;const L=LIVE.L,e=ei
 function applyP(m){const R=C.R;if(!R||R.net!=='c'||m.r!==R.rid||!m.a)return;const a=m.a;if(a[0]<(R._pt==null?-1:R._pt))return;R._pt=a[0];
   const now=performance.now();R._tt=a[0];R._ta=now;if(Math.abs(R.t-a[0])>3)R.t=a[0];
   if(R.speed!==a[1]||!!R.paused!==!!a[2]){R.speed=a[1];R.paused=a[2]?1:0;C.speedUI();}
+  if((a[5]?'q':'r')!==(R.phase||'r'))return;   // Pakete aus dem Qualifying gehören nicht ins Rennen (und umgekehrt)
   if(!R.go&&a[3]){R.go=1;R.lon=-1;C.lightsUI(-1);}else if(!R.go&&a[4]!==R.lon){R.lon=a[4];C.lightsUI(a[4]);}
-  for(let i=0,j=5;i<R.cars.length;i++,j+=5){const c=R.cars[i];c._n={dist:a[j],d:a[j+1],hd:a[j+2],v:a[j+3],at:now};c.v=a[j+3];c.ac=a[j+4];
+  const j0=6+R.cars.length*5;if(a.length>=j0+4&&R.sc){const S_=R.sc;S_._n={dist:a[j0],d:a[j0+1],hd:a[j0+2],v:a[j0+3],at:now};if(!S_.P){S_.dist=a[j0];S_.d=a[j0+1];S_.hd=a[j0+2];S_.v=a[j0+3];S_.P=C.pose(S_.dist,S_.d);}}
+  else if(R.sc){R.sc.P=null;R.sc._n=null;}
+  for(let i=0,j=6;i<R.cars.length;i++,j+=5){const c=R.cars[i];c._n={dist:a[j],d:a[j+1],hd:a[j+2],v:a[j+3],at:now};c.v=a[j+3];c.ac=a[j+4];
     if(!c._ok){c._ok=1;c.dist=a[j];c.d=a[j+1];c.hd=a[j+2];}}}
-function applyS(s){const R=C.R;if(!R||R.net!=='c'||s.r!==R.rid||!s.c)return;if(s.t<(R._st||0))return;R._st=s.t;
+function applyS(s){const R=C.R;if(!R||R.net!=='c'||s.r!==R.rid||!s.c)return;
+  if((s.ph||'r')!==(R.phase||'r')){if(R.phase==='q'&&s.ph==='r'&&s.qres)C.zumRennen(s.qres);return;}   // Startaufstellung verpasst: nachholen
+  if(s.t<(R._st||0))return;R._st=s.t;
+  if(s.sc){if(!R.sc)R.sc={st:s.sc,P:null};R.sc.st=s.sc;R.scId=s.scId|0;}else R.sc=null;if(s.trk&&R.wx)R.wx.trk=s.trk;
+  if(R.phase==='q'){R.qEnd=s.qEnd;R.qFlag=s.qFlag;if(s.qDone&&!R.qDone){R.qDone=1;R.qres=s.qres;R.ord=s.qres.map(id=>R.cars[id]).filter(Boolean);const p=R.ord[0];
+    if(p&&s.c[p.id]&&s.c[p.id][33])C.flBanner(p,s.c[p.id][33],'Pole Position');const RR=R;setTimeout(()=>{if(C.R===RR&&RR.phase==='q')C.qErgebnis();},1400);}}
   R.goT=s.goT;R.flag=s.flag;R.flagT=s.flagT;R.fc=s.fc;R.vsc=s.vsc?1:0;R.vscId=s.vscId|0;if(s.gum)R.gum=s.gum;
   s.c.forEach((x,i)=>{const c=R.cars[i];if(!c)return;c.ld=x[0];c.fin=x[1];c.ft=x[2];c.rd=x[3];c.dnf=x[4]||'';c.dnfT=x[5];c.ps=x[6];c.pt=x[7];c.boxReq=x[8];c.boxC=x[9]||null;c.stops=x[10];
     c.ty.c=x[11];c.ty.w=x[12];c.ty.age=x[13];c.ty.cold=x[14];c.dm.fw=x[15];c.dm.rw=x[16];c.dm.fd=x[17];c.dm.pn=x[18];c.mode=x[19];c.last=x[20];c.best=x[21]||1e9;c.pen=x[22];
-    c.spin=x[23]?{}:null;c.offT=x[24];c.blue=x[25];c.pi=x[26];c.used={};String(x[27]||'').split('').forEach(k=>c.used[k]=1);c.dr=x[28]||0;c.auto=!!x[29];});
+    c.spin=x[23]?{}:null;c.offT=x[24];c.blue=x[25];c.pi=x[26];c.used={};String(x[27]||'').split('').forEach(k=>c.used[k]=1);c.dr=x[28]||0;c.auto=!!x[29];
+    if(x.length>30){c.en=x[30];c.em=x[31];c.qs=QS[x[32]]||'box';c.qBest=x[33]||1e9;c.qRuns=x[34];c.qFl=x[36];c.qOk=x[37];
+      if(x[35]){if(!c.air||c.air.t0!==x[35][0])c.air={t0:x[35][0],T:x[35][1],vz:x[35][2],k:x[35][3],rl:x[35][4]};}else if(c.air){c.air=null;c.z=0;c.pitch=0;c.roll=0;}}});
   const fc=s.fl[0]>=0?R.cars[s.fl[0]]:null;if(fc&&(R.fl.c!==fc||Math.abs(R.fl.t-s.fl[1])>1e-4)){R.fl={t:s.fl[1],c:fc};if(fc.ld>=2)C.flBanner(fc,s.fl[1]);}}
 function clientFrame(fdt){const R=C.R,now=performance.now(),sp=R.paused?0:R.speed,k=x=>Math.min(1,fdt*x);
   if(R._tt!=null){const want=R._tt+(now-R._ta)/1000*sp;R.t+=(want-R.t)*k(4);}
   for(const c of R.cars){const n=c._n;if(!n)continue;const pred=n.dist+n.v*(now-n.at)/1000*sp;c.dist+=c.v*fdt*sp;const e=pred-c.dist;
     if(Math.abs(e)>40)c.dist=pred;else c.dist+=e*k(5);c.d+=(n.d-c.d)*k(8);c.hd+=C.adiff(n.hd,c.hd)*k(10);
-    c.s=C.sMod(c.dist);c.i=C.idx(c.s);c.P=C.pose(c.dist,c.d);
+    c.s=C.sMod(c.dist);c.i=C.idx(c.s);c.P=C.pose(c.dist,c.d);if(c.air)C.luftLage(c,R.t-c.air.t0);
     const key=c.dist>=0?Math.floor(c.dist/(C.LEN/C.NS)):-1;if(key>c.key){c.key=key;c.kt=R.t;c.mt[key&255]=[key,R.t];}}
+  const S_=R.sc;if(S_&&S_._n){const n=S_._n,pred=n.dist+n.v*(now-n.at)/1000*sp;S_.dist+=(S_.v||n.v)*fdt*sp;const e=pred-S_.dist;if(Math.abs(e)>40)S_.dist=pred;else S_.dist+=e*k(5);
+    S_.v=n.v;S_.d+=(n.d-S_.d)*k(8);S_.hd+=C.adiff(n.hd,S_.hd)*k(10);S_.P=C.pose(S_.dist,S_.d);}
   woT+=fdt;if(woT>.25){woT=0;C.watchOrder();
     if(!R.done&&!R._still&&now-(R._ta||R._t0||(R._t0=now))>15000){R._still=1;C.feed('Vom Gastgeber kommt nichts mehr an. Über „Menü“ geht es zurück zur Liga.','y',1);}}}
 function endeClient(b){const R=C.R;if(!R||R.net!=='c'||b.r!==R.rid||R.done)return;R.final=b.fin.map(id=>R.cars[id]).filter(Boolean);
   R.final.forEach((c,i)=>{c.tt=b.tt[i]||1e9;c.pen=b.pen[i]|0;});R.done=1;const RR=R;setTimeout(()=>{if(C.R===RR)C.showResults();},1600);}
+// Gastgeber: vom Qualifying in die Startaufstellung, alle Mitspieler ziehen mit
+function qRennen(){const R=C.R;if(!R||R.phase!=='q'||R.net==='c')return;const ids=R.qres||C.rank().map(c=>c.id);if(R.net==='h'&&R.rid)bc('qr',{r:R.rid,ids});C.zumRennen(ids);}
 function befehl(a,v){const R=C.R;if(R&&R.net==='c'&&R.rid)bc('cmd',{fr:PID,r:R.rid,a,v});}
 
 /* ---------- Oberfläche ---------- */
@@ -463,7 +482,7 @@ document.addEventListener('change',e=>{const b=e.target;if(!b.dataset||!b.datase
   else if(b.dataset.k==='dn'){const n=b.value.trim().slice(0,22),i=+b.dataset.v;if(n&&!K.drv.some((d,j)=>j!==i&&d.n===n))K.drv[i].n=n;}
   else return;saveK();specSync();});
 
-window.TCK={open,look,aussehen:()=>{const K=kar();return {tn:K.tn,col:K.col,c2:K.c2,c3:K.c3,mu:K.mu,ak:K.ak,mv:K.mv,gl:K.gl,fe:K.fe,fz:K.fz,kl:hoechste()};},frame:fdt=>{const R=C.R;if(!R)return;if(R.net==='c')clientFrame(fdt);else hostFrame();},ev,ende,ergebnis,cmd:befehl,get modus(){return MODUS;}};
+window.TCK={open,look,qRennen,meins:c=>!!(c&&c.team&&c.team.own===PID),_t:{ap:applyP,as:applyS,bc:onBc,pP:packP,pS:packS},aussehen:()=>{const K=kar();return {tn:K.tn,col:K.col,c2:K.c2,c3:K.c3,mu:K.mu,ak:K.ak,mv:K.mv,gl:K.gl,fe:K.fe,fz:K.fz,kl:hoechste()};},frame:fdt=>{const R=C.R;if(!R)return;if(R.net==='c')clientFrame(fdt);else hostFrame();},ev,ende,ergebnis,cmd:befehl,get modus(){return MODUS;}};
 // Einladungslink ?liga=CODE
 // erst nach dem Startmenü öffnen, sonst überdeckt es die Liga
 if(Q.get('liga')){let n=0;const t=setInterval(()=>{if($('#md .md-h')||++n>40){clearInterval(t);setModus('multi');oeffneLiga(Q.get('liga'));}},150);}

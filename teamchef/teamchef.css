@@ -229,3 +229,77 @@ button{font:inherit;color:inherit}
 .gar-st{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--mu);font:600 15px var(--f-b);margin-left:-190px}
 .gar-b input[type=range]{width:100%;accent-color:var(--ac)}
 @media (max-width:820px){#gar canvas{width:100%;height:52%}.gar-p{top:52%;width:100%;border-left:0;border-top:1px solid var(--ln)}.gar-st{margin-left:0;top:26%}}
+
+/* ---------- Ausbau 2: Temperatur, Push-Energie, große Einblendungen, Safety Car, Qualifying ---------- */
+.wx{display:flex;align-items:center;gap:8px;padding-left:16px;border-left:1px solid var(--ln);color:#e9edf3}
+.wx svg,.wxbox svg{width:26px;height:26px;fill:none;stroke:#ff9f43;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wx b{font:700 20px var(--f-d);letter-spacing:.03em}
+.wx span{line-height:1.05;font-size:13px;color:var(--mu)}.wx span b{color:#fff;margin-right:4px}
+.wx small{display:block;font-size:11.5px;color:var(--mu)}
+.wxbox{display:flex;align-items:center;gap:10px;font-size:16px;padding:10px 14px;border-radius:8px;background:#1a1e27}
+.wear.en i{background:linear-gradient(90deg,#1e9bff,#43e0ff)}.wear.en i.lauf{background:linear-gradient(90deg,#ff7a00,#ffd000);animation:pul .6s infinite}
+.drk .wear.en{height:7px}
+.vscb.sc{background:#ffb000}
+.scb{color:#ffcc00;font-weight:700}
+.rot{color:#ff6b60}
+/* schnellste Runde / Bestzeit / Pole: groß und lange sichtbar */
+#flb{height:70px;top:78px;border-radius:10px}
+#flb .fl-k{flex-direction:column;justify-content:center;align-items:flex-start;padding:0 22px;font-size:24px;line-height:1}
+#flb .fl-k small{font:700 12px var(--f-b);letter-spacing:.18em;opacity:.85;margin-bottom:3px}
+#flb .fl-bar{width:7px}
+#flb .fl-n{padding:0 22px 0 16px}
+#flb .fl-n b{font-size:27px}
+#flb .fl-n small{font-size:14px}
+#flb .fl-t{padding:0 22px;font-size:30px}
+#flb.qz .fl-k{background:linear-gradient(90deg,#0b7a43,#18b863)}#flb.qz .fl-t{background:#0d3321;color:#b9f5d4}
+#flb.pole{height:86px}#flb.pole .fl-k{background:linear-gradient(90deg,#b8860b,#f2c230);color:#141414;font-size:30px}#flb.pole .fl-t{background:#3b2d07;color:#ffe08a;font-size:34px}
+/* Qualifying-Ergebnis */
+.qerg{grid-template-columns:1.2fr 1fr}
+.qt{width:100%;border-collapse:collapse;font-size:16px}
+.qt td{padding:6px 8px;border-bottom:1px solid var(--ln)}
+.qt td.p{width:34px;font:700 18px var(--f-d);color:var(--mu)}
+.qt td.r{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.qt tr.me td{background:rgba(255,255,255,.06)}
+.qt .tb{display:inline-block;width:5px;height:16px;border-radius:2px;margin-right:8px;vertical-align:-3px}
+.qt .mut{color:var(--mu);font-size:13px}
+.stw{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px}.stw b{font-size:17px;margin-right:4px}.stw>span{color:var(--mu);margin-right:6px}
+.stw .chip .ty{margin-right:6px}
+/* ---------- Menüs als eigene, große Seiten (wie im Casino) ---------- */
+.md{background:#07090d;backdrop-filter:none;padding:0;align-items:stretch;justify-content:stretch}
+.md .md-in{width:100%;max-width:none;max-height:none;height:100%;border:0;border-radius:0;box-shadow:none;background:radial-gradient(ellipse 80% 60% at 15% -10%,#2a0b12 0%,transparent 60%),radial-gradient(ellipse 70% 50% at 100% 110%,#0c1b2c 0%,transparent 60%),#0a0c11}
+.md .md-h{padding:18px max(28px,calc((100vw - 1500px)/2));gap:18px;background:rgba(8,10,14,.85);border-bottom:1px solid var(--ln);flex-wrap:wrap}
+.md .md-h img{height:58px}
+.md .md-h b{font-size:40px}
+.md .md-h span{font-size:15px}
+.md .md-b{flex:1;padding:30px max(28px,calc((100vw - 1500px)/2));gap:40px;align-content:start}
+.md .md-b.s2{grid-template-columns:1fr 1fr}
+.md .md-b h4{font-size:16px;margin-bottom:12px}
+.md .md-b h4:not(:first-child){margin-top:26px}
+.md .md-f{padding:18px max(28px,calc((100vw - 1500px)/2));background:rgba(8,10,14,.85)}
+.md .md-f p{font-size:14.5px}
+.md .chips{gap:10px}
+.md .chip{font-size:18px;padding:13px 18px;border-radius:10px}
+.md .chip small{font-size:13px;margin-top:4px}
+.md .sw{width:42px;height:42px}
+.md .inp,.md select.inp{font-size:18px;padding:13px 15px}
+.md .dsel i{height:44px;width:7px}
+.md .hint{font-size:16px;line-height:1.55}
+.md .btn{font-size:16px;padding:10px 16px}
+.md .btn.big{font-size:22px;padding:15px 38px}
+.md .wxbox{font-size:19px;padding:16px 18px}.md .wxbox svg{width:34px;height:34px}
+.md .res{font-size:16px}.md .res th{font-size:13px}.md .res td{padding:9px 10px}
+.mnav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.mnav button{background:none;border:1px solid transparent;border-radius:9px;padding:11px 20px;font:700 18px var(--f-d);letter-spacing:.09em;text-transform:uppercase;color:#aeb6c2;cursor:pointer}
+.mnav button:hover{color:#fff;border-color:var(--ln)}
+.mnav button.on{color:#fff;background:var(--ac);border-color:var(--ac)}
+.md .hks{padding:40px max(28px,calc((100vw - 1500px)/2)) 20px;gap:22px;flex:1;align-content:center}
+.md .hks.n4{grid-template-columns:repeat(4,1fr)}
+.md .hk{min-height:280px;padding:30px 28px;border-radius:18px}
+.md .hk svg{width:64px;height:64px}
+.md .hk b{font-size:38px}
+.md .hk small{font-size:17px}
+.md .ktabs{padding:16px max(28px,calc((100vw - 1500px)/2)) 0;gap:10px}
+.md .ktabs .chip{font-size:17px;padding:11px 18px}
+.md .kh b{font-size:28px}.md .kh span{font-size:13px}.md .kh small{font-size:13px}
+.lnk{background:none;border:0;padding:0;color:#7cc4ff;font:inherit;cursor:pointer;text-decoration:underline}
+@media (max-width:1100px){.md .md-b.s2{grid-template-columns:1fr}.md .hks.n4{grid-template-columns:repeat(2,1fr)}.md .hk{min-height:200px}.mnav{margin-left:0;width:100%}}
