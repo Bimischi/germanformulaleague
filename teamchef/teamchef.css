@@ -146,3 +146,27 @@ button{font:inherit;color:inherit}
 #cv.g3{background:transparent}
 .lnk{background:none;border:0;color:var(--ac,#e10600);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
 .chip.off{opacity:.42;cursor:not-allowed}
+
+/* Karriere und Ligen */
+.md-h .kbtn{margin-left:auto}
+.kh{margin-left:auto;display:flex;gap:22px;text-align:right}
+.kh span{font:700 11px var(--f-d);letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.kh b{display:block;font:700 22px/1.1 var(--f-d);color:#fff;letter-spacing:.04em;margin-top:3px;text-transform:none}
+.kh small{display:block;font:600 11.5px var(--f-b);letter-spacing:0;text-transform:none;color:var(--mu);margin-top:2px}
+.ktabs{display:flex;gap:8px;padding:12px 22px 0;flex-wrap:wrap}
+.md-b.k1{grid-template-columns:1fr}.md-b.k2{grid-template-columns:1.6fr 1fr}
+.kbar{height:8px;background:#1d222b;border-radius:4px;overflow:hidden;margin:4px 0 10px}.kbar i{display:block;height:100%;background:var(--ac)}
+.kup{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--ln)}
+.kup small{color:var(--mu);font-size:12px}
+.pips i{display:inline-block;width:18px;height:7px;border-radius:2px;background:#262b35;margin-left:3px;vertical-align:1px}.pips i.on{background:var(--ac)}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4a505c;margin-right:7px;vertical-align:1px}.kdot.on{background:#34c759;box-shadow:0 0 6px #34c759}
+.klog{font-size:13.5px}.klog div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid #ffffff0d}
+.klog .pos{color:#34c759}.klog .neg{color:#ff6b6b}
+.kcode{font:700 34px/1.1 var(--f-d);letter-spacing:.22em;margin:2px 0 8px}
+.krow{display:flex;gap:8px;align-items:center}.krow .inp{flex:1}
+.btn.sm{font-size:12px;padding:6px 10px;letter-spacing:.05em}
+.kleiter{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.kleiter .chip{cursor:default}.kpf{color:var(--mu);font-size:18px}
+.kdrv{padding:10px 0;border-bottom:1px solid var(--ln)}.kval{margin-top:8px;font-size:13px}.kval b{color:#fff}
+.kbig{font:700 20px var(--f-d);letter-spacing:.04em}
+@media (max-width:900px){.md-b.k2{grid-template-columns:1fr}.kh{gap:12px}.kh b{font-size:17px}}
+.kakt{margin:14px 0 4px}
