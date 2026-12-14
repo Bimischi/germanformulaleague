@@ -17,7 +17,7 @@ const pitW=r=>r>=PITL?0:clamp(Math.min(r/80,(PITL-r)/80),0,1);
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
-let rnd=mulberry(7);
+let rnd=mulberry(7);const Q0=new URLSearchParams(location.search);
 
 /* ---------- Ideallinien (aus dem GFL-Rennspiel) und ihre Krümmung ---------- */
 function decode(key){/* alte Linie aus dem 3D-Spiel, nicht mehr benutzt */const d=new Float64Array(N);if(window.RLDATA&&RLDATA.n===N&&RLDATA[key]){const b=atob(RLDATA[key]);for(let q=0;q<N;q++)d[q]=((b.charCodeAt(q)<<24)>>24)*RLDATA.u;}return d;}
@@ -38,10 +38,11 @@ const VPC={};function vProfile(K){const vk=K.key||K.n;if(VPC[vk])return VPC[vk];
   for(let i=0;i<N;i++){const k=Math.abs(kk[i]),den=k-G*ca;v[i]=den>0?Math.min(K.vm,Math.sqrt(G*mu/den)):K.vm;}
   for(let r=0;r<2;r++)for(let i=N-1;i>=0;i--){const j=(i+1)%N;v[i]=Math.min(v[i],vBrake(v[j],STEP,mu,ca));}
   for(let r=0;r<2;r++)for(let i=0;i<N;i++){const j=(i+1)%N,a=Math.min(G*mu,K.pw/Math.max(v[i],4))-K.pw/(K.vm*K.vm*K.vm)*v[i]*v[i];v[j]=Math.min(v[j],Math.sqrt(Math.max(0,v[i]*v[i]+2*a*STEP)));}
-  const P=[new Path2D(),new Path2D(),new Path2D()];let last=-1;
+  const P=[new Path2D(),new Path2D(),new Path2D()],L={key:vk,x:new Float32Array(N),y:new Float32Array(N),c:new Uint8Array(N)};let last=-1;
   for(let i=0;i<=N;i++){const q=i%N,j=(q+1)%N,dv=v[j]-v[q],c=dv<-.02?2:(dv>.02||Math.abs(kk[q])<.002)?0:1,x=C[q][0]+NX[q]*RL[K.line][q],y=C[q][1]+NY[q]*RL[K.line][q];
+    if(i<N){L.x[q]=x;L.y[q]=y;L.c[q]=c;}
     if(c!==last){if(last>=0)P[last].lineTo(x,y);P[c].moveTo(x,y);last=c;}else P[c].lineTo(x,y);}
-  return VPC[vk]={v,P};}
+  return VPC[vk]={v,P,L};}
 
 /* ---------- Serien, Klassen, Reifen ---------- */
 // L/w Maße (m), vm Höchsttempo (m/s), mu Grundhaftung, ca Abtrieb (g je (m/s)²), pw Leistung je kg (W), stop Reifenwechsel (s), rep Reparatur (s)
@@ -60,14 +61,16 @@ const TYC={S:{n:'Soft',g:1,wr:1/.42},M:{n:'Medium',g:.984,wr:1/.66},H:{n:'Hard',
 const MODE=[{n:'Schonen',p:.975,g:1,w:.58,m:.5},{n:'Normal',p:.993,g:1,w:1,m:1},{n:'Angriff',p:1,g:1.004,w:1.5,m:1.9}];
 const PTS=[25,18,15,12,10,8,6,4,2,1];
 // Name, Grundfarbe, Zweitfarbe, Design (siehe MUSTER), Akzentfarbe
-const AIT=[['Apex Racing','#ff8000','#16181c',2,'#27f4d2'],['Nordring Motorsport','#1b2a5e','#ffd400',1,'#ffffff'],['Scuderia Lago','#c4001a','#f2f2f2',5,'#111111'],['Kanguru GP','#00665e','#c7ff00',6,'#ffffff'],['Vortex Team','#6692ff','#ffffff',4,'#1b2a5e'],['Polar Works','#e6e8ea','#d01f2a',7,'#111111'],['Halcyon Racing','#8b5cf6','#1a1033',3,'#ff87bc'],['Brandung Motorsport','#0ea5e9','#0b2033',1,'#f2f2f2']];
+const AIT=[['Apex Racing','#ff8000','#16181c',2,'#27f4d2'],['Nordring Motorsport','#1b2a5e','#ffd400',1,'#ffffff'],['Scuderia Lago','#c4001a','#f2f2f2',5,'#111111'],['Kanguru GP','#00665e','#c7ff00',6,'#ffffff'],['Vortex Team','#6692ff','#ffffff',4,'#1b2a5e'],['Polar Works','#e6e8ea','#d01f2a',7,'#111111'],['Halcyon Racing','#8b5cf6','#1a1033',3,'#ff87bc'],['Brandung Motorsport','#0ea5e9','#0b2033',1,'#f2f2f2'],
+  ['Meridian Racing','#d4a017','#14161a',3,'#ffffff'],['Falkenwerk Motorsport','#2f6b3a','#e9e4d4',1,'#d4a017'],['Solano GP','#7a1430','#ff9e1b',6,'#ffffff']];
+const TEAMS=10,AUTOS=TEAMS*2;   // 20 Fahrer in 10 Teams
 const MUSTER=['Einfarbig','Mittelstreifen','Front','Heck','Verlauf','Unten','Pfeil','Seitenlinie'];
 const PAL=['#e10600','#27f4d2','#ff87bc','#52e252','#ffd400','#a855f7','#1e41ff','#f97316','#f2f2f2','#0b0b0b'];
-const FALLBACK=['A. Berger','L. Krause','T. Novak','M. Hansen','J. Silva','K. Wolf','R. Moreau','P. Lind','D. Kaya','S. Ito','F. Brandt','E. Costa'];
+const FALLBACK=['A. Berger','L. Krause','T. Novak','M. Hansen','J. Silva','K. Wolf','R. Moreau','P. Lind','D. Kaya','S. Ito','F. Brandt','E. Costa','N. Vidal','O. Strand','H. Mori','B. Quist','C. Ferro','G. Adler','I. Petrova','V. Ruiz'];
 let DRV=FALLBACK.slice();
 
 /* ---------- Einstellungen ---------- */
-const DEF={ser:'F1',sub:'PRO',mcl:'GT3',laps:8,tn:'GFL Racing',col:'#e10600',c2:'#0d0f14',c3:'#f2f2f2',mu:2,ak:1,fz:0,gfx:'n',d:['',''],pl:[null,null]};
+const DEF={ser:'F1',sub:'PRO',mcl:'GT3',laps:8,tn:'GFL Racing',col:'#e10600',c2:'#0d0f14',c3:'#f2f2f2',mu:2,ak:1,fz:0,mv:0,gl:1,fe:'',gfx:'n',d:['',''],pl:[null,null]};
 let SET=Object.assign({},DEF);try{Object.assign(SET,JSON.parse(localStorage.getItem('gfl-teamchef')||'{}'));}catch(e){}
 if(!['F1','GT3','GT4'].includes(SET.ser))SET.ser='F1';   // F2-F4 sind noch in Arbeit, GT-Mix entfällt
 function saveSet(){try{localStorage.setItem('gfl-teamchef',JSON.stringify(SET));}catch(e){}}
@@ -91,18 +94,18 @@ let R=null;
 function newRace(g){if(g&&g.teams)return newRaceK(g);
   const ser=SER[SET.ser],L=SET.laps,seed=(Date.now()^hashStr(SET.tn))>>>0;rnd=mulberry(seed);
   const rule=ruleOn(SET.ser,L);
-  // Teams: 7 Stück (14 Autos), du bist Slot 0 (erste Box)
+  // Teams: 10 Stück (20 Autos), du bist Slot 0 (erste Box)
   const ai=AIT.filter(t=>t[1].toLowerCase()!==SET.col.toLowerCase()).slice();for(let i=ai.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[ai[i],ai[j]]=[ai[j],ai[i]];}
   let cls,subs;
-  if(ser.multi){const my=SET.mcl==='GT4'?'GT4':'GT3';cls=my==='GT3'?['GT3','GT3','GT3','GT3','GT4','GT4','GT4']:['GT4','GT3','GT3','GT3','GT3','GT4','GT4'];
+  if(ser.multi){const my=SET.mcl==='GT4'?'GT4':'GT3';cls=Array.from({length:TEAMS},(_,i)=>i===0?my:(i<=5?'GT3':'GT4'));
     subs=cls.map((k,i)=>i===0?(k==='GT3'?(['PRO','PRO-AM','AM'].includes(SET.sub)?SET.sub:'PRO'):(['SILVER','PRO-AM','AM'].includes(SET.sub)?SET.sub:'SILVER')):(k==='GT3'?['PRO','PRO-AM','AM'][i%3]:['SILVER','AM'][i%2]));}
-  else{cls=[0,1,2,3,4,5,6].map(()=>ser.c[0]);const S2=ser.sub;subs=cls.map((k,i)=>S2?(i===0?(S2.includes(SET.sub)?SET.sub:S2[0]):S2[(i+1)%3]):'');}
+  else{cls=Array.from({length:TEAMS},()=>ser.c[0]);const S2=ser.sub;subs=cls.map((k,i)=>S2?(i===0?(S2.includes(SET.sub)?SET.sub:S2[0]):S2[(i+1)%3]):'');}
   const c2=SET.c2&&SET.c2!==SET.col?SET.c2:(SET.col==='#0b0b0b'?'#e10600':'#0d0f14');
-  const teams=[{n:SET.tn||'GFL Racing',col:SET.col,c2,c3:SET.c3||'#f2f2f2',mu:SET.mu|0,ak:SET.ak?1:0,fz:SET.fz|0,me:1,hum:1,slot:0}];
-  for(let i=0;i<6;i++)teams.push({n:ai[i][0],col:ai[i][1],c2:ai[i][2],mu:ai[i][3],c3:ai[i][4],ak:i%2,fz:(i+1)%3,me:0,hum:0,slot:i+1,agg:.3+rnd()*.6});
+  const teams=[{n:SET.tn||'GFL Racing',col:SET.col,c2,c3:SET.c3||'#f2f2f2',mu:SET.mu|0,ak:SET.ak?1:0,fz:SET.fz|0,mv:SET.mv|0,gl:SET.gl==null?1:SET.gl|0,fe:SET.fe||'',me:1,hum:1,slot:0}];
+  for(let i=0;i<TEAMS-1;i++)teams.push({n:ai[i][0],col:ai[i][1],c2:ai[i][2],mu:ai[i][3],c3:ai[i][4],ak:i%2,fz:(i+1)%3,me:0,hum:0,slot:i+1,agg:.3+rnd()*.6});
   // Fahrer: deine zwei aus der Auswahl, die anderen gemischt aus der GFL
   const pool=DRV.filter(n=>n!==SET.d[0]&&n!==SET.d[1]);for(let i=pool.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
-  while(pool.length<12)pool.push(FALLBACK[pool.length%FALLBACK.length]+' '+(pool.length+1));
+  while(pool.length<AUTOS-2)pool.push(FALLBACK[pool.length%FALLBACK.length]+' '+(pool.length+1));
   const my=[SET.d[0]||DRV[0],SET.d[1]&&SET.d[1]!==SET.d[0]?SET.d[1]:(DRV[1]||'Fahrer 2')];
   const used={},cars=[];let id=0;
   teams.forEach((t,ti)=>{for(let k=0;k<2;k++){const nm=ti===0?my[k]:pool.shift();cars.push(mkCar(id++,t,nm,code(nm,used),cls[ti],subs[ti]));}});
@@ -111,7 +114,7 @@ function newRace(g){if(g&&g.teams)return newRaceK(g);
 // gemeinsamer Teil: Strategien, Qualifying, Startaufstellung
 function startGrid(L,ser,rule,cars,teams,planFn){
   R={L,ser,rule,cars,teams,t:0,go:0,lt:0,lon:-1,hold:.5+rnd()*1.3,tick:0,flag:0,fc:0,first:{},fl:{t:1e9,c:null},cool:{},feed:[],
-     speed:R?R.speed:1,paused:0,acc:0,wl:Math.max(L,6)*LEN,done:0,ord:[],prev:{},goT:0,flagT:0};
+     speed:R?R.speed:1,paused:0,acc:0,wl:Math.max(L,6)*LEN,done:0,ord:[],prev:{},goT:0,flagT:0,vsc:0,vscId:0,gum:.985};
   // Strategien
   cars.forEach(c=>{c.plan=planFn(c)||aiPlan(L,rule);c.ty.c=c.plan[0].c;c.used[c.ty.c]=1;c.pi=1;});
   // Startaufstellung nach einem kurzen simulierten Qualifying
@@ -127,7 +130,7 @@ function startGrid(L,ser,rule,cars,teams,planFn){
 }
 // Rennen aus einer Vorgabe (Karriere-Liga, auch Mehrspieler): g={rid,seed,laps,cls,teams:[{pid,n,col,c2,c3,mu,ak,fz,up,drv:[{n,t,k}]}],on:[pids],me,net}
 function newRaceK(g){rnd=mulberry(g.seed>>>0);const L=g.laps|0||5,ser=g.cls,rule=ruleOn(ser,L),used={},cars=[];let id=0;
-  const teams=g.teams.map((t,i)=>({n:t.n,col:t.col,c2:t.c2||'#0d0f14',c3:t.c3||'#f2f2f2',mu:t.mu|0,ak:t.ak?1:0,fz:t.fz|0,up:t.up||null,own:t.pid||'',
+  const teams=g.teams.map((t,i)=>({n:t.n,col:t.col,c2:t.c2||'#0d0f14',c3:t.c3||'#f2f2f2',mu:t.mu|0,ak:t.ak?1:0,fz:t.fz|0,mv:t.mv|0,gl:t.gl==null?1:t.gl|0,fe:t.fe||'',up:t.up||null,own:t.pid||'',
     me:t.pid&&t.pid===g.me?1:0,hum:t.pid&&(g.on||[]).includes(t.pid)?1:0,slot:i,agg:.3+rnd()*.6}));
   teams.forEach((t,ti)=>{for(let k=0;k<2;k++){const d=g.teams[ti].drv[k];cars.push(mkCar(id++,t,d.n,code(d.n,used),ser,'',d));}});
   startGrid(L,ser,rule,cars,teams,c=>c.team.hum?planOf(defPlan(L,ser),L):null);R.kar=1;R.net=g.net||'';R.rid=g.rid||'';}
@@ -135,7 +138,9 @@ function mkCar(id,team,name,cd,cls,sub,dr){let K=CLS[cls];const sf=SUBF[sub]||[1
   // Upgrades der Karriere: Motor (Leistung, Endtempo), Aerodynamik (Haftung, Abtrieb), Boxencrew (Standzeit)
   if(u&&(u.mo||u.ae||u.bx)){const mo=u.mo|0,ae=u.ae|0;K=Object.assign({},K,{key:cls+'|'+mo+ae,pw:K.pw*(1+.02*mo),vm:K.vm*(1+.006*mo),mu:K.mu*(1+.008*ae),ca:K.ca*(1+.02*ae),stop:K.stop*(1-.1*(u.bx|0))});}
   return {id,team,name,code:cd,cls,K,sub,me:team.me,helm:['#ffd400','#ffffff','#22d3ee','#f97316','#a3e635'][Math.floor(h()*5)],
-    pace:dr?.985+clamp(+dr.t||50,0,100)*.00015:sf[0]*(.994+h()*.006),cons:dr?1.6-clamp(+dr.k||50,0,100)*.01:sf[1]*(.75+h()*.5),tm:.9+h()*.2,agr:.25+h()*.65,rt:.17+h()*.12,
+    // Karriere: Tempo, Konstanz und Laune (60 = neutral) des Fahrers
+    pace:dr?(.985+clamp(+dr.t||50,0,100)*.00015)*(1+(clamp(dr.l==null?60:+dr.l,0,100)-60)*.00004):sf[0]*(.994+h()*.006),
+    cons:dr?(1.6-clamp(+dr.k||50,0,100)*.01)*(1+(60-clamp(dr.l==null?60:+dr.l,0,100))*.004):sf[1]*(.75+h()*.5),tm:.9+h()*.2,agr:.25+h()*.65,rt:.17+h()*.12,
     dist:0,d:0,vd:0,ve:0,onRL:1,v:0,yaw:0,mode:1,ty:{c:'M',w:0,cold:0,age:0},dm:{fw:0,rw:0,fd:0,pn:0},ps:0,pt:0,ptot:0,boxReq:0,boxC:null,plan:[],pi:1,stops:0,used:{},
     ld:-1,lapT0:0,best:1e9,last:0,laps:[],fin:0,ft:0,rd:0,dnf:'',dnfT:0,wreck:0,spin:null,mist:null,offT:0,surf:0,lat:0,brk:0,side:0,sideT:-9,
     tgt:0,key:-1,kt:0,mt:new Array(256),react:0,launchF:1,launchT:0,ahead:null,gapA:1e9,behind:null,gapB:1e9,blue:0,pass:0,vl:1e9,P:null,hd:0,sk:null,pen:0,warned:0,prevLat:0};}
@@ -161,7 +166,7 @@ function gripAct(c){const t=c.ty;let g=TYC[t.c].g*(1-.045*Math.min(t.w,.75));
   g*=1-.05*t.cold;
   if(c.K.k==='f')g*=1-.09*c.dm.fw-.05*c.dm.rw;else g*=1-.05*c.dm.fd-.035*c.dm.rw;
   if(c.dm.pn)g*=.55;
-  return Math.max(.3,g*c.pace*MODE[c.mode].g);}
+  return Math.max(.3,g*c.pace*MODE[c.mode].g*(R.gum||1));}
 function vBrake(v0,D,mb,ca){if(ca<1e-7)return Math.sqrt(v0*v0+2*G*mb*D);return Math.sqrt(((mb+ca*v0*v0)*Math.exp(2*G*ca*D)-mb)/ca);}
 function look(c,gP){const K=c.K,kk=RK[K.line],rl=RL[K.line],i0=c.i,mu=K.mu*gP,ca=K.ca*gP,fr=c.s%STEP;let best=1e9;
   const off=c.ps?0:Math.abs(c.tgt-rl[i0]),pen=off>1.2?1-.012*Math.min(5,off-1.2):1;
@@ -199,7 +204,7 @@ function brain(c){
   near(c);
   // Strategie: geplanter Stopp, Schaden, Reifen am Ende
   if(!c.fin&&c.ps===0&&!c.boxReq){const p=c.plan[c.pi],lapNow=c.ld+1;
-    if(c.team.hum&&p&&lapNow>=p.lap&&lapNow<R.L){c.boxReq=1;c.boxC=p.c;}}
+    if(c.team.hum&&!c.auto&&p&&lapNow>=p.lap&&lapNow<R.L){c.boxReq=1;c.boxC=p.c;}}
   if(c.ps===0&&c.boxReq&&!c.fin){const r=pRel(c.s);if(r>LEN-330&&r<LEN-50)c.ps=1;}
   if(c.ps>=2){c.tgt=pitTarget(c);c.onRL=0;return;}
   if(c.ps===1)tgt=lim-.2;
@@ -215,7 +220,8 @@ function brain(c){
     const easy=A.blue||A.spin||A.offT||A.dnf||A.ps;
     const quick=c.pace*c.K.pf*gripAct(c)>A.pace*A.K.pf*gripAct(A)*1.0015||c.v-A.v>2.5;
     const straight=Math.abs(RK[K.line][i])<.0025,zone=c.vl<c.v-8;
-    if(!c.att&&!easy&&quick&&gap<30&&straight&&!c.brk&&R.t>(c.attNo||0)){
+    const pulk=c.ld<1&&R.t-R.goT<35;   // direkt nach dem Start: im Pulk keine Angriffe, das gibt nur Kleinholz
+    if(!c.att&&!easy&&!R.vsc&&!pulk&&quick&&gap<30&&straight&&!c.brk&&R.t>(c.attNo||0)){
       const pr=.25+.55*c.agr+(c.v-A.v>3?.2:0)+(zone?.25:0)-(gap>16?.25:0)+(c.mode===2?.1:0);
       if(rnd()<pr)c.att={o:A,u:R.t+(zone?5:7),side:chooseSide(c,A)};else c.attNo=R.t+2.5;}
     if(easy||c.att){if(c.att)c.side=c.att.side;else if(!c.side||R.t-c.sideT>4){c.side=chooseSide(c,A);c.sideT=R.t;}
@@ -224,7 +230,7 @@ function brain(c){
   // Verteidigen: einmal nach innen, wenn jemand dicht dran ist
   // Verteidigen: höchstens eine Bewegung, nicht auf der Bremse und nicht mehr, wenn der Angreifer schon dicht dran ist
   if(c.defU>R.t)tgt=c.defD;
-  else if(!c.team.hum&&!c.pass&&!c.blue&&B&&c.gapB>8&&c.gapB<24&&!c.brk&&B.ld===c.ld&&c.agr>.55&&R.t-(c.defU||-99)>8){const ins=nextInside(c);if(ins){c.defD=clamp(rl[i]*.45+ins*lim*.55,-lim,lim);c.defU=R.t+3.5;tgt=c.defD;}}
+  else if(!c.team.hum&&!c.pass&&!c.blue&&B&&c.gapB>8&&c.gapB<24&&!c.brk&&B.ld===c.ld&&c.ld>=1&&c.agr>.55&&R.t-(c.defU||-99)>8){const ins=nextInside(c);if(ins){c.defD=clamp(rl[i]*.45+ins*lim*.55,-lim,lim);c.defU=R.t+3.5;tgt=c.defD;}}
   // unter Bremsen keine Seitwärtsbewegung gegenüber der Linie (kein Spurwechsel in der Bremszone)
   if(c.v>c.vl+2&&!c.ps&&!c.spin){const e0=c.d-rl[i];tgt=rl[i]+clamp(tgt-rl[i],e0-.3,e0+.3);}
   if(c.mist&&c.mist.t==='wide'&&c.mist.until>R.t)tgt=c.mist.side*(HW+KERB+3.5);
@@ -239,8 +245,8 @@ function baseWear(c){return c.wb>0?c.wb:c.tm*LEN/R.wl*1.05;}
 function lifeL(c,t,m){return .8/(baseWear(c)*TYC[t].wr*MODE[m==null?1:m].w);}
 function pickTyre(c,rem){const two=R.rule&&Object.keys(c.used).length<2,ok=t=>!(two&&c.used[t]);
   for(const t of ['S','M','H'])if(ok(t)&&lifeL(c,t)>=rem+.3)return t;return ok('H')?'H':'M';}
-function aiBoss(t){const cs=R.cars.filter(c=>c.team===t);
-  for(const c of cs){if(c.dnf||c.fin||c.ps>=2||R.t-R.goT<3)continue;
+function aiBoss(t,nur){const cs=R.cars.filter(c=>c.team===t);
+  for(const c of cs){if(c.dnf||c.fin||c.ps>=2||R.t-R.goT<3||(nur&&!c.auto))continue;
     const mate=cs.find(o=>o!==c),lapNow=c.ld+1,rem=R.L-lapNow,frac=c.dist>=0?(c.dist%LEN)/LEN:0,per=baseWear(c)*TYC[c.ty.c].wr,wEnd=c.ty.w+per*(1-frac);
     const two=R.rule&&Object.keys(c.used).length<2,f=c.K.k==='f';
     const emerg=c.dm.pn||(f?c.dm.fw>.35:c.dm.fd>.55)||c.dm.rw>.6;
@@ -249,13 +255,15 @@ function aiBoss(t){const cs=R.cars.filter(c=>c.team===t);
       const wFin=wEnd+per*rem;
       if(emerg)why='Schaden';
       else if(two&&rem<=1)why='Pflicht';
+      // unter dem virtuellen Safety Car kostet ein Stopp weniger Zeit
+      else if(R.vsc&&rem>=2&&(two||c.ty.w>.3)&&c.vscNo!==R.vscId){if(rnd()<.55+.4*(t.agg==null?.6:t.agg))why='VSC';else c.vscNo=R.vscId;}
       else if(!two&&wFin<=.95)why='';
       else if(wEnd+per>.86)why='Reifen';
       else if(wEnd>=.5||two&&wEnd>=.35){
         const o=R.ord,pos=o.indexOf(c),A=o[pos-1],B=o[pos+1];
         if(A&&A.team!==t&&!A.ps&&A.stops===c.stops&&A.ty.age>=c.ty.age-1){const g=gapOf(c,A);if(g&&g.s!=null&&g.s<2.2&&rnd()<.3+.6*t.agg)why='Undercut';}
         if(!why&&B&&B.team!==t&&B.ps>=1&&B.ps<=3&&B.stops===c.stops){const g=gapOf(B,c);if(g&&g.s!=null&&g.s<3.5)why='Konter';}}
-      if(why&&!emerg&&why!=='Pflicht'&&mate&&(mate.boxReq||(mate.ps>=1&&mate.ps<=3))&&wEnd<.9)why='';}
+      if(why&&!emerg&&why!=='Pflicht'&&why!=='VSC'&&mate&&(mate.boxReq||(mate.ps>=1&&mate.ps<=3))&&wEnd<.9)why='';}
     if(why&&!c.boxReq){c.boxReq=1;c.boxC=emerg&&rem<=2&&!two?(c.ty.w<.5?c.ty.c:'S'):pickTyre(c,rem);c.why=why;
       if(why==='Undercut'||why==='Konter')c.push=lapNow+1;
       note(c,'kommt rein ('+why+')','b');}
@@ -268,15 +276,16 @@ function aiBoss(t){const cs=R.cars.filter(c=>c.team===t);
     else if(g<10&&c.agr>.55&&c.ty.w<.6&&(stopPlanned||wEnd+per*1.5*rem<.85))m=2;
     c.mode=m;}}
 function rollMistake(c){if(c.ps||c.fin||c.offT||!R.go)return;
-  const p=.0075*c.cons*MODE[c.mode].m*(1+2.5*Math.max(0,c.ty.w-.65))*(c.pass||c.gapB<12?1.4:1)*(c.dm.fw>.3?1.3:1);
+  const p=.0075*c.cons*MODE[c.mode].m*(1+2.5*Math.max(0,c.ty.w-.65))*(1+1.6*(c.dr||0))*(c.dm.fw>.3?1.3:1);
   if(rnd()>=p)return;
   if(rnd()<.8||c.v>55){c.mist={t:'lock',k:.64+rnd()*.14,until:R.t+1.1};c.ty.w+=.012;note(c,'verbremst sich','y');}
   else startSpin(c,rnd()<.5?1:-1);}
-function exitMistake(c){if(c.ps||c.fin||c.offT)return;const p=.0028*c.cons*MODE[c.mode].m*(1+3*Math.max(0,c.ty.w-.6));
+function exitMistake(c){if(c.ps||c.fin||c.offT)return;const p=.0028*c.cons*MODE[c.mode].m*(1+3*Math.max(0,c.ty.w-.6))*(1+1.2*(c.dr||0));
   if(rnd()<p){c.mist={t:'wide',side:c.d>=0?1:-1,until:R.t+1.2+rnd()*.8};note(c,'kommt neben die Strecke','y');}}
 function startSpin(c,dir){if(c.spin||c.ps>=2||c.dnf)return;const dec=G*(1.05+.35*rnd());c.spin={t:0,dec,dur:clamp(c.v/dec,1.3,3.6),dir:dir||1};c.mist=null;c.ty.w+=.035;note(c,'dreht sich!','y',1);}
 function puncture(c){if(c.dm.pn||c.dnf)return;c.dm.pn=1;note(c,'hat einen Reifenschaden!','r',1);if(!c.team.hum){c.boxReq=1;if(!c.boxC)c.boxC=c.ty.c==='S'?'M':c.ty.c;}}
 function dnf(c,why){if(c.dnf)return;c.dnf=why;c.dnfT=R.t;c.park=2.5;c.spin=null;c.boxReq=0;note(c,'scheidet aus ('+why+')','r',1);
+  if(why!=='test')vscStart(c);
   if(c.v>8)debris(c,'x');}
 function hitWall(c,side){const vn=Math.abs(c.vd);c.vd=-.25*c.vd;c.ve=-.25*c.ve;c.v*=Math.max(.35,1-vn*.035);if(vn<2.5)return;
   const ang=Math.atan2(vn,c.v+1),f=c.K.k==='f';sparkAt(c.P[0]+NX[c.i]*side*c.K.w/2,c.P[1]+NY[c.i]*side*c.K.w/2,vn);
@@ -321,8 +330,10 @@ function drive(c){
   let vDes=Math.min(vlim,c.vl,pitV(c));
   // Sicherheitsabstand: zu jedem Auto in der eigenen Spur so schnell, dass man dahinter noch anhalten könnte
   const Ln=c.lane;if(Ln&&!(Ln.dnf&&!Ln.wreck)){const g2=wrapD(Ln.dist-c.dist)-(Ln.K.L+K.L)/2,ov=Math.abs(Ln.d-c.d)<(Ln.K.w+K.w)/2+.3;
-    if(ov||g2<12){const bE=.72*G*(K.mu+K.ca*c.v*c.v)*gA,safe=(1.6+c.v*.1)*(c.ld<1?1.8:1);vDes=Math.min(vDes,Math.sqrt(Math.max(0,Ln.v*Ln.v+2*bE*Math.max(0,g2-safe))));}}
+    // Runde 1 im Pulk: vorsichtiger, weil der Vordermann härter bremsen kann, als man selbst annimmt
+    const r1=c.ld<1;if(ov||g2<(r1?20:12)){const bE=(r1?.62:.72)*G*(K.mu+K.ca*c.v*c.v)*gA,safe=(1.6+c.v*.1)*(r1?2.2:1);vDes=Math.min(vDes,Math.sqrt(Math.max(0,(r1?.8:1)*Ln.v*Ln.v+2*bE*Math.max(0,g2-safe))));}}
   if(c.yel)vDes=Math.min(vDes,c.vl*.93);
+  if(R.vsc&&!c.ps&&!c.fin)vDes=Math.min(vDes,Math.min(vlim,c.vl)*.6);
   if(c.blue)vDes*=.985;if(c.offT)vDes=Math.min(vDes,c.surf===2?18:28);
   // längs
   c.vD=vDes;const v=c.v,v2=v*v;let a;
@@ -373,7 +384,8 @@ function resolve(A,B,r){const n=[r.nx,r.ny],p=r.pen/2+.01,mA=A.wreck||A.ps===3?2
   const cp=contactPt(A.B,B.B);sparkAt(cp[0],cp[1],vi);
   const ea=zoneHit(A,cp,vi,B),eb=zoneHit(B,cp,vi,A);
   if(!ea&&!eb&&(A.me||B.me)&&vi>1.5)feed('<b>'+A.code+'</b> und <b>'+B.code+'</b> berühren sich','y');}
-function zoneHit(c,cp,vi,o){if(c.dnf)return 0;const b=c.B,dx=cp[0]-b.x,dy=cp[1]-b.y,lx=(dx*b.ux+dy*b.uy)/b.hl,ly=(dx*b.vx+dy*b.vy)/b.hw,f=c.K.k==='f';let ev='',cl='y';
+function zoneHit(c,cp,vi,o){if(c.dnf)return 0;if(c.ld<1)vi*=.7;   // Runde 1: im Gedränge meist nur Rempler, selten gleich der Flügel ab
+  const b=c.B,dx=cp[0]-b.x,dy=cp[1]-b.y,lx=(dx*b.ux+dy*b.uy)/b.hl,ly=(dx*b.vx+dy*b.vy)/b.hw,f=c.K.k==='f';let ev='',cl='y';
   if(lx>.5){ // vorne: nur hier kann der Frontflügel leiden
     if(f){const add=clamp((vi-2)/7,0,1.1),was=c.dm.fw;c.dm.fw=Math.min(1,c.dm.fw+add);
       if(c.dm.fw>=1&&was<1){ev='verliert den Frontflügel';cl='r';debris(c,'fw');}else if(add>.12&&was<.3)ev='beschädigt den Frontflügel';}
@@ -409,13 +421,36 @@ function step(){R.t+=DT;R.tick++;
     if(R.lt>=4.5+R.hold){R.go=1;R.goT=R.t;lightsUI(-1);R.cars.forEach(c=>{c.react=c.rt+(rnd()<.06?.25:0);const r=rnd();c.launchF=r<.07?.6:r<.17?1.07:1;c.launchT=R.t+2.4;if(c.launchF<1)note(c,'erwischt einen schlechten Start','y');});
       feed('<b>Lights out and away we go!</b>','g');}}
   for(const c of R.cars){c.s=sMod(c.dist);c.i=idx(c.s);}
-  if(R.go&&R.tick%6===0)for(const c of R.cars)brain(c);
-  if(R.go&&R.tick%60===3)for(const t of R.teams)if(!t.hum)aiBoss(t);
+  if(R.go&&R.tick%6===0){for(const c of R.cars)brain(c);for(const c of R.cars)druck(c);vscTick();}
+  if(R.go&&R.tick%60===3)for(const t of R.teams){if(!t.hum)aiBoss(t);else if(R.cars.some(c=>c.team===t&&c.auto))aiBoss(t,1);}
+  if(R.go&&R.tick%60===31)funk();
+  if(R.tick%120===0){const l=R.ord[0];R.gum=.985+.015*Math.min(1,Math.max(0,l?l.ld:0)/Math.max(2,R.L*.6));}
   for(const c of R.cars){drive(c);c.s=sMod(c.dist);c.i=idx(c.s);c.P=pose(c.dist,c.d);c.hd=c.P[2]+(c.spin||c.dnf?0:Math.atan2(c.vd,Math.max(c.v,3)))+c.yaw;}
   if(R.go)collide();
   for(const c of R.cars){c.s=sMod(c.dist);c.i=idx(c.s);c.P=pose(c.dist,c.d);c.hd=c.P[2]+(c.spin||c.dnf?0:Math.atan2(c.vd,Math.max(c.v,3)))+c.yaw;}
   timing();fxStep();
   if(R.tick%30===0)watchOrder();}
+/* ---------- Druck, virtuelles Safety Car, Funk ---------- */
+// Druck steigt im Zweikampf (Hintermann dicht dran, eigener Angriff) und baut sich in freier Fahrt ab. Mehr Druck, mehr Fehler.
+function druck(c){const d=c.dr||0;if(c.dnf||c.fin||c.ps||R.vsc){c.dr=Math.max(0,d-.012);return;}
+  const B=c.behind,A=c.ahead;let z=0;
+  if(B&&!B.ps&&!B.dnf&&c.gapB<16&&Math.abs(B.dist-c.dist)<80)z+=(1-c.gapB/16)*.85;
+  if(c.pass||(A&&!A.ps&&!A.dnf&&c.gapA<8&&Math.abs(A.dist-c.dist)<80))z+=.3;
+  z=Math.min(1,z)*clamp(.45+.45*c.cons,.55,1.25);c.dr=d+(z-d)*(z>d?.018:.008);}
+function vscStart(c){if(R.vsc||R.net==='c'||!R.go||R.flag||R.t-R.goT<6)return;const l=R.ord[0];if(l&&l.ld>=R.L-1)return;if(rnd()>.8)return;
+  R.vsc=R.t+18+rnd()*14;R.vscId++;feed('<b>Virtuelles Safety Car</b> · Unfall von '+c.code+'. Alle fahren 40 % langsamer, Überholen ist verboten. Ein Boxenstopp kostet jetzt weniger Zeit.','y');}
+function vscTick(){if(!R.vsc||R.t<R.vsc)return;R.vsc=0;
+  R.cars.forEach(c=>{if(c.wreck){c.wreck=0;c.d=Math.sign(c.d||1)*(HW+KERB+8);c.P=pose(c.dist,c.d);}});   // Streckenposten räumen das Wrack weg
+  feed('<b>VSC endet</b> · Freie Fahrt','g');}
+// Funksprüche der eigenen Fahrer (jeder Hinweis einmal pro Stint oder mit Pause)
+function funk(){if(!R||!R.go)return;for(const c of R.cars){if(!c.me||c.dnf||c.fin)continue;const F=c.fk||(c.fk={}),st=c.stops;
+  const say=(k,txt,cd)=>{if(F[k]!=null&&F[k]>R.t)return;F[k]=R.t+(cd||1e9);feed('<span class="fk">Funk</span> <b>'+c.code+'</b> „'+esc(txt)+'“','fk',1);};
+  if(c.ty.w>.9&&!c.boxReq&&!c.ps)say('w2'+st,'Die Reifen sind komplett hinüber, ich muss rein!');
+  else if(c.ty.w>.72&&!c.boxReq&&!c.ps&&R.L-(c.ld+1)>=1)say('w1'+st,'Die Reifen bauen ab, ich verliere Zeit.');
+  if((c.dr||0)>.72)say('dr','Der klebt an meinem Getriebe, das ist richtig Druck.',50);
+  if(c.K.k==='f'&&c.dm.fw>.3&&c.dm.fw<1)say('fw'+st,'Frontflügel beschädigt, das Auto schiebt in den Kurven.');
+  if(R.vsc&&!c.ps&&!c.boxReq&&!c.auto)say('v'+R.vscId,'VSC! Wenn wir stoppen wollen, dann jetzt.');
+  if(c.mode===2&&c.ty.w>.6&&!c.boxReq)say('m'+st,'Im Angriffsmodus fressen wir die Reifen auf.',90);}}
 function watchOrder(){const o=rank();o.forEach((c,i)=>{const was=R.prev[c.id];
     if(was!=null&&i<was&&R.go&&!c.ps&&!c.fin){const lost=o[i+1];if(lost&&R.prev[lost.id]===i&&!lost.ps&&!lost.dnf&&!lost.spin&&(c.me||lost.me||i<3)&&R.t-R.goT>6)
       feed('<b>'+c.code+'</b> überholt <b>'+lost.code+'</b> · P'+(i+1),c.me?'me':lost.me?'r':'',1);}});
@@ -464,7 +499,7 @@ function rrect(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,
 // Startaufstellung, Ziellinie, Boxen (einmal als Pfade)
 const GRIDP=new Path2D(),STARTP=[],BOXES=[];
 (function(){let ins=0,mx=0;for(let n=0;n<220;n++){const k=RK.f1[n%N];if(Math.abs(k)>mx){mx=Math.abs(k);ins=k>0?1:-1;}}ins=ins||1;
-  for(let k=0;k<14;k++){const s=-12-k*8.2+3.2,d=(k%2?-1:1)*ins*2.9,p=pose(s,d-1.1),q=pose(s,d+1.1),r1=pose(s-1.6,d-1.1),r2=pose(s-1.6,d+1.1);GRIDP.moveTo(r1[0],r1[1]);GRIDP.lineTo(p[0],p[1]);GRIDP.lineTo(q[0],q[1]);GRIDP.lineTo(r2[0],r2[1]);}
+  for(let k=0;k<AUTOS;k++){const s=-12-k*8.2+3.2,d=(k%2?-1:1)*ins*2.9,p=pose(s,d-1.1),q=pose(s,d+1.1),r1=pose(s-1.6,d-1.1),r2=pose(s-1.6,d+1.1);GRIDP.moveTo(r1[0],r1[1]);GRIDP.lineTo(p[0],p[1]);GRIDP.lineTo(q[0],q[1]);GRIDP.lineTo(r2[0],r2[1]);}
   for(let a=0;a<12;a++)for(let b=0;b<2;b++){const d0=-HW+a*W/12,p=[pose(-b*.9,d0),pose(-b*.9,d0+W/12),pose(-b*.9-.9,d0+W/12),pose(-b*.9-.9,d0)];STARTP.push({c:(a+b)%2?'#111':'#f2f2f2',p});}})();
 function drawStatic(x){
   x.fillStyle='#35702f';x.fillRect(T.minX-900,T.minY-900,T.maxX-T.minX+1800,T.maxY-T.minY+1800);
@@ -558,7 +593,7 @@ function drawMini(){const show=V.z>V.fz*1.45;MINI.style.display=show?'block':'no
   MINI._tr=tr;}
 function render(){
   if(V.fol&&R){const p=V.fol.P;V.cx+=(p[0]-V.cx)*.18;V.cy+=(p[1]-V.cy)*.18;}
-  if(G3()){TC3D.render(V,R);X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,CV.width,CV.height);if(R)drawLabels(X);drawMini();return;}
+  if(G3()){if(TC3D.linie)TC3D.linie(V.rl?vProfile(V.sel?V.sel.K:R?R.cars[0].K:CLS.F1).L:null,V.z);TC3D.render(V,R);X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,CV.width,CV.height);if(R)drawLabels(X);drawMini();return;}
   staticLayer();wT();
   if(R){drawSkids(X);drawFx(X,0);drawCars(X);drawFx(X,1);drawLabels(X);}
   drawMini();}
@@ -583,7 +618,8 @@ function tower(){if(!R)return;const o=R.ord,ldr=o[0];let h='<div class="tw-h"><s
   $('#tower').innerHTML=h;}
 function buildCards(){const me=R.cars.filter(c=>c.me);$('#cards').innerHTML=me.map(c=>'<div class="card" id="cd'+c.id+'" style="--tc:'+c.team.col+'">'+
   '<div class="cd-h" data-a="pick" data-v="'+c.id+'"><div class="cd-p" data-f="pos">P–</div><div class="cd-n"><b>'+esc(c.name)+'</b><span data-f="sub"></span></div><div class="cd-g" data-f="gap"></div></div>'+
-  '<div class="cd-m"><span data-f="ty" class="ty lg M">M</span><div><div class="wear"><i data-f="wear"></i></div><div class="cd-t"><span data-f="tyt"></span><span data-f="lap"></span></div></div></div>'+
+  '<div class="cd-m"><span data-f="ty" class="ty lg M">M</span><div><div class="wear"><i data-f="wear"></i></div><div class="cd-t"><span data-f="tyt"></span><span data-f="lap"></span></div>'+
+  '<div class="drk" title="Druck: steigt im Zweikampf, mehr Druck heißt mehr Fehler"><span>Druck</span><div class="wear"><i data-f="dr"></i></div><button class="btn sm auto" data-a="auto" data-v="'+c.id+'" title="Autopilot: Der KI-Renningenieur entscheidet Stopps, Reifen und Fahrmodus">Autopilot</button></div></div></div>'+
   '<div class="dmg" data-f="dmg"></div>'+
   '<div class="cd-c"><div class="seg">'+MODE.map((m,k)=>'<button data-a="mode" data-v="'+c.id+':'+k+'" class="m'+k+'">'+m.n+'</button>').join('')+'</div>'+
   '<div class="boxb">'+['S','M','H'].map(t=>'<span class="ty '+t+'" data-a="bxc" data-v="'+c.id+':'+t+'" title="Reifen für den nächsten Stopp: '+TYC[t].n+'">'+t+'</span>').join('')+'<button class="btn box" data-a="box" data-v="'+c.id+'">Box</button></div></div>'+
@@ -598,6 +634,8 @@ function cardsUI(){if(!R)return;R.cars.filter(c=>c.me).forEach(c=>{const el=$('#
   F('ty').className='ty lg '+t.c;F('ty').textContent=t.c;F('wear').style.width=Math.round((1-w)*100)+'%';F('wear').style.background=wc;
   F('tyt').innerHTML='<b>'+Math.round((1-w)*100)+' %</b> · '+t.age+' Rd.'+(t.cold>.3?' · kalt':'');
   F('lap').innerHTML='Letzte <b>'+fmt(c.last||1e9)+'</b>';
+  const dr=Math.min(1,c.dr||0);F('dr').style.width=Math.round(dr*100)+'%';F('dr').style.background=dr<.35?'#34c759':dr<.65?'#ffcc00':'#ff3b30';
+  const ab=el.querySelector('[data-a="auto"]');ab.classList.toggle('on',!!c.auto);
   const D=[],f=c.K.k==='f';
   if(f&&c.dm.fw>=1)D.push(['Frontflügel ab','r']);else if(f&&c.dm.fw>.2)D.push(['Frontflügel '+Math.round(c.dm.fw*100)+' % kaputt','w']);else if(!f&&c.dm.fd>.3)D.push(['Front beschädigt','w']);
   if(c.dm.rw>.3)D.push([(f?'Heckflügel':'Heck')+' beschädigt','w']);
@@ -611,13 +649,38 @@ function cardsUI(){if(!R)return;R.cars.filter(c=>c.me).forEach(c=>{const el=$('#
   const p=c.plan[c.pi];let s='';
   if(c.dnf)s='Ausgeschieden: '+esc(c.dnf);else if(c.fin)s='Im Ziel.';else if(c.ps===3)s='<b>Boxenstopp</b> · '+Math.max(0,c.pt).toFixed(1).replace('.',',')+' s';else if(c.ps>=2)s='In der Boxengasse (80 km/h)';
   else if(c.boxReq)s='Kommt am Ende dieser Runde rein: <b>'+TYC[c.boxC||nx].n+'</b>'+(c.dm.fw>.05||c.dm.rw>.3||c.dm.fd>.2?' + Reparatur':'');
+  else if(c.auto)s='Autopilot: Der Renningenieur entscheidet.';
   else if(p)s='Plan: Stopp am Ende von Runde '+p.lap+' auf '+TYC[p.c].n;else s='Kein Stopp mehr geplant'+(R.rule&&Object.keys(c.used).length<2?' · <b>Achtung: zweite Mischung fehlt</b>':'');
   if(!c.dnf&&!c.fin&&c.spin)s='<b>Dreher!</b>';else if(!c.dnf&&!c.fin&&c.offT)s='<b>Neben der Strecke</b>';
   F('st').innerHTML=s;});}
-function topUI(){if(!R)return;const l=R.ord[0];$('#lap').innerHTML=R.flag?'Zielflagge':'Runde '+Math.min(R.L,Math.max(1,(l.ld|0)+1))+'<small>/ '+R.L+'</small>';
+function topUI(){if(!R)return;const l=R.ord[0];$('#lap').innerHTML=(R.flag?'Zielflagge':'Runde '+Math.min(R.L,Math.max(1,(l.ld|0)+1))+'<small>/ '+R.L+'</small>')+(R.vsc?'<span class="vscb">VSC</span>':'')+
+    (R.go?'<small class="grip" title="Gummiabrieb: Die Strecke wird im Rennen griffiger">Grip '+Math.round((R.gum||1)*100)+' %</small>':'');
   $('#clk').textContent=R.go?fmtC(R.t-R.goT):'Start';if(R.go&&R.t-R.goT>1.2){const l=$('#lights');if(l.classList.contains('on'))l.classList.remove('on');}}
 function fmtC(t){const m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+(s<10?'0':'')+s;}
 function speedUI(){$('#spd').innerHTML='<button class="btn'+(R&&R.paused?' on':'')+'" data-a="pause" title="Pause (Leertaste)">'+(R&&R.paused?'▶':'❚❚')+'</button>'+[1,2,4,8,16].map(s=>'<button class="btn'+(R&&!R.paused&&R.speed===s?' on':'')+'" data-a="spd" data-v="'+s+'">'+s+'×</button>').join('');}
+
+/* ---------- Hauptmenü: Einzelspieler (Freies Rennen, Solo-Karriere), Mehrspieler-Karriere, Garage ---------- */
+const ICO={helm:'<svg viewBox="0 0 48 48"><path d="M7 31c0-12 8-20 20-20 8 0 14 6 14 14v9H13c-3 0-6-1-6-3z"/><path d="M23 21h18M13 35v4h25"/></svg>',
+  leute:'<svg viewBox="0 0 48 48"><circle cx="17" cy="16" r="6"/><circle cx="33" cy="18" r="5"/><path d="M5 38c1-7 6-11 12-11s11 4 12 11M28 37c1-5 3-8 7-8s7 3 8 8"/></svg>',
+  auto:'<svg viewBox="0 0 48 48"><path d="M4 31l3-7 10-3 6-5h11l7 7 4 2v6H4z"/><circle cx="14" cy="32" r="4"/><circle cx="36" cy="32" r="4"/></svg>',
+  flagge:'<svg viewBox="0 0 48 48"><path d="M11 43V6M11 8h26l-5 8 5 8H11"/><path d="M19 8v16M27 8v16M11 16h23" opacity=".45"/></svg>',
+  pokal:'<svg viewBox="0 0 48 48"><path d="M15 7h18v9a9 9 0 0 1-18 0zM15 10H8c0 6 3 10 7 10M33 10h7c0 6-3 10-7 10M24 25v8M16 41h16l-2-8H18z"/></svg>'};
+let MDV='',HM='start';
+const chipG=(a,v,on,t,sm)=>'<button class="chip'+(on?' on':'')+'" data-a="'+a+'" data-v="'+v+'">'+t+(sm?'<small>'+sm+'</small>':'')+'</button>';
+function grafikWahl(){return '<h4>Grafik</h4><div class="chips">'+[['n','Niedrig','2D'],['m','Mittel','3D'],['h','Hoch','3D mit Schatten']].map(([v,t,sm])=>chipG('gfx',v,(SET.gfx||'n')===v,t,sm)).join('')+'</div><p class="hint" id="gstat">Mittel und Hoch laden einmalig ein Grafikpaket herunter, danach startet es aus dem Speicher deines Browsers.</p>';}
+function hauptmenu(seite){MDV='hm';HM=seite||'start';if(R&&!R.done&&!R.net)R.paused=1;speedUI();const lauf=R&&!R.done;
+  const K=(v,t,sm,ic)=>'<button class="hk" data-a="hm" data-v="'+v+'">'+ICO[ic]+'<b>'+t+'</b><small>'+sm+'</small></button>';
+  const b=HM==='solo'?K('frei','Freies Rennen','Ein einzelnes Rennen. Klasse, Runden, Fahrer und Strategie frei wählbar.','flagge')+K('solokar','Solo-Karriere','Saisons gegen neun KI-Teams: Budget, Fahrer, Nachwuchs-Akademie, Nachrichten, Aufstieg von GT4 bis Formel 1.','pokal')
+    :K('solo','Einzelspieler','Freies Rennen oder Solo-Karriere','helm')+K('multi','Mehrspieler','Mehrspieler-Karriere: Ligen mit Freunden über einen Code, ohne Anmeldung','leute')+K('garage','Garage','Dein Auto in 3D gestalten. Gilt für alle Spielmodi.','auto');
+  $('#md').innerHTML='<div class="md-in hm"><div class="md-h"><img src="../logo.png" alt=""><div><b>GFL Teamchef</b><span>'+(HM==='solo'?'Einzelspieler':'Rennmanager · Melbourne · Albert Park (Beta)')+'</span></div></div>'+
+    '<div class="hks'+(HM==='solo'?' n2':'')+'">'+b+'</div><div class="hm-g">'+grafikWahl()+'</div>'+
+    '<div class="md-f"><p>20 Fahrer in 10 Teams. Du bist Teamchef: Reifen, Boxenstopps und Fahrmodus. Gefahren wird von alleine.</p>'+(HM!=='start'?'<button class="btn big" data-a="hm" data-v="start">Zurück</button>':'')+(lauf?'<button class="btn big on" data-a="close">Zurück zum Rennen</button>':'')+'</div></div>';
+  $('#md').classList.add('on');gfxStatus();}
+function menuNeu(){if(MDV==='hm')hauptmenu(HM);else if(MDV==='setup')openSetup();}
+function ladeSkript(src){return new Promise((ok,err)=>{const sc=document.createElement('script');sc.src=src;sc.onload=ok;sc.onerror=()=>err(new Error('Skript fehlt: '+src));document.head.appendChild(sc);});}
+// Garage: 3D-Ansicht zum Gestalten des Autos (lädt teamchef3d.js und teamchef-garage.js erst bei Bedarf)
+async function garage(zurueck){try{await ladeG3();if(!window.TCG)await ladeSkript('teamchef-garage.js?v=1');TCG.open(zurueck||'hm');}
+  catch(e){alert('Die Garage konnte nicht geladen werden: '+e.message);}}
 
 /* ---------- Menü (Einstellungen) und Ergebnis ---------- */
 function setupHTML(){const s=SET,ser=SER[s.ser],L=s.laps,rule=ruleOn(s.ser,L);
@@ -628,33 +691,33 @@ function setupHTML(){const s=SET,ser=SER[s.ser],L=s.laps,rule=ruleOn(s.ser,L);
     const lsel=j=>p.t[j]?'<select data-a="pl" data-v="'+k+':'+j+'">'+Array.from({length:Math.max(0,L-1)},(_,n)=>n+1).map(n=>'<option'+(n===p.l[j]?' selected':'')+'>'+n+'</option>').join('')+'</select> <span>nach Runde</span>':'<span>kein Stopp</span>';
     return '<div class="sbx"><b>'+esc(s.d[k]||('Fahrer '+(k+1)))+'</b><div class="srow"><span>Start</span>'+tys('',0)+'<span></span></div>'+
       (L>1?'<div class="srow"><span>1. Stopp</span>'+tys('',1)+'<span>'+lsel(1)+'</span></div>'+(p.t[1]&&L>2?'<div class="srow"><span>2. Stopp</span>'+tys('',2)+'<span>'+lsel(2)+'</span></div>':''):'')+'</div>';};
-  return '<div class="md-in"><div class="md-h"><img src="../logo.png" alt=""><div><b>GFL Teamchef</b><span>Melbourne · Albert Park · Top-Down-Rennmanager (Beta)</span></div><button class="btn kbtn" data-a="kar">Karriere &amp; Mehrspieler</button></div>'+
+  return '<div class="md-in"><div class="md-h"><img src="../logo.png" alt=""><div><b>Freies Rennen</b><span>Melbourne · Albert Park · Einzelspieler</span></div><button class="btn kbtn" data-a="garage">Garage (3D)</button></div>'+
   '<div class="md-b"><section><h4>Kategorie</h4><div class="chips">'+[['F1','Formel','Monoposto'],['GT3','GT3','Sportwagen'],['GT4','GT4','Einstieg']].map(([k,n,sm])=>chip('ser',k,k==='F1'?/^F/.test(s.ser):s.ser===k,n,sm)).join('')+'</div>'+
   (/^F/.test(s.ser)?'<h4>Formelklasse</h4><div class="chips">'+['F1','F2','F3','F4'].map(k=>k==='F1'?chip('ser',k,s.ser===k,SER[k].n):'<button class="chip off" disabled>'+SER[k].n+'<small>in Arbeit</small></button>').join('')+'</div>':'')+
   (/^GT/.test(s.ser)?'<h4>Fahrzeug</h4><div class="chips">'+(s.ser==='GT3'?[['Heckmotor','Coupé'],['Mittelmotor','Coupé'],['Frontmotor','Coupé']]:[['Kompakt','Mittelmotor'],['Breit','Mittelmotor'],['Lang','Frontmotor']]).map(([n,sm],i)=>chip('fz',i,(s.fz|0)===i,n,sm)).join('')+'</div><p class="hint">Sieht man in der 3D-Grafik. Alle Autos sind gleich schnell.</p>':'')+
   (subs?'<h4>Fahrerwertung deines Teams</h4><div class="chips">'+subs.map(x=>chip('sub',x,(subs.includes(s.sub)?s.sub:subs[0])===x,x,x==='PRO'?'Profis':x==='SILVER'?'Nachwuchs':x==='AM'?'Amateure':'gemischt')).join('')+'</div>':'')+
   '<h4>Runden</h4><div class="chips">'+[3,5,8,12,20].map(n=>chip('laps',n,L===n,n,'≈ '+Math.round(n*5.278)+' km')).join('')+'</div>'+
-  '<p class="hint">14 Autos, 7 Teams. Du steuerst die beiden Autos deines Teams: Reifen, Boxenstopps und Fahrmodus. Gefahren wird von alleine.</p>'+
-  '<h4>Grafik</h4><div class="chips">'+[['n','Niedrig','2D'],['m','Mittel','3D'],['h','Hoch','3D mit Schatten']].map(([v,t,sm])=>chip('gfx',v,(s.gfx||'n')===v,t,sm)).join('')+'</div><p class="hint" id="gstat">Mittel und Hoch laden einmalig ein Grafikpaket herunter, danach startet es aus dem Speicher deines Browsers.</p>'+
+  '<p class="hint">20 Autos, 10 Teams. Du steuerst die beiden Autos deines Teams: Reifen, Boxenstopps und Fahrmodus. Gefahren wird von alleine.</p>'+
+  grafikWahl()+
   '<details class="hint"><summary>Quellen der 3D-Grafik</summary>Streckenverlauf: TUM Racetrack Database (LGPL-3.0) · Umgebung: © OpenStreetMap-Mitwirkende (ODbL) · Texturen und Bäume: Poly Haven (CC0) · Formel-Auto: „2022-2025 Formula 1 car“ von Granty231, Sketchfab (CC BY 4.0), umgefärbt und vereinfacht · GT-Autos (umgefärbt, vereinfacht, ohne Logos), alle Sketchfab, CC BY 4.0: Tyler_Dave (zwei GT3-Modelle), supercarmodels (GT3-Modell), zrautomotive, tangwang920 und carvalhoyan (GT4-Modelle) · <a class="lnk" href="https://github.com/Bimischi/gfl-grafikpakete#quellen-und-lizenzen" target="_blank" rel="noopener">alle Quellen mit Links</a></details></section>'+
   '<section><h4>Dein Team</h4><input class="inp" data-a="tn" maxlength="24" value="'+esc(s.tn)+'"><h4>Teamfarbe</h4><div class="chips">'+PAL.map(c=>'<button class="sw'+(c===s.col?' on':'')+'" style="background:'+c+'" data-a="col" data-v="'+c+'" title="'+c+'"></button>').join('')+'</div>'+
   '<h4>Zweitfarbe</h4><div class="chips">'+['#0d0f14','#f2f2f2','#e10600','#ffd400','#27f4d2','#1e41ff','#52e252','#a855f7','#f97316','#ff87bc','#9aa0a6'].map(c=>'<button class="sw'+(c===(s.c2||'#0d0f14')?' on':'')+'" style="background:'+c+'" data-a="c2" data-v="'+c+'" title="'+c+'"></button>').join('')+'</div>'+
   '<h4>Design</h4><div class="chips">'+MUSTER.map((n,i)=>chip('mu',i,(s.mu|0)===i,n)).join('')+'</div>'+
   '<h4>Akzentlinie</h4><div class="chips">'+chip('ak',0,!s.ak,'Aus')+['#0d0f14','#f2f2f2','#e10600','#ffd400','#27f4d2','#1e41ff','#52e252','#a855f7','#f97316','#ff87bc','#9aa0a6'].map(c=>'<button class="sw'+(s.ak&&c===s.c3?' on':'')+'" style="background:'+c+'" data-a="c3" data-v="'+c+'" title="'+c+'"></button>').join('')+'</div>'+
-  '<h4>Deine Fahrer</h4>'+dsel(0)+dsel(1)+'<p class="hint">Die anderen Cockpits besetzen GFL-Fahrer in sechs erfundenen Teams. Deren Teamchefs entscheiden selbst über Boxenstopps, Reifen und Fahrmodus.</p></section>'+
+  '<h4>Deine Fahrer</h4>'+dsel(0)+dsel(1)+'<p class="hint">Die anderen Cockpits besetzen GFL-Fahrer in neun erfundenen Teams. Deren Teamchefs entscheiden selbst über Boxenstopps, Reifen und Fahrmodus.</p></section>'+
   '<section><h4>Strategie</h4>'+strat(0)+strat(1)+'<p class="hint">Soft ist am schnellsten und hält am kürzesten, Hard umgekehrt. Ab etwa drei Vierteln Abnutzung bauen die Reifen stark ab.'+(rule?' <b>Pflicht in dieser Serie: zwei verschiedene Mischungen</b>, sonst 30 Sekunden Strafe.':'')+' Im Rennen kannst du jederzeit mit „Box“ selbst reinholen.</p></section></div>'+
-  '<div class="md-f"><p>Ganze Strecke im Blick, mit dem Mausrad an jede Stelle heranzoomen. In 3D zeigt die Kamera beim Hineinzoomen schräg auf die Strecke.</p>'+(R&&!R.done?'<button class="btn big" data-a="close">Weiterfahren</button>':'')+'<button class="btn big on" data-a="go">Rennen starten</button></div></div>';}
-function openSetup(){if(R&&!R.done&&!R.net)R.paused=1;speedUI();const m=$('#md');m.innerHTML=setupHTML();m.classList.add('on');gfxStatus();}
+  '<div class="md-f"><p>Ganze Strecke im Blick, mit dem Mausrad an jede Stelle heranzoomen. In 3D zeigt die Kamera beim Hineinzoomen schräg auf die Strecke.</p><button class="btn big" data-a="hm" data-v="start">Hauptmenü</button>'+(R&&!R.done?'<button class="btn big" data-a="close">Weiterfahren</button>':'')+'<button class="btn big on" data-a="go">Rennen starten</button></div></div>';}
+function openSetup(){MDV='setup';if(R&&!R.done&&!R.net)R.paused=1;speedUI();const m=$('#md');m.innerHTML=setupHTML();m.classList.add('on');gfxStatus();}
 async function gfxStatus(){const st=$('#gstat');if(!st)return;try{await ladeG3();if(!TC3D.basis){st.textContent='3D-Grafik ist noch nicht freigeschaltet.';return;}
   const a=await TC3D.status('m'),b=await TC3D.status('h'),t=x=>x.s==='da'?'installiert':x.s==='fehlt'?(x.mb?x.mb.toFixed(0)+' MB':'nicht installiert'):'nicht erreichbar';
   if($('#gstat')===st)st.innerHTML='Mittel: '+t(a)+' · Hoch: '+t(b)+'. Pakete liegen nur in deinem Browser-Speicher.'+(a.s==='da'||b.s==='da'?' <button class="lnk" data-a="gfxdel">Pakete entfernen</button>':'');}catch(e){}}
 async function waehleGrafik(v){const st=$('#gstat');
-  if(v==='n'){SET.gfx='n';saveSet();await grafik('n');openSetup();return;}
+  if(v==='n'){SET.gfx='n';saveSet();await grafik('n');menuNeu();return;}
   try{await ladeG3();if(!TC3D.basis){st.textContent='3D-Grafik ist noch nicht freigeschaltet.';return;}
     const s=await TC3D.status(v);
     if(s.s==='offline'||s.s==='fehler'){st.textContent='Der Paket-Server ist gerade nicht erreichbar.';return;}
     if(s.s!=='da'){st.textContent='Lade Grafikpaket … 0 %';await TC3D.installieren(v,(f,b)=>{st.textContent='Lade Grafikpaket … '+Math.round(f*100)+' % von '+(b/1e6).toFixed(0)+' MB';});}
-    st.textContent='Baue die 3D-Szene auf …';await grafik(v,m=>{st.textContent=m;});SET.gfx=v;saveSet();openSetup();
+    st.textContent='Baue die 3D-Szene auf …';await grafik(v,m=>{st.textContent=m;});SET.gfx=v;saveSet();menuNeu();
   }catch(e){st.textContent='Das hat nicht geklappt: '+e.message;}}
 function showResults(){if(R.kar&&window.TCK)return TCK.ergebnis();const m=$('#md'),o=R.final,ldr=o[0];let pts=0;
   const rows=o.map((c,i)=>{const p=!c.dnf&&i<10?PTS[i]:0;if(c.me)pts+=p;const g=c.dnf?'DNF ('+esc(c.dnf)+')':i===0?fmtC(c.tt):(ldr.ld-c.ld>0?'+'+(ldr.ld-c.ld)+' Rd.':'+'+(c.tt-ldr.tt).toFixed(1).replace('.',',')+' s');
@@ -663,7 +726,7 @@ function showResults(){if(R.kar&&window.TCK)return TCK.ergebnis();const m=$('#md
   m.innerHTML='<div class="md-in"><div class="md-h"><img src="../logo.png" alt=""><div><b>Ergebnis · '+esc(SER[R.ser].n)+'</b><span>Melbourne · '+R.L+' Runden · Dein Team: '+esc(R.teams[0].n)+' · bester Fahrer P'+(myBest+1)+' · '+pts+' Punkte</span></div></div>'+
    '<div class="md-b" style="display:block"><table class="res"><tr><th>Pos</th><th>Fahrer</th><th>Team</th><th>Zeit / Abstand</th><th>Beste Runde</th><th>Stopps</th><th>Reifen</th><th>Punkte</th></tr>'+rows+'</table>'+
    '<p class="hint">Schnellste Runde: '+(R.fl.c?esc(R.fl.c.name)+' · '+fmt(R.fl.t):'—')+'</p></div>'+
-   '<div class="md-f"><button class="btn big" data-a="menu">Einstellungen</button><button class="btn big on" data-a="go">Nochmal fahren</button></div></div>';
+   '<div class="md-f"><button class="btn big" data-a="hm" data-v="start">Hauptmenü</button><button class="btn big" data-a="setup">Einstellungen</button><button class="btn big on" data-a="go">Nochmal fahren</button></div></div>';
   m.classList.add('on');mini(o,pts,myBest);}
 // Minigames-Wertung (eigene Bestenliste in Mein Bereich, getrennt von Garage-Autos)
 function mini(o,pts,myBest){if(R.mgSent||!window.GFLMini||window.__tcTest)return;R.mgSent=1;
@@ -673,7 +736,7 @@ function mini(o,pts,myBest){if(R.mgSent||!window.GFLMini||window.__tcTest)return
     if(isFinite(bl)&&bl>=20&&bl<=600)GFLMini.ergebnis(Object.assign({art:'runde',wert:+bl.toFixed(3),info:Object.assign({},info,{fahrer:me.find(c=>c.best===bl).name})},base));}catch(e){}}
 
 /* ---------- Grafikstufe (Niedrig = 2D, Mittel/Hoch = 3D-Paket) ---------- */
-function ladeG3(){return window.TC3D?Promise.resolve():new Promise((ok,err)=>{const sc=document.createElement('script');sc.src='teamchef3d.js?v=7';sc.onload=ok;sc.onerror=err;document.head.appendChild(sc);});}
+function ladeG3(){return window.TC3D?Promise.resolve():new Promise((ok,err)=>{const sc=document.createElement('script');sc.src='teamchef3d.js?v=10';sc.onload=ok;sc.onerror=err;document.head.appendChild(sc);});}
 async function grafik(stufe,info){if(stufe==='n'){if(window.TC3D)TC3D.aus();SCK='';CV.classList.remove('g3');return;}
   await ladeG3();if(TC3D.gebaut(stufe)){TC3D.an();CV.classList.add('g3');return;}
   await TC3D.starten(stufe,{RL:RL0,HW:HW},info);CV.classList.add('g3');}
@@ -682,7 +745,10 @@ window.tcGrafik=grafik;
 /* ---------- Eingaben ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
   if(a==='gfx'){waehleGrafik(v);return;}
-  if(a==='gfxdel'){(async()=>{await grafik('n');if(window.TC3D)await TC3D.entfernen();SET.gfx='n';saveSet();openSetup();})();return;}
+  if(a==='gfxdel'){(async()=>{await grafik('n');if(window.TC3D)await TC3D.entfernen();SET.gfx='n';saveSet();menuNeu();})();return;}
+  if(a==='hm'){if(v==='frei')openSetup();else if(v==='solokar'||v==='multi'){if(window.TCK)TCK.open(v==='multi'?'multi':'solo');}else if(v==='garage')garage('hm');else hauptmenu(v);return;}
+  if(a==='garage'){garage(MDV==='setup'?'setup':'hm');return;}
+  if(a==='setup'){openSetup();return;}
   if(a==='ser'){SET.ser=v;const ser=SER[v];if(ser.sub&&!ser.sub.includes(SET.sub))SET.sub=ser.sub[0];if(ser.multi)SET.sub=SET.mcl==='GT4'?'SILVER':'PRO';saveSet();openSetup();}
   else if(a==='mcl'){SET.mcl=v;SET.sub=v==='GT4'?'SILVER':'PRO';saveSet();openSetup();}
   else if(a==='sub'){SET.sub=v;saveSet();openSetup();}
@@ -698,8 +764,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
     if(j==1&&!t)p.t[2]='';if(j==1&&t&&p.t[2]&&p.l[2]<=p.l[1])p.l[2]=Math.min(SET.laps-1,p.l[1]+1);SET.pl[k]=p;saveSet();openSetup();}
   else if(a==='go'){const t=document.querySelector('[data-a="tn"]');if(t)SET.tn=t.value.trim()||'GFL Racing';saveSet();$('#md').classList.remove('on');newRace();speedUI();V.user=0;fit(true);}
   else if(a==='close'){$('#md').classList.remove('on');if(R)R.paused=0;speedUI();}
-  else if(a==='menu'){if(R&&R.kar&&window.TCK)TCK.open();else openSetup();}
-  else if(a==='kar'){if(window.TCK)TCK.open();}
+  else if(a==='menu'){if(R&&R.kar&&window.TCK)TCK.open();else hauptmenu();}
   else if(a==='pause'){if(R&&R.net!=='c'){R.paused=!R.paused;speedUI();}}
   else if(a==='spd'){if(R&&R.net!=='c'){R.speed=+v;R.paused=0;speedUI();}}
   else if(a==='zi')zoomAt(innerWidth/2,innerHeight/2,1.5);else if(a==='zo')zoomAt(innerWidth/2,innerHeight/2,1/1.5);
@@ -709,10 +774,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   else if(a==='rl'){V.rl=!V.rl;$('#rlb').classList.toggle('on',V.rl);}
   else if(a==='twm'){TWM=+v;tower();}
   else if(a==='pick'&&R){const c=R.cars[+v];V.sel=c;if(V.fol)V.fol=c;tower();}
-  else if((a==='mode'||a==='bxc'||a==='box')&&R){if(R.net==='c'&&window.TCK)TCK.cmd(a,v);cmd(a,v);}
+  else if((a==='mode'||a==='bxc'||a==='box'||a==='auto')&&R){if(R.net==='c'&&window.TCK)TCK.cmd(a,v);cmd(a,v);}
 });
 function cmd(a,v){if(!R)return;if(a==='mode'){const [id,k]=String(v).split(':'),c=R.cars[+id];if(c)c.mode=clamp(+k|0,0,2);}
   else if(a==='bxc'){const [id,t]=String(v).split(':'),c=R.cars[+id];if(c&&TYC[t])c.boxC=t;}
+  else if(a==='auto'){const c=R.cars[+v];if(c&&!c.dnf&&!c.fin){c.auto=!c.auto;c.team.hum=1;if(c.auto)feed('<b>'+c.code+'</b> Autopilot an: Der Renningenieur entscheidet Stopps, Reifen und Fahrmodus.','me',1);}}
   else if(a==='box'){const c=R.cars[+v];if(!c||c.ps>=2||c.fin||c.dnf)return;if(c.boxReq||c.ps===1){c.boxReq=0;if(c.ps===1)c.ps=0;}else{c.boxReq=1;if(!c.boxC)c.boxC=(c.plan[c.pi]&&c.plan[c.pi].c)||(c.ty.c==='H'?'M':'H');}}
   cardsUI();}
 document.addEventListener('change',e=>{const b=e.target;if(b.dataset.a==='drv'){SET.d[+b.dataset.v]=b.value;saveSet();openSetup();}
@@ -756,13 +822,13 @@ function frame(now){const fdt=Math.min(.1,(now-last)/1000);last=now;
 fetch('../daten.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{const a=[],b=[];(d.seasons||[]).slice().reverse().forEach(s=>(s.drivers||[]).forEach(x=>{if(!x||!x.name)return;(x.active!==false?a:b).push(x.name);}));
   const u=[...new Set(a.concat(b))];if(u.length>=10)DRV=u;}).catch(()=>{}).finally(()=>{
   if(!SET.d[0]||!DRV.includes(SET.d[0]))SET.d[0]=DRV[0];if(!SET.d[1]||!DRV.includes(SET.d[1])||SET.d[1]===SET.d[0])SET.d[1]=DRV.find(n=>n!==SET.d[0]);
-  openSetup();});
+  hauptmenu();});
 resize();speedUI();$('#lblb').classList.toggle('on',V.lbl);requestAnimationFrame(frame);
 if(SET.gfx==='m'||SET.gfx==='h')ladeG3().then(()=>TC3D.status(SET.gfx)).then(s=>{if(s.s==='da')return grafik(SET.gfx);
   if(s.neu)return TC3D.installieren(SET.gfx).then(()=>grafik(SET.gfx));SET.gfx='n';saveSet();}).catch(()=>{});   // neue Paketversion: nur fehlende Dateien nachladen
 // Schnittstelle für teamchef-karriere.js
 window.TCC={get R(){return R;},newRace,pose,rank,watchOrder,tower,cardsUI,topUI,buildCards,feed,note,lightsUI,flBanner,showResults,speedUI,fit,openSetup,cmd,
-  fmt,fmtC,esc,clamp,sMod,idx,adiff,CLS,SER,PTS,MUSTER,PAL,AIT,TYC,MODE,SET,V,LEN,NS,get DRV(){return DRV;},defPlan,planOf};
+  fmt,fmtC,esc,clamp,sMod,idx,adiff,CLS,SER,PTS,MUSTER,PAL,AIT,TYC,MODE,SET,V,LEN,NS,TEAMS,AUTOS,saveSet,hauptmenu,garage,menuNeu,get DRV(){return DRV;},defPlan,planOf};
 // Test-Haken
 window.__tc={get R(){return R;},V,optLine,setLine:e=>{RL0.set(e);RK0.set(lineK(RL0));for(const k in VPC)delete VPC[k];},raw:n=>{for(let k=0;k<n;k++)step();},look,RK,RL,gripAct,step:n=>{for(let k=0;k<n;k++)step();render();tower();cardsUI();topUI();},newRace,SET,CLS,
   lap:(cls,laps)=>{SET.ser=cls;SET.laps=laps||3;newRace();R.cars.forEach((c,k)=>{if(k)c.dnf='test',c.park=0,c.dist=-5000-k*50;});const c=R.cars[0];c.plan=[{c:'M'}];let n=0;while(!R.done&&n<120*600){step();n++;}return c.laps.map(fmt);}};

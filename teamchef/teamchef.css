@@ -170,3 +170,62 @@ button{font:inherit;color:inherit}
 .kbig{font:700 20px var(--f-d);letter-spacing:.04em}
 @media (max-width:900px){.md-b.k2{grid-template-columns:1fr}.kh{gap:12px}.kh b{font-size:17px}}
 .kakt{margin:14px 0 4px}
+/* 20 Autos im Zeitenturm */
+.row{height:28px}
+/* Hauptmenü */
+.hm .md-h{background:linear-gradient(90deg,#1a0508,#0d1016 70%)}
+.hks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:24px 22px 8px}
+.hks.n2{grid-template-columns:repeat(2,1fr)}
+.hk{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;background:linear-gradient(160deg,#1a1f29,#11141b);border:1px solid var(--ln);border-radius:14px;padding:22px 22px 20px;cursor:pointer;min-height:190px;transition:border-color .15s,transform .15s,background .15s}
+.hk:hover{border-color:var(--ac);transform:translateY(-2px);background:linear-gradient(160deg,#231a20,#14111a)}
+.hk svg{width:50px;height:50px;fill:none;stroke:var(--ac);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.hk b{font:700 30px/1 var(--f-d);letter-spacing:.06em;text-transform:uppercase}
+.hk small{color:var(--mu);font-size:14px;line-height:1.4}
+.hm-g{padding:12px 22px 18px}
+.hm-g h4{margin:0 0 8px;font:700 13px var(--f-d);letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+@media (max-width:800px){.hks,.hks.n2{grid-template-columns:1fr}.hk{min-height:0}}
+/* Druck und Autopilot in der Fahrerkarte */
+.drk{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin-top:6px;font-size:13px;color:var(--mu)}
+.drk .wear{height:5px}
+.btn.auto{padding:4px 8px;font-size:11px}
+.btn.auto.on{background:#2563eb;border-color:#2563eb}
+/* VSC und Grip in der Kopfzeile, Funk im Ticker */
+.vscb{display:inline-block;margin-left:10px;padding:2px 8px;border-radius:5px;background:#ffcc00;color:#111;font:700 15px var(--f-d);letter-spacing:.1em;vertical-align:3px;animation:pul 1s infinite}
+.lap .grip{display:block;font:600 11px var(--f-b);color:var(--mu);margin:-2px 0 0;letter-spacing:.04em}
+.fm.fk{border-left-color:#a855f7}
+.fm .fk{display:inline-block;font:700 10.5px var(--f-d);letter-spacing:.12em;text-transform:uppercase;background:#a855f7;color:#fff;border-radius:4px;padding:1px 5px;margin-right:4px;vertical-align:1px}
+/* Karriere: Posteingang, Akademie, Fokus */
+.kbad{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:var(--ac);color:#fff;font:700 11px/18px var(--f-b);font-style:normal;text-align:center;margin-left:4px}
+.kpost{display:grid;gap:10px;max-width:900px}
+.kp{background:#141821;border:1px solid var(--ln);border-left:4px solid #8b93a1;border-radius:9px;padding:10px 14px}
+.kp.d{border-left-color:#ffcc00}.kp.j{border-left-color:#34c759}.kp.w{border-left-color:#a855f7}.kp.n{border-left-color:#4aa8ff}
+.kp.offen{box-shadow:0 0 0 1px #ffcc0066}
+.kp.neu .kp-h b:after{content:'neu';margin-left:8px;font:700 10px var(--f-d);letter-spacing:.1em;text-transform:uppercase;color:#111;background:#ffcc00;border-radius:3px;padding:1px 4px;vertical-align:2px}
+.kp-h{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.kp-h b{font:700 17px var(--f-d);letter-spacing:.04em}
+.kp-h small{color:var(--mu);font-size:11.5px;white-space:nowrap}
+.kp p{margin:6px 0 0;font-size:14px;line-height:1.45}
+.kp .krow{margin-top:8px}
+.kfok{align-items:center;margin-top:6px}.kfok .chip{padding:5px 9px;font-size:12px}
+/* Garage */
+#gar{position:fixed;inset:0;z-index:12;background:radial-gradient(ellipse at 35% 45%,#1d2330,#07090d 70%);display:none}
+#gar.on{display:block}
+#gar canvas{position:absolute;left:0;top:0;width:calc(100% - 380px);height:100%;cursor:grab;touch-action:none}
+#gar canvas:active{cursor:grabbing}
+.gar-p{position:absolute;right:0;top:0;bottom:0;width:380px;background:#0d1016f2;border-left:1px solid var(--ln);display:flex;flex-direction:column}
+.gar-h{padding:16px 18px;border-bottom:1px solid var(--ln)}
+.gar-h b{display:block;font:700 28px/1 var(--f-d);letter-spacing:.06em;text-transform:uppercase}
+.gar-h span{display:block;color:var(--mu);font-size:12.5px;margin-top:4px}
+.gar-b{flex:1;overflow:auto;padding:12px 18px}
+.gar-b h4{margin:14px 0 7px;font:700 12.5px var(--f-d);letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+.gar-b h4:first-child{margin-top:4px}
+.gar-b .chip{padding:6px 10px;font-size:12.5px}
+.gar-b .sw{width:26px;height:26px}
+.gar-f{padding:12px 18px;border-top:1px solid var(--ln);display:flex;gap:8px;justify-content:flex-end}
+.gar-tn{position:absolute;left:24px;top:20px;pointer-events:none}
+.gar-tn b{display:block;font:700 40px/1 var(--f-d);letter-spacing:.06em;text-transform:uppercase;text-shadow:0 2px 12px #000}
+.gar-tn span{display:block;color:var(--mu);font:600 13px var(--f-b);letter-spacing:.14em;text-transform:uppercase;margin-top:6px}
+.gar-hint{position:absolute;left:24px;bottom:18px;color:var(--mu);font-size:12.5px;pointer-events:none}
+.gar-st{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--mu);font:600 15px var(--f-b);margin-left:-190px}
+.gar-b input[type=range]{width:100%;accent-color:var(--ac)}
+@media (max-width:820px){#gar canvas{width:100%;height:52%}.gar-p{top:52%;width:100%;border-left:0;border-top:1px solid var(--ln)}.gar-st{margin-left:0;top:26%}}
