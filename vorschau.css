@@ -121,3 +121,72 @@
 @keyframes wx-rain{0%{transform:translateY(-3px);opacity:0}25%{opacity:1}100%{transform:translateY(9px);opacity:0}}
 @keyframes wx-flash{0%,86%{opacity:0}88%,92%{opacity:1}90%,96%{opacity:.2}}
 @media (prefers-reduced-motion:reduce){.wx-ic *{animation:none!important}}
+
+/* ---------- Wetterradar-Karte (15.12.2026) ---------- */
+.wr{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0d0e12;isolation:isolate}
+.wr-base{position:absolute;inset:0;width:100%;height:540px;filter:invert(1) hue-rotate(180deg) brightness(.62) contrast(1.1) saturate(.35)}
+.wr-cv{position:relative;display:block;width:100%;height:540px;cursor:grab;touch-action:pan-y}
+.wr-cv.grab{cursor:grabbing}
+.wr-panel{position:absolute;top:14px;left:14px;width:250px;padding:12px 14px;border-radius:12px;background:rgba(10,11,15,.84);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.08);border-left:3px solid var(--red);pointer-events:none}
+.wr-ph{display:flex;align-items:center;gap:10px}
+.wr-ph .flag{width:28px;height:19px;border-radius:2px;flex:none}
+.wr-ph b{display:block;font:900 18px/1.05 var(--f-display);font-style:italic;text-transform:uppercase}
+.wr-ph small{display:block;color:var(--muted);font-size:12px}
+.wr-now{display:grid;grid-template-columns:62px 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;margin:8px 0 6px}
+.wr-ic{grid-row:1/3;width:62px;height:62px}.wr-ic .wx-ic{width:62px;height:62px}
+.wr-tp{font:900 40px/1 var(--f-display)}.wr-tp sup{font-size:17px;vertical-align:17px}
+.wr-cn{font:800 12px var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:#c9ccd2}
+.wr-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.wr-st span{padding:6px 7px;border-radius:7px;background:rgba(255,255,255,.05)}
+.wr-st small{display:block;font:700 10px var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.wr-st b{font:900 14px/1.15 var(--f-display);white-space:nowrap}
+.wr-ctl{position:absolute;top:14px;right:14px;display:flex;flex-direction:column;gap:6px}
+.wr-ctl button{min-width:38px;height:34px;padding:0 10px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(10,11,15,.84);color:var(--fg);font:800 13px var(--f-display);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.wr-ctl button[data-wz="1"],.wr-ctl button[data-wz="-1"]{font-size:20px;line-height:1}
+.wr-ctl button:hover{border-color:var(--red)}
+.wr-leg{position:absolute;right:14px;bottom:92px;display:flex;gap:10px;padding:6px 10px;border-radius:8px;background:rgba(10,11,15,.8);font:700 11px var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:#c9ccd2;pointer-events:none}
+.wr-leg span{display:flex;align-items:center;gap:5px}
+.wr-leg i{width:14px;height:9px;border-radius:3px}
+.wr-leg .c{background:#ecf1fa}.wr-leg .r1{background:#6ec8ff}.wr-leg .r2{background:#2878ff}.wr-leg .r3{background:#ffd23f}.wr-leg .r4{background:#ff3737}
+.wr-msg{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);padding:10px 16px;border-radius:10px;background:rgba(10,11,15,.88);color:#c9ccd2;font-size:14px;pointer-events:none}
+.wr-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 18px;border-radius:10px;background:rgba(10,11,15,.88);font:800 14px var(--f-display);letter-spacing:.08em;text-transform:uppercase;opacity:0;transition:opacity .25s;pointer-events:none}
+.wr-hint.on{opacity:1}
+.wr-bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:12px 16px 20px;background:linear-gradient(0deg,rgba(8,9,12,.95) 40%,rgba(8,9,12,0))}
+.wr-play{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;cursor:pointer}
+.wr-play .ico{width:20px;height:20px;fill:currentColor}
+.wr-tl{position:relative;flex:1;min-width:0}
+.wr-time{display:flex;align-items:center;gap:10px;margin-bottom:2px}
+.wr-tm{font:900 17px var(--f-display);letter-spacing:.04em}
+.wr-badge{display:none;padding:1px 8px;border-radius:4px;background:var(--red);font:900 11px var(--f-display);letter-spacing:.14em;text-transform:uppercase}
+.wr-badge.on{display:inline-block}
+.wr-rng{width:100%;accent-color:var(--red);margin:4px 0 2px}
+.wr-ticks{position:relative;height:14px}
+.wr-ticks span{position:absolute;transform:translateX(-50%);font:700 11px var(--f-display);color:var(--muted)}
+.wr-ticks span.race{color:#fff;background:var(--red);padding:0 4px;border-radius:3px}
+.wr-mode{flex:none;display:flex;gap:6px}
+.wr-mode button{height:34px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--fg);font:800 12px var(--f-display);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.wr-mode button.on{background:var(--red);border-color:var(--red)}
+.wr-mode button:disabled{opacity:.35;cursor:not-allowed}
+.wr-attr{position:absolute;right:8px;bottom:2px;margin:0;font-size:10px;color:rgba(255,255,255,.45)}
+.wr-attr a{color:inherit}
+.wx-lh{margin:26px 0 10px;font:900 20px var(--f-display);font-style:italic;text-transform:uppercase}
+.wx-rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:10px}
+.wx-row{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--fg);text-align:left;cursor:pointer}
+.wx-row:hover{border-color:rgba(255,255,255,.25)}
+.wx-row.on{border-color:var(--red);background:rgba(225,6,0,.08)}
+.wx-row .flag{width:26px;height:18px;border-radius:2px;flex:none}
+.wr-n{flex:1;min-width:0}.wr-n b{display:block;font:900 15px var(--f-display);text-transform:uppercase}.wr-n small{color:var(--muted);font-size:12px}
+.wr-v{display:flex;align-items:center;gap:6px;flex:none}
+.wr-v .wx-ic{width:34px;height:34px}.wr-v b{font:900 20px var(--f-display)}.wr-v small{color:#7cc4ff;font:700 12px var(--f-display)}
+@media (max-width:760px){
+ .wr-cv,.wr-base{height:560px}
+ .wr-panel{left:8px;right:8px;top:8px;width:auto;padding:8px 10px}
+ .wr-ph b{font-size:15px}.wr-ph small{font-size:11px}
+ .wr-now{grid-template-columns:40px auto 1fr;grid-template-rows:auto;margin:4px 0}.wr-ic,.wr-ic .wx-ic{width:40px;height:40px;grid-row:auto}.wr-tp{font-size:28px}.wr-tp sup{font-size:13px;vertical-align:12px}
+ .wr-st span{padding:4px 6px}.wr-st b{font-size:12.5px}
+ .wr-ctl{top:auto;bottom:150px;right:8px;flex-direction:row}
+ .wr-ctl button{height:32px;min-width:32px;padding:0 8px;font-size:11px}
+ .wr-leg{display:none}
+ .wr-bar{flex-wrap:wrap;gap:8px;padding:10px 10px 30px}.wr-mode{order:3;width:100%}.wr-mode button{flex:1;height:32px}
+ .wr-attr{left:8px;font-size:9px;text-align:right}
+}
