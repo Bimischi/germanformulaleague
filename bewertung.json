@@ -4106,7 +4106,7 @@
                                           "noten":  {
                                                         "tempo":  "Im Quali fehlten 2,6 s auf die Pole, nur rpd und JD waren langsamer. Im Rennen fuhr er dagegen mit 1:36.819 die zweitschnellste Runde aller Fahrer, vor JokerFinn06 und Max.",
                                                         "rv":  "Am Start verlor er zwei Plätze. In Runde 3 ging er nach dem Kontakt zwischen Max und Jonas an beiden vorbei, Jonas holte sich den Platz in Runde 5 zurück. Auf der Strecke kam er hinter Max und Crashturtle2000 als Sechster ins Ziel, offiziell wurde er durch deren Strafen Vierter. Diese zwei Plätze zählen nur wenig.",
-                                                        "kon":  "Auf seinem Onboard ist kein Dreher und kein großer Fehler zu sehen. Er blieb bis ins Ziel dran, am Ende fehlte nur eine halbe Sekunde auf Crashturtle2000.",
+                                                        "kon":  "Auf seinem Onboard ist kein Dreher und kein großer Fehler zu sehen. Er blieb bis ins Ziel dran, auf der Strecke fehlten am Ende aber mehrere Sekunden auf Crashturtle2000.",
                                                         "sau":  "Keine Kollision. Drei Track-Limits-Warnungen brachten in Runde 15 eine 3-s-Strafe."
                                                     },
                                           "pos":  [
@@ -4136,7 +4136,7 @@
                                                           },
                                                           {
                                                               "t":  "Rennpace und Strategie",
-                                                              "x":  "Er kam in Runde 10 an die Box, gleichzeitig mit Max. Im Lauf des Rennens fuhr er eine 1:36.819, die zweitschnellste Runde aller Fahrer. An Max und Crashturtle2000 kam er auf der Strecke aber nicht mehr vorbei, im Ziel fehlte eine halbe Sekunde auf Crashturtle2000."
+                                                              "x":  "Er kam in Runde 10 an die Box, gleichzeitig mit Max. Im Lauf des Rennens fuhr er eine 1:36.819, die zweitschnellste Runde aller Fahrer. An Max und Crashturtle2000 kam er auf der Strecke aber nicht mehr vorbei, im Ziel fehlten auf der Strecke mehrere Sekunden auf Crashturtle2000."
                                                           },
                                                           {
                                                               "t":  "Ergebnis",
@@ -4204,7 +4204,7 @@
                    {
                        "id":  "crash",
                        "gesamt":  {
-                                      "kritik":  "Crashturtle2000 hat Top-5-Tempo im Quali, das er oft nicht ins Ziel bringt: Abflug und Verbindungsabbruch in Melbourne, Auffahrunfall und Mauerunfall in Kanada, in Las Vegas aus der Führung auf den letzten Platz, nachdem er Teamkollege Max in die Mauer geschoben hatte. In Österreich mit P3 und in Imola mit einem fehlerfreien P5 zeigte er, was möglich ist, wenn er ohne Fehler bleibt. In Brasilien fuhr er die schnellste Runde der gewerteten Fahrer, blieb ohne einen Fehler, verlor im Regen aber viel Zeit und wurde offiziell Fünfter. In Melbourne (Mini-Saison) fuhr er nach einer Grid-Strafe von Startplatz 8 auf P3 und brauchte dafür nur eine einzige Track-Limits-Warnung. In China verlor er von Startplatz 3 im Rennen zwei Plätze an Jonas und Max und bekam zwei 3-s-Strafen wegen Track Limits.",
+                                      "kritik":  "Crashturtle2000 hat Top-5-Tempo im Quali, das er oft nicht ins Ziel bringt: Abflug und Verbindungsabbruch in Melbourne, Auffahrunfall und Mauerunfall in Kanada, in Las Vegas aus der Führung auf den letzten Platz, nachdem er Teamkollege Max in die Mauer geschoben hatte. In Österreich mit P3 und in Imola mit einem fehlerfreien P5 zeigte er, was möglich ist, wenn er ohne Fehler bleibt. In Brasilien fuhr er die schnellste Runde der gewerteten Fahrer, blieb ohne einen Fehler, verlor im Regen aber viel Zeit und wurde offiziell Fünfter. In Melbourne (Mini-Saison) fuhr er nach einer Grid-Strafe von Startplatz 8 auf P3 und brauchte dafür nur eine einzige Track-Limits-Warnung. In China verlor er von Startplatz 3 im Rennen zwei Plätze an Jonas und Max, wehrte sich aber lange. Eine 3-s-Strafe für Track Limits und eine zweite für eine abgekürzte Kurve beim Angriff auf Max in der letzten Runde kosteten ihn P4.",
                                       "staerken":  [
                                                        "Quali-Tempo",
                                                        "Starts",
@@ -4779,39 +4779,39 @@
                                           "s":  "mini",
                                           "r":  "r02",
                                           "tempo":  30,
-                                          "rv":  15,
+                                          "rv":  16,
                                           "kon":  14,
-                                          "sau":  9,
-                                          "kurz":  "Von Startplatz 3 auf P5. Im Quali stark, im Rennen nur sechstschnellste Runde. Er verlor P3 an Jonas und P4 an Max, dazu kamen zwei 3-s-Strafen wegen Track Limits.",
-                                          "quelle":  "Zuschauer-Stream von Mesota über Qualifying und Rennen in Shanghai (Mini-Saison, Rennen 2) mit Ergebnis-, Ereignis- und Boxenstopp-Reiter, dazu eine zweite Zuschauer-Aufnahme mit GFL-Overlay und die Onboards von DON-FUCHSER88 (ganzes Rennen) und JokerFinn06 (ab Runde 9).",
+                                          "sau":  8,
+                                          "kurz":  "Von Startplatz 3 auf P5. Im Quali stark, im Rennen nur sechstschnellste Runde. Nach dem Stopp lieferte er sich lange Duelle mit Jonas und Max und verlor beide Plätze. Eine 3-s-Strafe für Track Limits und eine zweite für eine abgekürzte Kurve in der letzten Runde kosteten ihn P4.",
+                                          "quelle":  "Eigene Onboard-Aufnahme von Crashturtle2000 über Qualifying und Rennen in Shanghai (Mini-Saison, Rennen 2), dazu der Zuschauer-Stream von Mesota mit Ergebnis-, Ereignis- und Boxenstopp-Reiter, eine zweite Zuschauer-Aufnahme mit GFL-Overlay und die Onboards von DON-FUCHSER88 (ganzes Rennen) und JokerFinn06 (ab Runde 9).",
                                           "fakten":  {
                                                          "quali":  "P3 · 1:34.178 (+0,938)",
                                                          "start":  "P3",
-                                                         "ziel":  "P5 · +34,066 (mit 6 s Strafe)",
+                                                         "ziel":  "P5 · +34,066 (mit 6 s Strafe, auf der Strecke vor DON-FUCHSER88)",
                                                          "runde":  "1:38.010 (sechstschnellste Runde)",
                                                          "stopps":  "1 (Runde 11, 2,221 s)",
-                                                         "strafen":  "Rennen: Track-Limits-Warnungen in Runde 6, 10 und 14, zweimal 3 s für mehrere Warnungen. Kontakte mit Jonas (Runde 14) und Max (Runde 15), die Verwarnungen gingen an die anderen"
+                                                         "strafen":  "Rennen: Track-Limits-Warnungen am Ende von Runde 6 und 10, in Runde 14 die dritte mit 3 s Zeitstrafe für mehrere Warnungen, am Ende von Runde 14 eine weitere Warnung. In der letzten Runde 3 s für eine abgekürzte Kurve beim Angriff auf Max. Kontakte mit Jonas (Runde 14) und Max (Runde 15), die Verwarnungen gingen an die anderen"
                                                      },
                                           "noten":  {
                                                         "tempo":  "Im Quali nur 0,2 s hinter Fabio auf P3. Im Rennen war seine beste Runde mit 1:38.010 aber 1,8 s langsamer als die von Fabio, nur rpd und JD waren langsamer.",
-                                                        "rv":  "In der ersten Rennhälfte hielt er P3 sicher. Mit dem späten Stopp in Runde 11 fiel er hinter Jonas zurück, in Runde 15 ging auch Max vorbei. Beide Manöver endeten mit einer Berührung, für die die anderen verwarnt wurden.",
+                                                        "rv":  "Bis zu seinem Stopp in Runde 11 lag er sicher in den Top 3. Danach kam er hinter Jonas heraus, ging zu Beginn von Runde 14 wieder vorbei und verlor den Platz zu Beginn von Runde 15 erneut. In Runde 15 kam auch Max in der Haarnadel vorbei, Crashturtle2000 holte sich den Platz wenige Kurven später zurück und hielt Max bis Runde 19 hinter sich. In der letzten Runde griff er Max noch einmal an.",
                                                         "kon":  "Kein Dreher und kein Ausritt. Nach dem Stopp konnte er das Tempo von Jonas und Max aber nicht mitgehen.",
-                                                        "sau":  "Er verursachte keine Kollision, bekam aber zwei 3-s-Strafen für mehrere Track-Limits-Warnungen. In Melbourne hatte er nur eine einzige Warnung."
+                                                        "sau":  "Er verursachte keine Kollision. Vier Track-Limits-Verstöße (Runde 6, 10 und zweimal in Runde 14) brachten eine 3-s-Strafe. In der letzten Kurve des Rennens kürzte er beim Angriff auf Max ab und bekam weitere 3 s. Ohne diese zweite Strafe wäre er Vierter geworden."
                                                     },
                                           "pos":  [
                                                       "P3 im Quali, nur 0,2 s hinter Fabio.",
-                                                      "Zehn Runden lang sicher auf P3.",
-                                                      "Keine selbst verschuldete Kollision."
+                                                      "Zehn Runden lang sicher in den Top 3.",
+                                                      "Hielt Max nach dessen erstem Angriff noch vier Runden hinter sich, ohne selbst einen Kontakt zu verursachen."
                                                   ],
                                           "neg":  [
                                                       "Rennpace 1,8 s langsamer als die Spitze.",
-                                                      "Zwei Plätze auf der Strecke verloren.",
-                                                      "Zwei 3-s-Strafen wegen Track Limits."
+                                                      "Vier Track-Limits-Verstöße, dafür 3 s Strafe.",
+                                                      "Abgekürzte Kurve in der letzten Runde: 3 s und damit P4 verloren."
                                                   ],
                                           "besser":  [
                                                          "Reifen in der ersten Phase schonen, um nach dem Stopp noch Tempo zu haben.",
-                                                         "Früher stoppen, wenn der Gegner dahinter schon gewechselt hat.",
-                                                         "Track Limits auch unter Druck einhalten."
+                                                         "Track Limits auch unter Druck einhalten.",
+                                                         "In der letzten Runde einen Angriff nur setzen, wenn er ohne Abkürzung möglich ist. Der sichere Platz ist mehr wert."
                                                      ],
                                           "analyse":  [
                                                           {
@@ -4824,15 +4824,15 @@
                                                           },
                                                           {
                                                               "t":  "Strategie und Zweikämpfe",
-                                                              "x":  "Mit dem Stopp in Runde 11 blieb er zwei Runden länger draußen als Jonas und kam hinter ihm heraus. In Runde 14 berührten sich die beiden, die Verwarnung ging an Jonas. In Runde 15 ging Max mit einem Kontakt vorbei, auch hier wurde der andere verwarnt. Crashturtle2000 fuhr in beiden Fällen weiter, verlor aber die Plätze."
+                                                              "x":  "Mit dem Stopp in Runde 11 blieb er zwei Runden länger draußen als Jonas und kam hinter ihm auf P4 heraus. Zu Beginn von Runde 14 ging er in Kurve 1 bis 3 wieder an Jonas vorbei, im selben Umlauf berührten sich die beiden, die Verwarnung ging an Jonas. Zu Beginn von Runde 15 holte Jonas sich P3 an derselben Stelle zurück. In Runde 15 ging Max in der Haarnadel vorbei, ebenfalls mit Berührung und Verwarnung für Max, doch Crashturtle2000 lag wenige Kurven später wieder vorn. Erst in Runde 19 kam Max in der Haarnadel endgültig vorbei."
                                                           },
                                                           {
                                                               "t":  "Rennpace",
-                                                              "x":  "Seine beste Runde war eine 1:38.010, 1,8 s langsamer als die von Fabio und fast 1 s langsamer als die von Max. Im Ziel lag er auf der Strecke nur eine halbe Sekunde vor DON-FUCHSER88. Mit seinen 6 s Strafe wurde er offiziell hinter DON-FUCHSER88 Fünfter, Max fiel mit 16 s Strafe hinter ihn."
+                                                              "x":  "Seine beste Runde war eine 1:38.010, 1,8 s langsamer als die von Fabio und fast 1 s langsamer als die von Max. In der letzten Runde lag er nur wenige Zehntel hinter Max und griff in der letzten Kurve an. Dabei kürzte er ab und verlor Schwung, Max blieb vorn. Auf der Strecke kam er mehrere Sekunden vor DON-FUCHSER88 ins Ziel. Mit 6 s Strafe wurde er offiziell 2,5 s hinter DON-FUCHSER88 Fünfter, mit nur einer Strafe wäre er Vierter gewesen. Max fiel mit 16 s Strafe hinter ihn."
                                                           },
                                                           {
                                                               "t":  "Sauberkeit",
-                                                              "x":  "Er verursachte keinen Kontakt, die beiden Berührungen gingen auf die Angreifer. Mehrere Track-Limits-Warnungen, unter anderem in Runde 6, 10 und 14, brachten aber zweimal 3 s. Das ist deutlich mehr als beim sauberen Rennen in Melbourne."
+                                                              "x":  "Er verursachte keinen Kontakt, die beiden Berührungen gingen auf die Angreifer. Auf seiner Onboard sind vier Track-Limits-Verstöße zu sehen: am Ende von Runde 6 und 10, in Runde 14 der dritte, der die erste 3-s-Strafe brachte, und am Ende von Runde 14 noch einer. Die zweite Strafe kam in der letzten Kurve für eine abgekürzte Kurve beim Angriff auf Max. Sie kostete ihn zwei Punkte und P4. In Melbourne hatte er nur eine einzige Warnung."
                                                           }
                                                       ]
                                       }
@@ -6414,7 +6414,7 @@
                                                      },
                                           "noten":  {
                                                         "tempo":  "Im Quali P4 mit 1,158 s Rückstand. Im Rennen war seine beste Runde mit 1:37.077 die drittschnellste, vor JokerFinn06 und Jonas.",
-                                                        "rv":  "Er überholte Jonas in Runde 3 und Crashturtle2000 in Runde 15, beide Male mit Kontakt und Verwarnung. Auf der Strecke kam er als Vierter ins Ziel, die 16 s Strafe warfen ihn auf P6 zurück. Eine Strafe trat er nicht an, dafür kamen am Ende 10 s dazu.",
+                                                        "rv":  "Er überholte Jonas in Runde 3 und Crashturtle2000 in Runde 15, beide Male mit Kontakt und Verwarnung. Crashturtle2000 holte sich den Platz sofort zurück, endgültig vorbei kam Max erst in Runde 19. Auf der Strecke kam er als Vierter ins Ziel, die 16 s Strafe warfen ihn auf P6 zurück. Eine Strafe trat er nicht an, dafür kamen am Ende 10 s dazu.",
                                                         "kon":  "Er fuhr fast jede Runde an oder über die Streckenbegrenzung, kürzte in Runde 15 eine Kurve ab und war in der Boxengasse zu schnell. Gutes Tempo, aber kein ruhiges Rennen.",
                                                         "sau":  "Zwei Kollisionen mit Verwarnung an ihn, Rasen in der Boxengasse, zwei 3-s-Strafen und 10 s für eine nicht erfüllte Strafe. Max wird strenger bewertet, und hier kam fast alles zusammen, was es an Verstößen gibt."
                                                     },
@@ -6450,7 +6450,7 @@
                                                           },
                                                           {
                                                               "t":  "Rennpace und Zweikämpfe",
-                                                              "x":  "Das Tempo war gut: 1:37.077 als beste Runde und auf der Strecke von P7 zurück auf P4. In Runde 15 ging er an Crashturtle2000 vorbei, wieder mit Berührung und Verwarnung, und kürzte in derselben Runde eine Kurve ab. Ohne die 16 s Strafe wäre er Vierter geworden."
+                                                              "x":  "Das Tempo war gut: 1:37.077 als beste Runde und auf der Strecke von P7 zurück auf P4. In Runde 15 ging er in der Haarnadel an Crashturtle2000 vorbei, wieder mit Berührung und Verwarnung, und kürzte in derselben Runde eine Kurve ab. Crashturtle2000 lag wenige Kurven später wieder vorn, endgültig vorbei kam Max erst in Runde 19. Ohne die 16 s Strafe wäre er Vierter geworden."
                                                           },
                                                           {
                                                               "t":  "Sauberkeit",
@@ -7640,7 +7640,7 @@
                                                           },
                                                           {
                                                               "t":  "Zweikämpfe",
-                                                              "x":  "Von P7 aus holte er sich bis Runde 5 rpd und DON-FUCHSER88 zurück und lag wieder auf P4 hinter Crashturtle2000. Mit dem frühen Stopp in Runde 9 kam er nach den Stopps vor Crashturtle2000 heraus. In Runde 14 berührten sich die beiden im Kampf um P3, die Verwarnung bekam Jonas. Er behielt den Platz bis ins Ziel."
+                                                              "x":  "Von P7 aus holte er sich bis Runde 5 rpd und DON-FUCHSER88 zurück und lag wieder auf P4 hinter Crashturtle2000. Mit dem frühen Stopp in Runde 9 kam er nach den Stopps vor Crashturtle2000 heraus. In Runde 14 ging Crashturtle2000 wieder vorbei, im selben Umlauf berührten sich die beiden und die Verwarnung bekam Jonas. Zu Beginn von Runde 15 holte Jonas sich P3 zurück und behielt ihn bis ins Ziel."
                                                           },
                                                           {
                                                               "t":  "Rennpace",
