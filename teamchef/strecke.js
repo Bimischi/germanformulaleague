@@ -7,7 +7,7 @@ var TRKS={
   barcelona:{id:'barcelona',name:'Circuit de Barcelona-Catalunya',kurz:'Barcelona-Catalunya',ort:'Barcelona',land:'ES',see:0,pitA:420,pitB:300,lat:41.57,lon:2.261,tz:'Europe/Madrid',d:'TRACK_BARCELONA'},
   montreal:{id:'montreal',name:'Circuit Gilles Villeneuve',kurz:'Gilles Villeneuve',ort:'Montreal',land:'CA',see:0,pitA:360,pitB:150,lat:45.5,lon:-73.526,tz:'America/Toronto',d:'TRACK_MONTREAL'},
   silverstone:{id:'silverstone',name:'Silverstone Circuit',kurz:'Silverstone',ort:'Silverstone',land:'GB',see:0,pitA:300,pitB:220,lat:52.072,lon:-1.016,tz:'Europe/London',d:'TRACK_SILVERSTONE'},
-  zandvoort:{id:'zandvoort',name:'Circuit Zandvoort',kurz:'Zandvoort',ort:'Zandvoort',land:'NL',see:0,pitA:340,pitB:220,lat:52.389,lon:4.541,tz:'Europe/Amsterdam',d:'TRACK_ZANDVOORT'},
+  zandvoort:{id:'zandvoort',name:'Circuit Zandvoort',kurz:'Zandvoort',ort:'Zandvoort',land:'NL',see:0,pitA:340,pitB:220,lat:52.389,lon:4.541,tz:'Europe/Amsterdam',d:'TRACK_ZANDVOORT',g3:1},
   spielberg:{id:'spielberg',name:'Red Bull Ring',kurz:'Red Bull Ring',ort:'Spielberg',land:'AT',see:0,pitA:300,pitB:250,lat:47.22,lon:14.765,tz:'Europe/Vienna',d:'TRACK_SPIELBERG'},
   imola:{id:'imola',name:'Autodromo Enzo e Dino Ferrari',kurz:'Imola',ort:'Imola',land:'IT',see:0,pitA:380,pitB:250,lat:44.344,lon:11.717,tz:'Europe/Rome',d:'TRACK_IMOLA'},
   interlagos:{id:'interlagos',name:'Autódromo José Carlos Pace',kurz:'Interlagos',ort:'São Paulo',land:'BR',see:0,pitA:380,pitB:140,lat:-23.701,lon:-46.697,tz:'America/Sao_Paulo',d:'TRACK_INTERLAGOS'},
