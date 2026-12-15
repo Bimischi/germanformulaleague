@@ -2,7 +2,7 @@
    Welche Strecke gilt, steht in der Adresse (?strecke=spa) oder im Browser (gfl-tc-strecke). Ein Wechsel lädt die Seite neu. */
 var TRKS={
   melbourne:{id:'melbourne',name:'Albert Park Circuit',kurz:'Albert Park',ort:'Melbourne',land:'AU',see:1,pitA:420,pitB:140,lat:-37.85,lon:144.97,tz:'Australia/Melbourne',d:'TRACK_MELBOURNE',g3:1},
-  spa:{id:'spa',name:'Circuit de Spa-Francorchamps',kurz:'Spa-Francorchamps',ort:'Spa',land:'BE',see:0,pitA:300,pitB:100,rmin:30,lat:50.437,lon:5.971,tz:'Europe/Brussels',d:'TRACK_SPA',g3:1},
+  spa:{id:'spa',name:'Circuit de Spa-Francorchamps',kurz:'Spa-Francorchamps',ort:'Spa',land:'BE',see:0,pitA:310,pitB:150,rmin:30,lat:50.437,lon:5.971,tz:'Europe/Brussels',d:'TRACK_SPA',g3:1},
   monza:{id:'monza',name:'Autodromo Nazionale Monza',kurz:'Autodromo Monza',ort:'Monza',land:'IT',see:0,pitA:420,pitB:140,lat:45.616,lon:9.281,tz:'Europe/Rome',d:'TRACK_MONZA',g3:1}};
 var TRK=(function(){var q=null;try{q=new URLSearchParams(location.search).get('strecke')||localStorage.getItem('gfl-tc-strecke');}catch(e){}
   var t=TRKS[q]&&window[TRKS[q].d]?TRKS[q]:TRKS.melbourne;t.laenge=window[t.d].laenge;return t;})();
@@ -72,7 +72,9 @@ function pitW(i){var d=sMod(S[i]-(LEN-PITA));return Math.max(0,Math.min(1,d/80,(
   inner.reverse().forEach(function(p){P_PIT.lineTo(p[0],p[1]);});P_PIT.closePath();
   var on=false;pitI.forEach(function(i){var o=PSIDE*(W/2+1.6),x=C[i][0]+NX[i]*o,y=C[i][1]+NY[i]*o;if(pitW(i)>=1){on?P_PITL.lineTo(x,y):P_PITL.moveTo(x,y);on=true;}else on=false;});})();
 var TEAMS=[['Red Bull','#1e41ff','#0a1a5c'],['McLaren','#ff8000','#1b1b1b'],['Ferrari','#dc0000','#ffd700'],['Mercedes','#27f4d2','#111'],['Aston Martin','#00665e','#c7ff00'],['Alpine','#ff87bc','#0090ff'],['Williams','#1868db','#0a1a3a'],['Racing Bulls','#6692ff','#fff'],['Haas','#e6e6e6','#b6babd'],['Kick Sauber','#52e252','#111']];
-var GAR=[];for(var g=0;g<10;g++){var gi=idxAt(LEN-PITA+120+g*15),go=PSIDE*(W/2+22.5);GAR.push({x:C[gi][0]+NX[gi]*go,y:C[gi][1]+NY[gi]*go,h:H[gi],c:TEAMS[g][1]});}
+// Boxenplätze: 30 m Abstand, bei kurzer Boxengasse (Spa) enger, damit kein Team in der Ausfahrt parkt
+var BOXD=Math.min(30,(PITL-110-118)/9);
+var GAR=[];for(var g=0;g<10;g++){var gi=idxAt(LEN-PITA+118+g*BOXD),go=PSIDE*(W/2+22.5);GAR.push({x:C[gi][0]+NX[gi]*go,y:C[gi][1]+NY[gi]*go,h:H[gi],c:TEAMS[g][1]});}
 var rnd=(function(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646;};})(1953);
 var GS=[],CROWD=['#e10600','#ffcc00','#ffffff','#1e41ff','#ff8000','#27f4d2','#2ecc71','#ff87bc'];
 function addStand(s,sg,len){var i=idxAt(s),si=sg>0?0:1,o=sg*(LIM[si][i]+8),d=[];for(var n=0;n<len*1.6;n++)d.push([(rnd()-.5)*(len-2),-4.5+rnd()*8,CROWD[Math.floor(rnd()*CROWD.length)]]);GS.push({x:C[i][0]+NX[i]*o,y:C[i][1]+NY[i]*o,h:H[i],l:len,sg:sg,d:d});}
@@ -96,5 +98,11 @@ var P_TREE=new Path2D(),P_TREEH=new Path2D(),P_TREES=new Path2D();(function(){va
     if(lk.isPointInPath(P_LAKE,x,y))continue;var hit=GS.some(function(s){return Math.hypot(s.x-x,s.y-y)<s.l/2+10;});if(hit)continue;
     P_TREES.moveTo(x+r+1.8,y+1.8);P_TREES.arc(x+1.8,y+1.8,r,0,7);TREES.push([x,y,r]);P_TREE.moveTo(x+r,y);P_TREE.arc(x,y,r,0,7);P_TREEH.moveTo(x-r*.25+r*.45,y-r*.3);P_TREEH.arc(x-r*.25,y-r*.3,r*.45,0,7);}}})();
 
-return {PITA:PITA,PITB:PITB,W:W,KERB:KERB,SP:SP,C:C,N:N,S:S,TX:TX,TY:TY,NX:NX,NY:NY,H:H,CU:CU,CORNER:CORNER,LEN:LEN,LIM:LIM,PSIDE:PSIDE,inPit:inPit,pitW:pitW,PITL:PITL,idxAt:idxAt,sMod:sMod,minX:minX,minY:minY,maxX:maxX,maxY:maxY,P_CENTER:P_CENTER,P_EDGE_L:P_EDGE_L,P_EDGE_R:P_EDGE_R,P_GRAVEL:P_GRAVEL,P_KR:P_KR,P_KW:P_KW,P_WALL:P_WALL,P_TYRE:P_TYRE,P_PIT:P_PIT,P_PITL:P_PITL,GS:GS,BOARDS:BOARDS,RUNS:RUNS,P_LAKE:P_LAKE,P_TREE:P_TREE,P_TREEH:P_TREEH,P_TREES:P_TREES,LAKEP:LAKEP};
+// Höhenprofil (nur Strecken mit Gelände, z. B. Spa): Steigung GR (dh/ds) und Wölbung KV (1/m, Senke > 0) für die Fahrphysik
+var HZ=new Float32Array(N),GR=new Float32Array(N),KV=new Float32Array(N);
+if(TD.hp&&TD.hp.length>2)(function(){var hd=TD.hpd||10,nh=TD.hp.length,st=LEN/N;
+  for(var i=0;i<N;i++){var f=S[i]/hd,a=Math.floor(f),t=f-a;HZ[i]=TD.hp[a%nh]*(1-t)+TD.hp[(a+1)%nh]*t;}
+  var w1=Math.max(1,Math.round(12/st)),w2=Math.max(2,Math.round(30/st));
+  for(i=0;i<N;i++){GR[i]=(HZ[(i+w1)%N]-HZ[(i-w1+N)%N])/(2*w1*st);var k=(HZ[(i+w2)%N]-2*HZ[i]+HZ[(i-w2+N)%N])/((w2*st)*(w2*st));KV[i]=Math.max(-.003,Math.min(.003,k));}})();
+return {HZ:HZ,GR:GR,KV:KV,BOXD:BOXD,PITA:PITA,PITB:PITB,W:W,KERB:KERB,SP:SP,C:C,N:N,S:S,TX:TX,TY:TY,NX:NX,NY:NY,H:H,CU:CU,CORNER:CORNER,LEN:LEN,LIM:LIM,PSIDE:PSIDE,inPit:inPit,pitW:pitW,PITL:PITL,idxAt:idxAt,sMod:sMod,minX:minX,minY:minY,maxX:maxX,maxY:maxY,P_CENTER:P_CENTER,P_EDGE_L:P_EDGE_L,P_EDGE_R:P_EDGE_R,P_GRAVEL:P_GRAVEL,P_KR:P_KR,P_KW:P_KW,P_WALL:P_WALL,P_TYRE:P_TYRE,P_PIT:P_PIT,P_PITL:P_PITL,GS:GS,BOARDS:BOARDS,RUNS:RUNS,P_LAKE:P_LAKE,P_TREE:P_TREE,P_TREEH:P_TREEH,P_TREES:P_TREES,LAKEP:LAKEP};
 })();

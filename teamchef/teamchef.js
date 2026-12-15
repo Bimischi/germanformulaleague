@@ -5,6 +5,7 @@
    (Heck, Dreher-Gefahr), Seite (Reifenschaden). Zufall ist geseedet, damit ein späterer Mehrspieler-Modus gleich rechnen kann. */
 (function(){'use strict';
 const T=TCT,W=T.W,N=T.N,C=T.C,NX=T.NX,NY=T.NY,H=T.H,CU=T.CU,LEN=T.LEN,LIM=T.LIM,CORNER=T.CORNER,KERB=T.KERB;
+const GRD=T.GR||new Float32Array(N),KVW=T.KV||new Float32Array(N);   // Gelände: Steigung und Wölbung je Stützpunkt (0 auf flachen Strecken)
 const G=9.81,DT=1/120,STEP=LEN/N,HW=W/2,NS=60,LA=190,PIT0=LEN-T.PITA,PITL=T.PITL,PITV=22.2;
 const $=s=>document.querySelector(s);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
@@ -35,9 +36,9 @@ function optLine(lim,ks,its){const e=new Float64Array(N),px=k=>C[k][0]+NX[k]*e[k
 const RL0=optLine(HW-1.15),RK0=lineK(RL0),RL={f1:RL0,rd:RL0},RK={f1:RK0,rd:RK0};
 // Tempoprofil entlang der Linie (für die Anzeige der Ideallinie: grün = Gas, gelb = Kurve/rollen, rot = Bremsen)
 const VPC={};function vProfile(K){const vk=K.key||K.n;if(VPC[vk])return VPC[vk];const kk=RK[K.line],mu=K.mu*.995,ca=K.ca*.995,v=new Float64Array(N);
-  for(let i=0;i<N;i++){const k=Math.abs(kk[i]),den=k-G*ca;v[i]=den>0?Math.min(K.vm,Math.sqrt(G*mu/den)):K.vm;}
+  for(let i=0;i<N;i++){const k=Math.abs(kk[i]),den=k-G*ca-mu*KVW[i];v[i]=den>0?Math.min(K.vm,Math.sqrt(G*mu/den)):K.vm;}
   for(let r=0;r<2;r++)for(let i=N-1;i>=0;i--){const j=(i+1)%N;v[i]=Math.min(v[i],vBrake(v[j],STEP,mu*(K.br||1),ca));}
-  for(let r=0;r<2;r++)for(let i=0;i<N;i++){const j=(i+1)%N,a=Math.min(G*mu,K.pw/Math.max(v[i],4))-K.pw/(K.vm*K.vm*K.vm)*v[i]*v[i];v[j]=Math.min(v[j],Math.sqrt(Math.max(0,v[i]*v[i]+2*a*STEP)));}
+  for(let r=0;r<2;r++)for(let i=0;i<N;i++){const j=(i+1)%N,a=Math.min(G*mu,K.pw/Math.max(v[i],4))-K.pw/(K.vm*K.vm*K.vm)*v[i]*v[i]-G*GRD[i];v[j]=Math.min(v[j],Math.sqrt(Math.max(0,v[i]*v[i]+2*a*STEP)));}
   const P=[new Path2D(),new Path2D(),new Path2D()],L={key:vk,x:new Float32Array(N),y:new Float32Array(N),c:new Uint8Array(N)};let last=-1;
   for(let i=0;i<=N;i++){const q=i%N,j=(q+1)%N,dv=v[j]-v[q],c=dv<-.02?2:(dv>.02||Math.abs(kk[q])<.002)?0:1,x=C[q][0]+NX[q]*RL[K.line][q],y=C[q][1]+NY[q]*RL[K.line][q];
     if(i<N){L.x[q]=x;L.y[q]=y;L.c[q]=c;}
@@ -238,36 +239,45 @@ function gripAct(c){const t=c.ty,wq=Math.min(t.w,.75);let g=TYC[t.c].g*(1-.04*wq
   if(c.dm.pn)g*=.55;
   return Math.max(.3,g*c.pace*MODE[c.em==null?c.mode:c.em].g*(R.gum||1));}
 function vBrake(v0,D,mb,ca){if(ca<1e-7)return Math.sqrt(v0*v0+2*G*mb*D);return Math.sqrt(((mb+ca*v0*v0)*Math.exp(2*G*ca*D)-mb)/ca);}
-function look(c,gP){const K=c.K,kk=RK[K.line],rl=RL[K.line],i0=c.i,mu=K.mu*gP,ca=K.ca*gP,mb=mu*(K.br||1),fr=c.s%STEP;let best=1e9;
-  const off=c.ps?0:Math.abs(c.tgt-rl[i0]),pen=off>1.2?1-.012*Math.min(5,off-1.2):1;
+function look(c,gP){const K=c.K,kk=RK[K.line],rl=RL[K.line],i0=c.i,mu=K.mu*gP,ca=K.ca*gP,mb=mu*(K.br||1)*(c.spaet>R.t?1.03:1),fr=c.s%STEP;let best=1e9;
+  // abseits der Ideallinie: innen kürzerer Weg (wenig Verlust), außen deutlich langsamer
+  const so=c.ps?0:c.tgt-rl[i0],off=Math.abs(so),pIn=off>1.2?1-.008*Math.min(5,off-1.2):1,pOut=off>1.2?1-.016*Math.min(5,off-1.2):1;
   for(let n=0;n<LA;n+=2){const j=(i0+n)%N,kj=Math.abs(kk[j]);if(kj<.002)continue;
-    const g=CORNER[j]?pen:1,den=kj-G*ca*g;if(den<=0)continue;const vc=Math.sqrt(G*mu*g/den);if(vc>=best)continue;
+    const g=CORNER[j]?((so>0)===(kk[j]>0)?pIn:pOut):1,den=kj-G*ca*g-mu*g*KVW[j];if(den<=0)continue;const vc=Math.sqrt(G*mu*g/den);if(vc>=best)continue;
     const vb=vBrake(vc,Math.max(0,n*STEP-fr-1),mb,ca);if(vb<best)best=vb;}
   return best;}
 function nextInside(c){let m=0,sg=0;const kk=RK[c.K.line];for(let n=0;n<150;n+=3){const k=kk[(c.i+n)%N];if(Math.abs(k)>m){m=Math.abs(k);sg=k>0?1:-1;}}return m>.006?sg:0;}
 const onLane=c=>c.ps>=2&&c.ps<=4;
+const rampe=c=>onLane(c)&&(c.ps===2&&pRel(c.s)<80||c.ps===4&&pRel(c.s)>PITL-80);   // Ein- und Ausfahrt: noch dicht an der Strecke
+const getrennt=(a,b)=>onLane(a)!==onLane(b)&&!rampe(a)&&!rampe(b);
 function near(c){let A=null,ga=1e9,B=null,gb=1e9;
-  for(const o of R.cars){if(o===c||(o.dnf&&!o.wreck)||onLane(o)!==onLane(c))continue;const ds=wrapD(o.dist-c.dist),g=Math.abs(ds)-(o.K.L+c.K.L)/2;
+  for(const o of R.cars){if(o===c||(o.dnf&&!o.wreck)||getrennt(o,c))continue;const ds=wrapD(o.dist-c.dist),g=Math.abs(ds)-(o.K.L+c.K.L)/2;
     if(ds>0&&ds<ga+(o.K.L+c.K.L)/2&&g<ga){ga=g;A=o;}else if(ds<=0&&g<gb){gb=g;B=o;}}
   c.ahead=A;c.gapA=A?ga:1e9;c.behind=B;c.gapB=B?gb:1e9;
   let L=null,gl=1e9,yel=0;
-  for(const o of R.cars){if(o===c||(o.dnf&&!o.wreck)||onLane(o)!==onLane(c))continue;const ds=wrapD(o.dist-c.dist);if(ds<=0||ds>220)continue;
-    const need=o.spin||o.wreck||(o.v<c.v-15&&ds<120)?W:(o.K.w+c.K.w)/2+(c.ld<1?1.3:.45),od=o.d+o.vd*.45;if((Math.abs(o.d-c.d)<need||Math.abs(od-c.d)<need||Math.abs(o.d-c.tgt)<need)&&ds<gl){gl=ds;L=o;}
+  for(const o of R.cars){if(o===c||(o.dnf&&!o.wreck)||getrennt(o,c))continue;const ds=wrapD(o.dist-c.dist);if(ds<=0||ds>220)continue;
+    const need=(o.spin||o.wreck||(o.v<c.v-15&&ds<120)?W:(o.K.w+c.K.w)/2+(c.ld<1?1.3:o.blue||R.phase==='q'?1.05:.45))+(o===c.lane?.8:0),od=o.d+o.vd*.45;
+    if(ds<(o.K.L+c.K.L)*.45&&Math.abs(o.d-c.d)>(o.K.w+c.K.w)/2+.1)continue;   // steht schon daneben: das regelt die Seitenführung, nicht der Abstand
+    if((Math.abs(o.d-c.d)<need||Math.abs(od-c.d)<need||Math.abs(o.d-c.tgt)<need)&&ds<gl){gl=ds;L=o;}
     if(R.t-R.goT>8&&(o.spin||o.wreck||(o.v<14&&!o.ps&&!o.fin)))yel=1;}
   c.lane=L;c.yel=yel;}
 function chooseSide(c,A){const ins=nextInside(c),lim=HW-c.K.w/2+.4,need=(A.K.w+c.K.w)/2+1.1,rp=lim-A.d,rm=A.d+lim;
   if(ins&&(ins>0?rp:rm)>=need)return ins;return rp>rm?1:-1;}
-function boxRel(c){return 118+c.team.slot*30;}
+function boxRel(c){return 118+c.team.slot*(T.BOXD||30);}
 function qSpot(c){return boxRel(c)-(c.id%2)*9;}   // Qualifying: jedes Auto hat seinen Platz in der Garage
 function boxStop(c){if(R.phase==='q')return qSpot(c);const b=boxRel(c);const m=R.cars.find(o=>o!==c&&o.team===c.team&&o.ps===3);return m?b-8:b;}
 function pitTarget(c){const r=pRel(c.s),pw=pitW(r),fast=HW+.8+2.6,bx=HW+.8+7.2;
   if(c.ps===2){if(r<80)return HW-1+(fast-(HW-1))*pw;return r>boxStop(c)-26?bx:fast;}
   if(c.ps===3)return bx;
-  if(r>PITL-80)return HW-1.4+(fast-(HW-1.4))*pw;if(R.phase==='q')return fast;const b=boxRel(c);return r<b+14?bx-(Math.max(0,r-b)/14)*(bx-fast):fast;}
+  if(r>PITL-80-c.v*.7){const pa=pitW(Math.min(PITL,r+c.v*.7));return HW-1.4+(fast-(HW-1.4))*pa;}if(R.phase==='q')return fast;const b=boxRel(c);return r<b+14?bx-(Math.max(0,r-b)/14)*(bx-fast):fast;}
 function pitV(c){if(!c.ps)return 1e9;const r=pRel(c.s),K=c.K;
   if(c.ps===1)return vBrake(PITV,Math.max(0,LEN-r+78),K.mu*.85,K.ca*.85);
   if(c.ps===2){let v=r<80?vBrake(PITV,Math.max(0,78-r),K.mu*.85,K.ca*.85):PITV;return Math.min(v,Math.sqrt(2*7*Math.max(0,boxStop(c)-r)));}
-  if(c.ps===3)return 0;return r<PITL-80?PITV:1e9;}
+  if(c.ps===3)return 0;
+  // Boxenausfahrt: Verkehr auf der Strecke hat Vorrang. Kommt hinten ein Auto, wird vor dem Einfädeln gewartet (dort ist die Gasse noch getrennt)
+  if(r>PITL-150&&r<PITL-80&&!(R.sc||R.vsc)){const md=c.dist+(PITL-r);for(const o of R.cars){if(o===c||o.ps||o.dnf||o.fin||o.air)continue;const g=wrapD(md-o.dist);
+    if(g>-12&&g<o.v*3.2+25)return Math.min(PITV,Math.sqrt(2*6*Math.max(0,PITL-84-r)));}}
+  return r<PITL-80?PITV:1e9;}
 
 function brain(c){
   if(c.dnf){if(c.park>0){c.tgt=Math.sign(c.d||1)*(HW+KERB+7);c.onRL=0;}return;}
@@ -278,31 +288,51 @@ function brain(c){
     if(c.team.hum&&!c.auto&&p&&lapNow>=p.lap&&lapNow<R.L){c.boxReq=1;c.boxC=p.c;}}
   if(c.ps===0&&c.boxReq&&!c.fin){const r=pRel(c.s);if(r>LEN-330&&r<LEN-50)c.ps=1;}
   if(c.ps>=2){c.tgt=pitTarget(c);c.onRL=0;return;}
-  if(c.ps===1)tgt=lim-.2;
+  if(c.ps===1&&!CORNER[i])tgt=lim-.2;   // zur Boxeneinfahrt rüber, aber erst nach der Kurve (sonst geht es in Schikanen vor der Box geradeaus ins Gras)
   // KI-Fahrmodus: am Ende des Rennens und im Zweikampf angreifen
   // Blaue Flagge: Überrundete und langsamere Klasse machen Platz
   const B=c.behind;if(R.phase==='q')c.blue=!!(B&&B.qs==='fly'&&c.qs!=='fly'&&c.gapB<130&&B.v>c.v-4);else c.blue=!!(B&&!R.sc&&c.gapB<45&&!c.fin&&(B.ld>c.ld+((wrapD(B.dist-c.dist)<0)?0:1)||B.K.vm>c.K.vm+3)&&B.v>c.v-4);
-  if(c.blue){tgt=clamp(rl[i]+(B.d>=c.d?-1:1)*3.4,-lim,lim);}
+  // eine Seite wählen und dabei bleiben (kein Hin und Her vor dem schnelleren Auto)
+  if(c.blue){if(!c.blueSd||R.t-(c.blueT||0)>6)c.blueSd=B.d>=c.d?-1:1;c.blueT=R.t;
+    if(CORNER[i]||c.v>c.vl+2||c.ac<-8){if(c.blueAbs==null)c.blueAbs=c.d;tgt=clamp(c.blueAbs,-lim,lim);}else{c.blueAbs=null;tgt=clamp(rl[i]+c.blueSd*3.8,-lim,lim);}}
+  else c.blueAbs=null;
   // Runde 1: im Pulk die eigene Spur halten statt alle gleichzeitig auf die Ideallinie
   if(c.ld<1&&((c.ahead&&c.gapA<35)||(B&&c.gapB<15)))tgt=clamp(rl[i]*.35+c.d*.65,-lim,lim);
-  c.pass=0;const A=c.ahead,gap=c.gapA;
+  c.pass=0;const A=c.ahead,gap=c.gapA;   // Qualifying: keine Zweikämpfe, nur an Platz machenden und Havaristen vorbei
   if(c.att&&(c.att.o!==A||R.t>c.att.u))c.att=null;
-  if(A&&gap<45&&c.ps===0&&!c.offT&&!c.fin){
-    const easy=A.blue||A.spin||A.offT||A.dnf||A.ps;
+  if(A&&gap<45&&c.ps===0&&!c.offT&&!c.fin&&(R.phase!=='q'||A.blue||A.spin||A.dnf||A.offT)){
+    const easy=A.blue||A.spin||A.offT||A.dnf||A.ps||(A.lassU>R.t&&A.team===c.team)||A.gibU>R.t;
     const quick=c.pace*c.K.pf*gripAct(c)>A.pace*A.K.pf*gripAct(A)*1.0015||c.v-A.v>2.5;
     const straight=Math.abs(RK[K.line][i])<.0025,zone=c.vl<c.v-8;
     const pulk=c.ld<1&&R.t-R.goT<35;   // direkt nach dem Start: im Pulk keine Angriffe, das gibt nur Kleinholz
     // wer lange hinter einem langsameren Auto festhängt, wird mutiger
-    if(gap<22&&!easy&&!c.att)c.stuck=(c.stuck||0)+DT;else if(gap>40)c.stuck=0;
+    const tmRuhe=A.team===c.team&&c.tmRuhe>R.t;   // nach einer Teamorder kein Rückangriff auf den Teamkollegen
+    if(gap<22&&!easy&&!c.att&&!tmRuhe)c.stuck=(c.stuck||0)+DT;else if(gap>40)c.stuck=0;
     const ai=!c.team.hum||c.auto;
-    if(!c.att&&!easy&&!R.vsc&&!R.sc&&!pulk&&(quick||(c.stuck||0)>14&&c.pace*c.K.pf>A.pace*A.K.pf*.998)&&gap<30&&straight&&!c.brk&&R.t>(c.attNo||0)){
+    if(!c.att&&!easy&&!tmRuhe&&R.phase!=='q'&&!R.vsc&&!R.sc&&!pulk&&(quick||(c.stuck||0)>14&&c.pace*c.K.pf>A.pace*A.K.pf*.998)&&gap<30&&straight&&!c.brk&&R.t>(c.attNo||0)){
       const pr=.25+.55*c.agr+(c.v-A.v>3?.2:0)+(zone?.25:0)-(gap>16?.25:0)+(c.em===2?.1:0)+Math.min(.35,(c.stuck||0)/40);
       if(rnd()<pr){c.att={o:A,u:R.t+(zone?5:7),side:chooseSide(c,A)};c.stuck=0;if(ai&&c.en>.2)c.boostU=R.t+3.2;}else c.attNo=R.t+2.5;}
     // KI drückt beim Überholen auf der Geraden den Push-Knopf
     if(ai&&c.att&&straight&&c.en>.15&&c.boostU<R.t)c.boostU=R.t+2;
-    if(easy||c.att){if(c.att)c.side=c.att.side;else if(!c.side||R.t-c.sideT>4){c.side=chooseSide(c,A);c.sideT=R.t;}
-      tgt=clamp(A.d+c.side*((A.K.w+K.w)/2+1.1),-lim,lim);c.pass=1;}else c.side=0;
+    if(easy||c.att){if(c.att)c.side=c.att.side;else if(A.blue&&A.blueSd){c.side=-A.blueSd;c.sideT=R.t;}else if(!c.side||R.t-c.sideT>4){c.side=chooseSide(c,A);c.sideT=R.t;}
+      const nd=(A.K.w+K.w)/2+1.1;
+      // wer Platz macht, hat die Linie schon geräumt: dann einfach auf der Ideallinie vorbei, sonst auf die andere Seite
+      if(A.blue&&!c.att){const sd=c.side||1,dl=(c.d-A.d)*sd,dsA=wrapD(A.dist-c.dist),bz=CORNER[i]||c.v>c.vl+2||c.ac<-8;
+        // Ideallinie, solange sie mindestens nd neben dem Langsamen liegt, sonst eben nd daneben (immer auf der eigenen Seite)
+        let w=(rl[i]-A.d)*sd>=nd?rl[i]:A.d+sd*nd;
+        // in Kurve und Bremszone kein Schwenk: schon halb daneben oder überlappend → Spur halten, weit dahinter → in der Spur dahinter bleiben
+        if(bz&&dl<nd-.4)w=dl>(A.K.w+K.w)/2+.3||dsA<A.K.L+K.L?c.d:rl[i];
+        tgt=clamp(w,-lim,lim);}
+      else tgt=clamp(A.d+c.side*nd,-lim,lim);c.pass=1;
+      // Spätbremsen: innen schon halb neben dem Gegner vor der Bremszone, dann etwas später bremsen (mit mehr Verbremser-Risiko)
+      const ds=wrapD(A.dist-c.dist),ins=nextInside(c);if(c.att&&ins&&ds<(A.K.L+K.L)*.5&&Math.sign(c.d-A.d)===ins&&c.vl<c.v+14&&!A.ps)c.spaet=R.t+.7;}else c.side=0;
   }else{c.side=0;c.att=null;}
+  // Kurve abgeben: steckt der Hintermann vor der Bremszone innen schon neben einem, lenkt man nicht stur ein, sondern ordnet sich dahinter ein
+  if(B&&!c.fin&&!c.ps&&!B.ps&&!R.sc&&B.ld>=c.ld-1&&c.vl<c.v+16){const ds=wrapD(c.dist-B.dist),ins=nextInside(c);
+    if(ins&&ds>=0&&ds<K.L*.8&&Math.sign(B.d-c.d)===ins&&Math.abs(B.d-c.d)>(B.K.w+K.w)/2-.2){
+      if(c.gibB!==B||R.t-c.gibT>8){c.gibB=B;c.gibT=R.t;if(rnd()<.8-.55*c.agr+.25*(c.dr||0)){c.gibU=R.t+1.6;if(B.att)B.att.u=Math.max(B.att.u,R.t+3);}}}}
+  // Teamorder: zur Seite und kurz vom Gas, bis der Teamkollege vorbei ist
+  if(c.lassU>R.t){const M=c.tmM;if(!M||M.dnf||M.ps||wrapD(M.dist-c.dist)>K.L){if(M&&!M.dnf&&!M.ps)c.tmRuhe=R.t+150;c.lassU=0;}else if(B===M&&c.gapB<40)tgt=clamp(rl[i]+(M.d>=c.d?-1:1)*3.2,-lim,lim);}
   // Verteidigen: einmal nach innen, wenn jemand dicht dran ist
   // Verteidigen: höchstens eine Bewegung, nicht auf der Bremse und nicht mehr, wenn der Angreifer schon dicht dran ist
   if(c.defU>R.t)tgt=c.defD;
@@ -310,7 +340,7 @@ function brain(c){
   // KI verteidigt mit Push-Energie, wenn der Hintermann im Windschatten klebt
   if((!c.team.hum||c.auto)&&!R.sc&&!R.vsc&&B&&!c.blue&&B.ld>=c.ld&&c.gapB<14&&B.em===2&&c.en>.3&&Math.abs(RK[K.line][i])<.0025&&(c.boostU||0)<R.t&&rnd()<DT*.8)c.boostU=R.t+2.5;
   // unter Bremsen keine Seitwärtsbewegung gegenüber der Linie (kein Spurwechsel in der Bremszone)
-  if(c.v>c.vl+2&&!c.ps&&!c.spin){const e0=c.d-rl[i];tgt=rl[i]+clamp(tgt-rl[i],e0-.3,e0+.3);}
+  if((c.v>c.vl+2||c.ac<-8&&!c.pass)&&!c.ps&&!c.spin&&!c.blue&&!(c.pass&&A&&A.blue)){const e0=c.d-rl[i];tgt=rl[i]+clamp(tgt-rl[i],e0-.3,e0+.3);}
   if(c.mist&&c.mist.t==='wide'&&c.mist.until>R.t)tgt=c.mist.side*(HW+KERB+3.5);
   // Verbremser mit einem Auto direkt davor: der Fahrer löst kurz die Bremse und weicht zur Seite aus, statt hinten draufzufahren
   if(c.mist&&c.mist.t==='lock'&&c.mist.until>R.t&&c.lane&&!c.lane.dnf){const Ln=c.lane,g=wrapD(Ln.dist-c.dist);if(g>0&&g<40&&c.v>Ln.v+3){
@@ -334,6 +364,8 @@ function baseWear(c){return c.wb>0?c.wb:c.tm*LEN/R.wl*1.05;}
 function lifeL(c,t,m){return .8/(baseWear(c)*TYC[t].wr*MODE[m==null?1:m].w*(R.tf?R.tf[t].w:1));}
 function pickTyre(c,rem){const two=R.rule&&Object.keys(c.used).length<2,ok=t=>!(two&&c.used[t]);
   for(const t of ['S','M','H'])if(ok(t)&&lifeL(c,t)>=rem+.3)return t;return ok('H')?'H':'M';}
+// Zeitverlust eines Boxenstopps (Durchfahrt mit Tempolimit statt Renntempo, Standzeit, Bremsen und Anfahren)
+function boxVerlust(c){return PITL/PITV-PITL/Math.max(30,c.K.vm*.8)+c.K.stop+2.2;}
 function aiBoss(t,nur){const cs=R.cars.filter(c=>c.team===t);
   for(const c of cs){if(c.dnf||c.fin||c.ps>=2||R.t-R.goT<3||(nur&&!c.auto))continue;
     const mate=cs.find(o=>o!==c),lapNow=c.ld+1,rem=R.L-lapNow,frac=c.dist>=0?(c.dist%LEN)/LEN:0,per=baseWear(c)*TYC[c.ty.c].wr,wEnd=c.ty.w+per*(1-frac);
@@ -350,23 +382,32 @@ function aiBoss(t,nur){const cs=R.cars.filter(c=>c.team===t);
       else if(wEnd+per>.86)why='Reifen';
       else if(wEnd>=.5||two&&wEnd>=.35){
         const o=R.ord,pos=o.indexOf(c),A=o[pos-1],B=o[pos+1];
+        if(B&&B.team!==t&&wEnd+per*2>.8&&rem>=3){const g=gapOf(B,c);if(g&&(g.l||(g.s!=null&&g.s>boxVerlust(c)+1.5)))why='Freier Stopp';}
+        else if(!B&&wEnd+per*2>.8&&rem>=3)why='Freier Stopp';
+        if(!why){
         if(A&&A.team!==t&&!A.ps&&A.stops===c.stops&&A.ty.age>=c.ty.age-1){const g=gapOf(c,A);if(g&&g.s!=null&&g.s<2.2&&rnd()<.3+.6*t.agg)why='Undercut';}
-        if(!why&&B&&B.team!==t&&B.ps>=1&&B.ps<=3&&B.stops===c.stops){const g=gapOf(B,c);if(g&&g.s!=null&&g.s<3.5)why='Konter';}}
+        if(!why&&B&&B.team!==t&&B.ps>=1&&B.ps<=3&&B.stops===c.stops){const g=gapOf(B,c);if(g&&g.s!=null&&g.s<3.5)why='Konter';}}}
       if(why&&!emerg&&why!=='Pflicht'&&why!=='VSC'&&why!=='SC'&&mate&&(mate.boxReq||(mate.ps>=1&&mate.ps<=3))&&wEnd<.9)why='';}
     if(why&&!c.boxReq){c.boxReq=1;c.boxC=emerg&&rem<=2&&!two?(c.ty.w<.5?c.ty.c:'S'):pickTyre(c,rem);c.why=why;
       if(why==='Undercut'||why==='Konter')c.push=lapNow+1;
       note(c,'kommt rein ('+why+')','b');}
     else if(c.boxReq&&!emerg&&c.ps===0&&c.why==='Reifen'&&!two&&c.ty.w+per*(rem+1-frac)<=.95){c.boxReq=0;c.boxC=null;}
-    // Fahrmodus
-    const stopPlanned=c.boxReq||two||wEnd+per*rem>.95,g=c.gapA;
-    let m=1;if(!stopPlanned&&wEnd+per*rem>.8)m=0;
+    // Teamorder: ist der Teamkollege direkt dahinter klar schneller (frischere Reifen, andere Strategie), wird getauscht.
+    // Nicht im Zweikampf mit einem fremden Auto, nicht in Runde 1 und höchstens einmal pro Minute.
+    if(!t.hum&&mate&&!mate.dnf&&!mate.fin&&!mate.ps&&!c.ps&&!R.sc&&!R.vsc&&c.ld>=1&&c.behind===mate&&c.gapB<18&&mate.ld===c.ld&&!(c.lassU>R.t)&&R.t>(c.tauschNo||0)){
+      const pm=mate.pace*mate.K.pf*gripAct(mate),pc=c.pace*c.K.pf*gripAct(c),A=c.ahead;
+      if(pm>pc*1.006&&!(A&&A.team!==t&&c.gapA<20&&pm<pc*1.012)){c.lassU=R.t+14;c.tmM=mate;c.tauschNo=R.t+90;note(c,'lässt '+mate.code+' vorbei (Teamorder)','b');}}
+    // Fahrmodus: schonen, wenn niemand in Reichweite ist und die Reifen sonst nicht halten; angreifen, wenn vorne jemand in Reichweite ist
+    const stopPlanned=c.boxReq||two||wEnd+per*rem>.95,g=c.gapA,gB=c.gapB,frei=g>60&&gB>60;
+    let m=1;if(!stopPlanned&&wEnd+per*rem>.8)m=0;else if(frei&&wEnd+per*rem>.7&&c.en>.6)m=0;
     if(c.push>=lapNow&&c.en>.1)m=2;
     else if(rem<=1&&c.ty.w<.78)m=2;
-    else if(g<10&&c.agr>.55&&c.ty.w<.6&&c.en>.35&&(stopPlanned||wEnd+per*1.5*rem<.85))m=2;
+    else if(g<24&&c.agr>.45&&c.ty.w<.65&&c.en>.3&&c.ahead&&c.ahead.team!==t&&(stopPlanned||wEnd+per*1.5*rem<.85))m=2;
+    else if(rem<=3&&g<40&&c.ty.w<.7&&c.en>.25&&c.ahead&&c.ahead.team!==t)m=2;   // Schlussattacke
     if(m===1&&c.en<.4&&!(rem<=1))m=1;   // Normal lädt die Energie wieder auf
     c.mode=m;}}
 function rollMistake(c){if(c.ps||c.fin||c.offT||!R.go)return;
-  const p=(R.phase==='q'?.0045:.0075)*c.cons*MODE[c.em==null?c.mode:c.em].m*(1+1.2*c.ty.w+3*Math.max(0,c.ty.w-.6))*(1+1.6*(c.dr||0))*(c.dm.fw>.3?1.3:1)*(c.K.m||1);
+  const p=(R.phase==='q'?.0045:.0075)*c.cons*MODE[c.em==null?c.mode:c.em].m*(1+1.2*c.ty.w+3*Math.max(0,c.ty.w-.6))*(1+1.6*(c.dr||0))*(c.dm.fw>.3?1.3:1)*(c.K.m||1)*(c.spaet>R.t?1.8:1);
   if(rnd()>=p)return;
   // Verbremser: weniger Bremswirkung, das Auto kommt zu schnell an und schiebt über die Vorderräder nach außen (kein Dreher)
   c.mist={t:'lock',k:.62+rnd()*.16,until:R.t+1.1};c.ty.w+=.012;note(c,'verbremst sich','y');}
@@ -405,7 +446,7 @@ function hitWall(c,side){const vn=Math.abs(c.vd);c.vd=-.25*c.vd;c.ve=-.25*c.ve;c
 function wall(c){const K=c.K,i=c.i,r=pRel(c.s),pw=pitW(r);let hi=LIM[0][i]-K.w/2,lo=-(LIM[1][i]-K.w/2);
   if(onLane(c)&&r<PITL){if(pw>=.99)lo=HW+1.85+K.w/2;hi=Math.max(HW+.8-K.w/2,HW+.8+10*pw-K.w/2-.15);}
   else if(pw>=.99&&r<PITL&&!c.dnf)hi=Math.min(hi,HW+1.35-K.w/2);
-  if(c.d>hi){if(c.vd>0)hitWall(c,1);c.d=hi;}if(c.d<lo){if(c.vd<0)hitWall(c,-1);c.d=lo;}}
+  if(c.d>hi){if(c.ps===4&&r>PITL-80){c.vd=Math.min(c.vd,0);c.ve=Math.min(c.ve,0);}else if(c.vd>0)hitWall(c,1);c.d=hi;}if(c.d<lo){if(c.vd<0)hitWall(c,-1);c.d=lo;}}
 function pitTick(c){const r=pRel(c.s);
   if(c.ps===1&&r<300)c.ps=2;
   if(c.ps===2){const bx=boxStop(c);if(r>=bx-.7&&c.v<1.5){c.v=0;if(R.phase==='q'){c.ps=3;c.pt=1e9;c.qs='box';c.boxReq=0;c.mode=1;return;}if(bx===boxRel(c)){c.ps=3;const rep=(c.K.k==='f'?c.dm.fw>.05||c.dm.rw>.3:c.dm.fd>.2||c.dm.rw>.3);
@@ -433,8 +474,8 @@ function drive(c){
   const i=c.i,kk=RK[K.line];let gA=gripAct(c),gP=gA*MODE[c.em].p;
   // Windschatten auf Geraden, verwirbelte Luft in Kurven
   let drag=1;const A=c.ahead,gap=c.gapA;
-  if(A&&gap<40&&!onLane(A)&&!onLane(c)&&Math.abs(A.d-c.d)<4){const f=1-gap/40;if(Math.abs(kk[i])<.0025)drag=1-.16*f;else if(gap<22){const da=(K.k==='f'?.045:.018)*(1-gap/22);gA*=1-da;gP*=1-da;}}
-  if(!c.ps&&CORNER[i]){const off=Math.abs(c.d-RL[K.line][i]);if(off>1.2){const pen=1-.012*Math.min(5,off-1.2);gA*=pen;gP*=pen;}}
+  if(A&&gap<40&&!onLane(A)&&!onLane(c)&&Math.abs(A.d-c.d)<4){const f=1-gap/40;if(Math.abs(kk[i])<.0025)drag=1-.16*f;else if(gap<22){const da=(K.k==='f'?.038:.016)*(1-gap/22);gA*=1-da;gP*=1-da;}}
+  if(!c.ps&&CORNER[i]){const so=c.d-RL[K.line][i],off=Math.abs(so);if(off>1.2){const pen=1-((so>0)===(kk[i]>0)?.008:.016)*Math.min(5,off-1.2);gA*=pen;gP*=pen;}}
   const ad=Math.abs(c.d);c.surf=!onLane(c)&&ad>HW+KERB?(CORNER[i]?2:1):ad>HW+.3&&!onLane(c)?3:0;
   if(c.surf===1||c.surf===2){gA*=c.surf===2?.42:.55;gP=gA;}else if(c.surf===3){gA*=.98;}
   // Wunschtempo
@@ -442,23 +483,24 @@ function drive(c){
   if(R.tick%2===0||c.vl>1e8)c.vl=look(c,gP);
   let vDes=Math.min(vlim,c.vl,pitV(c));
   // Sicherheitsabstand: zu jedem Auto in der eigenen Spur so schnell, dass man dahinter noch anhalten könnte
-  const Ln=c.lane;if(Ln&&!(Ln.dnf&&!Ln.wreck)){const g2=wrapD(Ln.dist-c.dist)-(Ln.K.L+K.L)/2,ov=Math.abs(Ln.d-c.d)<(Ln.K.w+K.w)/2+.3;
+  const Ln=c.lane;if(Ln&&!(Ln.dnf&&!Ln.wreck)){const g2=wrapD(Ln.dist-c.dist)-(Ln.K.L+K.L)/2,nw=(Ln.K.w+K.w)/2+.3+(Ln.blue||R.phase==='q'&&Ln.qs!=='fly'?1.2:0),ov=Math.abs(Ln.d-c.d)<nw||Math.abs(Ln.d+Ln.vd*.6-c.d-c.vd*.6)<nw||Math.abs(Ln.d-c.tgt)<nw&&Math.abs(Ln.d-c.d)<nw+3;   // auch wenn man gerade in seine Spur zieht
     // Runde 1 im Pulk: vorsichtiger, weil der Vordermann härter bremsen kann, als man selbst annimmt
-    const r1=c.ld<1;if(ov||g2<(r1?20:12)){const bE=(r1?.62:.72)*G*(K.mu+K.ca*c.v*c.v)*gA,safe=(1.6+c.v*.1)*(r1?2.2:1);vDes=Math.min(vDes,Math.sqrt(Math.max(0,(r1?.8:1)*Ln.v*Ln.v+2*bE*Math.max(0,g2-safe))));}}
+    const r1=c.ld<1;if(ov||g2<(r1?20:12)){const bE=(r1?.62:.72)*G*(K.mu+K.ca*c.v*c.v)*gA,safe=(1.6+c.v*.1)*(r1?2.2:1);const lv=Math.max(0,Ln.v+Math.min(0,Ln.ac||0)*.3);vDes=Math.min(vDes,Math.sqrt(Math.max(0,(r1?.8:1)*lv*lv+2*bE*Math.max(0,g2-safe))));}}
   if(c.yel)vDes=Math.min(vDes,c.vl*.93);
   if(R.vsc&&!c.ps&&!c.fin)vDes=Math.min(vDes,Math.min(vlim,c.vl)*.6);
   if(R.sc&&!c.ps&&!c.fin)vDes=Math.min(vDes,scZiel(c,Math.min(vlim,c.vl)));
   if(R.phase==='q'&&(c.qs==='out'||c.qs==='in')&&!c.ps)vDes=Math.min(vDes,Math.min(vlim,c.vl)*.88);   // Aufwärm- und Auslaufrunde
+  if(c.gibU>R.t)vDes*=.978;if(c.lassU>R.t&&c.behind===c.tmM&&c.gapB<45)vDes*=.96;   // Kurve abgeben / Teamkollegen vorbeilassen
   if(c.blue)vDes*=.985;if(c.offT)vDes=Math.min(vDes,c.surf===2?18:28);
   // längs
   c.vD=vDes;const v=c.v,v2=v*v;let a;
-  if(v<vDes){a=Math.min(G*K.mu*gA*.95*(R.t<c.launchT?c.launchF:1),K.pw*pb/Math.max(v,4))-K.pw/(K.vm*K.vm*K.vm)*v2*drag;a=Math.min(a,(vDes-v)/DT);if(v<vDes-.6)c.brk=0;}
+  if(v<vDes){a=Math.min(G*K.mu*gA*.95*(R.t<c.launchT?c.launchF:1),K.pw*pb/Math.max(v,4))-K.pw/(K.vm*K.vm*K.vm)*v2*drag;a-=G*GRD[i];a=Math.min(a,(vDes-v)/DT);if(v<vDes-.6)c.brk=0;}
   else{let b=G*(K.mu*(K.br||1)+K.ca*v2)*gA;const lk=c.mist&&c.mist.t==='lock'&&c.mist.until>R.t;if(lk){b*=c.mist.k;if(R.tick%2===0){skid(c,0);if(R.tick%6===0)smoke(c,.35);}}else if(c.sk&&!c.spin)c.sk=null;
     a=-Math.min(b,(v-vDes)/DT);if(!c.brk&&v-vDes>1.5&&c.vl<vlim-1){c.brk=1;rollMistake(c);}}
   if(c.surf===1||c.surf===2){a-=c.surf===2?5+.0012*v2:1.3;if(R.tick%5===0&&v>6)dust(c);}
   c.v=Math.max(0,v+a*DT);c.ac=a;
   // quer: Kurvenlast, Rutschen nach außen, Lenken zum Ziel
-  const k=kk[i],cap=G*(K.mu+K.ca*c.v*c.v)*gA,dem=c.v*c.v*Math.abs(k),capL=cap;
+  const k=kk[i],cap=(G*(K.mu+K.ca*c.v*c.v)+K.mu*KVW[i]*c.v*c.v)*gA,dem=c.v*c.v*Math.abs(k),capL=cap;
   c.lat=dem/cap;
   if(c.prevLat>.75&&c.lat<.45&&!c.brk)exitMistake(c);c.prevLat=c.lat;
   // seitlich wird relativ zur Ideallinie gerechnet: der Linie folgen kostet nichts extra (steckt schon in der Kurvenlast),
@@ -928,8 +970,13 @@ function wechsle(id,weiter){if(!TRKS[id])return;try{localStorage.setItem('gfl-tc
   const q=new URLSearchParams(location.search);q.set('strecke',id);q.delete('liga');if(weiter&&weiter.liga)q.set('liga',weiter.liga);location.replace(location.pathname+'?'+q.toString());}
 const WEITER=(()=>{try{const w=JSON.parse(sessionStorage.getItem('gfl-tc-weiter')||'null');sessionStorage.removeItem('gfl-tc-weiter');return w;}catch(e){return null;}})();
 const chipG=(a,v,on,t,sm)=>'<button class="chip'+(on?' on':'')+'" data-a="'+a+'" data-v="'+v+'">'+t+(sm?'<small>'+sm+'</small>':'')+'</button>';
-function grafikWahl(){if(!TRK.g3)return '<h4>Grafik</h4><div class="chips">'+chipG('gfx','n',1,'Niedrig','2D')+'<button class="chip off" disabled>Mittel<small>nur Melbourne</small></button><button class="chip off" disabled>Hoch<small>nur Melbourne</small></button></div><p class="hint">3D gibt es bisher nur in Melbourne. Für '+TRK.ort+' kommt ein eigenes Paket.</p>';
-  return '<h4>Grafik</h4><div class="chips">'+[['n','Niedrig','2D'],['m','Mittel','3D'],['h','Hoch','3D mit Schatten']].map(([v,t,sm])=>chipG('gfx',v,(SET.gfx||'n')===v,t,sm)).join('')+'</div><p class="hint" id="gstat">Mittel und Hoch laden einmalig ein Grafikpaket herunter, danach startet es aus dem Speicher deines Browsers.</p>';}
+function grafikWahl(){if(!TRK.g3)return '<h4>Grafik</h4><div class="chips">'+chipG('gfx','n',1,'2D','Draufsicht')+GSTUFEN.slice(1).map(([v,t])=>'<button class="chip off" disabled>'+t+'<small>kein 3D-Paket</small></button>').join('')+'</div><p class="hint">Für '+TRK.ort+' gibt es noch kein 3D-Paket.</p>';
+  return '<h4>Grafik</h4><div class="chips">'+GSTUFEN.map(([v,t,sm])=>chipG('gfx',v,(SET.gfx||'n')===v,t,sm)).join('')+'</div><p class="hint" id="gstat">Die 3D-Stufen laden einmalig die Grafikpakete aller 3D-Strecken herunter, danach startet alles aus dem Speicher deines Browsers.</p>'+
+    '<p class="hint"><b>Hoch</b> braucht eine kräftige Grafikkarte: Umgebungsverdeckung, ziehende Wolkenschatten, Luftperspektive, Wind in den Bäumen, feinere Schatten und Spiegelungen.</p>';}
+// Grafikstufen: 2D, Niedrig (3D ohne Schatten), Mittel (3D mit Schatten), Hoch (zusätzlich Effekte). Die Wahl gilt für alle Strecken.
+const GSTUFEN=[['n','2D','Draufsicht'],['m','Niedrig','3D'],['h','Mittel','3D mit Schatten'],['u','Hoch','3D mit allen Effekten']];
+const IST3D=v=>v==='m'||v==='h'||v==='u';
+const G3IDS=()=>[TRK.id].concat(Object.keys(TRKS).filter(id=>id!==TRK.id&&TRKS[id].g3));
 /* ---------- Menü-Hintergrund: die aktuelle Strecke als Leucht-Hologramm, 20 Autos fahren mit echtem Renntempo ---------- */
 const MBG={cv:null,x:null,on:false,last:0,a:.6,t:0};
 function mbgInit(){if(MBG.cv)return;const cv=document.createElement('canvas');cv.id='mbg';document.body.insertBefore(cv,document.body.firstChild);MBG.cv=cv;MBG.x=cv.getContext('2d');
@@ -1000,7 +1047,11 @@ function hauptmenu(seite){MDV='hm';HM=seite||'start';if(R&&!R.done&&!R.net)R.pau
     '<span class="hc-t"><b>'+t+'</b><small>'+sm+'</small><i class="hc-los">Auswählen</i></span></button>';
   const b=HM==='solo'?K(1,'frei','frei','Freies Rennen','Ein einzelnes Rennen: Strecke, Klasse, Runden und Strategie frei wählbar.','flagge')+K(2,'solokar','solokar','Solo-Karriere','Saisons gegen neun KI-Teams, Spielgeld verdienen, Investoren, Aufstieg bis Formel 1 und Hypercar.','pokal')+
       '<button class="hc hc-z" data-a="hm" data-v="start" data-b=""><span class="hc-t"><b>Zurück</b><small>Hauptmenü</small></span></button>'
-    :K(1,'solo','solo','Einzelspieler','Freies Rennen oder Solo-Karriere gegen KI-Teams.','helm')+K(2,'multi','multi','Mehrspieler','Karriere mit Freunden: Ligen über einen Code, ohne Anmeldung.','leute')+
+    :HM==='mp'?K(1,'multi','multi','Liga mit Freunden','Karriere mit Freunden: Ligen über einen Code, ohne Anmeldung.','leute')+
+      '<button class="hc hc-tbc" data-a="tbc" data-b="multi"><span class="hc-nr">02</span><span class="hc-ic">'+ICO.pokal+'</span><span class="hc-band">To be continued</span>'+
+      '<span class="hc-t"><b>Ranked</b><small>Gewertete Rennen gegen andere Teamchefs mit eigener Rangliste. Kommt später, wir bauen noch daran.</small><i class="hc-los">Bald</i></span></button>'+
+      '<button class="hc hc-z" data-a="hm" data-v="start" data-b=""><span class="hc-t"><b>Zurück</b><small>Hauptmenü</small></span></button>'
+    :K(1,'solo','solo','Einzelspieler','Freies Rennen oder Solo-Karriere gegen KI-Teams.','helm')+K(2,'mp','multi','Mehrspieler','Liga mit Freunden über einen Code. Ranked folgt.','leute')+
       K(3,'garage','garage','Garage','Dein Auto in 3D gestalten. Gilt für alle Spielmodi.','auto')+K(4,'opt','opt','Einstellungen','Grafik, Bedienung und Quellen.','zahnrad');
   const wx=wetter(),ki=karInfo(),kl=SER[SET.ser]?SER[SET.ser].n:'Formel 1',tipp=TIPPS[Math.floor(Math.random()*TIPPS.length)];
   const chip=(k,w,s)=>'<div class="hm3-chip"><span>'+k+'</span><b>'+w+'</b><small>'+s+'</small></div>';
@@ -1008,7 +1059,7 @@ function hauptmenu(seite){MDV='hm';HM=seite||'start';if(R&&!R.done&&!R.net)R.pau
     chip('Dein Team','<i class="tfarb" style="background:'+esc(SET.col||'#e10600')+'"></i>'+esc(SET.tn||'GFL Racing'),'Freies Rennen: '+esc(kl))+
     (ki?chip(ki.m==='solo'?'Solo-Karriere':'Mehrspieler','<i class="coin">₲</i>'+(Math.abs(ki.geld)>=1e6?(ki.geld/1e6).toFixed(2).replace('.',',')+' Mio.':ki.geld.toLocaleString('de-DE')),'Lizenz '+esc(ki.kl)+' · '+ki.lp+' LP'):'');
   $('#md').innerHTML='<div class="md-in seite hm hm3"><div class="hm3-top"><img src="../logo.png" alt=""><div class="hm3-tt"><b>GFL <em>Teamchef</em></b><span>Rennmanager · Beta</span></div><div class="hm3-chips">'+chips+'</div></div>'+
-    '<div class="hm3-raum"></div><h1 class="hm3-h">'+(HM==='solo'?'Einzelspieler':'Hauptmenü')+'</h1><nav class="hm3-nav">'+b+'</nav>'+
+    '<div class="hm3-raum"></div><h1 class="hm3-h">'+(HM==='solo'?'Einzelspieler':HM==='mp'?'Mehrspieler':'Hauptmenü')+'</h1><nav class="hm3-nav">'+b+'</nav>'+
     '<div class="hm3-fuss"><span class="hm3-tasten"><i class="taste">←</i><i class="taste">→</i>Wechseln<i class="taste">Enter</i>Auswählen'+(HM!=='start'?'<i class="taste">Esc</i>Zurück':'')+'</span><p><b>Tipp</b>'+esc(tipp)+'</p>'+
     (lauf?'<button class="btn big on" data-a="close">Zurück zum Rennen</button>':'')+'</div></div>';
   $('#md').classList.add('on');
@@ -1067,7 +1118,7 @@ function setupHTML(){const s=SET,ser=SER[s.ser],L=s.laps,rule=ruleOn(s.ser,L);
 // Einstellungen: Grafik und Quellen
 function einstellungen(){MDV='opt';if(R&&!R.done&&!R.net)R.paused=1;speedUI();
   $('#md').innerHTML='<div class="md-in seite"><div class="md-h"><img src="../logo.png" alt=""><div><b>Einstellungen</b><span>Gilt für alle Spielmodi</span></div></div>'+
-    '<div class="md-b s2"><section>'+grafikWahl()+'<h4>Hauptmenü</h4><div class="chips">'+chipG('m3','1',SET.m3!==0,'3D-Bühne','Autos und Zahnrad')+chipG('m3','0',SET.m3===0,'Einfach','nur Strecken-Hologramm')+'</div></section><section><h4>Bedienung</h4><p class="hint">Mausrad: zoomen · Ziehen: verschieben · Doppelklick: ganze Strecke · Auto oder Zeile anklicken: auswählen · Tasten 1 bis 5: Tempo · Leertaste: Pause · F: Auto verfolgen.</p><h4>Quellen</h4>'+QUELLEN+'</section></div>'+
+    '<div class="md-b s2"><section>'+grafikWahl()+'<h4>Hauptmenü</h4><div class="chips">'+chipG('m3','0',SET.m3===0,'Einfach','nur Strecken-Hologramm')+chipG('m3','1',SET.m3!==0,'3D-Bühne','Autos und Zahnrad')+'</div></section><section><h4>Bedienung</h4><p class="hint">Mausrad: zoomen · Ziehen: verschieben · Doppelklick: ganze Strecke · Auto oder Zeile anklicken: auswählen · Tasten 1 bis 5: Tempo · Leertaste: Pause · F: Auto verfolgen.</p><h4>Quellen</h4>'+QUELLEN+'</section></div>'+
     '<div class="md-f"><p></p><button class="btn big" data-a="hm" data-v="start">Hauptmenü</button>'+(R&&!R.done?'<button class="btn big on" data-a="close">Zurück zum Rennen</button>':'')+'</div></div>';
   $('#md').classList.add('on');gfxStatus();}
 // Ergebnis des Qualifyings als eigene Seite: Zeiten, Pole, Starttreifen deiner Fahrer, dann zur Startaufstellung
@@ -1083,14 +1134,18 @@ function qErgebnis(){if(!R||R.phase!=='q')return;MDV='quali';const o=R.ord,p=o[0
   m.classList.add('on');}
 function openSetup(){MDV='setup';if(R&&!R.done&&!R.net)R.paused=1;speedUI();const m=$('#md');m.innerHTML=setupHTML();m.classList.add('on');gfxStatus();}
 async function gfxStatus(){const st=$('#gstat');if(!st||!TRK.g3)return;try{await ladeG3();if(!TC3D.basis){st.textContent='3D-Grafik ist noch nicht freigeschaltet.';return;}
-  const a=await TC3D.status('m'),b=await TC3D.status('h'),t=x=>x.s==='da'?'installiert':x.s==='fehlt'?(x.mb?x.mb.toFixed(0)+' MB':'nicht installiert'):'nicht erreichbar';
-  if($('#gstat')===st)st.innerHTML='Mittel: '+t(a)+' · Hoch: '+t(b)+'. Pakete liegen nur in deinem Browser-Speicher.'+(a.s==='da'||b.s==='da'?' <button class="lnk" data-a="gfxdel">Pakete entfernen</button>':'');}catch(e){}}
+  const pk=SET.gfx==='m'?'m':'h',teile=[];let da=0,mb=0;
+  for(const id of G3IDS()){const x=await TC3D.status(pk,id);if(x.s==='da')da++;else if(x.s==='fehlt')mb+=x.mb||0;teile.push(TRKS[id].ort+': '+(x.s==='da'?'installiert':x.s==='fehlt'?(x.mb?x.mb.toFixed(0)+' MB':'fehlt'):'nicht erreichbar'));}
+  if($('#gstat')===st)st.innerHTML='Pakete ('+(pk==='m'?'Niedrig':'Mittel und Hoch')+'): '+teile.join(' · ')+'. Sie liegen nur in deinem Browser-Speicher.'+(da?' <button class="lnk" data-a="gfxdel">Pakete entfernen</button>':'');}catch(e){}}
+// alle 3D-Strecken in der gewählten Stufe installieren (aktuelle Strecke zuerst), dann die Szene bauen
+async function alleInstallieren(v,info){const ids=G3IDS();
+  for(let k=0;k<ids.length;k++){const id=ids[k],s=await TC3D.status(v,id);if(s.s==='da')continue;
+    if(s.s==='offline'||s.s==='fehler'){if(k===0)throw new Error('Der Paket-Server ist gerade nicht erreichbar.');continue;}
+    await TC3D.installieren(v,(f,b)=>info&&info('Lade Grafikpaket '+TRKS[id].ort+' ('+(k+1)+' von '+ids.length+') … '+Math.round(f*100)+' % von '+(b/1e6).toFixed(0)+' MB'),id);}}
 async function waehleGrafik(v){const st=$('#gstat');
   if(v==='n'){SET.gfx='n';saveSet();await grafik('n');menuNeu();return;}
   try{await ladeG3();if(!TC3D.basis){st.textContent='3D-Grafik ist noch nicht freigeschaltet.';return;}
-    const s=await TC3D.status(v);
-    if(s.s==='offline'||s.s==='fehler'){st.textContent='Der Paket-Server ist gerade nicht erreichbar.';return;}
-    if(s.s!=='da'){st.textContent='Lade Grafikpaket … 0 %';await TC3D.installieren(v,(f,b)=>{st.textContent='Lade Grafikpaket … '+Math.round(f*100)+' % von '+(b/1e6).toFixed(0)+' MB';});}
+    st.textContent='Prüfe Grafikpakete …';await alleInstallieren(v,m=>{st.textContent=m;});
     st.textContent='Baue die 3D-Szene auf …';await grafik(v,m=>{st.textContent=m;});SET.gfx=v;saveSet();menuNeu();
   }catch(e){st.textContent='Das hat nicht geklappt: '+e.message;}}
 function showResults(){if(R.kar&&window.TCK)return TCK.ergebnis();const m=$('#md'),o=R.final,ldr=o[0];let pts=0;
@@ -1109,8 +1164,8 @@ function mini(o,pts,myBest){if(R.mgSent||!window.GFLMini||window.__tcTest)return
   try{GFLMini.ergebnis(Object.assign({art:'rennen',wert:pts,info},base));
     if(isFinite(bl)&&bl>=20&&bl<=600)GFLMini.ergebnis(Object.assign({art:'runde',wert:+bl.toFixed(3),info:Object.assign({},info,{fahrer:me.find(c=>c.best===bl).name})},base));}catch(e){}}
 
-/* ---------- Grafikstufe (Niedrig = 2D, Mittel/Hoch = 3D-Paket) ---------- */
-function ladeG3(){return window.TC3D?Promise.resolve():new Promise((ok,err)=>{const sc=document.createElement('script');sc.src='teamchef3d.js?v=20';sc.onload=ok;sc.onerror=err;document.head.appendChild(sc);});}
+/* ---------- Grafikstufe (2D, oder 3D-Paket: Niedrig / Mittel / Hoch) ---------- */
+function ladeG3(){return window.TC3D?Promise.resolve():new Promise((ok,err)=>{const sc=document.createElement('script');sc.src='teamchef3d.js?v=25';sc.onload=ok;sc.onerror=err;document.head.appendChild(sc);});}
 async function grafik(stufe,info){if(stufe==='n'){if(window.TC3D)TC3D.aus();SCK='';CV.classList.remove('g3');return;}
   await ladeG3();if(TC3D.gebaut(stufe)){TC3D.an();CV.classList.add('g3');return;}
   await TC3D.starten(stufe,{RL:RL0,HW:HW},info);CV.classList.add('g3');}
@@ -1119,9 +1174,10 @@ window.tcGrafik=grafik;
 /* ---------- Eingaben ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
   if(a==='gfx'){if(TRK.g3)waehleGrafik(v);return;}
+  if(a==='tbc'){b.classList.remove('wackel');void b.offsetWidth;b.classList.add('wackel');return;}
   if(a==='m3'){SET.m3=+v;saveSet();if(!SET.m3)m3dZeige('');menuNeu();return;}
   if(a==='trk'){if(v!==TRK.id)wechsle(v,{a:'frei'});return;}
-  if(a==='gfxdel'){(async()=>{await grafik('n');if(window.TC3D)await TC3D.entfernen();SET.gfx='n';saveSet();menuNeu();})();return;}
+  if(a==='gfxdel'){(async()=>{await grafik('n');if(window.TC3D)await TC3D.entfernen(1);SET.gfx='n';saveSet();menuNeu();})();return;}
   if(a==='hm'){if(v==='frei')openSetup();else if(v==='solokar'||v==='multi'){if(window.TCK)TCK.open(v==='multi'?'multi':'solo');}else if(v==='garage')garage('hm');else if(v==='opt')einstellungen();else hauptmenu(v);return;}
   if(a==='stab'){STAB=v;openSetup();return;}
   if(a==='garage'){garage(MDV==='setup'?'setup':'hm');return;}
@@ -1212,8 +1268,10 @@ fetch('../daten.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{const a=[],
   hauptmenu();if(WEITER&&WEITER.a==='frei'){STAB='rennen';openSetup();}});
 document.title='GFL Teamchef · '+TRK.ort;{const b=$('.brand span');if(b)b.textContent=TRK.ort+' · Beta';}
 resize();speedUI();$('#lblb').classList.toggle('on',V.lbl);requestAnimationFrame(frame);wetterHolen();
-if(TRK.g3&&(SET.gfx==='m'||SET.gfx==='h'))ladeG3().then(()=>TC3D.status(SET.gfx)).then(s=>{if(s.s==='da')return grafik(SET.gfx);
-  if(s.neu)return TC3D.installieren(SET.gfx).then(()=>grafik(SET.gfx));SET.gfx='n';saveSet();}).catch(()=>{});   // neue Paketversion: nur fehlende Dateien nachladen
+// 3D-Stufe gilt für alle Strecken: fehlt das Paket dieser Strecke (neue Strecke oder neue Version), wird es nachgeladen. Ohne Verbindung bleibt es diesmal bei 2D, die Wahl bleibt gespeichert.
+if(TRK.g3&&IST3D(SET.gfx))ladeG3().then(()=>TC3D.status(SET.gfx)).then(s=>{if(s.s==='da')return grafik(SET.gfx);
+  if(s.s==='fehlt'){note0('Lade das 3D-Paket für '+TRK.ort+' …');return TC3D.installieren(SET.gfx,(f,b)=>note0('Lade das 3D-Paket für '+TRK.ort+' … '+Math.round(f*100)+' % von '+(b/1e6).toFixed(0)+' MB')).then(()=>{note0('');return grafik(SET.gfx);});}}).catch(()=>note0(''));
+function note0(t){let e=$('#g3lade');if(!t){if(e)e.remove();return;}if(!e){e=document.createElement('div');e.id='g3lade';document.body.appendChild(e);}e.textContent=t;}
 // Schnittstelle für teamchef-karriere.js
 window.TCC={get R(){return R;},TRK,TRKS,wechsle,WEITER,FX,SK,FZG,STN,statsHTML,modelKey,MKEY,wetter,zumRennen,qErgebnis,luftLage,newRace,pose,rank,watchOrder,tower,cardsUI,topUI,buildCards,feed,note,lightsUI,flBanner,showResults,speedUI,fit,openSetup,cmd,
   fmt,fmtC,esc,clamp,sMod,idx,adiff,CLS,SER,PTS,MUSTER,PAL,AIT,TYC,MODE,SET,V,LEN,NS,TEAMS,AUTOS,saveSet,hauptmenu,garage,menuNeu,get DRV(){return DRV;},defPlan,planOf};

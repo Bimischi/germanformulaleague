@@ -387,12 +387,16 @@ function step(inp){var M=CARS[st.car],p=phys(M);
   var gm={track:1,kerb:.93,gravel:.42,grass:.55}[car.surf],vm={track:1,kerb:.97,gravel:.28,grass:.4}[car.surf],sd={gravel:6,grass:2.2}[car.surf]||0;
   if(!car.al){car.al=[0,0,0,0];car.yr=car.yr||0;car.ax=0;car.ay=0;}
   var h=DT/SUB,m=M.m,g=9.81,B=1.86/p.ap,BR=2.6/p.ap,RG=p.rg||1.08,t2=p.tw/2,XW=[p.a,p.a,-p.b,-p.b],YW=[t2,-t2,t2,-t2],Fz0=m*g/4,lockAny=false,spinAny=false;
+  // Gelände (Paket-Strecken mit Höhenraster): Steigung längs und Wölbung (Senke drückt das Auto an, Kuppe macht es leicht)
+  var gGR=0,gKV=0;if(window.GFLPAK&&GFLPAK.hatHoehe()){var hx=Math.cos(car.h),hy=Math.sin(car.h),h0=HT(car.x,car.y);gGR=(HT(car.x+hx*6,car.y+hy*6)-HT(car.x-hx*6,car.y-hy*6))/12;
+    gKV=Math.max(-.003,Math.min(.003,(HT(car.x+hx*25,car.y+hy*25)-2*h0+HT(car.x-hx*25,car.y-hy*25))/625));}
   for(var ss=0;ss<SUB;ss++){
     var fx=Math.cos(car.h),fy=Math.sin(car.h),u=car.vx*fx+car.vy*fy,w=-car.vx*fy+car.vy*fx,r=car.yr,sp=Math.hypot(u,w);
     var del=car.steer*dLim(M,sp,gm),Fd=p.aC*u*u;
     // Radlasten: statisch + Abtrieb, Lastverlagerung durch Beschleunigen/Bremsen und Kurvenfahrt
     var dX=m*car.ax*p.hc/p.L,dY=m*car.ay*p.hc/p.tw,Ff=m*g*p.fr+Fd*p.aB-dX,Fr=m*g*(1-p.fr)+Fd*(1-p.aB)+dX;
     var Z=[Ff/2-dY*p.rsd,Ff/2+dY*p.rsd,Fr/2-dY*(1-p.rsd),Fr/2+dY*(1-p.rsd)];
+    if(gKV){var nV=Math.max(.4,Math.min(2.2,1+u*u*gKV/g));Z[0]*=nV;Z[1]*=nV;Z[2]*=nV;Z[3]*=nV;}
     // Antrieb und Bremse (Rückwärts: Bremse bei Stillstand)
     var rev=car.brk>0&&car.thr===0&&u<.6,Fdrv=0,Fbr=0;
     if(car.thr>0&&u>-1)Fdrv=car.thr*Math.min(m*p.atr*1.05,p.P*vm/Math.max(u,2));
@@ -418,7 +422,7 @@ function step(inp){var M=CARS[st.car],p=phys(M);
     // Moderne Autos stark, Klassiker ohne Assistenz nur schwach (bleiben lebendig, sind mit Tastatur aber noch fangbar).
     if(u>3){var rmx=g*gm*(M.g0+M.aero*u*u)/u*1.08,rref=Math.max(-rmx,Math.min(rmx,u*Math.tan(del)/p.L)),er=r-rref;
       if(er*r>0){var lmz=(p.assist?.35:.15)*m*g*t2,mz=Math.max(-lmz,Math.min(lmz,(p.assist?7:3)*er*p.Iz));MZ-=mz;FX-=Math.abs(mz)/t2*.35;}}
-    FX-=p.cd*u*Math.abs(u)+(.012*m*g+sd*m)*Math.sign(u)*Math.min(1,Math.abs(u));
+    FX-=m*g*gGR;FX-=p.cd*u*Math.abs(u)+(.012*m*g+sd*m)*Math.sign(u)*Math.min(1,Math.abs(u));
     if(M.f1&&u>M.vmax*vm)FX-=(u-M.vmax*vm)*1.5*m;
     var du=FX/m+r*w,dw=FY/m-r*u,dr=MZ/p.Iz;
     if(sp<.4&&car.thr===0&&!rev){du=-u/h*.5;dw=-w/h*.5;dr=-r/h*.5;}   // Stillstand: nicht kriechen
