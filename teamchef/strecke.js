@@ -2,8 +2,8 @@
    Welche Strecke gilt, steht in der Adresse (?strecke=spa) oder im Browser (gfl-tc-strecke). Ein Wechsel lädt die Seite neu. */
 var TRKS={
   melbourne:{id:'melbourne',name:'Albert Park Circuit',kurz:'Albert Park',ort:'Melbourne',land:'AU',see:1,pitA:420,pitB:140,lat:-37.85,lon:144.97,tz:'Australia/Melbourne',d:'TRACK_MELBOURNE',g3:1},
-  spa:{id:'spa',name:'Circuit de Spa-Francorchamps',kurz:'Spa-Francorchamps',ort:'Spa',land:'BE',see:0,pitA:300,pitB:100,rmin:30,lat:50.437,lon:5.971,tz:'Europe/Brussels',d:'TRACK_SPA'},
-  monza:{id:'monza',name:'Autodromo Nazionale Monza',kurz:'Autodromo Monza',ort:'Monza',land:'IT',see:0,pitA:420,pitB:140,lat:45.616,lon:9.281,tz:'Europe/Rome',d:'TRACK_MONZA'}};
+  spa:{id:'spa',name:'Circuit de Spa-Francorchamps',kurz:'Spa-Francorchamps',ort:'Spa',land:'BE',see:0,pitA:300,pitB:100,rmin:30,lat:50.437,lon:5.971,tz:'Europe/Brussels',d:'TRACK_SPA',g3:1},
+  monza:{id:'monza',name:'Autodromo Nazionale Monza',kurz:'Autodromo Monza',ort:'Monza',land:'IT',see:0,pitA:420,pitB:140,lat:45.616,lon:9.281,tz:'Europe/Rome',d:'TRACK_MONZA',g3:1}};
 var TRK=(function(){var q=null;try{q=new URLSearchParams(location.search).get('strecke')||localStorage.getItem('gfl-tc-strecke');}catch(e){}
   var t=TRKS[q]&&window[TRKS[q].d]?TRKS[q]:TRKS.melbourne;t.laenge=window[t.d].laenge;return t;})();
 var TCT=(function(){

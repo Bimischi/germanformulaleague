@@ -939,11 +939,11 @@ function mbgInit(){if(MBG.cv)return;const cv=document.createElement('canvas');cv
   MBG.cars=[];for(let i=0;i<20;i++)MBG.cars.push({s:sMod(LEN*.62-i*34-r()*10),k:.95+r()*.045,col:cols[i%cols.length]});
   let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(let i=0;i<N;i++){const p=C[i];x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);}
   MBG.cx=(x0+x1)/2;MBG.cy=(y0+y1)/2;MBG.r=Math.hypot(x1-x0,y1-y0)/2;
-  new MutationObserver(mbgCheck).observe($('#md'),{attributes:true,attributeFilter:['class']});
+  new MutationObserver(mbgCheck).observe($('#md'),{attributes:true,attributeFilter:['class']});new MutationObserver(()=>{if(M3.inst&&!$('#md .hm3'))m3dZeige('');}).observe($('#md'),{childList:true});
   addEventListener('resize',mbgSize);document.addEventListener('visibilitychange',mbgCheck);mbgSize();mbgCheck();}
 function mbgSize(){const d=Math.min(1.5,devicePixelRatio||1);MBG.d=d;MBG.cv.width=Math.round(innerWidth*d);MBG.cv.height=Math.round(innerHeight*d);}
 function mbgCheck(){const md=$('#md'),g=$('#gar'),an=!!md&&md.classList.contains('on')&&!(g&&g.classList.contains('on'))&&!document.hidden;
-  MBG.cv.style.display=an?'block':'none';if(an&&!MBG.on){MBG.on=true;MBG.last=performance.now();requestAnimationFrame(mbgFrame);}else if(!an)MBG.on=false;}
+  MBG.cv.style.display=an?'block':'none';if(!an&&M3.inst)m3dZeige('');if(an&&!MBG.on){MBG.on=true;MBG.last=performance.now();requestAnimationFrame(mbgFrame);}else if(!an)MBG.on=false;}
 function mbgPos(s,o){const P=MBG.prof.L,q=sMod(s)/STEP,i=Math.floor(q)%N,j=(i+1)%N,f=q-Math.floor(q);o[0]=P.x[i]+(P.x[j]-P.x[i])*f;o[1]=P.y[i]+(P.y[j]-P.y[i])*f;return o;}
 function mbgProj(x,y,o){const dx=x-MBG.cx,dy=y-MBG.cy,xr=dx*MBG.ca-dy*MBG.sa,yr=dx*MBG.sa+dy*MBG.ca,p=MBG.D/(MBG.D+yr*MBG.sc*MBG.st);
   o[0]=MBG.ox+xr*MBG.sc*p;o[1]=MBG.oy+yr*MBG.sc*MBG.ct*p;o[2]=p;return o;}
@@ -982,18 +982,42 @@ function karInfo(){try{for(const [m,k] of [['solo','gfl-tc-solo'],['multi','gfl-
 const TIPPS=['Frische Softs bringen gut drei Zehntel pro Runde gegenüber Mediums. Ein später Stopp kann ein Rennen drehen.','Abgefahrene Reifen rutschen öfter aus der Kurve. Wer zu lange draußen bleibt, verliert mehr als den Stopp.',
   'Unter Safety Car kostet ein Boxenstopp deutlich weniger Zeit.','Im Windschatten fahren Autos schneller, auf der Geraden kann es dann zum Überholen reichen.','Push-Energie ist begrenzt. Spar sie für die Runden, in denen ein Angriff wirklich etwas bringt.',
   'Investoren kommen erst, wenn dein Team Erfolge zeigt. Sie zahlen sofort, wollen dafür aber einen Teil vom Preisgeld.','In der Garage gestaltest du dein Auto. Die Farben gelten in jedem Spielmodus.'];
+// 3D-Bühne hinter dem Hauptmenü (lädt three.js und teamchef3d.js erst beim ersten Hover)
+const M3={inst:null,lade:null,aus:false,tm:0};
+function m3dOk(){if(M3.aus||SET.m3===0)return false;try{const c=document.createElement('canvas');return !!(c.getContext('webgl')||c.getContext('experimental-webgl'));}catch(e){return false;}}
+function m3dAutos(){const kl=CLS[SET.ser]?SET.ser:'F1',L=CLS[kl],n=FZG[kl]?FZG[kl].length:1;
+  const a={kl,fz:SET.fz|0,col:SET.col||'#e10600',c2:SET.c2||'#0d0f14',c3:SET.c3||'#f2f2f2',mu:SET.mu|0,ak:SET.ak?1:0,mv:SET.mv|0,gl:SET.gl==null?1:SET.gl|0,fe:SET.fe||'',L:L.L,W:L.w};
+  const t=AIT[1];return [a,Object.assign({},a,{fz:n>1?((a.fz|0)+1)%n:0,col:t[1],c2:t[2],mu:t[3],c3:t[4],ak:1,gl:1,fe:''})];}
+function m3dInit(){if(M3.lade)return M3.lade;
+  M3.lade=(async()=>{await ladeG3();const cv=document.createElement('canvas');cv.id='m3d';document.body.insertBefore(cv,MBG.cv?MBG.cv.nextSibling:document.body.firstChild);M3.cv=cv;
+    M3.inst=await TC3D.menue(cv);M3.inst.vorladen(m3dAutos());return M3.inst;})().catch(e=>{M3.aus=true;console.warn('Menü-3D aus:',e);return null;});return M3.lade;}
+function m3dDa(){const md=$('#md'),g=$('#gar');return !!md&&md.classList.contains('on')&&!!md.querySelector('.hm3')&&!(g&&g.classList.contains('on'))&&!document.hidden;}
+async function m3dZeige(b){clearTimeout(M3.tm);if(b&&!m3dDa())b='';if(!b){M3.will='';document.body.classList.remove('m3an');if(M3.cv)M3.cv.classList.remove('an');if(M3.inst)M3.inst.zeige('');return;}
+  if(!m3dOk())return;M3.will=b;const m=await m3dInit();if(!m||M3.will!==b||!m3dDa())return;M3.cv.classList.add('an');document.body.classList.add('m3an');m.zeige(b,m3dAutos());}
+// Hauptmenü im Stil großer Rennspiele: große Kacheln unten, die 3D-Bühne dahinter zeigt beim Drüberfahren, wohin es geht
 function hauptmenu(seite){MDV='hm';HM=seite||'start';if(R&&!R.done&&!R.net)R.paused=1;speedUI();mbgInit();const lauf=R&&!R.done;
-  const K=(v,t,sm,ic)=>'<button class="hk" data-a="hm" data-v="'+v+'"><span class="hk-i">'+ICO[ic]+'</span><span class="hk-t"><b>'+t+'</b><small>'+sm+'</small></span><span class="hk-p"></span></button>';
-  const b=HM==='solo'?K('frei','Freies Rennen','Ein einzelnes Rennen: Strecke, Klasse, Runden und Strategie frei wählbar','flagge')+K('solokar','Solo-Karriere','Saisons gegen neun KI-Teams, Spielgeld verdienen, Investoren, Aufstieg bis Formel 1 und Hypercar','pokal')
-    :K('solo','Einzelspieler','Freies Rennen oder Solo-Karriere','helm')+K('multi','Mehrspieler','Karriere mit Freunden: Ligen über einen Code, ohne Anmeldung','leute')+K('garage','Garage','Dein Auto in 3D gestalten, gilt für alle Spielmodi','auto')+K('opt','Einstellungen','Grafik, Bedienung und Quellen','zahnrad');
+  const K=(n,v,bu,t,sm,ic)=>'<button class="hc" data-a="hm" data-v="'+v+'" data-b="'+bu+'"><span class="hc-nr">0'+n+'</span><span class="hc-ic">'+ICO[ic]+'</span>'+
+    '<span class="hc-t"><b>'+t+'</b><small>'+sm+'</small><i class="hc-los">Auswählen</i></span></button>';
+  const b=HM==='solo'?K(1,'frei','frei','Freies Rennen','Ein einzelnes Rennen: Strecke, Klasse, Runden und Strategie frei wählbar.','flagge')+K(2,'solokar','solokar','Solo-Karriere','Saisons gegen neun KI-Teams, Spielgeld verdienen, Investoren, Aufstieg bis Formel 1 und Hypercar.','pokal')+
+      '<button class="hc hc-z" data-a="hm" data-v="start" data-b=""><span class="hc-t"><b>Zurück</b><small>Hauptmenü</small></span></button>'
+    :K(1,'solo','solo','Einzelspieler','Freies Rennen oder Solo-Karriere gegen KI-Teams.','helm')+K(2,'multi','multi','Mehrspieler','Karriere mit Freunden: Ligen über einen Code, ohne Anmeldung.','leute')+
+      K(3,'garage','garage','Garage','Dein Auto in 3D gestalten. Gilt für alle Spielmodi.','auto')+K(4,'opt','opt','Einstellungen','Grafik, Bedienung und Quellen.','zahnrad');
   const wx=wetter(),ki=karInfo(),kl=SER[SET.ser]?SER[SET.ser].n:'Formel 1',tipp=TIPPS[Math.floor(Math.random()*TIPPS.length)];
-  const hud='<div class="hud-k"><span>Strecke</span><b>'+esc(TRK.kurz)+'</b><small>'+esc(TRK.ort)+' · '+(LEN/1000).toFixed(2).replace('.',',')+' km · '+wxText(wx,1)+'</small></div>'+
-    '<div class="hud-k"><span>Dein Team</span><b><i class="tfarb" style="background:'+esc(SET.col||'#e10600')+'"></i>'+esc(SET.tn||'GFL Racing')+'</b><small>Freies Rennen: '+esc(kl)+'</small></div>'+
-    (ki?'<div class="hud-k"><span>'+(ki.m==='solo'?'Solo-Karriere':'Mehrspieler-Karriere')+'</span><b><i class="coin">₲</i>'+(Math.abs(ki.geld)>=1e6?(ki.geld/1e6).toFixed(2).replace('.',',')+' Mio.':ki.geld.toLocaleString('de-DE'))+'</b><small>Lizenz '+esc(ki.kl)+' · '+ki.lp+' LP · Spielgeld</small></div>':'');
-  $('#md').innerHTML='<div class="md-in seite hm hm2"><div class="hm-top"><img src="../logo.png" alt=""><div><b>GFL <em>Teamchef</em></b><span>'+(HM==='solo'?'Einzelspieler':'Rennmanager · Beta')+'</span></div></div>'+
-    '<div class="hm-mitte"><nav class="hm-nav">'+b+(HM!=='start'?'<button class="hk hk-z" data-a="hm" data-v="start"><span class="hk-t"><b>Zurück</b></span></button>':'')+'</nav><aside class="hm-hud">'+hud+'</aside></div>'+
-    '<div class="hm-fuss"><p><b>Tipp</b>'+esc(tipp)+'</p>'+(lauf?'<button class="btn big on" data-a="close">Zurück zum Rennen</button>':'')+'</div></div>';
-  $('#md').classList.add('on');}
+  const chip=(k,w,s)=>'<div class="hm3-chip"><span>'+k+'</span><b>'+w+'</b><small>'+s+'</small></div>';
+  const chips=chip('Strecke',esc(TRK.kurz),esc(TRK.ort)+' · '+(LEN/1000).toFixed(2).replace('.',',')+' km · '+wxText(wx,1))+
+    chip('Dein Team','<i class="tfarb" style="background:'+esc(SET.col||'#e10600')+'"></i>'+esc(SET.tn||'GFL Racing'),'Freies Rennen: '+esc(kl))+
+    (ki?chip(ki.m==='solo'?'Solo-Karriere':'Mehrspieler','<i class="coin">₲</i>'+(Math.abs(ki.geld)>=1e6?(ki.geld/1e6).toFixed(2).replace('.',',')+' Mio.':ki.geld.toLocaleString('de-DE')),'Lizenz '+esc(ki.kl)+' · '+ki.lp+' LP'):'');
+  $('#md').innerHTML='<div class="md-in seite hm hm3"><div class="hm3-top"><img src="../logo.png" alt=""><div class="hm3-tt"><b>GFL <em>Teamchef</em></b><span>Rennmanager · Beta</span></div><div class="hm3-chips">'+chips+'</div></div>'+
+    '<div class="hm3-raum"></div><h1 class="hm3-h">'+(HM==='solo'?'Einzelspieler':'Hauptmenü')+'</h1><nav class="hm3-nav">'+b+'</nav>'+
+    '<div class="hm3-fuss"><span class="hm3-tasten"><i class="taste">←</i><i class="taste">→</i>Wechseln<i class="taste">Enter</i>Auswählen'+(HM!=='start'?'<i class="taste">Esc</i>Zurück':'')+'</span><p><b>Tipp</b>'+esc(tipp)+'</p>'+
+    (lauf?'<button class="btn big on" data-a="close">Zurück zum Rennen</button>':'')+'</div></div>';
+  $('#md').classList.add('on');
+  const nav=$('#md .hm3-nav'),hs=[...nav.querySelectorAll('.hc')];
+  hs.forEach((el,i)=>{const f=()=>{clearTimeout(M3.tm);m3dZeige(el.dataset.b);};el.addEventListener('pointerenter',()=>{if(document.activeElement!==el)el.focus({preventScroll:true});else f();});el.addEventListener('focus',f);
+    el.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();hs[(i+(e.key==='ArrowRight'?1:hs.length-1))%hs.length].focus();}});});
+  nav.addEventListener('pointerleave',()=>{if(nav.contains(document.activeElement))return;clearTimeout(M3.tm);M3.tm=setTimeout(()=>m3dZeige(''),900);});
+  if(lauf||matchMedia('(pointer:coarse)').matches){if(M3.inst)m3dZeige('');return;}
+  setTimeout(()=>{if(!$('#md .hm3'))return;const h=hs.find(x=>x.matches(':hover'))||(hs.includes(document.activeElement)?document.activeElement:hs[0]);if(document.activeElement!==h)h.focus({preventScroll:true});m3dZeige(h.dataset.b);},60);}
 function menuNeu(){if(MDV==='hm')hauptmenu(HM);else if(MDV==='setup')openSetup();else if(MDV==='opt')einstellungen();}
 function ladeSkript(src){return new Promise((ok,err)=>{const sc=document.createElement('script');sc.src=src;sc.onload=ok;sc.onerror=()=>err(new Error('Skript fehlt: '+src));document.head.appendChild(sc);});}
 // Garage: 3D-Ansicht zum Gestalten des Autos (lädt teamchef3d.js und teamchef-garage.js erst bei Bedarf)
@@ -1004,7 +1028,7 @@ async function garage(zurueck){try{await ladeG3();if(!window.TCG)await ladeSkrip
 // Menüseiten: jede Seite füllt den ganzen Bildschirm, oben eine Navigationsleiste wie im Casino
 let STAB='rennen';
 const NAVS=(akt,tabs,a)=>'<nav class="mnav">'+tabs.map(([k,t])=>'<button class="'+(k===akt?'on':'')+'" data-a="'+a+'" data-v="'+k+'">'+t+'</button>').join('')+'</nav>';
-const QUELLEN='<p class="hint">Streckenverlauf: TUM Racetrack Database (LGPL-3.0) · Umgebung: © OpenStreetMap-Mitwirkende (ODbL) · Texturen und Bäume: Poly Haven (CC0) · Formel-Auto: „2022-2025 Formula 1 car“ von Granty231, Sketchfab (CC BY 4.0), umgefärbt und vereinfacht · Weitere Autos (umgefärbt, vereinfacht, ohne Logos), alle Sketchfab, CC BY 4.0: Tyler_Dave (Porsche 911 GT3 R, Audi R8 LMS Evo, Ferrari 296 GT3, Tatuus FT-60, Audi R18 Ultra, Mercedes SLS Safety Car nach MattDoesBlender), supercarmodels (Mercedes-AMG GT3), zrautomotive (Cayman GT4), carvalhoyan (Mercedes-AMG GT4), sohyalebret (BMW M4 GT3, Ford Mustang GT3, Peugeot 9X8, Aston Martin Safety Car), takeoverteam (Huracán GT3), toddeppe (Corvette C8.R nach MattDoesBlender), Bmws_Lost_Proxy (BMW M4 GT4), MattDoesBlender (Dallara F312, Oreca 07), abuhossain844 (F2-Konzept), LMP12 (Ligier LMP3). Modellnamen dienen nur der Bezeichnung, die GFL ist mit keinem Hersteller verbunden · <a class="lnk" href="https://github.com/Bimischi/gfl-grafikpakete#quellen-und-lizenzen" target="_blank" rel="noopener">alle Quellen mit Links</a></p>';
+const QUELLEN='<p class="hint">Streckenverlauf: TUM Racetrack Database (LGPL-3.0), Spa nach OpenStreetMap (ODbL) · Umgebung: © OpenStreetMap-Mitwirkende (ODbL) · Gelände Spa: Copernicus DEM GLO-30 (© DLR e.V. 2010–2014 und © Airbus Defence and Space GmbH 2014–2018, bereitgestellt im Rahmen von COPERNICUS durch die Europäische Union und die ESA) · Texturen und Bäume: Poly Haven (CC0) · Formel-Auto: „2022-2025 Formula 1 car“ von Granty231, Sketchfab (CC BY 4.0), umgefärbt und vereinfacht · Weitere Autos (umgefärbt, vereinfacht, ohne Logos), alle Sketchfab, CC BY 4.0: Tyler_Dave (Porsche 911 GT3 R, Audi R8 LMS Evo, Ferrari 296 GT3, Tatuus FT-60, Audi R18 Ultra, Mercedes SLS Safety Car nach MattDoesBlender), supercarmodels (Mercedes-AMG GT3), zrautomotive (Cayman GT4), carvalhoyan (Mercedes-AMG GT4), sohyalebret (BMW M4 GT3, Ford Mustang GT3, Peugeot 9X8, Aston Martin Safety Car), takeoverteam (Huracán GT3), toddeppe (Corvette C8.R nach MattDoesBlender), Bmws_Lost_Proxy (BMW M4 GT4), MattDoesBlender (Dallara F312, Oreca 07), abuhossain844 (F2-Konzept), LMP12 (Ligier LMP3). Modellnamen dienen nur der Bezeichnung, die GFL ist mit keinem Hersteller verbunden · <a class="lnk" href="https://github.com/Bimischi/gfl-grafikpakete#quellen-und-lizenzen" target="_blank" rel="noopener">alle Quellen mit Links</a></p>';
 function setupHTML(){const s=SET,ser=SER[s.ser],L=s.laps,rule=ruleOn(s.ser,L);
   const subs=ser.multi?(s.mcl==='GT4'?['SILVER','PRO-AM','AM']:['PRO','PRO-AM','AM']):ser.sub;
   const chip=(a,v,on,t,sm)=>'<button class="chip'+(on?' on':'')+'" data-a="'+a+'" data-v="'+v+'">'+t+(sm?'<small>'+sm+'</small>':'')+'</button>';
@@ -1043,7 +1067,7 @@ function setupHTML(){const s=SET,ser=SER[s.ser],L=s.laps,rule=ruleOn(s.ser,L);
 // Einstellungen: Grafik und Quellen
 function einstellungen(){MDV='opt';if(R&&!R.done&&!R.net)R.paused=1;speedUI();
   $('#md').innerHTML='<div class="md-in seite"><div class="md-h"><img src="../logo.png" alt=""><div><b>Einstellungen</b><span>Gilt für alle Spielmodi</span></div></div>'+
-    '<div class="md-b s2"><section>'+grafikWahl()+'</section><section><h4>Bedienung</h4><p class="hint">Mausrad: zoomen · Ziehen: verschieben · Doppelklick: ganze Strecke · Auto oder Zeile anklicken: auswählen · Tasten 1 bis 5: Tempo · Leertaste: Pause · F: Auto verfolgen.</p><h4>Quellen</h4>'+QUELLEN+'</section></div>'+
+    '<div class="md-b s2"><section>'+grafikWahl()+'<h4>Hauptmenü</h4><div class="chips">'+chipG('m3','1',SET.m3!==0,'3D-Bühne','Autos und Zahnrad')+chipG('m3','0',SET.m3===0,'Einfach','nur Strecken-Hologramm')+'</div></section><section><h4>Bedienung</h4><p class="hint">Mausrad: zoomen · Ziehen: verschieben · Doppelklick: ganze Strecke · Auto oder Zeile anklicken: auswählen · Tasten 1 bis 5: Tempo · Leertaste: Pause · F: Auto verfolgen.</p><h4>Quellen</h4>'+QUELLEN+'</section></div>'+
     '<div class="md-f"><p></p><button class="btn big" data-a="hm" data-v="start">Hauptmenü</button>'+(R&&!R.done?'<button class="btn big on" data-a="close">Zurück zum Rennen</button>':'')+'</div></div>';
   $('#md').classList.add('on');gfxStatus();}
 // Ergebnis des Qualifyings als eigene Seite: Zeiten, Pole, Starttreifen deiner Fahrer, dann zur Startaufstellung
@@ -1086,7 +1110,7 @@ function mini(o,pts,myBest){if(R.mgSent||!window.GFLMini||window.__tcTest)return
     if(isFinite(bl)&&bl>=20&&bl<=600)GFLMini.ergebnis(Object.assign({art:'runde',wert:+bl.toFixed(3),info:Object.assign({},info,{fahrer:me.find(c=>c.best===bl).name})},base));}catch(e){}}
 
 /* ---------- Grafikstufe (Niedrig = 2D, Mittel/Hoch = 3D-Paket) ---------- */
-function ladeG3(){return window.TC3D?Promise.resolve():new Promise((ok,err)=>{const sc=document.createElement('script');sc.src='teamchef3d.js?v=14';sc.onload=ok;sc.onerror=err;document.head.appendChild(sc);});}
+function ladeG3(){return window.TC3D?Promise.resolve():new Promise((ok,err)=>{const sc=document.createElement('script');sc.src='teamchef3d.js?v=20';sc.onload=ok;sc.onerror=err;document.head.appendChild(sc);});}
 async function grafik(stufe,info){if(stufe==='n'){if(window.TC3D)TC3D.aus();SCK='';CV.classList.remove('g3');return;}
   await ladeG3();if(TC3D.gebaut(stufe)){TC3D.an();CV.classList.add('g3');return;}
   await TC3D.starten(stufe,{RL:RL0,HW:HW},info);CV.classList.add('g3');}
@@ -1095,6 +1119,7 @@ window.tcGrafik=grafik;
 /* ---------- Eingaben ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
   if(a==='gfx'){if(TRK.g3)waehleGrafik(v);return;}
+  if(a==='m3'){SET.m3=+v;saveSet();if(!SET.m3)m3dZeige('');menuNeu();return;}
   if(a==='trk'){if(v!==TRK.id)wechsle(v,{a:'frei'});return;}
   if(a==='gfxdel'){(async()=>{await grafik('n');if(window.TC3D)await TC3D.entfernen();SET.gfx='n';saveSet();menuNeu();})();return;}
   if(a==='hm'){if(v==='frei')openSetup();else if(v==='solokar'||v==='multi'){if(window.TCK)TCK.open(v==='multi'?'multi':'solo');}else if(v==='garage')garage('hm');else if(v==='opt')einstellungen();else hauptmenu(v);return;}
@@ -1153,7 +1178,8 @@ CV.addEventListener('pointerup',up);CV.addEventListener('pointercancel',up);
 CV.addEventListener('dblclick',()=>{V.fol=null;V.user=0;fit(true);folUI();});
 MINI.addEventListener('click',e=>{if(!MINI._tr)return;const r=MINI.getBoundingClientRect(),mx=(e.clientX-r.left)*MINI.width/r.width,my=(e.clientY-r.top)*MINI.height/r.height;
   let best=null,bd=1e9;for(let i=0;i<N;i+=3){const p=MINI._tr(C[i][0],C[i][1]),d=Math.hypot(p[0]-mx,p[1]-my);if(d<bd){bd=d;best=i;}}if(best!=null){V.fol=null;V.cx=C[best][0];V.cy=C[best][1];folUI();}});
-document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT'||$('#md').classList.contains('on'))return;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&MDV==='hm'&&HM!=='start'&&$('#md .hm3')){e.preventDefault();hauptmenu('start');return;}});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT'||$('#md').classList.contains('on'))return;
   if(e.key===' '){e.preventDefault();if(R&&R.net!=='c'){R.paused=!R.paused;speedUI();}}
   else if(e.key>='1'&&e.key<='5'&&R&&R.net!=='c'){R.speed=[1,2,4,8,16][+e.key-1];R.paused=0;speedUI();}
   else if(e.key==='+'||e.key==='=')zoomAt(innerWidth/2,innerHeight/2,1.4);else if(e.key==='-')zoomAt(innerWidth/2,innerHeight/2,1/1.4);
