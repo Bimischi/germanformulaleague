@@ -17,7 +17,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsOrganization","name":"German Formula League","alternateName":"GFL","sport":"Sim Racing","url":"https://germanformulaleague.com/","logo":"https://germanformulaleague.com/logo.png","sameAs":["https://www.youtube.com/@GermanFormulaLeague","https://discord.gg/K2BtH2Ebwy","https://www.tiktok.com/@germanformulaleague0","https://ko-fi.com/germanformulaleague","https://www.youtube.com/@mesota07"]}</script>
 <link rel="preload" href="logo.png" as="image">
 <link id="gfl-fonts" rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="vorschau.css?v=202612151900">
+<link rel="stylesheet" href="vorschau.css?v=202612152000">
 <style id="gfl-style">
 /* Layout: Timing-Tower. Dunkles Kopfband mit schrägen Reitern (Neigung wie im GFL-Logo), Filterleisten, breite Ergebnis-Matrix mit festen Fahrerspalten */
 :root{
@@ -971,7 +971,7 @@ header.top{background:#0a0b0e;border-bottom:3px solid var(--red)}
 <div id="ticker"></div>
 <div id="app"><p class="loading">Ergebnisse werden geladen …</p></div>
 <script src="bereich-icons.js?v=202612071930"></script>
-<script src="strecken.js?v=202612151900"></script>
+<script src="strecken.js?v=202612152000"></script>
 <script>
 (function(){
 'use strict';
@@ -3363,7 +3363,7 @@ function wxLoad(k,cb){
   if(c&&c.cbs){c.cbs.push(cb);return;}
   if(c&&c.t>Date.now()-15*60e3)return cb(c.d);
   var P=WXC[k]={cbs:[cb]};cb=function(d){if(WXC[k]===P)delete WXC[k];if(d)WXC[k]={t:Date.now(),d:d};P.cbs.forEach(function(f){f(d);});};
-  var u='https://api.open-meteo.com/v1/forecast?latitude='+T.lat+'&longitude='+T.lon+'&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,cloud_cover,wind_speed_10m,relative_humidity_2m,is_day&current=temperature_2m,weather_code,wind_speed_10m,relative_humidity_2m,precipitation,is_day&timezone=Europe%2FBerlin&forecast_days=16';
+  var u='https://api.open-meteo.com/v1/forecast?latitude='+T.lat+'&longitude='+T.lon+'&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,cloud_cover,wind_speed_10m,relative_humidity_2m,is_day&current=temperature_2m,weather_code,wind_speed_10m,relative_humidity_2m,precipitation,is_day&timezone=auto&forecast_days=16';
   fetch(u).then(function(x){return x.ok?x.json():null;}).then(function(d){cb(d);}).catch(function(){cb(null);});
 }
 function wxKind(code,rain){
@@ -3447,26 +3447,29 @@ function wrHtml(n){
    '<div class="wr-msg">Wetterkarte wird geladen …</div><div class="wr-hint">Strg + Mausrad zum Zoomen</div>'+
    '<div class="wr-bar"><button type="button" class="wr-play" aria-label="Abspielen oder anhalten">'+ico('play')+'</button>'+
    '<div class="wr-tl"><div class="wr-time"><b class="wr-tm">–</b><span class="wr-badge">Rennstart</span></div><input type="range" class="wr-rng" min="0" max="72" step="1" value="0" aria-label="Zeitpunkt"><div class="wr-ticks"></div></div>'+
-   '<div class="wr-mode"><button type="button" data-wm="race">Renntag</button><button type="button" data-wm="now">Nächste 12 Std.</button></div></div>'+
+   '<div class="wr-mode"><button type="button" data-wm="race">Renntag '+wxRZ(r)+' Uhr</button><button type="button" data-wm="now">Nächste 12 Std.</button></div></div>'+
    '<p class="wr-attr">Karte © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende · Wetter: Open-Meteo.com (CC BY 4.0)</p></div>';
 }
 function wrTile(z,x,y,peek){
   var n=1<<z;if(y<0||y>=n)return null;x=((x%n)+n)%n;
   var u='https://tile.openstreetmap.org/'+z+'/'+x+'/'+y+'.png',t=WRT[u];
-  if(!t){if(peek)return null;t=WRT[u]=new Image();t.onload=function(){t.ok=1;if(WR)WR.dirty=1;};t.src=u;}
+  if(!t){if(peek)return null;t=WRT[u]=new Image();t.onload=function(){t.ok=1;if(WR){WR.dirty=1;WR.tiles=1;}};t.src=u;}
   return t.ok?t:null;
 }
-function wrRaceOk(r){var ts=raceTs(r);return ts+3*36e5>Date.now()&&ts+3*36e5<Date.now()+15.5*864e5;}
+/* Wetter am Renntag immer zur typischen F1-Startzeit der Strecke in Ortszeit (STRECKEN[k].rz), nicht zur GFL-Startzeit */
+function wxRZ(r){var k=strKey(r);return k&&STRECKEN[k].rz!=null?STRECKEN[k].rz:15;}
+function wxLocal(d,h){return new Date(Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10),h)).toISOString().slice(0,13)+':00';}
+function wxRaceApprox(r){return Date.UTC(+r.date.slice(0,4),+r.date.slice(5,7)-1,+r.date.slice(8,10),wxRZ(r));}
+function wrRaceOk(r){var ts=wxRaceApprox(r);return ts+3*36e5>Date.now()&&ts<Date.now()+15*864e5;}
 function wrLoad(m,cb){
-  var T=STRECKEN[m.k],ts=raceTs(m.r),start,end;
-  if(m.mode==='race'){start=ts-3*36e5;end=ts+3*36e5;}else{start=Math.floor(Date.now()/36e5)*36e5;end=start+12*36e5;}
-  var key=m.k+'|'+m.mode+'|'+wrBerlin(start),c=WRD[key];
+  var T=STRECKEN[m.k],h=wxRZ(m.r),rng=m.mode==='race'?'&start_hour='+wxLocal(m.r.date,h-3)+'&end_hour='+wxLocal(m.r.date,h+3):'&forecast_hours=13';
+  var key=m.k+'|'+m.mode+'|'+(m.mode==='race'?m.r.date:Math.floor(Date.now()/36e5)),c=WRD[key];
   if(c&&c.cbs){c.cbs.push(cb);return;}
   if(c&&c.at>Date.now()-15*60e3)return cb(c);
   var P=WRD[key]={cbs:[cb]};cb=function(D){if(WRD[key]===P)delete WRD[key];if(D)WRD[key]=D;P.cbs.forEach(function(f){f(D);});};
   var N=7,sp=1.5,kx=Math.cos(T.lat*Math.PI/180),la=[],lo=[];
   for(var j=0;j<N;j++)for(var i=0;i<N;i++){la.push((T.lat+sp-2*sp*j/(N-1)).toFixed(3));lo.push((T.lon-sp/kx+2*sp/kx*i/(N-1)).toFixed(3));}
-  var u='https://api.open-meteo.com/v1/forecast?latitude='+la.join(',')+'&longitude='+lo.join(',')+'&hourly=temperature_2m,precipitation,precipitation_probability,cloud_cover,weather_code,wind_speed_10m,wind_direction_10m,is_day&timezone=Europe%2FBerlin&start_hour='+wrBerlin(start)+'&end_hour='+wrBerlin(end);
+  var u='https://api.open-meteo.com/v1/forecast?latitude='+la.join(',')+'&longitude='+lo.join(',')+'&hourly=temperature_2m,precipitation,precipitation_probability,cloud_cover,weather_code,wind_speed_10m,wind_direction_10m,is_day&timezone=auto'+rng;
   fetch(u).then(function(x){return x.ok?x.json():null;}).then(function(d){
     if(!d||!d.length)return cb(null);
     var D={at:Date.now(),N:N,lat0:T.lat+sp,lat1:T.lat-sp,lon0:T.lon-sp/kx,lon1:T.lon+sp/kx,times:d[0].hourly.time,cc:[],pr:[],c:d[(N*N-1)/2].hourly};
@@ -3486,19 +3489,19 @@ function wrInit(){
   WR=m;wrSize();wrBind(m);wrMode(m,m.mode);
   if(!WRLOOP){WRLOOP=1;requestAnimationFrame(wrFrame);}
 }
-function wrSize(){var m=WR;if(!m)return;var b=m.cv.getBoundingClientRect(),d=window.devicePixelRatio||1;m.w=Math.max(200,b.width);m.h=Math.max(200,b.height);m.dpr=d;m.cv.width=m.bc.width=Math.round(m.w*d);m.cv.height=m.bc.height=Math.round(m.h*d);m.ow=Math.ceil(m.w/3);m.oh=Math.ceil(m.h/3);m.oc.width=m.ow;m.oc.height=m.oh;m.oimg=m.oc.getContext('2d').createImageData(m.ow,m.oh);m.dirty=1;}
+function wrSize(){var m=WR;if(!m)return;var b=m.cv.getBoundingClientRect(),d=window.devicePixelRatio||1;m.w=Math.max(200,b.width);m.h=Math.max(200,b.height);m.dpr=d;m.cv.width=m.bc.width=Math.round(m.w*d);m.cv.height=m.bc.height=Math.round(m.h*d);m.ow=Math.ceil(m.w/3);m.oh=Math.ceil(m.h/3);m.oc.width=m.ow;m.oc.height=m.oh;m.oimg=m.oc.getContext('2d').createImageData(m.ow,m.oh);m.dirty=1;m.bk='';}
 function wrSave(m){ui.wrView={k:m.k,lat:m.lat,lon:m.lon,z:m.z,mode:m.mode};}
 function wrZoomAt(m,px,py,nz){nz=Math.max(4,Math.min(16.5,nz));var gx=wrMx(m.lon,m.z)-m.w/2+px,gy=wrMy(m.lat,m.z)-m.h/2+py,lo=wrLon(gx,m.z),la=wrLat(gy,m.z);m.z=nz;m.lon=wrLon(wrMx(lo,nz)-px+m.w/2,nz);m.lat=wrLat(wrMy(la,nz)-py+m.h/2,nz);m.dirty=1;wrSave(m);}
 function wrFit(m){var P=m.trk;if(!P)return;var x=P.map(function(p){return wrMx(p[1],0);}),y=P.map(function(p){return wrMy(p[0],0);}),bw=Math.max.apply(0,x)-Math.min.apply(0,x),bh=Math.max.apply(0,y)-Math.min.apply(0,y);m.z=Math.min(16.5,Math.log2(Math.min(m.w*.62/bw,m.h*.62/bh)));m.lon=wrLon((Math.max.apply(0,x)+Math.min.apply(0,x))/2,0);m.lat=wrLat((Math.max.apply(0,y)+Math.min.apply(0,y))/2,0);m.dirty=1;wrSave(m);}
 function wrMode(m,mode){
   m.mode=mode;wrSave(m);
-  m.el.querySelectorAll('[data-wm]').forEach(function(b){b.classList.toggle('on',b.dataset.wm===mode);if(b.dataset.wm==='race'){b.disabled=!wrRaceOk(m.r);b.title=b.disabled?'Die Vorhersage für den Renntag gibt es ab 15 Tage vorher':'';}});
+  m.el.querySelectorAll('[data-wm]').forEach(function(b){b.classList.toggle('on',b.dataset.wm===mode);if(b.dataset.wm==='race'){b.disabled=!wrRaceOk(m.r);b.title=b.disabled?'Die Vorhersage für den Renntag gibt es ab 15 Tage vorher':'Typische F1-Startzeit an dieser Strecke, Ortszeit';}});
   var msg=m.el.querySelector('.wr-msg');msg.textContent='Wetterkarte wird geladen …';msg.style.display='';m.data=null;m.dirty=1;
   wrLoad(m,function(D){
     if(WR!==m||m.mode!==mode)return;
     if(!D){m.tries=(m.tries||0)+1;if(m.tries<=4){msg.textContent='Wetterdaten werden geladen … (neuer Versuch)';setTimeout(function(){if(WR===m&&m.mode===mode)wrMode(m,mode);},m.tries*15000);}else msg.textContent='Die Wetterdaten konnten gerade nicht geladen werden. Versuch es gleich nochmal.';return;}
     m.tries=0;
-    msg.style.display='none';m.data=D;m.t=0;m.ri=mode==='race'?D.times.indexOf(wrBerlin(raceTs(m.r))):-1;
+    msg.style.display='none';m.data=D;m.t=0;m.ri=mode==='race'?D.times.indexOf(wxLocal(m.r.date,wxRZ(m.r))):-1;
     var rg=m.el.querySelector('.wr-rng');rg.max=(D.n-1)*12;rg.value=0;
     var st=D.n>8?2:1;m.el.querySelector('.wr-ticks').innerHTML=D.times.map(function(t,i){return i%st?'':'<span style="left:'+(i/(D.n-1)*100)+'%"'+(i===m.ri?' class="race"':'')+'>'+t.slice(11,13)+'</span>';}).join('');
     if(mode==='race'&&!m.playing)m.t=Math.max(0,m.ri);
@@ -3547,14 +3550,27 @@ function wrFrame(now){
   if(vis&&m.dirty&&now-(m.drawn||0)>30){m.dirty=0;m.drawn=now;wrDraw(m);}
   requestAnimationFrame(wrFrame);
 }
+var WRN=null,WRL=null;
+/* kachelbare Rausch-Textur (256x256, 4 Oktaven), einmal berechnet; spart pro Bild tausende Rauschberechnungen */
+function wrNT(){if(!WRN){WRN=wrNTb(5);WRL=wrNTb(3);}}
+function wrNTb(OCT){
+  var S=256,a=new Float32Array(S*S),mn=9,mx=-9;
+  function g(i,j,p,o){var h=wrHash(((i%p)+p)%p+o*977,((j%p)+p)%p+o*131)*6.2831853;return [Math.cos(h),Math.sin(h)];}
+  for(var y=0;y<S;y++)for(var x=0;x<S;x++){var v=0,amp=1;for(var o=0;o<OCT;o++){var p=4<<o,X=x/S*p,Y=y/S*p,xi=Math.floor(X),yi=Math.floor(Y),fx=X-xi,fy=Y-yi,u=fx*fx*fx*(fx*(fx*6-15)+10),q=fy*fy*fy*(fy*(fy*6-15)+10),
+    A=g(xi,yi,p,o),B=g(xi+1,yi,p,o),C=g(xi,yi+1,p,o),D=g(xi+1,yi+1,p,o),
+    na=A[0]*fx+A[1]*fy,nb=B[0]*(fx-1)+B[1]*fy,nc=C[0]*fx+C[1]*(fy-1),nd=D[0]*(fx-1)+D[1]*(fy-1),
+    n1=na+(nb-na)*u,n2=nc+(nd-nc)*u;v+=(n1+(n2-n1)*q)*amp;amp*=0.5;}a[y*S+x]=v;if(v<mn)mn=v;if(v>mx)mx=v;}
+  for(var i=0;i<S*S;i++)a[i]=(a[i]-mn)/(mx-mn);
+  return a;
+}
+function wrTx(x,y,A){if(!A)return 0.5;x=x*256;y=y*256;var xi=Math.floor(x),yi=Math.floor(y),fx=x-xi,fy=y-yi;xi&=255;yi&=255;var x1=(xi+1)&255,y1=(yi+1)&255,r0=yi*256,r1=y1*256;return (A[r0+xi]*(1-fx)+A[r0+x1]*fx)*(1-fy)+(A[r1+xi]*(1-fx)+A[r1+x1]*fx)*fy;}
 function wrClouds(m,cwx,cwy){
   var D=m.data,G=D.N,img=m.oimg,px=img.data,ow=m.ow,oh=m.oh,z=m.z,sc=m.w/ow;
   var i0=Math.floor(m.t),i1=Math.min(D.n-1,i0+1),f=m.t-i0,cc=new Float32Array(G*G),pr=new Float32Array(G*G);
   for(var g=0;g<G*G;g++){cc[g]=((D.cc[g][i0]||0)*(1-f)+(D.cc[g][i1]||0)*f)/100;pr[g]=(D.pr[g][i0]||0)*(1-f)+(D.pr[g][i1]||0)*f;}
   var C=D.c,ws=(C.wind_speed_10m[i0]||10)*1.6,wd=(C.wind_direction_10m[i0]||270)*Math.PI/180,wu=-Math.sin(wd)*ws,wv=-Math.cos(wd)*ws;
   var hrs=m.t,latc=(D.lat0+D.lat1)/2,lonc=(D.lon0+D.lon1)/2,kml=111.32*Math.cos(latc*Math.PI/180);
-  var pxkm=156.543*Math.cos(latc*Math.PI/180)/Math.pow(2,z)*sc,oct=[],tw=0;
-  [40,20,10,5,2.5,1.25,0.6].forEach(function(w,i){if(w>pxkm*2.5){var a=Math.pow(0.55,i);oct.push([1/w,a,i]);tw+=a;}});
+  var pxkm=156.543*Math.cos(latc*Math.PI/180)/Math.pow(2,z)*sc,fine=pxkm<1.2?1:0,ev=hrs*0.9;wrNT();var TX=function(L){return L/64>pxkm*2.5?WRN:L/16>pxkm*2.5?WRL:null;},t1=TX(700),t2=TX(120),t3=TX(16),t4=TX(560),t5=TX(90),t6=TX(14);
   var lonA=wrLon(cwx,z),lonB=wrLon(cwx+m.w,z),dlon=(lonB-lonA)/ow;
   for(var y=0;y<oh;y++){
     var la=wrLat(cwy+(y+.5)*sc,z),Y=(la-latc)*111.32-wv*hrs,gy=(D.lat0-la)/(D.lat0-D.lat1)*(G-1);
@@ -3564,12 +3580,12 @@ function wrClouds(m,cwx,cwy){
       gx=gx<0?0:gx>G-1.001?G-1.001:gx;var jx=Math.floor(gx),fx=gx-jx,q=jy*G+jx;
       var c=(cc[q]*(1-fx)+cc[q+1]*fx)*(1-fy)+(cc[q+G]*(1-fx)+cc[q+G+1]*fx)*fy;
       var p=(pr[q]*(1-fx)+pr[q+1]*fx)*(1-fy)+(pr[q+G]*(1-fx)+pr[q+G+1]*fx)*fy;
-      var n=0;for(var o=0;o<oct.length;o++){var O=oct[o],e=O[2]*hrs*0.8;n+=wrNoise((X+e)*O[0]+O[2]*17.3,(Y-e)*O[0]-O[2]*9.1)*O[1];}
-      n=(n/tw-0.5)*2.4+0.5;n=n<0?0:n>1?1:n;
+      var n=wrTx(X/700,Y/700,t1)*0.55+wrTx((X*0.8+Y*0.6)/120+0.37,(Y*0.8-X*0.6)/120+0.71,t2)*0.45;n=t3?n*0.75+wrTx((X+ev)/16+0.13,(Y-ev)/16+0.59,t3)*0.25:n;
+      n=(n-0.5)*2.4+0.5;n=n<0?0:n>1?1:n;
       var th=1-c,d=(n-th+0.12)/0.28;d=d<0?0:d>1?1:d*d*(3-2*d);
       var sh=150+105*n,k=(y*ow+x)*4,R=sh,Gc=sh+4,B=sh+12,A=d*(0.3+0.32*c)*(0.75+0.25*n)*(c<0.03?0:1);
       if(p>0.03){
-        var n2=wrNoise(X/16+31.7,Y/16-12.4)*0.55+wrNoise(X/7-5.3,Y/7+8.8)*0.3+(pxkm<0.8?wrNoise(X/2.5+3.1,Y/2.5-7.7):0.5)*0.15,cell=(n2-0.38)/0.4;cell=cell<0?0:cell>1?1:cell;
+        var n2=wrTx(X/560+0.53,Y/560+0.19,t4)*0.45+wrTx((X*0.6+Y*0.8)/90+0.21,(Y*0.6-X*0.8)/90+0.44,t5)*0.4+wrTx(X/14+0.11,Y/14+0.83,t6)*0.15,cell=(n2-0.4)/0.25;cell=cell<0?0:cell>1?1:cell;
         var pe=p*cell*(0.35+0.9*d)*1.8;
         if(pe>0.12){
           var r1,g1,b1,a1,q2;
@@ -3586,10 +3602,10 @@ function wrClouds(m,cwx,cwy){
   m.oc.getContext('2d').putImageData(img,0,0);
 }
 function wrDraw(m){
-  var c=m.bctx,W=m.w,H=m.h,z=m.z;
-  c.setTransform(m.dpr,0,0,m.dpr,0,0);c.fillStyle='#f2efe9';c.fillRect(0,0,W,H);
+  var c=m.bctx,W=m.w,H=m.h,z=m.z,bk=[m.lon,m.lat,z,W,H].join(),bdo=bk!==m.bk||m.tiles;m.bk=bk;m.tiles=0;
+  if(bdo){c.setTransform(m.dpr,0,0,m.dpr,0,0);c.fillStyle='#f2efe9';c.fillRect(0,0,W,H);}
   var tz=Math.max(2,Math.min(18,Math.round(z-0.3))),sc=Math.pow(2,z-tz),ts=256*sc,x0=wrMx(m.lon,tz)-W/2/sc,y0=wrMy(m.lat,tz)-H/2/sc;
-  for(var ty=Math.floor(y0/256);ty<=Math.floor((y0+H/sc)/256);ty++)for(var tx=Math.floor(x0/256);tx<=Math.floor((x0+W/sc)/256);tx++){
+  if(bdo)for(var ty=Math.floor(y0/256);ty<=Math.floor((y0+H/sc)/256);ty++)for(var tx=Math.floor(x0/256);tx<=Math.floor((x0+W/sc)/256);tx++){
     var dx=(tx*256-x0)*sc,dy=(ty*256-y0)*sc,im=wrTile(tz,tx,ty);
     if(im){c.drawImage(im,dx,dy,ts+.6,ts+.6);continue;}
     for(var u=1;u<=5&&tz-u>=0;u++){var f=1<<u,px=Math.floor(tx/f),py=Math.floor(ty/f),p=wrTile(tz-u,px,py,1);if(p){var sw=p.naturalWidth/f;c.drawImage(p,(tx-px*f)*sw,(ty-py*f)*sw,sw,sw,dx,dy,ts+.6,ts+.6);break;}}
@@ -3620,7 +3636,7 @@ function wrPanel(m){
   var D=m.data,el=m.el;if(!D)return;
   var i0=Math.floor(m.t),i1=Math.min(D.n-1,i0+1),f=m.t-i0,C=D.c,L=function(a){return (a[i0]||0)*(1-f)+(a[i1]||0)*f;},ni=f<.5?i0:i1;
   var t=D.times[i0],dd=new Date(Date.UTC(+t.slice(0,4),+t.slice(5,7)-1,+t.slice(8,10),+t.slice(11,13))+f*36e5),hh=('0'+dd.getUTCHours()).slice(-2)+':'+('0'+Math.floor(dd.getUTCMinutes()/10)*10).slice(-2);
-  el.querySelector('.wr-tm').textContent=WRWD[dd.getUTCDay()]+' '+('0'+dd.getUTCDate()).slice(-2)+'.'+('0'+(dd.getUTCMonth()+1)).slice(-2)+'. · '+hh+' Uhr';
+  el.querySelector('.wr-tm').textContent=WRWD[dd.getUTCDay()]+' '+('0'+dd.getUTCDate()).slice(-2)+'.'+('0'+(dd.getUTCMonth()+1)).slice(-2)+'. · '+hh+' Uhr Ortszeit';
   el.querySelector('.wr-badge').className='wr-badge'+(m.ri>=0&&Math.abs(m.t-m.ri)<0.26?' on':'');
   var kind=wxKind(C.weather_code[ni],C.precipitation[ni]),day=!!C.is_day[ni];
   if(m.kind!==kind+day){m.kind=kind+day;el.querySelector('.wr-ic').innerHTML=wxIcon(kind,day);el.querySelector('.wr-cn').textContent=WXN[kind];}
@@ -3635,8 +3651,8 @@ window.addEventListener('resize',function(){if(WR)wrSize();});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-wxsel]');if(!b)return;ui.wxSel=b.getAttribute('data-wxsel');render();var w=document.querySelector('.wr');if(w)w.scrollIntoView({behavior:'smooth',block:'center'});});
 function wxRowVal(r,d){
   if(!d)return '<small>nicht verfügbar</small>';
-  var H=d.hourly,ts=raceTs(r),i=wxIdx(d,ts);
-  if(i<0||i>=H.time.length-1)return '<small>Vorhersage ab '+fmtDate(new Date(ts-15*864e5).toISOString().slice(0,10),true)+'</small>';
+  var H=d.hourly,h=wxRZ(r),i=H.time.indexOf(wxLocal(r.date,h));
+  if(i<0)return '<small>Vorhersage ab '+fmtDate(new Date(wxRaceApprox(r)-15*864e5).toISOString().slice(0,10),true)+'</small>';
   return wxIcon(wxKind(H.weather_code[i],H.precipitation[i]),!!H.is_day[i])+'<b>'+Math.round(H.temperature_2m[i])+'°</b><small>'+(H.precipitation_probability[i]||0)+' % Regen</small>';
 }
 function viewWetter(){
@@ -3645,7 +3661,7 @@ function viewWetter(){
   if(!L.length)return h+'<p class="wx-msg">Gerade ist kein Rennen geplant.</p>';
   var sel=L[0];L.forEach(function(n){if(ui.wxSel===n.s.id+':'+n.r.id)sel=n;});
   h+=wrHtml(sel)+'<h3 class="wx-lh">Die nächsten Rennen</h3><div class="wx-rows">';
-  L.forEach(function(n){h+='<button type="button" class="wx-row'+(n===sel?' on':'')+'" data-wxsel="'+esc(n.s.id+':'+n.r.id)+'" data-s="'+esc(n.s.id)+'" data-r="'+esc(n.r.id)+'" id="wxr-'+esc(n.s.id+'-'+n.r.id)+'">'+flag(n.r.flag)+'<span class="wr-n"><b>'+esc(n.r.name.replace(/^Großer Preis (von |der |des )?/,'GP '))+'</b><small>'+esc(dLabel(n.r,true))+' · '+esc(n.r.time||'20:00')+' Uhr</small></span><span class="wr-v"><small>lädt …</small></span></button>';});
+  L.forEach(function(n){h+='<button type="button" class="wx-row'+(n===sel?' on':'')+'" data-wxsel="'+esc(n.s.id+':'+n.r.id)+'" data-s="'+esc(n.s.id)+'" data-r="'+esc(n.r.id)+'" id="wxr-'+esc(n.s.id+'-'+n.r.id)+'">'+flag(n.r.flag)+'<span class="wr-n"><b>'+esc(n.r.name.replace(/^Großer Preis (von |der |des )?/,'GP '))+'</b><small>'+esc(dLabel(n.r,true))+' · Rennwetter '+wxRZ(n.r)+':00 Uhr Ortszeit</small></span><span class="wr-v"><small>lädt …</small></span></button>';});
   return h+'</div>';
 }
 function wxFill(){
