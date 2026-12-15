@@ -17,6 +17,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsOrganization","name":"German Formula League","alternateName":"GFL","sport":"Sim Racing","url":"https://germanformulaleague.com/","logo":"https://germanformulaleague.com/logo.png","sameAs":["https://www.youtube.com/@GermanFormulaLeague","https://discord.gg/K2BtH2Ebwy","https://www.tiktok.com/@germanformulaleague0","https://ko-fi.com/germanformulaleague","https://www.youtube.com/@mesota07"]}</script>
 <link rel="preload" href="logo.png" as="image">
 <link id="gfl-fonts" rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="vorschau.css?v=202612151600">
 <style id="gfl-style">
 /* Layout: Timing-Tower. Dunkles Kopfband mit schrägen Reitern (Neigung wie im GFL-Logo), Filterleisten, breite Ergebnis-Matrix mit festen Fahrerspalten */
 :root{
@@ -970,6 +971,7 @@ header.top{background:#0a0b0e;border-bottom:3px solid var(--red)}
 <div id="ticker"></div>
 <div id="app"><p class="loading">Ergebnisse werden geladen …</p></div>
 <script src="bereich-icons.js?v=202612071930"></script>
+<script src="strecken.js?v=202612151600"></script>
 <script>
 (function(){
 'use strict';
@@ -1405,8 +1407,8 @@ function viewSocials(){
 }
 
 function header(){
-  var TICO=window.GFL_TICO={start:'house',news:'newspaper',verwaltung:'shield-check',championship:'flag',tabelle:'list-ordered',kalender:'calendar-days',fahrer:'users',marktwerte:'badge-euro',bewertung:'clipboard-list',strafen:'gavel',rekorde:'trophy',socials:'share-2',unterstuetzen:'heart'};
-  var tabs=[['championship','Championship'],['tabelle','Tabelle'],['kalender','Kalender'],['bewertung','Bewertung'],['strafen','Strafen'],['socials','Socials'],['verwaltung','Stewards-Büro']];
+  var TICO=window.GFL_TICO={start:'house',news:'newspaper',verwaltung:'shield-check',championship:'flag',tabelle:'list-ordered',kalender:'calendar-days',wetter:'cloud-rain',vorschau:'flag',fahrer:'users',marktwerte:'badge-euro',bewertung:'clipboard-list',strafen:'gavel',rekorde:'trophy',socials:'share-2',unterstuetzen:'heart'};
+  var tabs=[['championship','Championship'],['tabelle','Tabelle'],['kalender','Kalender'],['wetter','Wetter'],['bewertung','Bewertung'],['strafen','Strafen'],['socials','Socials'],['verwaltung','Stewards-Büro']];
   /* Fahrer, Bewertung und Hall of Fame nur über die Kachel „Allgemeines“ auf der Startseite (Wunsch 07.12.) */
   /* Stewards-Büro (#verwaltung): eigener Tab, Login für Liga-Leitung und Stewards */
   var dirty=isDirty()&&!!auth.token;
@@ -2168,13 +2170,14 @@ function viewDatenschutz(){
     '<p>Für Nachrichten über Discord gilt zusätzlich die Datenschutzerklärung von Discord Inc. Die Daten werden gelöscht, sobald die Anfrage erledigt ist und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>';
   b+='<h3>10. Externe Links</h3><p>Links zu Discord, YouTube, Twitch, TikTok und anderen Diensten sind einfache Verweise; es werden keine Inhalte dieser Dienste eingebettet. Erst wenn Sie einen solchen Link anklicken, werden Daten an den jeweiligen Anbieter übertragen. Dann gilt dessen Datenschutzerklärung.</p>';
   b+='<h3>11. „Mein Bereich“ (Spielgeld) und GFL-Server</h3><p>In „Mein Bereich“ können sich Ligafahrer mit einem Zugangscode der Liga-Leitung anmelden. Dafür legt die Seite eine anonyme Anmeldung ohne E-Mail und ohne Passwort bei unserem Datenbank-Dienstleister Supabase Inc. (970 Toa Payoh North #07-04, Singapur 318992) an; die Datenbank liegt in einem Rechenzentrum in Frankfurt am Main (EU). Gespeichert werden der Fahrername, eine zufällige Geräte-Kennung, der Spielstand (Spielgeld, Kontobewegungen, Aktien, Gold, gekaufte virtuelle Häuser, Autos, Uhren und Extras, Wetten, Casino-Jetons und Spielstatistiken des Glücksspiel-Bereichs, die Altersangabe im Glücksspiel-Bereich, also „18 Jahre oder älter“ oder „unter 18“ (nur die Auswahl und das Datum, kein Geburtsdatum), Zähler, wie oft welche Bereiche und Funktionen genutzt wurden, damit wir selten genutzte Funktionen erkennen und entfernen können) sowie Überweisungen zwischen Fahrern mit optionaler Nachricht. Die Liga-Leitung kann diese Spielstände und Zähler je Fahrer in einer geschützten Auswertung einsehen (wer angemeldet ist, was gekauft wurde, welche Bereiche genutzt werden). Die Auswertung liest die Daten direkt aus der Datenbank und gibt sie nur mit einem geheimen Schlüssel der Liga-Leitung heraus. Gehälter und Prämien im Spiel werden aus den öffentlichen Ligaergebnissen und Fahrerbewertungen berechnet. Häuser, Autos, Uhren, Extras und Goldbestand sind für andere Besucher sichtbar, Kontostand und Kontobewegungen nicht. Es handelt sich ausschließlich um Spielgeld ohne echten Wert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Nutzung des Angebots auf Wunsch des Fahrers). Supabase verarbeitet die Daten in unserem Auftrag auf Grundlage eines Auftragsverarbeitungsvertrags (Art. 28 DSGVO). Soweit Supabase oder dessen Unterauftragnehmer (zum Beispiel Amazon Web Services) im Einzelfall aus einem Land außerhalb der EU auf die Daten zugreifen, erfolgt das auf Grundlage der EU-Standardvertragsklauseln (Art. 46 Abs. 2 lit. c DSGVO) bzw. des EU-US Data Privacy Framework (Art. 45 DSGVO). Zusätzlich speichert Ihr Browser eine Kopie des Spielstands und die Anmeldedaten im lokalen Speicher (Einträge „gfl-bereich…“, „gfl-sb“ und für die Rennstrecke „gfl-tt…“ mit Einstellungen und Rundenzeiten); das ist für die Funktion erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Auf Wunsch löschen wir Ihren Spielstand vollständig.</p>';
-  b+='<h3>12. Empfänger und Übermittlung in Drittländer</h3><p>Empfänger personenbezogener Daten sind nur die oben genannten technischen Dienstleister: GitHub (Hosting), Supabase (Datenbank für „Mein Bereich“, Frankfurt)'+(gmail?', Google (E-Mail)':'')+' sowie Discord, wenn Sie uns dort schreiben. Eine Übermittlung in die USA erfolgt nur an Anbieter, die nach dem EU-US Data Privacy Framework zertifiziert sind. Wir verkaufen keine Daten und geben sie nicht zu Werbezwecken weiter.</p>';
-  b+='<h3>13. Speicherdauer</h3><p>Wir speichern personenbezogene Daten nur so lange, wie es für den jeweiligen Zweck nötig ist. Ergebnisse, Bewertungen und Strafen bleiben als Ligaarchiv erhalten, solange die Liga besteht oder bis ein Fahrer der Veröffentlichung wirksam widerspricht. Strafpunkte gelten nach dem Regelwerk saisonübergreifend. Wie lange GitHub die Server-Logfiles speichert, legt GitHub in seiner Datenschutzerklärung fest.</p>';
-  b+='<h3>14. Keine Pflicht zur Bereitstellung, keine automatisierte Entscheidung</h3><p>Sie sind nicht verpflichtet, uns personenbezogene Daten bereitzustellen; diese Seite können Sie ohne Angabe von Daten nutzen. Eine automatisierte Entscheidungsfindung einschließlich Profiling nach Art. 22 DSGVO findet nicht statt. Strafen und Bewertungen legt die Liga-Leitung persönlich fest; die Seite berechnet nur die im Regelwerk festgelegten Folgen von Strafpunkten.</p>';
-  b+='<h3>15. Ihre Rechte</h3><p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20). Soweit eine Verarbeitung auf Ihrer Einwilligung beruht, können Sie diese jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3). Wenden Sie sich dazu an die oben genannte Kontaktadresse.</p>'+
+  b+='<h3>12. Wetterdaten (Open-Meteo)</h3><p>Im Tab „Wetter“ und in der Rennvorschau zeigen wir die Wettervorhersage für die Rennstrecken. Die Daten ruft Ihr Browser erst beim Öffnen dieser Ansichten direkt beim Wetterdienst Open-Meteo (open-meteo.com) ab, einem Anbieter mit Sitz in der Schweiz. Dabei werden Ihre IP-Adresse, Datum und Uhrzeit sowie Browserangaben an Open-Meteo übermittelt; abgefragt werden nur die Koordinaten der Rennstrecken, keine Angaben zu Ihrem Standort. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist eine aktuelle Wetteranzeige für die Rennen. Für die Schweiz besteht ein Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO). Wenn Sie den Tab „Wetter“ und die Rennvorschau nicht öffnen, findet kein Abruf statt. Weitere Informationen: <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">Nutzungsbedingungen und Datenschutz von Open-Meteo</a>.</p>';
+  b+='<h3>13. Empfänger und Übermittlung in Drittländer</h3><p>Empfänger personenbezogener Daten sind nur die oben genannten technischen Dienstleister: GitHub (Hosting), Supabase (Datenbank für „Mein Bereich“, Frankfurt), Open-Meteo (Wetterdaten, Schweiz)'+(gmail?', Google (E-Mail)':'')+' sowie Discord, wenn Sie uns dort schreiben. Eine Übermittlung in die USA erfolgt nur an Anbieter, die nach dem EU-US Data Privacy Framework zertifiziert sind. Wir verkaufen keine Daten und geben sie nicht zu Werbezwecken weiter.</p>';
+  b+='<h3>14. Speicherdauer</h3><p>Wir speichern personenbezogene Daten nur so lange, wie es für den jeweiligen Zweck nötig ist. Ergebnisse, Bewertungen und Strafen bleiben als Ligaarchiv erhalten, solange die Liga besteht oder bis ein Fahrer der Veröffentlichung wirksam widerspricht. Strafpunkte gelten nach dem Regelwerk saisonübergreifend. Wie lange GitHub die Server-Logfiles speichert, legt GitHub in seiner Datenschutzerklärung fest.</p>';
+  b+='<h3>15. Keine Pflicht zur Bereitstellung, keine automatisierte Entscheidung</h3><p>Sie sind nicht verpflichtet, uns personenbezogene Daten bereitzustellen; diese Seite können Sie ohne Angabe von Daten nutzen. Eine automatisierte Entscheidungsfindung einschließlich Profiling nach Art. 22 DSGVO findet nicht statt. Strafen und Bewertungen legt die Liga-Leitung persönlich fest; die Seite berechnet nur die im Regelwerk festgelegten Folgen von Strafpunkten.</p>';
+  b+='<h3>16. Ihre Rechte</h3><p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20). Soweit eine Verarbeitung auf Ihrer Einwilligung beruht, können Sie diese jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3). Wenden Sie sich dazu an die oben genannte Kontaktadresse.</p>'+
     '<p>Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), zum Beispiel bei der Behörde Ihres Bundeslandes. Für uns zuständig ist der Landesbeauftragte für den Datenschutz Sachsen-Anhalt, Leiterstraße 9, 39104 Magdeburg.</p>';
-  b+='<div class="legal-box"><h3>16. Widerspruchsrecht nach Art. 21 DSGVO</h3><p>Soweit wir Daten auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse) verarbeiten, haben Sie das Recht, aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit Widerspruch gegen diese Verarbeitung einzulegen. Wir verarbeiten die Daten dann nicht mehr, es sei denn, wir können zwingende schutzwürdige Gründe nachweisen, die Ihre Interessen, Rechte und Freiheiten überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen. Der Widerspruch ist formlos möglich, am einfachsten per E-Mail an '+mail+'.</p></div>';
-  b+='<h3>17. Änderungen</h3><p>Wir passen diese Datenschutzerklärung an, wenn sich die Seite oder die Rechtslage ändert. Es gilt die jeweils hier veröffentlichte Fassung.</p>';
+  b+='<div class="legal-box"><h3>17. Widerspruchsrecht nach Art. 21 DSGVO</h3><p>Soweit wir Daten auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse) verarbeiten, haben Sie das Recht, aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit Widerspruch gegen diese Verarbeitung einzulegen. Wir verarbeiten die Daten dann nicht mehr, es sei denn, wir können zwingende schutzwürdige Gründe nachweisen, die Ihre Interessen, Rechte und Freiheiten überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen. Der Widerspruch ist formlos möglich, am einfachsten per E-Mail an '+mail+'.</p></div>';
+  b+='<h3>18. Änderungen</h3><p>Wir passen diese Datenschutzerklärung an, wenn sich die Seite oder die Rechtslage ändert. Es gilt die jeweils hier veröffentlichte Fassung.</p>';
   b+='<p class="legal-foot">Stand: Dezember 2026 · <a href="#impressum">Zum Impressum</a></p>';
   return legalWrap('Datenschutzerklärung',b);
 }
@@ -2888,7 +2891,7 @@ function genTile(s,act){
     return '<li><span class="sg-ava" style="--tc:'+esc(c)+'">'+esc(x[0].replace(/[^A-Za-z]/g,'').slice(0,2).toUpperCase())+'</span><span class="sg-nm"><b>'+esc(x[0])+'</b><small>'+esc(x[1])+'</small></span></li>';}).join('');
   return '<section class="st-gen"><div class="sg-main"><span class="st-kick">'+ico('flag')+'Allgemeines</span><b class="st-t">Die GFL</b><span class="sg-sub">Alles rund um die Liga: wer fährt, wie gut, wer hält die Rekorde und wer hinter der GFL steht.</span>'+
     '<div class="sg-links">'+L.map(function(l){return '<a class="sg-l" href="'+l[0]+'" style="--tc:'+l[4]+'">'+ico(l[1])+'<span><b>'+l[2]+'</b><small>'+l[3]+'</small></span><i>›</i></a>';}).join('')+'</div></div>'+
-    '<div class="sg-team"><p class="sg-th">'+ico('shield-check')+'Server-Team</p><ul>'+tm+'</ul></div></section>';
+    nextTile()+'<div class="sg-team"><p class="sg-th">'+ico('shield-check')+'Server-Team</p><ul>'+tm+'</ul></div></section>';
 }
 function viewStart(){
   var s=S(defaultSeason()),dr=s?driverRows(s):[],L=allNews(),n=L[0],me=null,cash=null;
@@ -3162,7 +3165,7 @@ function render(anim){
   if(!S(ui.season))ui.season=defaultSeason();
   var v=ui.view;
   var tk=document.getElementById('ticker');if(tk){var th=newsTicker();if(tk.getAttribute('data-h')!==String(th.length)+th.slice(-80)){tk.innerHTML=th;tk.setAttribute('data-h',String(th.length)+th.slice(-80));}}
-  var body=v==='start'?viewStart():v==='news'?viewNews():v==='championship'?viewChampionship():v==='kalender'?viewKalender():v==='bewertung'?viewBewertung():v==='rekorde'?viewRekorde():v==='strafen'?viewStrafen():v==='socials'?viewSocials():v==='fahrer'?viewFahrer():v==='marktwerte'?viewMarktwerte():v==='verwaltung'?sbWrap(viewAdmin()):v==='unterstuetzen'?viewSupport():v==='impressum'?viewImpressum():v==='datenschutz'?viewDatenschutz():viewTabelle();
+  var body=v==='start'?viewStart():v==='news'?viewNews():v==='championship'?viewChampionship():v==='kalender'?viewKalender():v==='wetter'?viewWetter():v==='vorschau'?viewVorschau():v==='bewertung'?viewBewertung():v==='rekorde'?viewRekorde():v==='strafen'?viewStrafen():v==='socials'?viewSocials():v==='fahrer'?viewFahrer():v==='marktwerte'?viewMarktwerte():v==='verwaltung'?sbWrap(viewAdmin()):v==='unterstuetzen'?viewSupport():v==='impressum'?viewImpressum():v==='datenschutz'?viewDatenschutz():viewTabelle();
   document.getElementById('app').innerHTML=header()+'<main class="wrap'+(anim?' enter':'')+'">'+body+'</main>'+footer()+'<div id="savebar-slot"></div>';var hh0=document.querySelector('#app main .sec-head h2');if(hh0&&window.GFL_TICO&&GFL_TICO[ui.view]&&!hh0.querySelector('svg'))hh0.insertAdjacentHTML('afterbegin',ico(GFL_TICO[ui.view]));
   var g=!isMe()&&!isGuest()&&['impressum','datenschutz','verwaltung','unterstuetzen'].indexOf(v)<0;
   if(g)document.getElementById('app').insertAdjacentHTML('beforeend',gate());
@@ -3176,7 +3179,7 @@ function render(anim){
 function navRender(){
   render(true);
 }
-var VIEWS=['start','championship','news','tabelle','kalender','fahrer','marktwerte','bewertung','strafen','rekorde','socials','unterstuetzen','verwaltung','impressum','datenschutz'];
+var VIEWS=['start','championship','news','tabelle','kalender','wetter','vorschau','fahrer','marktwerte','bewertung','strafen','rekorde','socials','unterstuetzen','verwaltung','impressum','datenschutz'];
 function readHash(){var h=location.hash.replace('#','');ui.view=VIEWS.indexOf(h)>=0?h:'start';}
 window.addEventListener('hashchange',function(){var before=ui.view;readHash();if(before!==ui.view){navRender();window.scrollTo(0,0);}});
 function go(view){
@@ -3233,6 +3236,212 @@ function load(){
     document.getElementById('app').innerHTML='<p class="loading">Die Ergebnisse konnten nicht geladen werden. Lade die Seite bitte neu.</p>';
   });
 }
+/* Nächstes Rennen (Startseite), Rennvorschau (#vorschau) und Wetter-Tab (#wetter). 15.12.2026
+   Wetter: Open-Meteo (open-meteo.com), wird erst beim Öffnen von Wetter-Tab oder Rennvorschau im Browser abgerufen. */
+(function(){
+var P={'cloud-rain':'<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/>',
+  wind:'<path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/>',
+  droplets:'<path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/>',
+  thermometer:'<path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/>',
+  route:'<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
+  lightbulb:'<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>'};
+for(var k in P)if(!ICO[k])ICO[k]=P[k];
+})();
+
+/* ---------- Strecke finden ---------- */
+function strKey(r){
+  if(!r||!window.STRECKEN)return null;
+  var t=String(r.track||'').toLowerCase(),best=null;
+  Object.keys(STRECKEN).forEach(function(k){STRECKEN[k].n.forEach(function(n){if(!best&&n.toLowerCase()===t)best=k;});});
+  if(!best&&r.short){var sh=String(r.short).toLowerCase();if(STRECKEN[sh])best=sh;}
+  return best;
+}
+function trkSvg(k,big){
+  var T=k&&STRECKEN[k];if(!T)return '';
+  var m=/^M([\d.]+) ([\d.]+)/.exec(T.d);
+  return '<svg class="trk" viewBox="0 0 300 220" aria-hidden="true"><path class="t-base" d="'+T.d+'"/><path class="t-line" pathLength="1000" d="'+T.d+'"/><path class="t-car" pathLength="1000" d="'+T.d+'"/>'+(m?'<circle class="t-start" cx="'+m[1]+'" cy="'+m[2]+'" r="'+(big?5:6)+'"/>':'')+'</svg>';
+}
+/* Nächstes Rennen über alle Saisons; ui.pvRace = "saison:rennen" wählt ein anderes */
+function pvRace(){
+  var s=S(defaultSeason()),n=nextRaceAny(s);
+  if(ui.pvRace){var p=ui.pvRace.split(':'),ss=S(p[0]);if(ss)ss.races.forEach(function(r){if(r.id===p[1])n={r:r,s:ss};});}
+  return n;
+}
+function raceTs(r){var t=(r.time||'20:00').split(':');return new Date(r.date+'T'+('0'+t[0]).slice(-2)+':'+((t[1]||'00')+'0').slice(0,2)+':00').getTime();}
+function realSeasons(){return draft.seasons.filter(function(x){return !x.demo;});}
+function avaHtml(name,color){return '<span class="sg-ava" style="--tc:'+esc(color||'#4A505C')+'">'+esc(String(name).replace(/[^A-Za-z]/g,'').slice(0,2).toUpperCase())+'</span>';}
+function dColor(s,id){var d=drv(s,id),t=d&&team(s,d.team);return t?t.color:'#4A505C';}
+
+/* ---------- Kachel auf der Startseite ---------- */
+function nextTile(){
+  var n=pvRace();if(!n)return '';
+  var r=n.r,k=strKey(r);
+  return '<a class="sg-next" href="#vorschau" title="Rennvorschau öffnen"><span class="sn-k">'+ico('flag')+'Nächstes Rennen</span>'+
+    '<b class="sn-t">'+esc(r.name.replace(/^Großer Preis (von |der |des )?/,'GP '))+'</b>'+
+    '<span class="sn-d">'+flag(r.flag,'sn-flag')+esc(r.track||'')+'</span>'+
+    '<span class="sn-d">'+esc(dLabel(r,true))+(r.time?', '+esc(r.time)+' Uhr':'')+'</span>'+
+    (k?'<span class="sn-trk">'+trkSvg(k)+'</span>':'')+
+    '<span class="sn-go">Vorschau, Favoriten &amp; Wetter ›</span></a>';
+}
+
+/* ---------- Auswertung der bisherigen GFL-Rennen ---------- */
+function tSec(t){if(!t)return NaN;var m=/^(?:(\d+):)?(\d+(?:\.\d+)?)$/.exec(String(t).trim());return m?(+(m[1]||0))*60+(+m[2]):NaN;}
+function allDone(){
+  var L=[];realSeasons().forEach(function(s){sortedRaces(s).forEach(function(r){if(done(r))L.push({s:s,r:r,ts:raceTs(r)});});});
+  L.sort(function(a,b){return a.ts-b.ts;});return L;
+}
+function trackHistory(k){return allDone().filter(function(x){return strKey(x.r)===k;});}
+function rateAvg(id){
+  if(typeof RATE==='undefined'||!RATE||!RATE.fahrer)return null;var f=null;RATE.fahrer.forEach(function(x){if(x.id===id)f=x;});
+  if(!f||!f.rennen||!f.rennen.length)return null;
+  var L=f.rennen.slice(-6),t=0,c=0;L.forEach(function(x){if(x.tempo!=null&&x.rv!=null){t+=(+x.tempo)+(+x.rv)+(+x.kon||0)+(+x.sau||0);c++;}});
+  return c?t/c:null;
+}
+function favorites(n,k){
+  var s=n.s,hist=trackHistory(k),all=allDone(),out=[];
+  var act=s.drivers.filter(function(d){return d.active!==false&&d.role!=='ersatz';});
+  act.forEach(function(d){
+    var recent=all.filter(function(x){return x.r.results.some(function(y){return y.d===d.id;});}).slice(-4);
+    var pos=recent.map(function(x){var y=x.r.results.filter(function(z){return z.d===d.id;})[0];return y.s?16:(y.p||16);});
+    var form=pos.length?pos.reduce(function(a,b){return a+b;},0)/pos.length:null;
+    var formS=form==null?null:(form*pos.length+6*Math.max(0,4-pos.length))/Math.max(4,pos.length);
+    var th=hist.map(function(x){var y=x.r.results.filter(function(z){return z.d===d.id;})[0];return y?(y.s?16:(y.p||16)):null;}).filter(function(v){return v!=null;});
+    var tr=th.length?th.reduce(function(a,b){return a+b;},0)/th.length:null;
+    var ra=rateAvg(d.id);
+    if(form==null&&ra==null)return;
+    var sc=(formS!=null?(17-formS)/16*45:18)+(tr!=null?(17-tr)/16*25:(formS!=null?(17-formS)/16*15:10))+(ra!=null?ra/100*30:15);
+    var why=[];
+    if(form!=null)why.push(pos.length===1?'letztes Rennen P'+pos[0]:'Form: Ø P'+form.toFixed(1).replace('.',',')+' in den letzten '+pos.length+' Rennen');
+    if(th.length)why.push('hier: '+th.map(function(p){return p>=16?'DNF':'P'+p;}).join(', '));
+    if(ra!=null)why.push('Bewertung '+Math.round(ra)+'/100');
+    out.push({d:d,sc:sc,why:why});
+  });
+  out.sort(function(a,b){return b.sc-a.sc;});
+  var top=out.slice(0,5),sum=top.reduce(function(a,b){return a+Math.pow(b.sc,3);},0);
+  top.forEach(function(x){x.pct=Math.round(Math.pow(x.sc,3)/sum*100);});
+  return top;
+}
+
+/* ---------- Rennvorschau (#vorschau) ---------- */
+function viewVorschau(){
+  var n=pvRace();
+  if(!n)return '<div class="sec-head"><div><h2>Rennvorschau</h2><p class="meta">Gerade ist kein Rennen geplant.</p></div></div>';
+  var r=n.r,s=n.s,k=strKey(r),T=k?STRECKEN[k]:null,hist=k?trackHistory(k):[],last=hist[hist.length-1],ts=raceTs(r);
+  var h='<section class="pv-head"><div><span class="pv-kick">'+flag(r.flag,'sn-flag')+esc(s.name)+' · '+esc(r.short||'')+'</span><h1>'+esc(r.name)+'</h1><p class="pv-sub">'+esc(r.track||'')+' · '+esc(dLabel(r,true))+(r.time?', '+esc(r.time)+' Uhr':'')+(r.laps?' · '+esc(r.laps)+' Runden':'')+'</p>'+
+    (ts>Date.now()?'<div class="pv-cd" id="stcd" data-t="'+ts+'">'+stCd(ts)+'</div>':'')+
+    (T?'<div class="pv-facts"><div class="pv-fact"><small>Länge</small><b>'+String(T.km).replace('.',',')+' km</b></div><div class="pv-fact"><small>Kurven</small><b>'+T.ku+'</b></div><div class="pv-fact"><small>DRS-Zonen</small><b>'+T.drs+'</b></div><div class="pv-fact"><small>100-%-Distanz</small><b>'+T.rd+' Rd.</b></div></div>':'')+
+    '</div>'+(T?'<div class="pv-trk">'+trkSvg(k,true)+'</div>':'')+'</section>';
+  h+='<div class="pv-grid">';
+  /* Letzter Sieger */
+  if(last){var w=last.r.results.filter(function(x){return x.p===1&&!x.s;})[0],ls=last.s,pole=(last.r.quali||[]).filter(function(x){return x.p===1;})[0];
+    h+='<div class="pv-box"><h3>'+ico('trophy')+'Zuletzt hier gewonnen</h3>'+(w?'<div class="pv-win">'+avaHtml(dName(ls,w.d),dColor(ls,w.d))+'<div><b>'+esc(dName(ls,w.d))+'</b><small>'+esc(ls.name)+' · '+esc(dLabel(last.r,true))+(pole?' · Pole: '+esc(dName(ls,pole.d)):'')+'</small></div></div>':'<p>Kein Ergebnis eingetragen.</p>');
+    var poleWins=hist.filter(function(x){var q=(x.r.quali||[]).filter(function(y){return y.p===1;})[0],v=x.r.results.filter(function(y){return y.p===1&&!y.s;})[0];return q&&v&&q.d===v.d;}).length;
+    var bestQ=null,bestL=null;hist.forEach(function(x){(x.r.quali||[]).forEach(function(q){var v=tSec(q.tm);if(v&&(!bestQ||v<bestQ.v))bestQ={v:v,t:q.tm,n:dName(x.s,q.d)};});x.r.results.forEach(function(q){var v=tSec(q.bl);if(v&&(!bestL||v<bestL.v))bestL={v:v,t:q.bl,n:dName(x.s,q.d)};});});
+    h+='<p style="margin-top:12px">'+hist.length+' GFL-Rennen hier bisher'+(hist.length?', die Pole hat '+poleWins+'-mal gewonnen.':'.')+'</p>'+
+      (bestQ?'<p>Quali-Rekord: <b>'+esc(bestQ.t)+'</b> von '+esc(bestQ.n)+'</p>':'')+(bestL?'<p>Schnellste Rennrunde: <b>'+esc(bestL.t)+'</b> von '+esc(bestL.n)+'</p>':'')+'</div>';
+  }else h+='<div class="pv-box"><h3>'+ico('trophy')+'Zuletzt hier gewonnen</h3><p>Die GFL fährt hier zum ersten Mal. Niemand hat Erfahrung auf dieser Strecke, das macht es offen.</p></div>';
+  /* Favoriten */
+  var fav=k?favorites(n,k):[];
+  h+='<div class="pv-box"><h3>'+ico('flag')+'Favoriten</h3>'+(fav.length?'<ul class="pv-fav">'+fav.map(function(f,i){return '<li style="--tc:'+esc(dColor(s,f.d.id))+'"><span class="pn">'+(i+1)+'</span>'+avaHtml(f.d.name,dColor(s,f.d.id))+'<span><b>'+esc(f.d.name)+'</b><small>'+esc(f.why.join(' · '))+'</small></span><span class="pc">'+f.pct+' %<small>Siegchance</small></span></li>';}).join('')+'</ul><p class="pv-note" style="margin-top:10px">Geschätzt aus der Form der letzten Rennen, den Ergebnissen auf dieser Strecke und den Fahrerbewertungen.</p>':'<p>Noch zu wenig Daten.</p>')+'</div>';
+  /* Strategie */
+  if(T){var dnf=0,st=0;hist.forEach(function(x){x.r.results.forEach(function(y){st++;if(y.s==='DNF')dnf++;});});
+    h+='<div class="pv-box pv-wide"><h3>'+ico('lightbulb')+'Strategie für F1 25</h3><div class="pv-tags"><span class="pv-tag '+T.rf+'">Reifenverschleiß '+T.rf+'</span>'+(st?'<span class="pv-tag">GFL-Ausfallquote '+Math.round(dnf/st*100)+' %</span>':'')+(r.weather?'<span class="pv-tag">Wetter: '+esc({dry:'trocken',wet:'Regen',mixed:'Wechselwetter',night:'Nacht',nightwet:'Nacht und Regen'}[r.weather]||r.weather)+'</span>':'')+'</div>'+
+      '<p><b>Reifen und Boxenstopps:</b> '+esc(T.st)+'</p><p><b>Überholen:</b> '+esc(T.ub)+'</p>'+
+      (r.laps&&T.rd&&+r.laps<T.rd?'<p><b>GFL-Distanz:</b> Wir fahren '+esc(r.laps)+' von '+T.rd+' Runden ('+Math.round(r.laps/T.rd*100)+' %). Der Reifenverschleiß im Spiel ist auf die kürzere Distanz hochgerechnet, die Strategie bleibt also ähnlich.</p>':'')+'</div>';
+  }
+  /* Wetter */
+  h+='<div class="pv-box pv-wide"><h3>'+ico('cloud-rain')+'Wetter am Renntag</h3><div id="wx-'+esc(s.id+'-'+r.id)+'" class="wxc wx-slot" data-s="'+esc(s.id)+'" data-r="'+esc(r.id)+'"><p class="wx-msg">Wetter wird geladen …</p></div></div>';
+  h+='</div>';
+  return '<p class="np-back"><a href="#start">‹ Startseite</a> · <a href="#wetter">Wetter aller nächsten Rennen</a></p>'+h;
+}
+
+/* ---------- Wetter (Open-Meteo) ---------- */
+var WXC={};
+function wxLoad(k,cb){
+  var T=STRECKEN[k],c=WXC[k];if(!T)return cb(null);
+  if(c&&c.t>Date.now()-15*60e3)return cb(c.d);
+  var u='https://api.open-meteo.com/v1/forecast?latitude='+T.lat+'&longitude='+T.lon+'&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,cloud_cover,wind_speed_10m,relative_humidity_2m,is_day&current=temperature_2m,weather_code,wind_speed_10m,relative_humidity_2m,precipitation,is_day&timezone=Europe%2FBerlin&forecast_days=16';
+  fetch(u).then(function(x){return x.ok?x.json():null;}).then(function(d){if(d)WXC[k]={t:Date.now(),d:d};cb(d);}).catch(function(){cb(null);});
+}
+function wxKind(code,rain){
+  if(code>=95)return 'storm';
+  if(code>=71&&code<=77||code===85||code===86)return 'snow';
+  if(code===65||code===67||code===82||(rain!=null&&rain>=2.5))return 'heavy';
+  if(code>=51||(rain!=null&&rain>=0.3))return 'rain';
+  if(code===45||code===48)return 'fog';
+  if(code===3)return 'cloud';
+  if(code===1||code===2)return 'part';
+  return 'clear';
+}
+var WXN={storm:'Gewitter',snow:'Schnee',heavy:'Starker Regen',rain:'Regen',fog:'Nebel',cloud:'Bedeckt',part:'Leicht bewölkt',clear:'Klar'};
+function wxIcon(kind,day){
+  var sun=day?'<g class="sun-r"><circle cx="32" cy="32" r="10" fill="#FFCC00"/><g stroke="#FFCC00" stroke-width="3" stroke-linecap="round"><path d="M32 12v5M32 47v5M12 32h5M47 32h5M18 18l3.5 3.5M42.5 42.5L46 46M18 46l3.5-3.5M42.5 21.5L46 18"/></g></g>':'<path d="M38 14a16 16 0 1 0 12 24A13 13 0 0 1 38 14z" fill="#DCE3F0"/>';
+  var cl=function(x,y,s,c){return '<g class="cl"><path transform="translate('+x+' '+y+') scale('+s+')" d="M14 40h30a10 10 0 0 0 1-20 14 14 0 0 0-27 3 8.5 8.5 0 0 0-4 17z" fill="'+c+'"/></g>';};
+  var drops=function(n,c){var o='';for(var i=0;i<n;i++)o+='<path class="dr" d="M'+(22+i*7)+' 50l-2 6" stroke="'+c+'" stroke-width="3" stroke-linecap="round"/>';return '<g>'+o+'</g>';};
+  var b='';
+  if(kind==='clear')b=day?'<g transform="translate(0 0)">'+sun+'</g>':sun;
+  else if(kind==='part')b='<g transform="translate(-8 -8) scale(.85)">'+sun+'</g>'+cl(6,6,.92,'#C9D1DE');
+  else if(kind==='cloud')b=cl(-8,-4,.82,'#8D97A8')+cl(4,4,.9,'#C2CAD6');
+  else if(kind==='fog')b=cl(2,-2,.9,'#AEB6C4')+'<g stroke="#AEB6C4" stroke-width="3" stroke-linecap="round" class="cl"><path d="M14 50h36M18 56h28"/></g>';
+  else if(kind==='rain')b=cl(2,-6,.92,'#AEB6C4')+drops(3,'#4FA3FF');
+  else if(kind==='heavy')b=cl(2,-8,.95,'#7D8696')+drops(4,'#2F86FF');
+  else if(kind==='storm')b=cl(2,-8,.95,'#6B7383')+'<path class="bolt" d="M34 38l-7 12h6l-3 10 10-14h-6l4-8z" fill="#FFCC00"/>'+drops(2,'#4FA3FF');
+  else b=cl(2,-6,.92,'#C2CAD6')+'<g fill="#fff"><circle class="dr" cx="24" cy="52" r="2"/><circle class="dr" cx="32" cy="54" r="2"/><circle class="dr" cx="40" cy="52" r="2"/></g>';
+  return '<svg class="wx-ic" viewBox="0 0 64 64" aria-hidden="true">'+b+'</svg>';
+}
+function wxIdx(d,ts){var t=d.hourly.time,best=-1;for(var i=0;i<t.length;i++){if(new Date(t[i]).getTime()<=ts)best=i;else break;}return best;}
+function fmt1(v){return Math.round(v);}
+function wxCard(n,d){
+  var r=n.r,ts=raceTs(r),H=d&&d.hourly,i=H?wxIdx(d,ts):-1;
+  var head='<div class="wx-top">'+flag(r.flag)+'<span>'+esc(r.name)+'</span><small>'+esc(dLabel(r,true))+' · '+esc(r.time||'20:00')+' Uhr</small></div>';
+  if(!d)return head+'<p class="wx-msg">Das Wetter konnte gerade nicht geladen werden. Versuch es gleich nochmal.</p>';
+  var inRange=i>=0&&i<H.time.length-3&&ts>Date.now()-3*36e5;
+  var later=!inRange?'<span class="wx-later">Vorhersage für den Renntag ab '+fmtDate(new Date(ts-15*864e5).toISOString().slice(0,10),true)+'</span>':'';
+  var C=d.current,kind,temp,rain,wind,hum,day,lab,cond;
+  if(inRange){
+    var rp=Math.max(H.precipitation_probability[i]||0,H.precipitation_probability[i+1]||0),mm=(H.precipitation[i]||0)+(H.precipitation[i+1]||0);
+    kind=wxKind(H.weather_code[i],H.precipitation[i]);temp=H.temperature_2m[i];rain=rp;wind=H.wind_speed_10m[i];hum=H.relative_humidity_2m[i];day=!!H.is_day[i];lab='Zum Rennstart';
+    cond=WXN[kind]+(mm>=0.2?' · '+mm.toFixed(1).replace('.',',')+' mm':'');
+  }else{
+    kind=wxKind(C.weather_code,C.precipitation);temp=C.temperature_2m;rain=null;wind=C.wind_speed_10m;hum=C.relative_humidity_2m;day=!!C.is_day;lab='Jetzt vor Ort';cond=WXN[kind];
+  }
+  var trackT=temp+(day&&(kind==='clear'||kind==='part')?12:day&&kind==='cloud'?5:2);
+  var body='<div class="wx-body"><div class="wx-now">'+wxIcon(kind,day)+'<div><div class="wx-temp">'+fmt1(temp)+'<sup>°C</sup></div><div class="wx-cond">'+esc(cond)+'</div><small class="pv-note">'+lab+'</small></div></div>'+
+    '<div class="wx-stats"><div class="wx-stat">'+ico('thermometer')+'<span><small>Strecke (geschätzt)</small><b>'+fmt1(trackT)+' °C</b></span></div><div class="wx-stat">'+ico('wind')+'<span><small>Wind</small><b>'+fmt1(wind)+' km/h</b></span></div><div class="wx-stat">'+ico('droplets')+'<span><small>Luftfeuchte</small><b>'+fmt1(hum)+' %</b></span></div><div class="wx-stat">'+ico('route')+'<span><small>Strecke</small><b>'+esc((r.track||'').replace(/ International.*| Circuit$/,''))+'</b></span></div></div>'+
+    '<div class="wx-risk"><small>Regenrisiko'+(inRange?' im Rennen':'')+'</small><b>'+(rain==null?'–':rain+' %')+'</b><div class="wx-bar"><i style="width:'+(rain||0)+'%"></i></div>'+later+'</div></div>';
+  var tl='';
+  if(inRange){var a=Math.max(0,i-3),z=Math.min(H.time.length-1,i+4);
+    for(var j=a;j<=z;j++){var kk=wxKind(H.weather_code[j],H.precipitation[j]),p=H.precipitation_probability[j]||0;
+      tl+='<div class="wx-h'+(j===i?' race':'')+'"><small>'+H.time[j].slice(11,16)+'</small>'+wxIcon(kk,!!H.is_day[j])+'<b>'+fmt1(H.temperature_2m[j])+'°</b><span class="rp">'+p+' %</span><span class="rb"><i style="width:'+p+'%"></i></span></div>';}
+    tl='<div class="wx-tl">'+tl+'</div>';}
+  return head+body+tl+'<p class="wx-foot">Echte Wettervorhersage für die Strecke, Uhrzeiten in deutscher Zeit. Daten: Open-Meteo.com (CC BY 4.0).</p>';
+}
+function upcoming(max){
+  var L=[],now=Date.now()-3*36e5;
+  realSeasons().forEach(function(s){sortedRaces(s).forEach(function(r){if(!done(r)&&raceTs(r)>now)L.push({s:s,r:r});});});
+  L.sort(function(a,b){return raceTs(a.r)-raceTs(b.r);});
+  return L.slice(0,max);
+}
+function viewWetter(){
+  var L=upcoming(6);
+  var h='<div class="sec-head"><div><h2>Wetter</h2><p class="meta">Das echte Wetter an den Strecken der nächsten Rennen, rund um die Uhr aktuell</p></div></div>';
+  if(!L.length)return h+'<p class="wx-msg">Gerade ist kein Rennen geplant.</p>';
+  return h+'<div class="wx-list">'+L.map(function(n){return '<article class="wxc wx-slot" id="wx-'+esc(n.s.id+'-'+n.r.id)+'" data-s="'+esc(n.s.id)+'" data-r="'+esc(n.r.id)+'"><div class="wx-top">'+flag(n.r.flag)+'<span>'+esc(n.r.name)+'</span><small>'+esc(dLabel(n.r,true))+'</small></div><p class="wx-msg">Wetter wird geladen …</p></article>';}).join('')+'</div>';
+}
+function wxFill(){
+  document.querySelectorAll('.wx-slot').forEach(function(el){
+    if(el.dataset.done)return;el.dataset.done='1';
+    var s=S(el.dataset.s),r=null;if(!s)return;s.races.forEach(function(x){if(x.id===el.dataset.r)r=x;});if(!r)return;
+    var k=strKey(r);if(!k){el.innerHTML='<p class="wx-msg">Für diese Strecke gibt es noch keine Koordinaten.</p>';return;}
+    wxLoad(k,function(d){var e=document.getElementById(el.id);if(e)e.innerHTML=wxCard({s:s,r:r},d);});
+  });
+}
+/* Nach jedem Neuzeichnen: Wetter nachladen; alle 15 Minuten aktualisieren */
+(function(){
+  var R=render;
+  render=function(a){R(a);if(ui.view==='wetter'||ui.view==='vorschau')wxFill();};
+  setInterval(function(){if(ui.view==='wetter'||ui.view==='vorschau'){WXC={};document.querySelectorAll('.wx-slot').forEach(function(e){delete e.dataset.done;});wxFill();}},15*60e3);
+})();
 load();
 })();
 </script>

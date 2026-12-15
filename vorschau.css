@@ -1,0 +1,123 @@
+/* Nächstes Rennen, Rennvorschau und Wetter-Tab (15.12.2026) */
+.st-grid section.st-gen{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,.72fr);gap:18px}
+.st-gen .sg-links{grid-template-columns:1fr;gap:8px}
+.st-gen .sg-team{padding:12px 13px}
+.st-gen .sg-team ul{gap:6px}
+.st-gen .sg-ava{width:30px;height:30px;font-size:12.5px}
+.st-gen .sg-nm b{font-size:14px}
+.st-gen .sg-nm small{font-size:10.5px;letter-spacing:.1em}
+
+/* Kachel „Nächstes Rennen“ */
+.sg-next{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:3px;min-width:0;padding:13px 15px;border-radius:10px;background:rgba(0,0,0,.28);border:1px solid var(--line);border-top:3px solid var(--red);color:var(--fg);text-decoration:none;transition:border-color .25s,transform .25s}
+.sg-next:hover,.sg-next:focus-visible{border-color:var(--red);transform:translateY(-2px)}
+.sg-next .sn-k{display:flex;align-items:center;gap:7px;font:800 12px var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.sg-next .sn-k .ico{width:15px;height:15px}
+.sg-next .sn-t{position:relative;z-index:1;font:900 italic 23px/1.02 var(--f-display);text-transform:uppercase;max-width:62%}
+.sg-next .sn-d{position:relative;z-index:1;color:var(--muted);font-size:13px}
+.sg-next .sn-go{position:relative;z-index:1;margin-top:auto;padding-top:8px;font:800 12px var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:#c9ccd2}
+.sg-next .sn-trk{position:absolute;right:-6px;top:50%;width:58%;max-width:230px;transform:translateY(-50%) scale(.92);opacity:.22;transition:opacity .45s,transform .45s}
+.sg-next:hover .sn-trk,.sg-next:focus-visible .sn-trk{opacity:1;transform:translateY(-50%) scale(1)}
+.sn-flag{width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px}
+
+/* Streckenlayout (SVG), Animation beim Überfahren */
+.trk{display:block;width:100%;height:auto;overflow:visible}
+.trk .t-base{fill:none;stroke:rgba(255,255,255,.16);stroke-width:9;stroke-linejoin:round;stroke-linecap:round}
+.trk .t-line{fill:none;stroke:#fff;stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1000;stroke-dashoffset:0}
+.trk .t-car{fill:none;stroke:var(--red);stroke-width:6;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:26 974;filter:drop-shadow(0 0 5px var(--red));opacity:0}
+.trk .t-start{fill:var(--gold)}
+.sg-next:hover .trk .t-line,.sg-next:focus-visible .trk .t-line,.pv-trk .trk .t-line{animation:trk-draw 1.5s cubic-bezier(.6,.05,.3,1) both}
+.sg-next:hover .trk .t-car,.sg-next:focus-visible .trk .t-car,.pv-trk .trk .t-car{opacity:1;animation:trk-run 5.5s linear 1.2s infinite}
+@keyframes trk-draw{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+@keyframes trk-run{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+@media (hover:none){.sg-next .sn-trk{opacity:.85}}
+@media (prefers-reduced-motion:reduce){.trk .t-line,.trk .t-car{animation:none!important}.trk .t-car{opacity:0!important}}
+@media (max-width:1180px){.st-grid section.st-gen{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.st-gen .sg-main{grid-column:1/-1}.st-gen .sg-links{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.st-grid section.st-gen{grid-template-columns:1fr}.st-gen .sg-links{grid-template-columns:1fr}}
+
+/* Rennvorschau */
+.pv-head{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding:26px 28px;border-radius:14px;border:1px solid var(--line);border-top:3px solid var(--red);background:radial-gradient(120% 120% at 100% 0%,rgba(225,6,0,.16),transparent 60%),linear-gradient(180deg,#1a1d24,#121318);margin-bottom:18px}
+.pv-kick{font:800 13px var(--f-display);letter-spacing:.18em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:8px}
+.pv-head h1{margin:8px 0 4px;font:900 italic clamp(30px,4.2vw,50px)/.98 var(--f-display);text-transform:uppercase}
+.pv-sub{color:#c9ccd2;font-size:16px;margin:0}
+.pv-cd{display:flex;gap:10px;margin-top:16px}
+.pv-cd div{min-width:62px;padding:8px 10px;border-radius:8px;background:rgba(0,0,0,.35);border:1px solid var(--line);text-align:center}
+.pv-cd b{display:block;font:900 28px/1 var(--f-display)}
+.pv-cd small{font:700 11px var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.pv-trk{max-width:440px;justify-self:end;width:100%}
+.pv-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.pv-fact{padding:9px 11px;border-radius:8px;background:rgba(0,0,0,.3);border:1px solid var(--line)}
+.pv-fact small{display:block;font:700 11px var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.pv-fact b{font:900 21px/1.1 var(--f-display)}
+.pv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pv-box{padding:18px 20px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(180deg,#191b21,#131419)}
+.pv-box h3{display:flex;align-items:center;gap:9px;margin:0 0 12px;font:800 14px var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.pv-box h3 .ico{width:18px;height:18px}
+.pv-box p{margin:0 0 8px;color:#d4d7dd;line-height:1.5}
+.pv-box p:last-child{margin-bottom:0}
+.pv-wide{grid-column:1/-1}
+.pv-win{display:flex;align-items:center;gap:14px}
+.pv-win .sg-ava{width:46px;height:46px;font-size:17px}
+.pv-win b{font:900 italic 26px/1 var(--f-display);text-transform:uppercase}
+.pv-win small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.pv-fav{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.pv-fav li{display:grid;grid-template-columns:30px 36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 11px;border-radius:9px;background:rgba(0,0,0,.28);border-left:3px solid var(--tc)}
+.pv-fav .pn{font:900 italic 22px var(--f-display);color:var(--muted)}
+.pv-fav .sg-ava{width:34px;height:34px;font-size:13px}
+.pv-fav b{display:block;font-size:15.5px}
+.pv-fav small{color:var(--muted);font-size:12.5px}
+.pv-fav .pc{font:900 20px var(--f-display);color:var(--fg)}
+.pv-fav .pc small{display:block;font:700 10px var(--f-display);letter-spacing:.1em;text-transform:uppercase;text-align:right}
+.pv-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.pv-tag{padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font:700 12.5px var(--f-display);letter-spacing:.06em;text-transform:uppercase}
+.pv-tag.hoch{border-color:#f85149;color:#ff8a80}.pv-tag.mittel{border-color:#e3a008;color:#ffd166}.pv-tag.niedrig{border-color:#3fb950;color:#7ee2a0}
+.pv-note{color:var(--muted);font-size:12.5px}
+@media (max-width:860px){.pv-head,.pv-grid{grid-template-columns:1fr}.pv-trk{justify-self:center}.pv-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Wetter im F1-Stil */
+.wx-list{display:grid;gap:16px}
+.wxc{position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:linear-gradient(180deg,#171a21,#101116)}
+.wx-top{display:flex;align-items:center;gap:12px;padding:12px 18px;background:linear-gradient(90deg,var(--red),#7a0300 60%,transparent);font:900 italic 20px var(--f-display);text-transform:uppercase;letter-spacing:.02em}
+.wx-top small{margin-left:auto;font:700 13px var(--f-display);font-style:normal;letter-spacing:.12em;opacity:.9}
+.wx-top img{width:26px;height:18px;border-radius:2px;object-fit:cover}
+.wx-body{display:grid;grid-template-columns:200px minmax(0,1fr) 260px;gap:20px;align-items:center;padding:18px 20px}
+.wx-now{display:flex;align-items:center;gap:12px}
+.wx-now .wx-ic{width:96px;height:96px;flex:none}
+.wx-temp{font:900 58px/1 var(--f-display)}
+.wx-temp sup{font-size:24px;vertical-align:28px}
+.wx-cond{font:800 15px var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:#c9ccd2;margin-top:4px}
+.wx-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.wx-stat{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.wx-stat .ico{width:18px;height:18px;color:#7cc4ff;flex:none}
+.wx-stat small{display:block;font:700 10.5px var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.wx-stat b{font:900 18px/1.1 var(--f-display)}
+.wx-risk{text-align:center;padding:12px;border-radius:10px;background:rgba(0,0,0,.3);border:1px solid var(--line)}
+.wx-risk small{font:800 12px var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.wx-risk b{display:block;font:900 46px/1.05 var(--f-display)}
+.wx-risk .wx-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:6px}
+.wx-risk .wx-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#4FA3FF,#1f6fe0)}
+.wx-tl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(64px,1fr);gap:6px;padding:0 20px 18px;overflow-x:auto}
+.wx-h{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px 9px;border-radius:9px;background:rgba(255,255,255,.035);border:1px solid transparent}
+.wx-h.race{border-color:var(--red);background:rgba(225,6,0,.1)}
+.wx-h.race:before{content:"RENNEN";position:absolute;top:-8px;left:50%;transform:translateX(-50%);padding:0 6px;border-radius:4px;background:var(--red);font:800 9.5px/16px var(--f-display);letter-spacing:.12em}
+.wx-h small{font:700 12px var(--f-display);color:var(--muted)}
+.wx-h .wx-ic{width:34px;height:34px}
+.wx-h b{font:800 16px var(--f-display)}
+.wx-h .rp{font:700 11.5px var(--f-display);color:#7cc4ff}
+.wx-h .rb{width:70%;height:4px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}
+.wx-h .rb i{display:block;height:100%;background:#4FA3FF}
+.wx-msg{padding:16px 20px;color:var(--muted)}
+.wx-foot{padding:0 20px 14px;color:var(--muted);font-size:12px}
+.wx-later{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:999px;background:rgba(255,204,0,.1);border:1px solid rgba(255,204,0,.4);color:var(--gold);font:700 12px var(--f-display);letter-spacing:.06em}
+@media (max-width:980px){.wx-body{grid-template-columns:1fr}.wx-now{justify-content:center}}
+
+/* Wetter-Symbole: Animationen */
+.wx-ic .sun-r{transform-origin:32px 32px;animation:wx-spin 18s linear infinite}
+.wx-ic .cl{animation:wx-drift 6s ease-in-out infinite alternate}
+.wx-ic .dr{animation:wx-rain 1.1s linear infinite}
+.wx-ic .dr:nth-child(2){animation-delay:.35s}.wx-ic .dr:nth-child(3){animation-delay:.7s}.wx-ic .dr:nth-child(4){animation-delay:.2s}
+.wx-ic .bolt{animation:wx-flash 3.2s steps(1) infinite}
+@keyframes wx-spin{to{transform:rotate(360deg)}}
+@keyframes wx-drift{from{transform:translateX(-2px)}to{transform:translateX(3px)}}
+@keyframes wx-rain{0%{transform:translateY(-3px);opacity:0}25%{opacity:1}100%{transform:translateY(9px);opacity:0}}
+@keyframes wx-flash{0%,86%{opacity:0}88%,92%{opacity:1}90%,96%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){.wx-ic *{animation:none!important}}
