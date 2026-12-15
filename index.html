@@ -3496,7 +3496,8 @@ function wrMode(m,mode){
   var msg=m.el.querySelector('.wr-msg');msg.textContent='Wetterkarte wird geladen …';msg.style.display='';m.data=null;m.dirty=1;
   wrLoad(m,function(D){
     if(WR!==m||m.mode!==mode)return;
-    if(!D){msg.textContent='Die Wetterdaten konnten gerade nicht geladen werden. Versuch es gleich nochmal.';return;}
+    if(!D){m.tries=(m.tries||0)+1;if(m.tries<=4){msg.textContent='Wetterdaten werden geladen … (neuer Versuch)';setTimeout(function(){if(WR===m&&m.mode===mode)wrMode(m,mode);},m.tries*15000);}else msg.textContent='Die Wetterdaten konnten gerade nicht geladen werden. Versuch es gleich nochmal.';return;}
+    m.tries=0;
     msg.style.display='none';m.data=D;m.t=0;m.ri=mode==='race'?D.times.indexOf(wrBerlin(raceTs(m.r))):-1;
     var rg=m.el.querySelector('.wr-rng');rg.max=(D.n-1)*12;rg.value=0;
     var st=D.n>8?2:1;m.el.querySelector('.wr-ticks').innerHTML=D.times.map(function(t,i){return i%st?'':'<span style="left:'+(i/(D.n-1)*100)+'%"'+(i===m.ri?' class="race"':'')+'>'+t.slice(11,13)+'</span>';}).join('');
