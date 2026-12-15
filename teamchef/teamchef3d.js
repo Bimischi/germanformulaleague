@@ -605,8 +605,10 @@ function menueLicht(r){const c=document.createElement('canvas');c.width=2048;c.h
 /* ---------- Hauptmenü: 3D-Bühne hinter den großen Kacheln (dein Auto, zwei Autos, Garage, Zahnrad) ---------- */
 // Spiegelnder Studioboden (Reflector-Prinzip: virtuelle Kamera unter dem Boden, projizierte Textur), Spots, Lichtleisten, Staub.
 async function menue(cv){await ladeThree();const T_=THREE;
-  const r=new T_.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});r.setPixelRatio(Math.min(1.75,window.devicePixelRatio||1));
+  const r=new T_.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});r.setPixelRatio(Math.min(1.5,window.devicePixelRatio||1));
   r.outputEncoding=T_.sRGBEncoding;r.toneMapping=T_.ACESFilmicToneMapping;r.toneMappingExposure=0;r.shadowMap.enabled=true;r.shadowMap.type=T_.PCFSoftShadowMap;
+  // Schatten nur neu rechnen, wenn sich etwas bewegt (Autos und Licht stehen still); sonst entstand er zweimal pro Bild (Spiegel und Bild)
+  r.shadowMap.autoUpdate=false;r.shadowMap.needsUpdate=true;
   const sc=new T_.Scene();sc.background=new T_.Color(0x040507);sc.fog=new T_.FogExp2(0x040507,.026);sc.environment=menueLicht(r);
   const cam=new T_.PerspectiveCamera(26,1,.1,300);
   sc.add(new T_.HemisphereLight(0x9fb4d8,0x08080a,.28));
@@ -665,7 +667,7 @@ async function menue(cv){await ladeThree();const T_=THREE;
     await garageModell(k).catch(()=>{});
     if(A[n]){sc.remove(A[n]);}
     const g=auto({K:{k:/^F/.test(s.kl)?'f':'g',n:s.kl,L:s.L,w:s.W,mk:k},cls:s.kl,team:s});g.userData.ring.visible=false;
-    const f=s.L/g.userData.L;g.scale.set(f,f,s.W/g.userData.W);g.traverse(o=>{if(o.isMesh)o.castShadow=true;});finish(g,s);sc.add(g);A[n]=g;AK[n]=sig;return g;}
+    const f=s.L/g.userData.L;g.scale.set(f,f,s.W/g.userData.W);g.traverse(o=>{if(o.isMesh)o.castShadow=true;});finish(g,s);sc.add(g);A[n]=g;AK[n]=sig;r.shadowMap.needsUpdate=true;return g;}
   // Bühnen: Kamera (Abstand, Höhe, Winkel), Autos, Zahnrad
   const B={start:{},solo:{d:11,h:2.1,yaw:.78,ziel:[0,.6,0],autos:1},frei:{d:10.2,h:1.45,yaw:1.05,ziel:[0,.5,0],autos:1},solokar:{d:12,h:3.1,yaw:.5,ziel:[0,.6,0],autos:1},
     multi:{d:15.5,h:2.5,yaw:1.12,ziel:[0,.6,0],autos:2},garage:{d:7.4,h:1,yaw:1.32,ziel:[.9,.45,0],autos:1},opt:{d:16,h:2.4,yaw:.08,ziel:[0,1.55,0],gz:1}};
@@ -679,14 +681,15 @@ async function menue(cv){await ladeThree();const T_=THREE;
       if(a){a.visible=true;a.position.set(st.autos>1?.7:0,0,st.autos>1?2.15:0);a.rotation.y=st.autos>1?-.1:0;}
       if(b2){b2.visible=true;b2.position.set(-.9,0,-2.15);b2.rotation.y=.1;}}
     else{autoSetz(0,null);autoSetz(1,null);}
-    key.target.position.set(0,0,0);rimR.target.position.set(0,.5,0);rimB.target.position.set(0,.5,0);kegel.visible=!st.gz;}
-  function loop(t){if(M.stop)return;requestAnimationFrame(loop);const dt=Math.min(.05,(t-M.last)/1000);M.last=t;
+    key.target.position.set(0,0,0);rimR.target.position.set(0,.5,0);rimB.target.position.set(0,.5,0);kegel.visible=!st.gz;r.shadowMap.needsUpdate=true;}
+  // höchstens etwa 60 Bilder pro Sekunde, auch auf 120/144-Hz-Bildschirmen (die Bühne bewegt sich langsam)
+  function loop(t){if(M.stop)return;requestAnimationFrame(loop);if(t-M.last<12)return;const dt=Math.min(.05,(t-M.last)/1000);M.last=t;
     M.t+=dt;M.vis+=(M.ziel-M.vis)*Math.min(1,dt*(M.ziel>M.vis?3.2:7));r.toneMappingExposure=1.12*M.vis;if(M.ziel===0&&M.vis<.004){M.vis=0;return;}
     const st=B[M.b]||B.solo;if(!st.d)return;
     // langsame Kamerafahrt: leichtes Kreisen und Atmen, nach dem Wechsel ein kurzer Zoom
     M.wech=Math.max(0,M.wech-dt*.9);const e=M.wech*M.wech,yaw=st.yaw+Math.sin(M.t*.12)*.16+e*.35,d=st.d*(1+e*.22),h=st.h+Math.sin(M.t*.17)*.12+e*.6;
     cam.position.set(st.ziel[0]+Math.sin(yaw)*d,h,st.ziel[2]+Math.cos(yaw)*d);cam.lookAt(st.ziel[0],st.ziel[1],st.ziel[2]);
-    if(st.gz){z1.rotation.z=M.t*.35;z2.rotation.z=-M.t*.35*16/9+.17;z3.rotation.z=-M.t*.35*16/6+.1;GZ.rotation.y=Math.sin(M.t*.25)*.25;}
+    if(st.gz){r.shadowMap.needsUpdate=true;z1.rotation.z=M.t*.35;z2.rotation.z=-M.t*.35*16/9+.17;z3.rotation.z=-M.t*.35*16/6+.1;GZ.rotation.y=Math.sin(M.t*.25)*.25;}
     const p=sgeo.attributes.position.array;for(let i=0;i<SN;i++){p[i*3+1]+=dt*(.05+(i%7)*.012);p[i*3]+=Math.sin(M.t*.3+i)*dt*.03;if(p[i*3+1]>7)p[i*3+1]=0;}sgeo.attributes.position.needsUpdate=true;
     const w=cv.clientWidth,h2=cv.clientHeight;if(w&&(Math.abs(r.domElement.width-w*r.getPixelRatio())>1||Math.abs(r.domElement.height-h2*r.getPixelRatio())>1))groesse();
     spiegeln();r.render(sc,cam);}

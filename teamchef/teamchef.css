@@ -438,3 +438,37 @@ body.mbg .md .md-in.hm3{background:linear-gradient(0deg,rgba(3,4,6,.94) 0%,rgba(
 .hc-tbc.wackel{animation:tbcw .45s}
 @keyframes tbcw{20%{transform:translateX(-7px)}45%{transform:translateX(6px)}70%{transform:translateX(-3px)}100%{transform:none}}
 #g3lade{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;padding:10px 18px;border-radius:10px;background:rgba(10,12,17,.88);border:1px solid rgba(255,255,255,.14);font:600 13px/1.3 var(--f-b);color:#e9edf3;pointer-events:none}
+/* Streckenwahl: Karten mit Umriss, Kenndaten der gewählten Strecke */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
+.tkarte{display:flex;flex-direction:column;align-items:flex-start;gap:1px;background:#171b22;border:1px solid var(--ln);border-radius:8px;padding:8px 10px 9px;color:#cfd5de;cursor:pointer;text-align:left;font:inherit}
+.tkarte:hover{border-color:#fff3}
+.tkarte.on{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac);background:#1c2029}
+.tkarte b{font:700 14px var(--f-d);letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+.tkarte small{font:600 10.5px var(--f-b);opacity:.72}
+.tsvg{width:100%;height:62px;display:block}
+.tsvg path{fill:none;stroke:#cfd5de;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round;opacity:.75}
+.tsvg circle{fill:var(--ac)}
+.tkarte.on .tsvg path,.tkarte:hover .tsvg path{stroke:#fff;opacity:1}
+.tsvg.gross{height:230px;margin:2px 0 12px}.tsvg.gross path{stroke-width:2.2;stroke:#fff;opacity:.9}
+.tsvg.mini{width:26px;height:22px;flex:none}.tsvg.mini path{stroke-width:7}.tsvg.mini circle{display:none}
+.tinfo td:first-child{color:var(--mu);width:34%}
+.tzeile{display:flex;align-items:center;gap:12px;width:100%;background:#171b22;border:1px solid var(--ln);border-radius:8px;padding:8px 12px;color:#cfd5de;cursor:pointer;text-align:left;font:inherit}
+.tzeile:hover{border-color:#fff3}
+.tzeile .tsvg{width:54px;height:44px;flex:none}
+.tzeile span{flex:1;display:flex;flex-direction:column}
+.tzeile b{font:700 15px var(--f-d);letter-spacing:.06em;text-transform:uppercase}
+.tzeile small{font:600 11px var(--f-b);opacity:.72}
+.tzeile i{font:700 11px var(--f-d);letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-style:normal}
+/* Karriere: nächstes Rennen, Saisonziel, Kalender */
+.knext{display:flex;align-items:center;gap:14px;background:#171b22;border:1px solid var(--ln);border-radius:8px;padding:10px 14px;margin:8px 0}
+.knext .tsvg{width:70px;height:56px;flex:none}
+.knext>div{display:flex;flex-direction:column;gap:2px}
+.knext b{font:700 16px var(--f-d);letter-spacing:.05em;text-transform:uppercase}
+.kziel{margin:6px 0;font-size:13.5px;color:#cfd5de}.kziel b{color:#fff}
+.kkal>div{align-items:center;gap:8px}.kkal>div>span{flex:1}
+.kkal>div.nx{box-shadow:inset 3px 0 0 var(--ac)}
+.kstr td,.kstr th{font-size:12.5px}
+.hm3-trk{position:relative;text-align:left;color:inherit;font:inherit;cursor:pointer;padding-right:64px}
+.hm3-trk:hover{border-color:rgba(255,255,255,.28)}
+.hm3-trk .tsvg{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:46px;height:46px}
+.hm3-trk .tsvg path{stroke-width:5}

@@ -1,9 +1,18 @@
-/* GFL Teamchef: Strecken (Melbourne, Spa, Monza). Streckenaufbau aus dem GFL-Rennspiel (rennspiel3d).
+/* GFL Teamchef: Strecken (12 Formel-1-Kurse). Streckenaufbau aus dem GFL-Rennspiel (rennspiel3d).
    Welche Strecke gilt, steht in der Adresse (?strecke=spa) oder im Browser (gfl-tc-strecke). Ein Wechsel lädt die Seite neu. */
 var TRKS={
   melbourne:{id:'melbourne',name:'Albert Park Circuit',kurz:'Albert Park',ort:'Melbourne',land:'AU',see:1,pitA:420,pitB:140,lat:-37.85,lon:144.97,tz:'Australia/Melbourne',d:'TRACK_MELBOURNE',g3:1},
   spa:{id:'spa',name:'Circuit de Spa-Francorchamps',kurz:'Spa-Francorchamps',ort:'Spa',land:'BE',see:0,pitA:310,pitB:150,rmin:30,lat:50.437,lon:5.971,tz:'Europe/Brussels',d:'TRACK_SPA',g3:1},
-  monza:{id:'monza',name:'Autodromo Nazionale Monza',kurz:'Autodromo Monza',ort:'Monza',land:'IT',see:0,pitA:420,pitB:140,lat:45.616,lon:9.281,tz:'Europe/Rome',d:'TRACK_MONZA',g3:1}};
+  monza:{id:'monza',name:'Autodromo Nazionale Monza',kurz:'Autodromo Monza',ort:'Monza',land:'IT',see:0,pitA:420,pitB:140,lat:45.616,lon:9.281,tz:'Europe/Rome',d:'TRACK_MONZA',g3:1},
+  barcelona:{id:'barcelona',name:'Circuit de Barcelona-Catalunya',kurz:'Barcelona-Catalunya',ort:'Barcelona',land:'ES',see:0,pitA:420,pitB:300,lat:41.57,lon:2.261,tz:'Europe/Madrid',d:'TRACK_BARCELONA'},
+  montreal:{id:'montreal',name:'Circuit Gilles Villeneuve',kurz:'Gilles Villeneuve',ort:'Montreal',land:'CA',see:0,pitA:360,pitB:150,lat:45.5,lon:-73.526,tz:'America/Toronto',d:'TRACK_MONTREAL'},
+  silverstone:{id:'silverstone',name:'Silverstone Circuit',kurz:'Silverstone',ort:'Silverstone',land:'GB',see:0,pitA:300,pitB:220,lat:52.072,lon:-1.016,tz:'Europe/London',d:'TRACK_SILVERSTONE'},
+  zandvoort:{id:'zandvoort',name:'Circuit Zandvoort',kurz:'Zandvoort',ort:'Zandvoort',land:'NL',see:0,pitA:340,pitB:220,lat:52.389,lon:4.541,tz:'Europe/Amsterdam',d:'TRACK_ZANDVOORT'},
+  spielberg:{id:'spielberg',name:'Red Bull Ring',kurz:'Red Bull Ring',ort:'Spielberg',land:'AT',see:0,pitA:300,pitB:250,lat:47.22,lon:14.765,tz:'Europe/Vienna',d:'TRACK_SPIELBERG'},
+  imola:{id:'imola',name:'Autodromo Enzo e Dino Ferrari',kurz:'Imola',ort:'Imola',land:'IT',see:0,pitA:380,pitB:250,lat:44.344,lon:11.717,tz:'Europe/Rome',d:'TRACK_IMOLA'},
+  interlagos:{id:'interlagos',name:'Autódromo José Carlos Pace',kurz:'Interlagos',ort:'São Paulo',land:'BR',see:0,pitA:380,pitB:140,lat:-23.701,lon:-46.697,tz:'America/Sao_Paulo',d:'TRACK_INTERLAGOS'},
+  lasvegas:{id:'lasvegas',name:'Las Vegas Strip Circuit',kurz:'Strip Circuit',ort:'Las Vegas',land:'US',see:0,pitA:300,pitB:120,lat:36.115,lon:-115.169,tz:'America/Los_Angeles',d:'TRACK_LASVEGAS'},
+  abudhabi:{id:'abudhabi',name:'Yas Marina Circuit',kurz:'Yas Marina',ort:'Abu Dhabi',land:'AE',see:0,pitA:240,pitB:140,lat:24.467,lon:54.603,tz:'Asia/Dubai',d:'TRACK_ABUDHABI'}};
 var TRK=(function(){var q=null;try{q=new URLSearchParams(location.search).get('strecke')||localStorage.getItem('gfl-tc-strecke');}catch(e){}
   var t=TRKS[q]&&window[TRKS[q].d]?TRKS[q]:TRKS.melbourne;t.laenge=window[t.d].laenge;return t;})();
 var TCT=(function(){
@@ -59,6 +68,10 @@ function inPit(s){s=sMod(s);return s>LEN-PITA||s<PITB;}
 function idxAt(s){return Math.floor(sMod(s)/SP)%N;}
 // Mauerabstand: Geraden eng (Stadtkurs), Kurven mit Kiesbett; innen nie enger als der Kurvenradius
 for(i=0;i<N;i++){for(var si=0;si<2;si++){var sg=si?-1:1,o=CORNER[i]?W/2+30:W/2+15;var cu=CU[i];if(Math.abs(cu)>1e-4&&(cu>0?1:-1)===sg)o=Math.min(o,.8/Math.abs(cu));LIM[si][i]=Math.max(W/2+4,o);}}
+(function(){var cs=24,G={};for(var k=0;k<N;k+=2){var key=Math.floor(C[k][0]/cs)+','+Math.floor(C[k][1]/cs);(G[key]||(G[key]=[])).push(k);}
+  for(var i=0;i<N;i++){var gx=Math.floor(C[i][0]/cs),gy=Math.floor(C[i][1]/cs);for(var ax=-3;ax<=3;ax++)for(var ay=-3;ay<=3;ay++){var L=G[(gx+ax)+','+(gy+ay)];if(!L)continue;
+    for(var q=0;q<L.length;q++){var k=L[q],ds=Math.abs(S[i]-S[k]);if(Math.min(ds,LEN-ds)<160)continue;var vx=C[k][0]-C[i][0],vy=C[k][1]-C[i][1],d=Math.hypot(vx,vy);if(d>70)continue;
+      var ln=vx*NX[i]+vy*NY[i];if(Math.abs(ln)<.5*d)continue;var si=ln>0?0:1;if(si===(PSIDE>0?0:1)&&inPit(S[i]))continue;LIM[si][i]=Math.min(LIM[si][i],Math.max(W/2+2.5,d/2-.5));}}}})();
 LIM=LIM.map(function(A){var m=A.map(function(v,i){var x=v;for(var k=-8;k<=8;k++)x=Math.min(x,A[(i+k+N)%N]);return x;});return m.map(function(v,i){var s=0;for(var k=-6;k<=6;k++)s+=m[(i+k+N)%N];return s/13;});});
 function offPath(si,extra){var sg=si?-1:1,p=new Path2D();for(var i=0;i<=N;i++){var j=i%N,o=sg*(LIM[si][j]+extra),x=C[j][0]+NX[j]*o,y=C[j][1]+NY[j]*o;i?p.lineTo(x,y):p.moveTo(x,y);}p.closePath();return p;}
 var P_WALL=[offPath(0,.5),offPath(1,.5)],P_TYRE=new Path2D();

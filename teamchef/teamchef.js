@@ -29,11 +29,20 @@ function lineK(e){const X=[],Y=[],h=[],k=new Float64Array(N),o=new Float64Array(
   for(let i=0;i<N;i++){let s=0;for(let j=-3;j<=3;j++)s+=k[(i+j+N)%N];o[i]=s/7;}return o;}
 function optLine(lim,ks,its){const e=new Float64Array(N),px=k=>C[k][0]+NX[k]*e[k],py=k=>C[k][1]+NY[k]*e[k];
   // kleinste Krümmung: Gauss-Seidel auf der biharmonischen Gleichung, grob nach fein
-  for(const k of ks||[40,20,10,5])for(let it=0;it<(its||300);it++)for(let i=0;i<N;i++){const a=(i-k+N)%N,b=(i+k)%N,a2=(i-2*k+N)%N,b2=(i+2*k)%N;
+  for(const k of ks||[40,20,10,5,2,1])for(let it=0;it<(its||300);it++)for(let i=0;i<N;i++){const a=(i-k+N)%N,b=(i+k)%N,a2=(i-2*k+N)%N,b2=(i+2*k)%N;
     const mx=(4*(px(a)+px(b))-(px(a2)+px(b2)))/6,my=(4*(py(a)+py(b))-(py(a2)+py(b2)))/6,t=(mx-C[i][0])*NX[i]+(my-C[i][1])*NY[i];
     e[i]=clamp(e[i]+(t-e[i])*.5,-lim,lim);}
   return e;}
 const RL0=optLine(HW-1.15),RK0=lineK(RL0),RL={f1:RL0,rd:RL0},RK={f1:RK0,rd:RK0};
+// Kurvengewicht weich (±40 m), damit die persönliche Linie in Kurven ruhiger wird, ohne Sprünge
+const TOPT=window.__tcOpt||(window.__tcOpt={});   // Testschalter (nur über die Konsole)
+const CWS=(()=>{const a=new Float32Array(N),w=20;let s=0;for(let k=-w;k<=w;k++)s+=CORNER[(k+N)%N]?1:0;for(let i=0;i<N;i++){a[i]=s/(2*w+1);s+=(CORNER[(i+w+1)%N]?1:0)-(CORNER[(i-w+N)%N]?1:0);}return a;})();
+// Persönliche Linie: kein Fahrer klebt 1:1 auf der Ideallinie. Langsame, weiche Abweichung (Wellenlängen 650-2600 m, also kein Schlängeln),
+// Größe nach Konstanz: gute Fahrer ±0,3 m, unkonstante bis ±1 m. Am Scheitelpunkt begrenzt der Rand (dann wird es eher weiter).
+function lnOff(c,rl0){if(TOPT.ln===0)return 0;if(c.lnP==null){const g=mulberry(hashStr(c.name+'|linie'));c.lnP=[g()*6.283,g()*6.283,g()*6.283,.85+g()*.3];}
+  const p=c.lnP,s=c.dist*p[3],a=clamp(.3+.6*((c.cons||1)-.6),.25,1)*(1-.35*CWS[c.i])*(c.ld<1||R.sc||R.vsc?.4:1);
+  const o=a*(.55*Math.sin(s*.009666+p[0])+.3*Math.sin(s*.004833+p[1])+.15*Math.sin(s*.002417+p[2])),lim=HW-c.K.w/2-.1;
+  return clamp(rl0+o,-lim,lim)-rl0;}
 // Tempoprofil entlang der Linie (für die Anzeige der Ideallinie: grün = Gas, gelb = Kurve/rollen, rot = Bremsen)
 const VPC={};function vProfile(K){const vk=K.key||K.n;if(VPC[vk])return VPC[vk];const kk=RK[K.line],mu=K.mu*.995,ca=K.ca*.995,v=new Float64Array(N);
   for(let i=0;i<N;i++){const k=Math.abs(kk[i]),den=k-G*ca-mu*KVW[i];v[i]=den>0?Math.min(K.vm,Math.sqrt(G*mu/den)):K.vm;}
@@ -180,7 +189,7 @@ function newRace(g){if(g&&g.teams)return newRaceK(g);
 // gemeinsamer Teil: Strategien, Qualifying, Startaufstellung
 function startGrid(L,ser,rule,cars,teams,planFn,wx,order){
   R={L,ser,rule,cars,teams,t:0,go:0,lt:0,lon:-1,hold:.5+rnd()*1.3,tick:0,flag:0,fc:0,first:{},fl:{t:1e9,c:null},cool:{},feed:[],
-     speed:R?R.speed:1,paused:0,acc:0,wl:Math.max(L,6)*LEN,done:0,ord:[],prev:{},goT:0,flagT:0,vsc:0,vscId:0,gum:.985,sc:null,scId:0,inc:null,phase:'r',wx:null};
+     speed:R?R.speed:(SET.tp||1),paused:0,acc:0,wl:Math.max(L,6)*LEN,done:0,ord:[],prev:{},goT:0,flagT:0,vsc:0,vscId:0,gum:.985,sc:null,scId:0,inc:null,phase:'r',wx:null};
   R.wx=wx||wetter(rnd);wxFak();
   // Strategien
   cars.forEach(c=>{c.plan=planFn(c)||aiPlan(L,rule);c.ty.c=c.plan[0].c;c.used[c.ty.c]=1;c.pi=1;});
@@ -262,6 +271,8 @@ function near(c){let A=null,ga=1e9,B=null,gb=1e9;
     if(R.t-R.goT>8&&(o.spin||o.wreck||(o.v<14&&!o.ps&&!o.fin)))yel=1;}
   c.lane=L;c.yel=yel;}
 function chooseSide(c,A){const ins=nextInside(c),lim=HW-c.K.w/2+.4,need=(A.K.w+c.K.w)/2+1.1,rp=lim-A.d,rm=A.d+lim;
+  // Konter: innen hat es eben nicht gereicht, also diesmal außen herum (wird in der nächsten Kurve zur Innenseite)
+  if(TOPT.konter!==0&&c.lastAtt&&c.lastAtt.o===A&&R.t-c.lastAtt.t<14){const o=-c.lastAtt.s;if((o>0?rp:rm)>=need)return o;}
   if(ins&&(ins>0?rp:rm)>=need)return ins;return rp>rm?1:-1;}
 function boxRel(c){return 118+c.team.slot*(T.BOXD||30);}
 function qSpot(c){return boxRel(c)-(c.id%2)*9;}   // Qualifying: jedes Auto hat seinen Platz in der Garage
@@ -281,7 +292,7 @@ function pitV(c){if(!c.ps)return 1e9;const r=pRel(c.s),K=c.K;
 
 function brain(c){
   if(c.dnf){if(c.park>0){c.tgt=Math.sign(c.d||1)*(HW+KERB+7);c.onRL=0;}return;}
-  const K=c.K,rl=RL[K.line],i=c.i,lim=HW-K.w/2+.4;let tgt=rl[i];
+  const K=c.K,rl=RL[K.line],i=c.i,lim=HW-K.w/2+.4,rlI=rl[i]+(c.lnO||0);let tgt=rlI;
   near(c);
   // Strategie: geplanter Stopp, Schaden, Reifen am Ende
   if(!c.fin&&c.ps===0&&!c.boxReq){const p=c.plan[c.pi],lapNow=c.ld+1;
@@ -297,9 +308,10 @@ function brain(c){
     if(CORNER[i]||c.v>c.vl+2||c.ac<-8){if(c.blueAbs==null)c.blueAbs=c.d;tgt=clamp(c.blueAbs,-lim,lim);}else{c.blueAbs=null;tgt=clamp(rl[i]+c.blueSd*3.8,-lim,lim);}}
   else c.blueAbs=null;
   // Runde 1: im Pulk die eigene Spur halten statt alle gleichzeitig auf die Ideallinie
-  if(c.ld<1&&((c.ahead&&c.gapA<35)||(B&&c.gapB<15)))tgt=clamp(rl[i]*.35+c.d*.65,-lim,lim);
+  // (Spur fest halten, nur vor und in Kurven langsam zur Linie: sonst schwenkt das ganze Feld bei jedem Knick quer über die Bahn)
+  if(c.ld<1&&((c.ahead&&c.gapA<35)||(B&&c.gapB<15))){if(c.r1d==null)c.r1d=c.d;c.r1d+=(rlI-c.r1d)*(CORNER[i]||c.brk?.05:.004);tgt=clamp(c.r1d,-lim,lim);}else c.r1d=null;
   c.pass=0;const A=c.ahead,gap=c.gapA;   // Qualifying: keine Zweikämpfe, nur an Platz machenden und Havaristen vorbei
-  if(c.att&&(c.att.o!==A||R.t>c.att.u))c.att=null;
+  if(c.att&&(c.att.o!==A||R.t>c.att.u)){if(c.att.o===A)c.lastAtt={o:A,s:c.att.side,t:R.t};c.att=null;}
   if(A&&gap<45&&c.ps===0&&!c.offT&&!c.fin&&(R.phase!=='q'||A.blue||A.spin||A.dnf||A.offT)){
     const easy=A.blue||A.spin||A.offT||A.dnf||A.ps||(A.lassU>R.t&&A.team===c.team)||A.gibU>R.t;
     const quick=c.pace*c.K.pf*gripAct(c)>A.pace*A.K.pf*gripAct(A)*1.0015||c.v-A.v>2.5;
@@ -312,6 +324,9 @@ function brain(c){
     if(!c.att&&!easy&&!tmRuhe&&R.phase!=='q'&&!R.vsc&&!R.sc&&!pulk&&(quick||(c.stuck||0)>14&&c.pace*c.K.pf>A.pace*A.K.pf*.998)&&gap<30&&straight&&!c.brk&&R.t>(c.attNo||0)){
       const pr=.25+.55*c.agr+(c.v-A.v>3?.2:0)+(zone?.25:0)-(gap>16?.25:0)+(c.em===2?.1:0)+Math.min(.35,(c.stuck||0)/40);
       if(rnd()<pr){c.att={o:A,u:R.t+(zone?5:7),side:chooseSide(c,A)};c.stuck=0;if(ai&&c.en>.2)c.boostU=R.t+3.2;}else c.attNo=R.t+2.5;}
+    // Nase zeigen: wer festhängt, deutet vor der Bremszone innen an. Das setzt den Vordermann unter Druck (mehr Fehler), ohne schon zu stechen.
+    if(TOPT.zeig!==0&&!c.att&&!easy&&!tmRuhe&&R.phase!=='q'&&!R.sc&&!R.vsc&&!pulk&&(c.stuck||0)>5&&gap<18&&straight&&!c.brk&&R.t-(c.zeigU||-99)>7){const ins=nextInside(c);if(ins){c.zeigU=R.t+1.4;c.zeigS=ins;}}
+    if(c.zeigU>R.t&&!c.att&&!easy){tgt=clamp(rl[i]+c.zeigS*1.5,-lim,lim);A.dr=Math.min(1,(A.dr||0)+DT*.3);}
     // KI drückt beim Überholen auf der Geraden den Push-Knopf
     if(ai&&c.att&&straight&&c.en>.15&&c.boostU<R.t)c.boostU=R.t+2;
     if(easy||c.att){if(c.att)c.side=c.att.side;else if(A.blue&&A.blueSd){c.side=-A.blueSd;c.sideT=R.t;}else if(!c.side||R.t-c.sideT>4){c.side=chooseSide(c,A);c.sideT=R.t;}
@@ -323,6 +338,8 @@ function brain(c){
         // in Kurve und Bremszone kein Schwenk: schon halb daneben oder überlappend → Spur halten, weit dahinter → in der Spur dahinter bleiben
         if(bz&&dl<nd-.4)w=dl>(A.K.w+K.w)/2+.3||dsA<A.K.L+K.L?c.d:rl[i];
         tgt=clamp(w,-lim,lim);}
+      // wer zur Box abbiegt, wird auf der Streckenseite passiert: eigene Linie halten, höchstens weiter weg von der Box, nie hinterherlenken
+      else if(A.ps&&!c.att)tgt=clamp(Math.min(rlI,A.d-nd),-lim,lim);
       else tgt=clamp(A.d+c.side*nd,-lim,lim);c.pass=1;
       // Spätbremsen: innen schon halb neben dem Gegner vor der Bremszone, dann etwas später bremsen (mit mehr Verbremser-Risiko)
       const ds=wrapD(A.dist-c.dist),ins=nextInside(c);if(c.att&&ins&&ds<(A.K.L+K.L)*.5&&Math.sign(c.d-A.d)===ins&&c.vl<c.v+14&&!A.ps)c.spaet=R.t+.7;}else c.side=0;
@@ -340,7 +357,7 @@ function brain(c){
   // KI verteidigt mit Push-Energie, wenn der Hintermann im Windschatten klebt
   if((!c.team.hum||c.auto)&&!R.sc&&!R.vsc&&B&&!c.blue&&B.ld>=c.ld&&c.gapB<14&&B.em===2&&c.en>.3&&Math.abs(RK[K.line][i])<.0025&&(c.boostU||0)<R.t&&rnd()<DT*.8)c.boostU=R.t+2.5;
   // unter Bremsen keine Seitwärtsbewegung gegenüber der Linie (kein Spurwechsel in der Bremszone)
-  if((c.v>c.vl+2||c.ac<-8&&!c.pass)&&!c.ps&&!c.spin&&!c.blue&&!(c.pass&&A&&A.blue)){const e0=c.d-rl[i];tgt=rl[i]+clamp(tgt-rl[i],e0-.3,e0+.3);}
+  if((c.v>c.vl+2||c.ac<-8&&!c.pass)&&!c.ps&&!c.spin&&!c.blue&&!(c.pass&&A&&A.blue)){const e0=c.d-rlI;tgt=rlI+clamp(tgt-rlI,e0-.3,e0+.3);if(Math.abs(tgt-rlI)<.05)tgt=rlI;}
   if(c.mist&&c.mist.t==='wide'&&c.mist.until>R.t)tgt=c.mist.side*(HW+KERB+3.5);
   // Verbremser mit einem Auto direkt davor: der Fahrer löst kurz die Bremse und weicht zur Seite aus, statt hinten draufzufahren
   if(c.mist&&c.mist.t==='lock'&&c.mist.until>R.t&&c.lane&&!c.lane.dnf){const Ln=c.lane,g=wrapD(Ln.dist-c.dist);if(g>0&&g<40&&c.v>Ln.v+3){
@@ -356,8 +373,9 @@ function brain(c){
     const need=(o.K.w+K.w)/2+.6,t0=tgt;if(c.d>=o.d)tgt=Math.max(tgt,o.d+need);else tgt=Math.min(tgt,o.d-need);if(tgt!==t0)eng=1;}
   // gegen Wackeln: eine Spur halten statt im Takt der Entscheidungen hin und her; zurück zur Linie langsam einblenden
   c.urg=eng||(c.mist&&c.mist.until>R.t)||c.offT||c.rejU>R.t||c.blue||c.spin?1:0;
-  if(!c.urg){if(tgt!==rl[i]){c.holdU=R.t+1.3;c.holdE=tgt-rl[i];}else if(c.holdU>R.t)tgt=rl[i]+c.holdE*Math.min(1,(c.holdU-R.t)/1.3);}
-  c.onRL=tgt===rl[i]?1:0;c.tgt=clamp(tgt,-(HW+KERB+5),HW+KERB+5);
+  if(!c.urg){if(tgt!==rlI){c.holdU=R.t+1.3;c.holdE=tgt-rlI;}else if(c.holdU>R.t)tgt=rlI+c.holdE*Math.min(1,(c.holdU-R.t)/1.3);}
+  if(c.ps===1&&!c.offT)tgt=Math.min(tgt,HW+.6-K.w/2);
+  c.onRL=tgt===rlI?1:0;c.tgt=clamp(tgt,-(HW+KERB+5),HW+KERB+5);
 }
 /* ---------- KI-Teamchef: entscheidet für beide Autos seines Teams wie ein Spieler ---------- */
 function baseWear(c){return c.wb>0?c.wb:c.tm*LEN/R.wl*1.05;}
@@ -446,7 +464,7 @@ function hitWall(c,side){const vn=Math.abs(c.vd);c.vd=-.25*c.vd;c.ve=-.25*c.ve;c
 function wall(c){const K=c.K,i=c.i,r=pRel(c.s),pw=pitW(r);let hi=LIM[0][i]-K.w/2,lo=-(LIM[1][i]-K.w/2);
   if(onLane(c)&&r<PITL){if(pw>=.99)lo=HW+1.85+K.w/2;hi=Math.max(HW+.8-K.w/2,HW+.8+10*pw-K.w/2-.15);}
   else if(pw>=.99&&r<PITL&&!c.dnf)hi=Math.min(hi,HW+1.35-K.w/2);
-  if(c.d>hi){if(c.ps===4&&r>PITL-80){c.vd=Math.min(c.vd,0);c.ve=Math.min(c.ve,0);}else if(c.vd>0)hitWall(c,1);c.d=hi;}if(c.d<lo){if(c.vd<0)hitWall(c,-1);c.d=lo;}}
+  if(c.d>hi){if(c.ps===4&&r>PITL-80||c.ps===2&&r<80){c.vd=Math.min(c.vd,0);c.ve=Math.min(c.ve,0);}else if(c.vd>0)hitWall(c,1);c.d=hi;}if(c.d<lo){if(c.vd<0)hitWall(c,-1);c.d=lo;}}
 function pitTick(c){const r=pRel(c.s);
   if(c.ps===1&&r<300)c.ps=2;
   if(c.ps===2){const bx=boxStop(c);if(r>=bx-.7&&c.v<1.5){c.v=0;if(R.phase==='q'){c.ps=3;c.pt=1e9;c.qs='box';c.boxReq=0;c.mode=1;return;}if(bx===boxRel(c)){c.ps=3;const rep=(c.K.k==='f'?c.dm.fw>.05||c.dm.rw>.3:c.dm.fd>.2||c.dm.rw>.3);
@@ -488,7 +506,8 @@ function drive(c){
     const r1=c.ld<1;if(ov||g2<(r1?20:12)){const bE=(r1?.62:.72)*G*(K.mu+K.ca*c.v*c.v)*gA,safe=(1.6+c.v*.1)*(r1?2.2:1);const lv=Math.max(0,Ln.v+Math.min(0,Ln.ac||0)*.3);vDes=Math.min(vDes,Math.sqrt(Math.max(0,(r1?.8:1)*lv*lv+2*bE*Math.max(0,g2-safe))));}}
   if(c.yel)vDes=Math.min(vDes,c.vl*.93);
   if(R.vsc&&!c.ps&&!c.fin)vDes=Math.min(vDes,Math.min(vlim,c.vl)*.6);
-  if(R.sc&&!c.ps&&!c.fin)vDes=Math.min(vDes,scZiel(c,Math.min(vlim,c.vl)));
+  // Safety Car gilt auch für Autos auf dem Weg zur Box, bis sie wirklich in der Boxengasse sind (sonst fahren sie mit Renntempo in die Kolonne)
+  if(R.sc&&(!c.ps||c.ps===1)&&!c.fin)vDes=Math.min(vDes,scZiel(c,Math.min(vlim,c.vl)));
   if(R.phase==='q'&&(c.qs==='out'||c.qs==='in')&&!c.ps)vDes=Math.min(vDes,Math.min(vlim,c.vl)*.88);   // Aufwärm- und Auslaufrunde
   if(c.gibU>R.t)vDes*=.978;if(c.lassU>R.t&&c.behind===c.tmM&&c.gapB<45)vDes*=.96;   // Kurve abgeben / Teamkollegen vorbeilassen
   if(c.blue)vDes*=.985;if(c.offT)vDes=Math.min(vDes,c.surf===2?18:28);
@@ -506,9 +525,15 @@ function drive(c){
   // seitlich wird relativ zur Ideallinie gerechnet: der Linie folgen kostet nichts extra (steckt schon in der Kurvenlast),
   // nur das Abweichen davon (Überholen, Ausweichen, Box) braucht freie Haftung
   const rl=RL[K.line],rlAt=s=>{const f=sMod(s)/STEP,q=Math.floor(f)%N,t=f-Math.floor(f);return rl[q]+(rl[(q+1)%N]-rl[q])*t;};
-  const rl0=rlAt(c.dist),e=c.d-rl0,etR=c.onRL?0:c.tgt-rl0,rr=c.ps||c.urg?9:3;if(c.etS==null)c.etS=etR;c.etS+=clamp(etR-c.etS,-rr*DT,rr*DT);const et=c.etS;
+  const rl0=rlAt(c.dist),e=c.d-rl0;c.lnO=c.ps?0:lnOff(c,rl0);const etR=c.onRL?c.lnO:c.tgt-rl0,rr=c.ps||c.urg?9:3;if(c.etS==null)c.etS=etR;c.etS+=clamp(etR-c.etS,-rr*DT,rr*DT);
+  // Das wirksame Ziel bleibt auf der Strecke: schwenkt die Ideallinie schnell quer (vor Schikanen), darf die nachlaufende Vorgabe niemanden ins Gras tragen.
+  // Ausnahmen: Boxengasse, Ausritt/Wiedereinfädeln und ein gewollter Fahrfehler (zu weit).
+  if(!(c.ps>=2||c.offT||c.rejU>R.t||c.mist&&c.mist.t==='wide'&&c.mist.until>R.t)){const lm=HW-K.w/2+.4+(c.ps===1?.4:0);c.etS=clamp(c.etS,-lm-rl0,lm-rl0);}
+  const et=c.etS;
   const ex=dem-capL,out=k>0?-1:1,w=onLane(c)?1.4:1.9,spare=Math.max(1.6,(capL-Math.min(dem,capL))*.85);
-  let ae=clamp(w*w*(et-e)-2*w*c.ve,-spare,spare);
+  // Reibungskreis mit Vorzeichen: die Kurve öffnen (gerader fahren als die Linie) entlastet die Reifen und ist frei, enger ziehen kostet die Reserve
+  const sk=k>0?1:-1,dmC=Math.min(dem,capL),aLo=Math.min(-1.6,(-capL-sk*dmC)*.85),aHi=Math.max(1.6,(capL-sk*dmC)*.85);
+  let ae=clamp(w*w*(et-e)-2*w*c.ve,aLo,aHi);
   if(ex>0&&!c.ps){ae+=out*ex*.9;
     // zu schnell in der Kurve: auf der Bremse schiebt das Auto über die Vorderräder (kein Dreher). Mit Gas kann das Heck ausbrechen,
     // vor allem mit abgefahrenen oder kalten Reifen, im Angriffsmodus und mit beschädigtem Heckflügel.
@@ -730,7 +755,7 @@ function fxStep(){for(let k=FX.length-1;k>=0;k--){const f=FX[k];f.l+=DT;if(f.l>=
 
 /* ---------- Zeichnen ---------- */
 const CV=$('#cv'),X=CV.getContext('2d'),MINI=$('#mini'),MX=MINI.getContext('2d');let DPR=1;
-const V={z:1,rot:0,cx:0,cy:0,fz:1,fcx:0,fcy:0,ox:0,oy:0,fol:null,sel:null,lbl:true,user:0,rl:false};
+const V={z:1,rot:0,cx:0,cy:0,fz:1,fcx:0,fcy:0,ox:0,oy:0,fol:null,sel:null,lbl:SET.lbl!==0,user:0,rl:SET.rl===1};
 function resize(){DPR=Math.min(2,window.devicePixelRatio||1);CV.width=innerWidth*DPR;CV.height=innerHeight*DPR;fit(!V.user);}
 function placeFeed(){const t=$('#tower'),f=$('#feed'),c=$('#cards');if(!t||!f)return;const top=t.getBoundingClientRect().bottom+10,cb=c?c.getBoundingClientRect():null,lim=cb&&cb.left<t.offsetWidth+24?cb.top-10:innerHeight-12;
   if(lim-top>=70){f.style.left='12px';f.style.top=top+'px';f.style.width=t.offsetWidth+'px';f.style.maxHeight=(lim-top)+'px';}
@@ -970,6 +995,34 @@ function wechsle(id,weiter){if(!TRKS[id])return;try{localStorage.setItem('gfl-tc
   const q=new URLSearchParams(location.search);q.set('strecke',id);q.delete('liga');if(weiter&&weiter.liga)q.set('liga',weiter.liga);location.replace(location.pathname+'?'+q.toString());}
 const WEITER=(()=>{try{const w=JSON.parse(sessionStorage.getItem('gfl-tc-weiter')||'null');sessionStorage.removeItem('gfl-tc-weiter');return w;}catch(e){return null;}})();
 const chipG=(a,v,on,t,sm)=>'<button class="chip'+(on?' on':'')+'" data-a="'+a+'" data-v="'+v+'">'+t+(sm?'<small>'+sm+'</small>':'')+'</button>';
+// Strecken in der Reihenfolge des Formel-1-Kalenders (Streckenwahl und Karriere)
+const KAL=(()=>{const o=['melbourne','imola','barcelona','montreal','spielberg','silverstone','spa','zandvoort','monza','interlagos','lasvegas','abudhabi'];return o.filter(id=>TRKS[id]).concat(Object.keys(TRKS).filter(id=>!o.includes(id)));})();
+const kmT=m=>((m||0)/1000).toFixed(2).replace('.',',')+' km';
+// Kenndaten einer Strecke aus ihrem Verlauf, mit einer kleinen Rundensimulation: Kurven, langsame Kurven, Vollgasanteil, Charakter
+const TINFO={};
+function trkInfo(id){if(TINFO[id])return TINFO[id];const tr=TRKS[id],D=tr&&window[tr.d];if(!D||!D.pts)return null;const P=D.pts,n=P.length,Rk=new Float32Array(n),vl=new Float32Array(n);
+  for(let i=0;i<n;i++){const a=P[(i-2+n)%n],b=P[i],c=P[(i+2)%n];let dh=Math.atan2(c[1]-b[1],c[0]-b[0])-Math.atan2(b[1]-a[1],b[0]-a[0]);while(dh>Math.PI)dh-=2*Math.PI;while(dh<-Math.PI)dh+=2*Math.PI;
+    Rk[i]=(Math.hypot(b[0]-a[0],b[1]-a[1])+Math.hypot(c[0]-b[0],c[1]-b[1]))/Math.max(1e-4,Math.abs(dh));vl[i]=Math.min(92,Math.sqrt(Rk[i]*30));}
+  const vf=new Float32Array(n),vb=new Float32Array(n);let v=30;for(let j=0;j<2*n;j++){const i=j%n;v=Math.min(vl[i],Math.sqrt(v*v+180));vf[i]=v;}v=30;for(let j=2*n;j>0;j--){const i=j%n;v=Math.min(vl[i],Math.sqrt(v*v+700));vb[i]=v;}
+  let gas=0,tt=0,kurv=0,lw=0,inK=0,mn=1e9;for(let i=0;i<n;i++){tt+=10/Math.min(vf[i],vb[i]);if(vf[i]<=vb[i]&&(vf[i]<vl[i]-.5||vl[i]>=91.9))gas++;
+    if(!inK&&Rk[i]<140){inK=1;kurv++;mn=Rk[i];}else if(inK){mn=Math.min(mn,Rk[i]);if(Rk[i]>260){inK=0;if(mn<45)lw++;}}}
+  const gp=Math.round(gas/n*100),vs=Math.round(D.laenge/tt*3.6),typ=gp>=85||vs>=265?'schnell':gp<=76?'kurvig':'mix';
+  return TINFO[id]={len:D.laenge,gas:gp,kurv,lw,vs,typ,txt:typ==='schnell'?'Schnell, Topspeed zählt':typ==='kurvig'?'Kurvig, Traktion und Bremsen zählen':'Ausgewogen'};}
+// Umriss einer Strecke als kleines SVG, der Punkt markiert Start und Ziel
+function trkSvg(id,cls){const tr=TRKS[id],D=tr&&window[tr.d];if(!D||!D.pts)return '';const P=D.pts;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  P.forEach(p=>{x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);});
+  const k=Math.max(x1-x0,y1-y0)/100,ox=(100-(x1-x0)/k)/2,oy=(100-(y1-y0)/k)/2,X=p=>((p[0]-x0)/k+ox).toFixed(1),Y=p=>((p[1]-y0)/k+oy).toFixed(1);let d='';
+  for(let i=0;i<P.length;i+=3)d+=(i?'L':'M')+X(P[i])+' '+Y(P[i]);
+  return '<svg class="'+(cls||'tsvg')+'" viewBox="-6 -6 112 112" aria-hidden="true"><path d="'+d+'Z"/><circle cx="'+X(P[0])+'" cy="'+Y(P[0])+'" r="4.5"/></svg>';}
+function trkKarte(id){const t=TRKS[id],I=trkInfo(id)||{};return '<button class="tkarte'+(id===TRK.id?' on':'')+'" data-a="trk" data-v="'+id+'">'+trkSvg(id)+'<b>'+esc(t.ort)+'</b><small>'+esc(t.kurz)+'</small><small>'+t.land+' · '+kmT(I.len)+(t.g3?' · 3D':'')+'</small></button>';}
+// Seite „Strecke“ im freien Rennen: alle Strecken als Karten, rechts die gewählte mit ihren Kenndaten
+function streckeSeite(){const t=TRK,I=trkInfo(t.id)||{},D=window[t.d]||{};
+  return '<section><h4>Strecke wählen</h4><div class="tgrid">'+KAL.map(trkKarte).join('')+'</div><p class="hint">Reihenfolge wie im Formel-1-Kalender. Ein Klick lädt die Strecke, deine Einstellungen bleiben.</p></section>'+
+    '<section><h4>'+esc(t.name)+'</h4>'+trkSvg(t.id,'tsvg gross')+
+    '<table class="res tinfo"><tr><td>Ort</td><td>'+esc(t.ort)+' · '+t.land+'</td></tr><tr><td>Länge</td><td>'+kmT(I.len)+'</td></tr><tr><td>Kurven</td><td>'+(I.kurv||'–')+(I.lw?' · davon '+I.lw+' langsam':'')+'</td></tr>'+
+    '<tr><td>Vollgas</td><td>etwa '+(I.gas||'–')+' % der Runde</td></tr><tr><td>Charakter</td><td>'+(I.txt||'–')+'</td></tr><tr><td>Grafik</td><td>'+(t.g3?'2D und 3D':'2D, 3D folgt')+'</td></tr></table>'+
+    '<h4>Wetter</h4><div class="wxbox">'+THERMO+'<span>'+wxText(wetter())+'</span></div>'+
+    '<p class="hint">Streckenverlauf: '+esc(D.quelle||'')+'. Kurven und Vollgasanteil sind aus dem Verlauf geschätzt.</p></section>';}
 function grafikWahl(){if(!TRK.g3)return '<h4>Grafik</h4><div class="chips">'+chipG('gfx','n',1,'2D','Draufsicht')+GSTUFEN.slice(1).map(([v,t])=>'<button class="chip off" disabled>'+t+'<small>kein 3D-Paket</small></button>').join('')+'</div><p class="hint">Für '+TRK.ort+' gibt es noch kein 3D-Paket.</p>';
   return '<h4>Grafik</h4><div class="chips">'+GSTUFEN.map(([v,t,sm])=>chipG('gfx',v,(SET.gfx||'n')===v,t,sm)).join('')+'</div><p class="hint" id="gstat">Die 3D-Stufen laden einmalig die Grafikpakete aller 3D-Strecken herunter, danach startet alles aus dem Speicher deines Browsers.</p>'+
     '<p class="hint"><b>Hoch</b> braucht eine kräftige Grafikkarte: Umgebungsverdeckung, ziehende Wolkenschatten, Luftperspektive, Wind in den Bäumen, feinere Schatten und Spiegelungen.</p>';}
@@ -988,20 +1041,27 @@ function mbgInit(){if(MBG.cv)return;const cv=document.createElement('canvas');cv
   MBG.cx=(x0+x1)/2;MBG.cy=(y0+y1)/2;MBG.r=Math.hypot(x1-x0,y1-y0)/2;
   new MutationObserver(mbgCheck).observe($('#md'),{attributes:true,attributeFilter:['class']});new MutationObserver(()=>{if(M3.inst&&!$('#md .hm3'))m3dZeige('');}).observe($('#md'),{childList:true});
   addEventListener('resize',mbgSize);document.addEventListener('visibilitychange',mbgCheck);mbgSize();mbgCheck();}
-function mbgSize(){const d=Math.min(1.5,devicePixelRatio||1);MBG.d=d;MBG.cv.width=Math.round(innerWidth*d);MBG.cv.height=Math.round(innerHeight*d);}
+function mbgSize(){const d=Math.min(1.5,devicePixelRatio||1);MBG.d=d;MBG.cv.width=Math.round(innerWidth*d);MBG.cv.height=Math.round(innerHeight*d);MBG.bgC=MBG.vgC=null;}
+// Hintergrund (Verlauf, rotes Glühen) und Vignette ändern sich nur mit der Fenstergröße: einmal vorzeichnen statt jedes Bild drei Vollbild-Verläufe
+function mbgEbenen(cw,ch){const mk=()=>{const c=document.createElement('canvas');c.width=cw;c.height=ch;return c;},ox=cw*(cw>ch*1.2?.64:.5),oy=ch*.5;
+  const b=mk(),x=b.getContext('2d'),bg=x.createLinearGradient(0,0,0,ch);bg.addColorStop(0,'#05070b');bg.addColorStop(1,'#0b0e15');x.fillStyle=bg;x.fillRect(0,0,cw,ch);
+  const gl=x.createRadialGradient(ox,oy,0,ox,oy,cw*.6);gl.addColorStop(0,'rgba(225,6,0,.10)');gl.addColorStop(1,'rgba(225,6,0,0)');x.fillStyle=gl;x.fillRect(0,0,cw,ch);
+  const v=mk(),y=v.getContext('2d'),vg=y.createRadialGradient(cw*.55,ch*.5,Math.min(cw,ch)*.25,cw*.5,ch*.5,Math.max(cw,ch)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.78)');y.fillStyle=vg;y.fillRect(0,0,cw,ch);
+  MBG.bgC=b;MBG.vgC=v;}
 function mbgCheck(){const md=$('#md'),g=$('#gar'),an=!!md&&md.classList.contains('on')&&!(g&&g.classList.contains('on'))&&!document.hidden;
   MBG.cv.style.display=an?'block':'none';if(!an&&M3.inst)m3dZeige('');if(an&&!MBG.on){MBG.on=true;MBG.last=performance.now();requestAnimationFrame(mbgFrame);}else if(!an)MBG.on=false;}
 function mbgPos(s,o){const P=MBG.prof.L,q=sMod(s)/STEP,i=Math.floor(q)%N,j=(i+1)%N,f=q-Math.floor(q);o[0]=P.x[i]+(P.x[j]-P.x[i])*f;o[1]=P.y[i]+(P.y[j]-P.y[i])*f;return o;}
 function mbgProj(x,y,o){const dx=x-MBG.cx,dy=y-MBG.cy,xr=dx*MBG.ca-dy*MBG.sa,yr=dx*MBG.sa+dy*MBG.ca,p=MBG.D/(MBG.D+yr*MBG.sc*MBG.st);
   o[0]=MBG.ox+xr*MBG.sc*p;o[1]=MBG.oy+yr*MBG.sc*MBG.ct*p;o[2]=p;return o;}
-function mbgFrame(now){if(!MBG.on)return;requestAnimationFrame(mbgFrame);
+function mbgFrame(now){if(!MBG.on)return;requestAnimationFrame(mbgFrame);if(now-MBG.last<12)return;   // höchstens etwa 60 Bilder pro Sekunde
   const dt=Math.min(.05,(now-MBG.last)/1000);MBG.last=now;MBG.t+=dt;
+  // liegt die 3D-Bühne deckend davor, das Hologramm nach dem Überblenden nicht mehr zeichnen
+  if(document.body.classList.contains('m3an')){if(!MBG.m3t)MBG.m3t=now;if(now-MBG.m3t>700)return;}else MBG.m3t=0;
   const x=MBG.x,cw=MBG.cv.width,ch=MBG.cv.height,d=MBG.d,P=[0,0,0],Q=[0,0,0],v=MBG.prof.v;
   // Kamera: kreist langsam um die Strecke, leicht schräg von oben
   MBG.a+=dt*.03;const tl=.98+.08*Math.sin(MBG.t*.05);MBG.ca=Math.cos(MBG.a);MBG.sa=Math.sin(MBG.a);MBG.ct=Math.cos(tl);MBG.st=Math.sin(tl);
   MBG.sc=Math.min(cw*.4,ch*.72)/MBG.r;MBG.D=ch*1.4;MBG.ox=cw*(cw>ch*1.2?.64:.5);MBG.oy=ch*.5;
-  const bg=x.createLinearGradient(0,0,0,ch);bg.addColorStop(0,'#05070b');bg.addColorStop(1,'#0b0e15');x.globalCompositeOperation='source-over';x.fillStyle=bg;x.fillRect(0,0,cw,ch);
-  const gl=x.createRadialGradient(MBG.ox,MBG.oy,0,MBG.ox,MBG.oy,cw*.6);gl.addColorStop(0,'rgba(225,6,0,.10)');gl.addColorStop(1,'rgba(225,6,0,0)');x.fillStyle=gl;x.fillRect(0,0,cw,ch);
+  if(!MBG.bgC||MBG.bgC.width!==cw||MBG.bgC.height!==ch)mbgEbenen(cw,ch);x.globalCompositeOperation='source-over';x.drawImage(MBG.bgC,0,0);
   // Bodenraster (Geraden bleiben in dieser Projektion gerade)
   x.lineWidth=d;x.strokeStyle='rgba(120,150,200,.07)';x.beginPath();const R2=MBG.r*1.5,stp=MBG.r/6;
   for(let g=-R2;g<=R2;g+=stp){mbgProj(MBG.cx+g,MBG.cy-R2,P);mbgProj(MBG.cx+g,MBG.cy+R2,Q);x.moveTo(P[0],P[1]);x.lineTo(Q[0],Q[1]);
@@ -1022,7 +1082,7 @@ function mbgFrame(now){if(!MBG.on)return;requestAnimationFrame(mbgFrame);
     x.globalAlpha=.28;x.fillStyle=c.col;x.beginPath();x.arc(px,py,8*d*P[2],0,7);x.fill();x.globalAlpha=1;x.fillStyle='#fff';x.beginPath();x.arc(px,py,2.4*d*P[2],0,7);x.fill();}
   x.globalAlpha=1;x.globalCompositeOperation='source-over';
   // Vignette und feine Scanlines
-  const vg=x.createRadialGradient(cw*.55,ch*.5,Math.min(cw,ch)*.25,cw*.5,ch*.5,Math.max(cw,ch)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.78)');x.fillStyle=vg;x.fillRect(0,0,cw,ch);}
+  x.drawImage(MBG.vgC,0,0);}
 // Kurzinfo der Karriere fürs Hauptmenü, ohne einen Spielstand anzulegen
 function karInfo(){try{for(const [m,k] of [['solo','gfl-tc-solo'],['multi','gfl-tc-karriere']]){const K=JSON.parse(localStorage.getItem(k)||'null');if(!K||!K.v||!K.autos)continue;
   const kl=['HY','F1','LMP2','F2','LMP3','F3','GT3','F4','GT4'].find(c=>K.autos[c])||'GT4';return {m,geld:K.geld|0,kl:(CLS[kl]||{}).n||kl,lp:K.lp|0,tn:K.tn};}}catch(e){}return null;}
@@ -1055,7 +1115,7 @@ function hauptmenu(seite){MDV='hm';HM=seite||'start';if(R&&!R.done&&!R.net)R.pau
       K(3,'garage','garage','Garage','Dein Auto in 3D gestalten. Gilt für alle Spielmodi.','auto')+K(4,'opt','opt','Einstellungen','Grafik, Bedienung und Quellen.','zahnrad');
   const wx=wetter(),ki=karInfo(),kl=SER[SET.ser]?SER[SET.ser].n:'Formel 1',tipp=TIPPS[Math.floor(Math.random()*TIPPS.length)];
   const chip=(k,w,s)=>'<div class="hm3-chip"><span>'+k+'</span><b>'+w+'</b><small>'+s+'</small></div>';
-  const chips=chip('Strecke',esc(TRK.kurz),esc(TRK.ort)+' · '+(LEN/1000).toFixed(2).replace('.',',')+' km · '+wxText(wx,1))+
+  const chips='<button class="hm3-chip hm3-trk" data-a="strk" title="Strecke wechseln">'+trkSvg(TRK.id)+'<span>Strecke</span><b>'+esc(TRK.kurz)+'</b><small>'+esc(TRK.ort)+' · '+kmT(LEN)+' · '+wxText(wx,1)+'</small></button>'+
     chip('Dein Team','<i class="tfarb" style="background:'+esc(SET.col||'#e10600')+'"></i>'+esc(SET.tn||'GFL Racing'),'Freies Rennen: '+esc(kl))+
     (ki?chip(ki.m==='solo'?'Solo-Karriere':'Mehrspieler','<i class="coin">₲</i>'+(Math.abs(ki.geld)>=1e6?(ki.geld/1e6).toFixed(2).replace('.',',')+' Mio.':ki.geld.toLocaleString('de-DE')),'Lizenz '+esc(ki.kl)+' · '+ki.lp+' LP'):'');
   $('#md').innerHTML='<div class="md-in seite hm hm3"><div class="hm3-top"><img src="../logo.png" alt=""><div class="hm3-tt"><b>GFL <em>Teamchef</em></b><span>Rennmanager · Beta</span></div><div class="hm3-chips">'+chips+'</div></div>'+
@@ -1079,7 +1139,8 @@ async function garage(zurueck){try{await ladeG3();if(!window.TCG)await ladeSkrip
 // Menüseiten: jede Seite füllt den ganzen Bildschirm, oben eine Navigationsleiste wie im Casino
 let STAB='rennen';
 const NAVS=(akt,tabs,a)=>'<nav class="mnav">'+tabs.map(([k,t])=>'<button class="'+(k===akt?'on':'')+'" data-a="'+a+'" data-v="'+k+'">'+t+'</button>').join('')+'</nav>';
-const QUELLEN='<p class="hint">Streckenverlauf: TUM Racetrack Database (LGPL-3.0), Spa nach OpenStreetMap (ODbL) · Umgebung: © OpenStreetMap-Mitwirkende (ODbL) · Gelände Spa: Copernicus DEM GLO-30 (© DLR e.V. 2010–2014 und © Airbus Defence and Space GmbH 2014–2018, bereitgestellt im Rahmen von COPERNICUS durch die Europäische Union und die ESA) · Texturen und Bäume: Poly Haven (CC0) · Formel-Auto: „2022-2025 Formula 1 car“ von Granty231, Sketchfab (CC BY 4.0), umgefärbt und vereinfacht · Weitere Autos (umgefärbt, vereinfacht, ohne Logos), alle Sketchfab, CC BY 4.0: Tyler_Dave (Porsche 911 GT3 R, Audi R8 LMS Evo, Ferrari 296 GT3, Tatuus FT-60, Audi R18 Ultra, Mercedes SLS Safety Car nach MattDoesBlender), supercarmodels (Mercedes-AMG GT3), zrautomotive (Cayman GT4), carvalhoyan (Mercedes-AMG GT4), sohyalebret (BMW M4 GT3, Ford Mustang GT3, Peugeot 9X8, Aston Martin Safety Car), takeoverteam (Huracán GT3), toddeppe (Corvette C8.R nach MattDoesBlender), Bmws_Lost_Proxy (BMW M4 GT4), MattDoesBlender (Dallara F312, Oreca 07), abuhossain844 (F2-Konzept), LMP12 (Ligier LMP3). Modellnamen dienen nur der Bezeichnung, die GFL ist mit keinem Hersteller verbunden · <a class="lnk" href="https://github.com/Bimischi/gfl-grafikpakete#quellen-und-lizenzen" target="_blank" rel="noopener">alle Quellen mit Links</a></p>';
+const QSTR=(()=>{const g={};KAL.forEach(id=>{const D=window[TRKS[id].d];if(!D)return;const q=String(D.quelle||'').split(',')[0];(g[q]||(g[q]=[])).push(TRKS[id].ort);});return Object.keys(g).map(q=>esc(q)+' ('+g[q].join(', ')+')').join(', ');})();
+const QUELLEN='<p class="hint">Streckenverläufe: '+QSTR+' · Umgebung: © OpenStreetMap-Mitwirkende (ODbL) · Gelände Spa: Copernicus DEM GLO-30 (© DLR e.V. 2010–2014 und © Airbus Defence and Space GmbH 2014–2018, bereitgestellt im Rahmen von COPERNICUS durch die Europäische Union und die ESA) · Texturen und Bäume: Poly Haven (CC0) · Formel-Auto: „2022-2025 Formula 1 car“ von Granty231, Sketchfab (CC BY 4.0), umgefärbt und vereinfacht · Weitere Autos (umgefärbt, vereinfacht, ohne Logos), alle Sketchfab, CC BY 4.0: Tyler_Dave (Porsche 911 GT3 R, Audi R8 LMS Evo, Ferrari 296 GT3, Tatuus FT-60, Audi R18 Ultra, Mercedes SLS Safety Car nach MattDoesBlender), supercarmodels (Mercedes-AMG GT3), zrautomotive (Cayman GT4), carvalhoyan (Mercedes-AMG GT4), sohyalebret (BMW M4 GT3, Ford Mustang GT3, Peugeot 9X8, Aston Martin Safety Car), takeoverteam (Huracán GT3), toddeppe (Corvette C8.R nach MattDoesBlender), Bmws_Lost_Proxy (BMW M4 GT4), MattDoesBlender (Dallara F312, Oreca 07), abuhossain844 (F2-Konzept), LMP12 (Ligier LMP3). Modellnamen dienen nur der Bezeichnung, die GFL ist mit keinem Hersteller verbunden · <a class="lnk" href="https://github.com/Bimischi/gfl-grafikpakete#quellen-und-lizenzen" target="_blank" rel="noopener">alle Quellen mit Links</a></p>';
 function setupHTML(){const s=SET,ser=SER[s.ser],L=s.laps,rule=ruleOn(s.ser,L);
   const subs=ser.multi?(s.mcl==='GT4'?['SILVER','PRO-AM','AM']:['PRO','PRO-AM','AM']):ser.sub;
   const chip=(a,v,on,t,sm)=>'<button class="chip'+(on?' on':'')+'" data-a="'+a+'" data-v="'+v+'">'+t+(sm?'<small>'+sm+'</small>':'')+'</button>';
@@ -1087,8 +1148,9 @@ function setupHTML(){const s=SET,ser=SER[s.ser],L=s.laps,rule=ruleOn(s.ser,L);
   const swl=(a,cur,list)=>'<div class="chips">'+list.map(c=>'<button class="sw'+(c===cur?' on':'')+'" style="background:'+c+'" data-a="'+a+'" data-v="'+c+'" title="'+c+'"></button>').join('')+'</div>';
   const C2=['#0d0f14','#f2f2f2','#e10600','#ffd400','#27f4d2','#1e41ff','#52e252','#a855f7','#f97316','#ff87bc','#9aa0a6'];
   let body='';
-  if(STAB==='rennen')body='<section><h4>Strecke</h4><div class="chips">'+Object.values(TRKS).map(t=>chip('trk',t.id,t.id===TRK.id,t.ort,t.kurz===t.ort?t.land:t.kurz)).join('')+'</div>'+
-    (TRK.g3?'':'<p class="hint">Auf dieser Strecke fährst du vorerst in 2D. Das 3D-Paket gibt es bisher nur für Melbourne.</p>')+
+  if(STAB==='strecke')body=streckeSeite();
+  else if(STAB==='rennen')body='<section><h4>Strecke</h4><button class="tzeile" data-a="stab" data-v="strecke">'+trkSvg(TRK.id)+'<span><b>'+esc(TRK.ort)+'</b><small>'+esc(TRK.kurz)+' · '+kmT(LEN)+' · '+(trkInfo(TRK.id)||{txt:''}).txt+'</small></span><i>Ändern</i></button>'+
+    (TRK.g3?'':'<p class="hint">Auf dieser Strecke fährst du vorerst in 2D. In 3D gibt es bisher '+Object.values(TRKS).filter(t=>t.g3).map(t=>t.ort).join(', ')+'.</p>')+
     '<h4>Kategorie</h4><div class="chips">'+[['F1','Formel','Monoposto'],['GT3','GT3','Sportwagen'],['GT4','GT4','Einstieg'],['HY','Hypercar','Le Mans'],['LMP2','LMP','Prototyp']].map(([k,n,sm])=>chip('ser',k,k==='F1'?/^F/.test(s.ser):k==='LMP2'?/^LMP/.test(s.ser):s.ser===k,n,sm)).join('')+
     '<button class="chip off" disabled>Multiclass<small>in Arbeit</small></button></div>'+
     (/^F/.test(s.ser)?'<h4>Formelklasse</h4><div class="chips">'+['F1','F2','F3','F4'].map(k=>chip('ser',k,s.ser===k,SER[k].n)).join('')+'</div>':'')+
@@ -1112,15 +1174,41 @@ function setupHTML(){const s=SET,ser=SER[s.ser],L=s.laps,rule=ruleOn(s.ser,L);
     '<section><h4>Qualifying</h4><p class="hint">Schick deine Fahrer mit <b>Raus</b> auf die Strecke: Aufwärmrunde, zwei schnelle Runden, zurück in die Garage. Die Strecke wird mit der Zeit griffiger, aber am Ende wird es voll. Wer die Strecke verlässt oder sich dreht, verliert die Runde.</p>'+
     '<h4>Unfälle</h4><p class="hint">Dreher gibt es nur mit Grund: Treffer am Hinterrad, Heck bricht beim Herausbeschleunigen aus, zwei Räder im Gras. Bei Formelautos kann ein Vorderrad auf ein Hinterrad steigen, dann hebt das Auto ab. Liegt ein Wrack auf der Strecke, kommt das Safety Car.</p></section>';
   return '<div class="md-in seite"><div class="md-h"><img src="../logo.png" alt=""><div><b>Freies Rennen</b><span>'+TRK.ort+' · '+TRK.kurz+' · Einzelspieler</span></div>'+
-  NAVS(STAB,[['rennen','Rennen'],['team','Team'],['fahrer','Fahrer'],['info','So geht’s']],'stab')+'</div>'+
-  '<div class="md-b s2">'+body+'</div>'+
+  NAVS(STAB,[['strecke','Strecke'],['rennen','Rennen'],['team','Team'],['fahrer','Fahrer'],['info','So geht’s']],'stab')+'</div>'+
+  '<div class="md-b '+(STAB==='strecke'?'k2':'s2')+'">'+body+'</div>'+
   '<div class="md-f"><p>Ganze Strecke im Blick, mit dem Mausrad an jede Stelle heranzoomen. In 3D zeigt die Kamera beim Hineinzoomen schräg auf die Strecke.</p><button class="btn big" data-a="hm" data-v="start">Hauptmenü</button>'+(R&&!R.done?'<button class="btn big" data-a="close">Weiterfahren</button>':'')+'<button class="btn big on" data-a="go">'+(s.qu!==0?'Zum Qualifying':'Rennen starten')+'</button></div></div>';}
 // Einstellungen: Grafik und Quellen
-function einstellungen(){MDV='opt';if(R&&!R.done&&!R.net)R.paused=1;speedUI();
-  $('#md').innerHTML='<div class="md-in seite"><div class="md-h"><img src="../logo.png" alt=""><div><b>Einstellungen</b><span>Gilt für alle Spielmodi</span></div></div>'+
-    '<div class="md-b s2"><section>'+grafikWahl()+'<h4>Hauptmenü</h4><div class="chips">'+chipG('m3','0',SET.m3===0,'Einfach','nur Strecken-Hologramm')+chipG('m3','1',SET.m3!==0,'3D-Bühne','Autos und Zahnrad')+'</div></section><section><h4>Bedienung</h4><p class="hint">Mausrad: zoomen · Ziehen: verschieben · Doppelklick: ganze Strecke · Auto oder Zeile anklicken: auswählen · Tasten 1 bis 5: Tempo · Leertaste: Pause · F: Auto verfolgen.</p><h4>Quellen</h4>'+QUELLEN+'</section></div>'+
+let OTAB='grafik';
+function einstellungen(){MDV='opt';if(R&&!R.done&&!R.net)R.paused=1;speedUI();const s=SET;let b;
+  if(OTAB==='anzeige')b='<section><h4>Namen an den Autos</h4><div class="chips">'+chipG('oset','lbl:1',s.lbl!==0,'An','Kürzel über jedem Auto')+chipG('oset','lbl:0',s.lbl===0,'Aus','nur die Autos')+'</div>'+
+      '<h4>Ideallinie</h4><div class="chips">'+chipG('oset','rl:0',s.rl!==1,'Aus')+chipG('oset','rl:1',s.rl===1,'An','grün Gas, gelb Kurve, rot Bremsen')+'</div>'+
+      '<p class="hint">Beides lässt sich im Rennen oben rechts umschalten, die Wahl wird gemerkt.</p></section>'+
+    '<section><h4>Tempo beim Start</h4><div class="chips">'+[1,2,4].map(n=>chipG('oset','tp:'+n,(s.tp||1)===n,n+'×',n===1?'Echtzeit':'schneller')).join('')+'</div>'+
+      '<h4>Kamera beim Start</h4><div class="chips">'+chipG('oset','kam:0',s.kam!==1,'Ganze Strecke')+chipG('oset','kam:1',s.kam===1,'Dein Fahrer','folgt deinem ersten Auto')+'</div>'+
+      '<p class="hint">Im Rennen änderst du beides jederzeit: Tasten 1 bis 5 für das Tempo, F zum Verfolgen, Doppelklick für die ganze Strecke.</p></section>';
+  else if(OTAB==='daten')b='<section><h4>Spielstand sichern</h4><p class="hint">Karriere, Ligen und Einstellungen liegen nur in diesem Browser. Mit einer Sicherungsdatei nimmst du alles auf einen anderen Rechner mit oder holst es nach dem Löschen der Browserdaten zurück.</p>'+
+      '<div class="chips"><button class="btn" data-a="sexp">Sicherung herunterladen</button><button class="btn" data-a="simp">Sicherung laden</button></div><input type="file" id="simpf" accept=".json,application/json" hidden></section>'+
+    '<section><h4>Zurücksetzen</h4><p class="hint">Setzt Grafik, Anzeige, Team-Aussehen und Rennvorgaben auf den Anfang. Karriere und Ligen bleiben erhalten.</p><button class="btn" data-a="sres">Einstellungen zurücksetzen</button></section>';
+  else if(OTAB==='hilfe')b='<section><h4>Bedienung</h4><p class="hint">Mausrad: zoomen · Ziehen: verschieben · Doppelklick: ganze Strecke · Auto oder Zeile anklicken: auswählen · Tasten 1 bis 5: Tempo · Leertaste: Pause · F: Auto verfolgen.</p>'+
+      '<p class="hint">Im Hauptmenü wechselst du mit den Pfeiltasten zwischen den Kacheln, Enter wählt aus, Esc geht zurück.</p></section><section><h4>Quellen</h4>'+QUELLEN+'</section>';
+  else b='<section>'+grafikWahl()+'</section><section><h4>Hauptmenü</h4><div class="chips">'+chipG('m3','0',SET.m3===0,'Einfach','nur Strecken-Hologramm')+chipG('m3','1',SET.m3!==0,'3D-Bühne','Autos und Zahnrad')+'</div></section>';
+  $('#md').innerHTML='<div class="md-in seite"><div class="md-h"><img src="../logo.png" alt=""><div><b>Einstellungen</b><span>Gilt für alle Spielmodi</span></div>'+
+    NAVS(OTAB,[['grafik','Grafik'],['anzeige','Rennanzeige'],['daten','Spielstand'],['hilfe','Bedienung & Quellen']],'otab')+'</div>'+
+    '<div class="md-b s2">'+b+'</div>'+
     '<div class="md-f"><p></p><button class="btn big" data-a="hm" data-v="start">Hauptmenü</button>'+(R&&!R.done?'<button class="btn big on" data-a="close">Zurück zum Rennen</button>':'')+'</div></div>';
   $('#md').classList.add('on');gfxStatus();}
+// Spielstand als Datei: alle Teamchef-Einträge dieses Browsers (ohne Wetter-Zwischenspeicher)
+function sichern(){const o={app:'gfl-teamchef',v:1,at:new Date().toISOString(),d:{}};
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if((k==='gfl-teamchef'||k.startsWith('gfl-tc-'))&&!k.startsWith('gfl-tc-wx-'))o.d[k]=localStorage.getItem(k);}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='gfl-teamchef-sicherung-'+o.at.slice(0,10)+'.json';
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);}
+function ladeSicherung(f){const r=new FileReader();r.onload=()=>{let o;try{o=JSON.parse(r.result);}catch(e){o=null;}
+  if(!o||o.app!=='gfl-teamchef'||!o.d||typeof o.d!=='object'){alert('Diese Datei ist keine Teamchef-Sicherung.');return;}
+  const ks=Object.keys(o.d).filter(k=>(k==='gfl-teamchef'||k.startsWith('gfl-tc-'))&&typeof o.d[k]==='string');
+  if(!confirm('Sicherung vom '+String(o.at||'').slice(0,10)+' laden? Dein jetziger Spielstand in diesem Browser wird dabei überschrieben.'))return;
+  ks.forEach(k=>localStorage.setItem(k,o.d[k]));location.reload();};r.readAsText(f);}
+// Startansicht eines Rennens nach den Einstellungen: Kamera auf dein erstes Auto
+function kamStart(){if(SET.kam!==1||!R)return;const c=R.cars.find(x=>x.me);if(!c)return;V.sel=c;V.fol=c;V.user=1;V.z=Math.min(9,(V.fz||1)*4.5);folUI();}
 // Ergebnis des Qualifyings als eigene Seite: Zeiten, Pole, Starttreifen deiner Fahrer, dann zur Startaufstellung
 function qErgebnis(){if(!R||R.phase!=='q')return;MDV='quali';const o=R.ord,p=o[0]&&o[0].qBest<1e8?o[0].qBest:0,m=$('#md');
   const mine=R.cars.filter(c=>c.me||(R.net&&window.TCK&&TCK.meins&&TCK.meins(c)));
@@ -1165,7 +1253,7 @@ function mini(o,pts,myBest){if(R.mgSent||!window.GFLMini||window.__tcTest)return
     if(isFinite(bl)&&bl>=20&&bl<=600)GFLMini.ergebnis(Object.assign({art:'runde',wert:+bl.toFixed(3),info:Object.assign({},info,{fahrer:me.find(c=>c.best===bl).name})},base));}catch(e){}}
 
 /* ---------- Grafikstufe (2D, oder 3D-Paket: Niedrig / Mittel / Hoch) ---------- */
-function ladeG3(){return window.TC3D?Promise.resolve():new Promise((ok,err)=>{const sc=document.createElement('script');sc.src='teamchef3d.js?v=25';sc.onload=ok;sc.onerror=err;document.head.appendChild(sc);});}
+function ladeG3(){return window.TC3D?Promise.resolve():new Promise((ok,err)=>{const sc=document.createElement('script');sc.src='teamchef3d.js?v=26';sc.onload=ok;sc.onerror=err;document.head.appendChild(sc);});}
 async function grafik(stufe,info){if(stufe==='n'){if(window.TC3D)TC3D.aus();SCK='';CV.classList.remove('g3');return;}
   await ladeG3();if(TC3D.gebaut(stufe)){TC3D.an();CV.classList.add('g3');return;}
   await TC3D.starten(stufe,{RL:RL0,HW:HW},info);CV.classList.add('g3');}
@@ -1176,7 +1264,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='gfx'){if(TRK.g3)waehleGrafik(v);return;}
   if(a==='tbc'){b.classList.remove('wackel');void b.offsetWidth;b.classList.add('wackel');return;}
   if(a==='m3'){SET.m3=+v;saveSet();if(!SET.m3)m3dZeige('');menuNeu();return;}
-  if(a==='trk'){if(v!==TRK.id)wechsle(v,{a:'frei'});return;}
+  if(a==='otab'){OTAB=v;einstellungen();return;}
+  if(a==='strk'){STAB='strecke';openSetup();return;}
+  if(a==='oset'){const [k,x]=String(v).split(':');SET[k]=+x;saveSet();if(k==='lbl'){V.lbl=SET.lbl!==0;$('#lblb').classList.toggle('on',V.lbl);}if(k==='rl'){V.rl=SET.rl===1;$('#rlb').classList.toggle('on',V.rl);}einstellungen();return;}
+  if(a==='sexp'){sichern();return;}
+  if(a==='simp'){const f=$('#simpf');if(f){f.onchange=()=>{if(f.files[0])ladeSicherung(f.files[0]);};f.click();}return;}
+  if(a==='sres'){if(confirm('Alle Einstellungen auf den Anfang setzen? Karriere und Ligen bleiben erhalten.')){SET=JSON.parse(JSON.stringify(DEF));saveSet();location.reload();}return;}
+  if(a==='trk'){if(v!==TRK.id)wechsle(v,{a:'frei',tab:'strecke'});return;}
   if(a==='gfxdel'){(async()=>{await grafik('n');if(window.TC3D)await TC3D.entfernen(1);SET.gfx='n';saveSet();menuNeu();})();return;}
   if(a==='hm'){if(v==='frei')openSetup();else if(v==='solokar'||v==='multi'){if(window.TCK)TCK.open(v==='multi'?'multi':'solo');}else if(v==='garage')garage('hm');else if(v==='opt')einstellungen();else hauptmenu(v);return;}
   if(a==='stab'){STAB=v;openSetup();return;}
@@ -1196,7 +1290,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   else if(a==='ak'){SET.ak=0;saveSet();openSetup();}
   else if(a==='mu'){SET.mu=+v;saveSet();openSetup();}
   else if(a==='fz'){SET.fz=+v;saveSet();openSetup();}
-  else if(a==='go'){const t=document.querySelector('[data-a="tn"]');if(t)SET.tn=t.value.trim()||'GFL Racing';saveSet();$('#md').classList.remove('on');newRace();speedUI();V.user=0;fit(true);}
+  else if(a==='go'){const t=document.querySelector('[data-a="tn"]');if(t)SET.tn=t.value.trim()||'GFL Racing';saveSet();$('#md').classList.remove('on');newRace();speedUI();V.user=0;fit(true);kamStart();}
   else if(a==='close'){$('#md').classList.remove('on');if(R)R.paused=0;speedUI();}
   else if(a==='menu'){if(R&&R.kar&&window.TCK)TCK.open();else hauptmenu();}
   else if(a==='pause'){if(R&&R.net!=='c'){R.paused=!R.paused;speedUI();}}
@@ -1204,8 +1298,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   else if(a==='zi')zoomAt(innerWidth/2,innerHeight/2,1.5);else if(a==='zo')zoomAt(innerWidth/2,innerHeight/2,1/1.5);
   else if(a==='zf'){V.fol=null;V.user=0;fit(true);folUI();}
   else if(a==='fol'){if(V.fol){V.fol=null;}else if(V.sel){V.fol=V.sel;if(V.z<V.fz*3)V.z=Math.min(9,V.fz*4.5);}folUI();}
-  else if(a==='lbl'){V.lbl=!V.lbl;$('#lblb').classList.toggle('on',V.lbl);}
-  else if(a==='rl'){V.rl=!V.rl;$('#rlb').classList.toggle('on',V.rl);}
+  else if(a==='lbl'){V.lbl=!V.lbl;SET.lbl=V.lbl?1:0;saveSet();$('#lblb').classList.toggle('on',V.lbl);}
+  else if(a==='rl'){V.rl=!V.rl;SET.rl=V.rl?1:0;saveSet();$('#rlb').classList.toggle('on',V.rl);}
   else if(a==='twm'){TWM=+v;tower();}
   else if(a==='pick'&&R){const c=R.cars[+v];V.sel=c;if(V.fol)V.fol=c;tower();}
   else if((a==='mode'||a==='bxc'||a==='box'||a==='auto')&&R){if(R.net==='c'&&window.TCK)TCK.cmd(a,v);cmd(a,v);}
@@ -1259,21 +1353,22 @@ function frame(now){const fdt=Math.min(.1,(now-last)/1000);last=now;
   else if(R&&!R.paused&&!R.done){R.acc+=fdt*R.speed;let n=Math.floor(R.acc/DT);R.acc-=n*DT;n=Math.min(n,260);for(let k=0;k<n;k++){if(k===n-1)merke();step();}}
   else if(R&&R.done&&!R.paused){R.acc+=fdt;let n=Math.floor(R.acc/DT);R.acc-=n*DT;n=Math.min(n,20);for(let k=0;k<n;k++){if(k===n-1)merke();step();}}
   if(R&&R.net==='h'&&window.TCK)TCK.frame(fdt);
-  zwischen(R&&R.net!=='c'?R.acc/DT:-1);render();zurueck();uiT+=fdt;if(uiT>.25&&R){uiT=0;if(!R.ord.length)R.ord=rank();tower();cardsUI();topUI();}
+  // Menüseiten decken das Rennbild ganz ab (Hologramm oder 3D-Bühne davor): dann nicht zeichnen, das Rennen läuft trotzdem weiter
+  if(!(MBG.on&&MBG.cv&&MBG.cv.style.display==='block')){zwischen(R&&R.net!=='c'?R.acc/DT:-1);render();zurueck();}uiT+=fdt;if(uiT>.25&&R){uiT=0;if(!R.ord.length)R.ord=rank();tower();cardsUI();topUI();}
   requestAnimationFrame(frame);}
 // Fahrer aus der GFL laden (Namen aller Saisons, aktive zuerst)
 fetch('../daten.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{const a=[],b=[];(d.seasons||[]).slice().reverse().forEach(s=>(s.drivers||[]).forEach(x=>{if(!x||!x.name)return;(x.active!==false?a:b).push(x.name);}));
   const u=[...new Set(a.concat(b))];if(u.length>=10)DRV=u;}).catch(()=>{}).finally(()=>{
   if(!SET.d[0]||!DRV.includes(SET.d[0]))SET.d[0]=DRV[0];if(!SET.d[1]||!DRV.includes(SET.d[1])||SET.d[1]===SET.d[0])SET.d[1]=DRV.find(n=>n!==SET.d[0]);
-  hauptmenu();if(WEITER&&WEITER.a==='frei'){STAB='rennen';openSetup();}});
+  hauptmenu();if(WEITER&&WEITER.a==='frei'){STAB=WEITER.tab||'rennen';openSetup();}});
 document.title='GFL Teamchef · '+TRK.ort;{const b=$('.brand span');if(b)b.textContent=TRK.ort+' · Beta';}
-resize();speedUI();$('#lblb').classList.toggle('on',V.lbl);requestAnimationFrame(frame);wetterHolen();
+resize();speedUI();$('#lblb').classList.toggle('on',V.lbl);$('#rlb').classList.toggle('on',V.rl);requestAnimationFrame(frame);wetterHolen();
 // 3D-Stufe gilt für alle Strecken: fehlt das Paket dieser Strecke (neue Strecke oder neue Version), wird es nachgeladen. Ohne Verbindung bleibt es diesmal bei 2D, die Wahl bleibt gespeichert.
 if(TRK.g3&&IST3D(SET.gfx))ladeG3().then(()=>TC3D.status(SET.gfx)).then(s=>{if(s.s==='da')return grafik(SET.gfx);
   if(s.s==='fehlt'){note0('Lade das 3D-Paket für '+TRK.ort+' …');return TC3D.installieren(SET.gfx,(f,b)=>note0('Lade das 3D-Paket für '+TRK.ort+' … '+Math.round(f*100)+' % von '+(b/1e6).toFixed(0)+' MB')).then(()=>{note0('');return grafik(SET.gfx);});}}).catch(()=>note0(''));
 function note0(t){let e=$('#g3lade');if(!t){if(e)e.remove();return;}if(!e){e=document.createElement('div');e.id='g3lade';document.body.appendChild(e);}e.textContent=t;}
 // Schnittstelle für teamchef-karriere.js
-window.TCC={get R(){return R;},TRK,TRKS,wechsle,WEITER,FX,SK,FZG,STN,statsHTML,modelKey,MKEY,wetter,zumRennen,qErgebnis,luftLage,newRace,pose,rank,watchOrder,tower,cardsUI,topUI,buildCards,feed,note,lightsUI,flBanner,showResults,speedUI,fit,openSetup,cmd,
+window.TCC={get R(){return R;},TRK,TRKS,KAL,trkInfo,trkSvg,kmT,kamStart,wechsle,WEITER,FX,SK,FZG,STN,statsHTML,modelKey,MKEY,wetter,zumRennen,qErgebnis,luftLage,newRace,pose,rank,watchOrder,tower,cardsUI,topUI,buildCards,feed,note,lightsUI,flBanner,showResults,speedUI,fit,openSetup,cmd,
   fmt,fmtC,esc,clamp,sMod,idx,adiff,CLS,SER,PTS,MUSTER,PAL,AIT,TYC,MODE,SET,V,LEN,NS,TEAMS,AUTOS,saveSet,hauptmenu,garage,menuNeu,get DRV(){return DRV;},defPlan,planOf};
 // Test-Haken
 window.__tc={get R(){return R;},fr:t=>frame(t),sc:c=>scStart(c),air:(c,v)=>abheben(c,v),spin:c=>startSpin(c,1,"kontakt"),log:on=>{LOG=on?[]:null;},get L(){return LOG;},V,optLine,setLine:e=>{RL0.set(e);RK0.set(lineK(RL0));for(const k in VPC)delete VPC[k];},raw:n=>{for(let k=0;k<n;k++)step();},look,RK,RL,gripAct,step:n=>{for(let k=0;k<n;k++)step();render();tower();cardsUI();topUI();},newRace,SET,CLS,

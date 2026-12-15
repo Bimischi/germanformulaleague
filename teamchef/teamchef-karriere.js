@@ -59,7 +59,7 @@ function neuKar(){const S0=C.SET,r=rng(Date.now()),u={},eigen=S0.tn&&S0.tn!=='GF
     done:{},log:[],st:{r:0,s:0,p:0,ti:0},ligen:[],markt:null});}
 function normD(d,r){if(d.a==null)d.a=Math.round(20+r()*8);if(d.g==null)d.g=Math.round(25+r()*7);if(d.l==null)d.l=60;if(!d.f)d.f='b';if(d.p==null)d.p=Math.min(97,Math.max(d.t,d.k)+Math.round(4+r()*16));return d;}
 function norm(K){const r=rng(hs(K.tn||'x'));K.v=2;K.drv.forEach(d=>normD(d,r));K.aka=K.aka||{st:0,j:[],m:null};K.post=K.post||[];K.ziele=K.ziele||[];K.welt=K.welt||{};
-  K.saisons=K.saisons||[];K.dl=K.dl||[];K.fz=K.fz||{GT4:0,GT3:0};K.inv=K.inv||[];K.invOk=K.invOk||[];if(K.gl==null)K.gl=1;if(K.saison===undefined)K.saison=null;return K;}
+  K.saisons=K.saisons||[];K.dl=K.dl||[];K.fz=K.fz||{GT4:0,GT3:0};K.inv=K.inv||[];K.invOk=K.invOk||[];K.trk=K.trk||{};if(K.gl==null)K.gl=1;if(K.saison===undefined)K.saison=null;return K;}
 function kar(){let K=KARS[MODUS];if(!K){K=ls(KEYK());K=K&&K.v?norm(K):neuKar();KARS[MODUS]=K;ls(KEYK(),K);}return K;}
 function saveK(){if(KARS[MODUS])ls(KEYK(),KARS[MODUS]);}
 function setModus(m){m=m==='solo'?'solo':'multi';if(m!==MODUS){if(CUR&&!CUR.solo){trennen();CUR=null;}MODUS=m;S.tab='ueb';}ls('gfl-tc-modus',MODUS);}
@@ -84,7 +84,7 @@ function kiTeams(cls,r,used){const A=C.AIT.slice();for(let i=A.length-1;i>0;i--)
   return A.slice(0,C.TEAMS-1).map((t,i)=>({pid:'',n:t[0],col:t[1],c2:t[2],mu:t[3],c3:t[4],ak:i%2,fz:C.FZG&&C.FZG[cls]?Math.floor(r()*C.FZG[cls].length):0,up:{mo:0,ae:0,bx:0},
     drv:[0,1].map(()=>{const d=neuFahrer(r,used,a,b);return {n:d.n,t:d.t,k:d.k,a:d.a,l:60};})}));}
 function neueLiga(o){const r=rng(Date.now()),used={};kar().drv.forEach(d=>used[d.n]=1);
-  const L={code:mkCode(),name:o.name,cls:o.cls,n:o.n,laps:o.laps,host:PID,ver:1,state:'offen',at:Date.now(),teams:[spec(o.cls)].concat(kiTeams(o.cls,r,used)),res:[]};
+  const L={code:mkCode(),name:o.name,cls:o.cls,n:o.n,laps:o.laps,host:PID,ver:1,state:'offen',at:Date.now(),teams:[spec(o.cls)].concat(kiTeams(o.cls,r,used)),res:[],kal:kalender(o.n,o.ka||'echt',r)};
   ligaSpeichern(L);return L;}
 // Fahrernamen eindeutig halten: KI-Fahrer weichen aus
 function fixNamen(L,i){const used={};L.teams.forEach((t,j)=>{if(j!==i)t.drv.forEach(d=>used[d.n]=1);});const r=rng(hs(L.code+i));
@@ -94,7 +94,7 @@ function tabelle(L){const T=L.teams.map((t,i)=>({i,n:t.n,col:t.col,pid:t.pid,p:0
     const k=ti+'|'+nm,d=D[k]||(D[k]={n:nm,ti,p:0,w:0,b:99});d.p+=pts;if(pos===1&&!dnf)d.w++;if(!dnf)d.b=Math.min(d.b,pos);}
   T.sort((a,b)=>b.p-a.p||b.w-a.w);return {T,D:Object.values(D).sort((a,b)=>b.p-a.p||b.w-a.w||a.b-b.b)};}
 // Ergebnis eines Rennens: je Auto [Team-Index, Cockpit, Fahrer, Platz, Punkte, beste Runde, Ausfall]
-function eintrag(R){return {rid:R.rid,at:Date.now(),c:R.final.map((c,i)=>[c.team.slot,c.id%2,c.name,i+1,!c.dnf&&i<10?C.PTS[i]:0,c.best<1e8?+c.best.toFixed(3):0,c.dnf?1:0])};}
+function eintrag(R){return {rid:R.rid,at:Date.now(),trk:C.TRK.id,c:R.final.map((c,i)=>[c.team.slot,c.id%2,c.name,i+1,!c.dnf&&i<10?C.PTS[i]:0,c.best<1e8?+c.best.toFixed(3):0,c.dnf?1:0])};}
 function abrechnung(r,ti,cls,K){const f=KL[cls]?KL[cls].f:1,my=r.c.filter(x=>x[0]===ti),z=[['Startgeld',START*f]];
   my.forEach(x=>{if(!x[6])z.push(['Preisgeld '+x[2]+' (P'+x[3]+')',(PREIS[x[3]-1]||10)*1000*f]);else z.push(['Reparatur '+x[2]+' (Ausfall)',-REP*f]);});
   z.push(['Betrieb: Reifen, Sprit, Crew',-BETRIEB*f]);K.drv.forEach(d=>z.push(['Gehalt '+d.n,-Math.round(gehalt(d,cls)*(d.gb||1))]));
@@ -109,6 +109,7 @@ function applyLiga(L){if(!L||!L.teams)return;const ti=L.teams.findIndex(t=>t.pid
     const rr=rng(hs(r.rid+PID));
     K.drv.forEach(d=>{const x=my.find(z=>z[2]===d.n);if(x)entwickeln(d,rr,!x[6]&&x[3]<=5);});
     launeNach(K,my);juniorRennen(K,r.rid);
+    {const tid=r.trk||trkFor(n+1,L),T=K.trk[tid]||(K.trk[tid]={r:0,s:0,p:0,b:99,bl:{}});T.r++;my.forEach(x=>{if(x[6])return;if(x[3]===1)T.s++;if(x[3]<=3)T.p++;T.b=Math.min(T.b,x[3]);if(x[5]&&(!T.bl[L.cls]||x[5]<T.bl[L.cls]))T.bl[L.cls]=x[5];});}
     const w=r.c.find(x=>x[3]===1),wt=w&&L.teams[w[0]],best=my.filter(x=>!x[6]).sort((p,q)=>p[3]-q[3])[0];
     post(K,'n',L.name+' · Rennen '+(n+1),'Sieger: '+(w?w[2]+(wt?' ('+wt.n+')':''):'—')+'. '+(best?'Dein bestes Auto: '+best[2]+' auf Platz '+best[3]+'.':'Beide Autos sind ausgefallen.')+' Kasse: '+(a.sum>=0?'+':'')+mio(a.sum)+'.');
     zieleCheck(K,my);invNachRennen(K);
@@ -182,10 +183,22 @@ function dilemmaWuerfeln(K,rid){if(K.post.some(p=>p.typ==='d'&&p.wahl<0))return;
 function neueSaison(o){const K=kar(),r=rng(Date.now()),used={};K.drv.forEach(d=>used[d.n]=1);
   let ki=K.welt[o.cls];if(!ki||ki.length!==C.TEAMS-1){ki=kiTeams(o.cls,r,used);K.welt[o.cls]=ki;}
   const nr=K.saisons.length+1,L={code:'S'+mkCode(),solo:1,nr,name:'Saison '+nr+' · '+KL[o.cls].n,cls:o.cls,n:o.n,laps:o.laps,host:PID,ver:1,state:'offen',at:Date.now(),
-    teams:[spec(o.cls)].concat(JSON.parse(JSON.stringify(ki))),res:[]};
-  fixNamen(L,0);ligaSpeichern(L);K.saison=L.code;post(K,'n','Saison '+nr+' beginnt',KL[o.cls].n+', '+o.n+' Rennen mit je '+o.laps+' Runden. Gefahren wird reihum in Melbourne, Spa und Monza. Neun KI-Teams kämpfen mit.');saveK();return L;}
+    teams:[spec(o.cls)].concat(JSON.parse(JSON.stringify(ki))),res:[],kal:kalender(o.n,o.ka,r)};
+  L.ziel=saisonZiel(L);
+  fixNamen(L,0);ligaSpeichern(L);K.saison=L.code;post(K,'n','Saison '+nr+' beginnt',KL[o.cls].n+', '+o.n+' Rennen mit je '+o.laps+' Runden. Kalender: '+L.kal.map(trkOrt).join(', ')+'. Neun KI-Teams kämpfen mit.');
+  post(K,'n','Ziel des Vorstands','Der Vorstand erwartet Platz '+L.ziel.pos+' oder besser in der Teamwertung. Dafür gibt es '+mio(L.ziel.bel)+' und '+L.ziel.lp+' Lizenzpunkte, wer es weit übertrifft, bekommt das Doppelte. Wer weit darunter bleibt, muss mit einer Kürzung rechnen.');saveK();return L;}
+// Saisonziel des Vorstands: aus der Stärke deines Teams gegenüber den KI-Teams (Fahrer-Tempo, Motor, Aerodynamik)
+function staerke(t){const d=t.drv||[],u=t.up||{};return d.reduce((s,x)=>s+(+x.t||50),0)/Math.max(1,d.length)+(u.mo|0)*2.5+(u.ae|0)*2;}
+function saisonZiel(L){const K=kar(),sm=staerke(L.teams[0]),rang=1+L.teams.slice(1).filter(t=>staerke(t)>sm).length,vor=K.saisons.filter(x=>x.cls===L.cls).slice(-1)[0];
+  // nach einer starken Saison in derselben Klasse erwartet der Vorstand mehr, in der ersten Saison höchstens Platz 5
+  let pos=Math.min(9,rang+1);if(vor)pos=Math.min(pos,vor.pos+2);pos=Math.max(K.saisons.length?2:5,pos);const f=KL[L.cls]?KL[L.cls].f:1;
+  return {pos,bel:Math.round((150+(10-pos)*25)*f/10)*10000,lp:6};}
 function saisonWechsel(K,L){const key=L.code+':wechsel';if(K.done[key])return false;K.done[key]=1;const r=rng(hs(L.code+'w')),tb=tabelle(L),ti=L.teams.findIndex(t=>t.pid===PID),pos=tb.T.findIndex(t=>t.i===ti)+1;
-  K.saisons.push({nr:L.nr||K.saisons.length+1,cls:L.cls,pos,m:tb.T[0].n,mf:tb.D[0]?tb.D[0].n:''});
+  K.saisons.push({nr:L.nr||K.saisons.length+1,cls:L.cls,pos,m:tb.T[0].n,mf:tb.D[0]?tb.D[0].n:'',z:L.ziel?L.ziel.pos:0});
+  if(L.ziel){const z=L.ziel;if(pos<=z.pos){const b=pos<=z.pos-3?z.bel*2:z.bel;K.geld+=b;K.lp+=z.lp;log(L.name+' · Saisonziel erreicht (Platz '+pos+')',b,z.lp,'');
+      post(K,'n','Saisonziel erreicht','Der Vorstand wollte Platz '+z.pos+' oder besser, ihr seid '+pos+'. geworden. Prämie '+mio(b)+(b>z.bel?' (doppelt, weil weit übertroffen)':'')+' und '+z.lp+' Lizenzpunkte.');}
+    else if(pos>=z.pos+4){const st=Math.round(z.bel/2);K.geld-=st;log(L.name+' · Saisonziel klar verfehlt (Platz '+pos+')',-st,0,'');post(K,'n','Saisonziel verfehlt','Der Vorstand wollte Platz '+z.pos+' oder besser, es wurde Platz '+pos+'. Er kürzt das Budget um '+mio(st)+'.');}
+    else post(K,'n','Saisonziel knapp verfehlt','Der Vorstand wollte Platz '+z.pos+' oder besser, es wurde Platz '+pos+'. Keine Prämie, aber auch keine Kürzung.');}
   K.drv.forEach(d=>d.a++);K.aka.j.forEach(j=>j.a++);
   const used={},nw=[];L.teams.forEach(t=>t.drv.forEach(d=>used[d.n]=1));K.drv.forEach(d=>used[d.n]=1);
   K.welt[L.cls]=L.teams.filter(t=>!t.pid).map(t=>{const u0=Object.assign({mo:0,ae:0,bx:0},t.up),u=Object.assign({},u0);['mo','ae','bx'].forEach(k=>{if(u[k]<3&&r()<.4)u[k]++;});
@@ -261,10 +274,18 @@ function onBc(e,b){
   else if(e==='e')endeClient(b);}
 
 /* ---------- Liga-Rennen ---------- */
-// Strecken im Kalender reihum: Melbourne, Spa, Monza
-const STRK=['melbourne','spa','monza'].filter(id=>C.TRKS&&C.TRKS[id]),trkFor=nr=>STRK.length?STRK[(nr-1)%STRK.length]:'melbourne',trkOrt=id=>C.TRKS&&C.TRKS[id]?C.TRKS[id].ort:'Melbourne';
+// Kalender: die Strecken in der Reihenfolge der Formel-1-Saison (Auftakt Melbourne, Finale Abu Dhabi) oder zufällig gemischt.
+// Bei weniger Rennen als Strecken wird ausgewählt. Alte Spielstände ohne Kalender fahren weiter reihum Melbourne, Spa, Monza.
+const ALT3=['melbourne','spa','monza'].filter(id=>C.TRKS&&C.TRKS[id]),STRK=(C.KAL||ALT3).filter(id=>C.TRKS&&C.TRKS[id]);
+function kalender(n,art,r){let ids=STRK.slice();const m=ids.length;if(!m)return [];
+  if(art==='zufall'){for(let i=m-1;i>0;i--){const j=Math.floor(r()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]];}}
+  else if(n<m){const mitte=ids.slice(1,-1);for(let i=mitte.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[mitte[i],mitte[j]]=[mitte[j],mitte[i]];}
+    const wahl=new Set(mitte.slice(0,Math.max(0,n-2)));ids=ids.filter((id,i)=>i===0||(i===m-1&&n>1)||wahl.has(id));}
+  return Array.from({length:n},(_,i)=>ids[i%ids.length]);}
+const trkFor=(nr,L)=>{const k=L&&L.kal;return k&&k.length?k[(nr-1)%k.length]:(ALT3[(nr-1)%ALT3.length]||'melbourne');},trkOrt=id=>C.TRKS&&C.TRKS[id]?C.TRKS[id].ort:'Melbourne';
+const LAV=STRK.reduce((s,id)=>s+((C.trkInfo&&C.trkInfo(id))||{len:5278}).len,0)/Math.max(1,STRK.length)/1000;
 function starten(){const L=CUR;if(!L||!istHost()||L.state==='fertig'||rennen())return;
-  const trk=trkFor(L.res.length+1);if(C.wechsle&&trk!==C.TRK.id){C.wechsle(trk,{a:'kar',m:MODUS,liga:L.solo?'':L.code,code:L.code,go:1});return;}
+  const trk=trkFor(L.res.length+1,L);if(C.wechsle&&trk!==C.TRK.id){C.wechsle(trk,{a:'kar',m:MODUS,liga:L.solo?'':L.code,code:L.code,go:1});return;}
   const i=L.teams.findIndex(t=>t.pid===PID);if(i>=0){L.teams[i]=spec(L.cls);fixNamen(L,i);}
   const on=[PID].concat(Object.keys(N.P).filter(k=>L.teams.some(t=>t.pid===k)));
   if(L.state==='offen')L.state='laeuft';L.ver++;ligaSpeichern(L);
@@ -362,7 +383,7 @@ function ansicht(){if(S.tab==='liga'){if(CUR&&!CUR.solo)return ligaAnsicht();S.t
         (K.lp>=k.lp?' <b>Lizenz erreicht.</b> '+(K.geld>=k.preis?'<button class="btn sm on" data-k="kauf" data-v="'+nx+'">'+k.n+'-Auto kaufen · '+mio(k.preis)+'</button>':'Für das Auto fehlen noch '+mio(k.preis-K.geld)+'.'):'')+'</p>':'<p class="hint">Alle Klassen freigeschaltet.</p>')+
       '<h4>Bilanz</h4><table class="res"><tr><td>Rennen</td><td>'+K.st.r+'</td></tr><tr><td>Siege</td><td>'+K.st.s+'</td></tr><tr><td>Podien</td><td>'+K.st.p+'</td></tr><tr><td>Meistertitel</td><td>'+K.st.ti+'</td></tr>'+(MODUS==='solo'?'<tr><td>Saisons</td><td>'+K.saisons.length+'</td></tr>':'')+'</table>'+
       (K.ziele.length?'<h4>Laufende Vereinbarungen</h4><div class="klog">'+K.ziele.map(z=>'<div><span>'+esc(z.txt)+' (noch '+Math.max(0,z.bis-K.st.r)+' Rennen)</span><b class="pos">+'+mio(z.bel)+'</b></div>').join('')+'</div>':'')+'</section>'+
-      '<section><h4>Letzte Buchungen</h4><div class="klog">'+(K.log.length?K.log.slice(0,14).map(l=>'<div><span>'+esc(l.t)+'</span><b class="'+(l.g<0?'neg':'pos')+'">'+(l.g>=0?'+':'')+mio(l.g)+(l.lp?' · '+(l.lp>0?'+':'')+l.lp+' LP':'')+'</b></div>').join(''):'<p class="hint">Noch keine Rennen gefahren.</p>')+'</div></section>'+
+      '<section>'+streckenBilanz(K)+'<h4>Letzte Buchungen</h4><div class="klog">'+(K.log.length?K.log.slice(0,14).map(l=>'<div><span>'+esc(l.t)+'</span><b class="'+(l.g<0?'neg':'pos')+'">'+(l.g>=0?'+':'')+mio(l.g)+(l.lp?' · '+(l.lp>0?'+':'')+l.lp+' LP':'')+'</b></div>').join(''):'<p class="hint">Noch keine Rennen gefahren.</p>')+'</div></section>'+
       '<section><h4>So funktioniert es</h4><p class="hint">Du startest in GT4 mit '+mio(600000)+' und zwei Nachwuchsfahrern. '+(MODUS==='solo'?'Unter <b>Saison</b> fährst du eine Meisterschaft gegen neun KI-Teams. Die KI-Teams rüsten über den Winter auf, ihre Fahrer werden älter oder hören auf. ':'Unter <b>Ligen</b> fährst du eine Saison in einer Klasse mit Freunden: Einer legt die Liga an und schickt den Code, die anderen treten bei. Freie Plätze fahren KI-Teams. ')+
       'Pro Rennen gibt es Startgeld und Preisgeld je Platz, dafür kosten Betrieb, Gehälter und Ausfälle Geld. Mit dem Geld kaufst du Upgrades, bessere Fahrer und eine <b>Nachwuchs-Akademie</b>. '+
       'Fahrer entwickeln sich bis zu ihrem Höhepunkt und lassen danach nach, ihre <b>Laune</b> hängt an Ergebnissen und deinen Entscheidungen im <b>Posteingang</b>. '+
@@ -417,28 +438,39 @@ function ansicht(){if(S.tab==='liga'){if(CUR&&!CUR.solo)return ligaAnsicht();S.t
       '<section><h4>Neue Liga</h4><input class="inp" id="kname" maxlength="28" placeholder="Name" value="'+esc(nl.name||K.tn+' Cup')+'">'+
       '<h4>Klasse</h4><div class="chips">'+Object.keys(KL).map(k=>chip('nlc',k,nl.cls===k,KL[k].n,own.includes(k)?'':'nicht freigeschaltet',!own.includes(k))).join('')+'</div>'+
       '<h4>Rennen</h4><div class="chips">'+[3,5,8,10].map(n=>chip('nln',n,nl.n===n,n)).join('')+'</div>'+
-      '<h4>Runden je Rennen</h4><div class="chips">'+[3,5,8,12].map(n=>chip('nll',n,nl.laps===n,n,'≈ '+Math.round(n*5.278)+' km')).join('')+'</div>'+
+      '<h4>Runden je Rennen</h4><div class="chips">'+[3,5,8,12].map(n=>chip('nll',n,nl.laps===n,n,'≈ '+Math.round(n*LAV)+' km')).join('')+'</div>'+
       '<p class="hint">10 Teams mit je 2 Autos. Freie Plätze fahren KI-Teams. Bis zu 9 Freunde können vor dem ersten Rennen beitreten und ersetzen KI-Teams.</p>'+
       '<button class="btn big on" data-k="nlgo">Liga anlegen</button></section>';}
   zeig('<div class="md-in">'+kopf((MODUS==='solo'?'Solo-Karriere':'Mehrspieler-Karriere')+' · '+esc(K.tn),'GFL Teamchef · '+C.TRK.ort)+tabs()+'<div class="md-b'+mb+'">'+b+'</div>'+fuss()+'</div>');}
 function markt(){const K=kar();if(K.markt&&K.markt.r===K.st.r&&K.markt.v===2)return;const hc=hoechste(),[a,b]=KL[hc].ki,r=rng(hs(PID+':'+K.st.r)),u={};K.drv.forEach(d=>u[d.n]=1);
   K.markt={v:2,r:K.st.r,l:[0,1,2,3,4].map(i=>{const t=Math.min(95,Math.round(a-4+r()*(b-a+12))),k=Math.min(95,Math.round(a-4+r()*(b-a+12))),avg=(t+k)/2,age=Math.round(20+r()*13);
     return {n:zname(r,u),t,k,a:age,g:Math.round(25+r()*7),p:Math.min(97,Math.max(t,k)+Math.round((age<26?6:1)+r()*(age<26?16:6))),u:r()*2-1,ab:Math.max(5000,Math.round(Math.pow(Math.max(0,avg-38),2)*300*KL[hc].f/1000)*1000)};})};saveK();}
+// Bilanz je Strecke (Kalender-Reihenfolge): Rennen, Siege, Podien, bestes Ergebnis, schnellste Runde in der höchsten Klasse
+const rz=t=>{const m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(3).replace('.',',');};
+function streckenBilanz(K){const ids=STRK.filter(id=>K.trk[id]&&K.trk[id].r);if(!ids.length)return '';
+  return '<h4>Deine Strecken</h4><table class="res kstr"><tr><th>Strecke</th><th>Rennen</th><th>Siege</th><th>Podien</th><th>Bestes</th><th>Schnellste Runde</th></tr>'+ids.map(id=>{const T=K.trk[id],kl=Object.keys(T.bl||{}).sort((a,b)=>(KL[b]?KL[b].f:0)-(KL[a]?KL[a].f:0))[0];
+    return '<tr><td>'+esc(trkOrt(id))+'</td><td>'+T.r+'</td><td>'+T.s+'</td><td>'+T.p+'</td><td>'+(T.b<99?'P'+T.b:'–')+'</td><td>'+(kl?rz(T.bl[kl])+' <small class="hint">'+esc(KL[kl]?KL[kl].n:kl)+'</small>':'–')+'</td></tr>';}).join('')+'</table>';}
 function saisonAnsicht(){const K=kar(),L=K.saison?ligaLaden(K.saison):null;
   if(!L){const own=Object.keys(K.autos),sn=S.sn;if(!own.includes(sn.cls))sn.cls=hoechste();
     return '<section><h4>Neue Saison</h4>'+(K.saisons.length?'':'<p class="hint">Deine erste Saison. Neun KI-Teams warten. Ihre Fahrer und Autos bleiben von Saison zu Saison erhalten und entwickeln sich weiter.</p>')+
       '<h4>Klasse</h4><div class="chips">'+Object.keys(KL).map(k=>chip('snc',k,sn.cls===k,KL[k].n,own.includes(k)?'':'nicht freigeschaltet',!own.includes(k))).join('')+'</div>'+
-      '<h4>Rennen</h4><div class="chips">'+[5,8,10,12].map(n=>chip('snn',n,sn.n===n,n)).join('')+'</div>'+
-      '<h4>Runden je Rennen</h4><div class="chips">'+[3,5,8,12].map(n=>chip('snl',n,sn.laps===n,n,'≈ '+Math.round(n*5.278)+' km')).join('')+'</div>'+
+      '<h4>Rennen</h4><div class="chips">'+[4,6,8,10,12].map(n=>chip('snn',n,sn.n===n,n,n===STRK.length?'alle Strecken':'')).join('')+'</div>'+
+      '<h4>Kalender</h4><div class="chips">'+chip('ska','echt',sn.ka!=='zufall','Wie die Formel 1','Auftakt Melbourne, Finale Abu Dhabi')+chip('ska','zufall',sn.ka==='zufall','Zufällig','bunt gemischt')+'</div>'+
+      '<h4>Runden je Rennen</h4><div class="chips">'+[3,5,8,12].map(n=>chip('snl',n,sn.laps===n,n,'≈ '+Math.round(n*LAV)+' km')).join('')+'</div>'+
       '<button class="btn big on" data-k="sgo">Saison '+(K.saisons.length+1)+' starten</button></section>'+
-      '<section><h4>Bisherige Saisons</h4>'+(K.saisons.length?'<table class="res"><tr><th>Saison</th><th>Klasse</th><th>Platz</th><th>Meister</th></tr>'+K.saisons.slice().reverse().map(s=>'<tr><td>'+s.nr+'</td><td>'+KL[s.cls].n+'</td><td>'+s.pos+'</td><td>'+esc(s.m)+'<br><small class="hint">'+esc(s.mf)+'</small></td></tr>').join('')+'</table>':'<p class="hint">Noch keine.</p>')+'</section>';}
+      '<section><h4>Bisherige Saisons</h4>'+(K.saisons.length?'<table class="res"><tr><th>Saison</th><th>Klasse</th><th>Platz</th><th>Meister</th></tr>'+K.saisons.slice().reverse().map(s=>'<tr><td>'+s.nr+'</td><td>'+KL[s.cls].n+'</td><td>'+s.pos+(s.z?'<br><small class="hint">Ziel '+s.z+(s.pos<=s.z?', erreicht':', verfehlt')+'</small>':'')+'</td><td>'+esc(s.m)+'<br><small class="hint">'+esc(s.mf)+'</small></td></tr>').join('')+'</table>':'<p class="hint">Noch keine.</p>')+'</section>';}
   CUR=L;const tb=tabelle(L),nr=Math.min(L.n,L.res.length+1),lauf=rennen();
   const tw='<h4>Teamwertung</h4><table class="res">'+tb.T.map((t,i)=>'<tr class="'+(t.pid===PID?'me':'')+'"><td class="p">'+(i+1)+'</td><td><span class="bar" style="display:inline-block;width:4px;height:14px;background:'+t.col+';margin-right:7px;vertical-align:-2px"></span>'+esc(t.n)+'</td><td>'+t.p+'</td></tr>').join('')+'</table>';
   const dw='<h4>Fahrerwertung</h4>'+(tb.D.length?'<table class="res">'+tb.D.slice(0,20).map((d,i)=>'<tr class="'+(L.teams[d.ti]&&L.teams[d.ti].pid===PID?'me':'')+'"><td class="p">'+(i+1)+'</td><td>'+esc(d.n)+'<br><small class="hint">'+esc(L.teams[d.ti]?L.teams[d.ti].n:'')+'</small></td><td>'+d.p+'</td></tr>').join('')+'</table>':'<p class="hint">Noch kein Rennen gefahren.</p>');
-  const rr='<h4>Kalender</h4><div class="klog">'+Array.from({length:L.n},(_,i)=>{const r=L.res[i],w=r&&r.c[0];return '<div><span>Rennen '+(i+1)+' · '+trkOrt(trkFor(i+1))+' · '+L.laps+' Runden</span><b>'+(w?esc(w[2]):i===L.res.length&&lauf?'läuft':'—')+'</b></div>';}).join('')+'</div>';
+  const ti=L.teams.findIndex(t=>t.pid===PID),svg=id=>C.trkSvg?C.trkSvg(id,'tsvg mini'):'';
+  const rr='<h4>Kalender</h4><div class="klog kkal">'+Array.from({length:L.n},(_,i)=>{const r=L.res[i],w=r&&r.c[0],id=(r&&r.trk)||trkFor(i+1,L),me=r?r.c.filter(x=>x[0]===ti&&!x[6]).sort((a,b)=>a[3]-b[3])[0]:null;
+    return '<div class="'+(i===L.res.length?'nx':'')+'">'+svg(id)+'<span>'+(i+1)+' · '+esc(trkOrt(id))+(C.TRKS[id]?' <small class="hint">'+C.TRKS[id].land+'</small>':'')+'</span><b>'+(w?esc(w[2])+(me?' <small class="hint">· du P'+me[3]+'</small>':''):i===L.res.length&&lauf?'läuft':'—')+'</b></div>';}).join('')+'</div>';
+  const nid=trkFor(nr,L),NI=(C.trkInfo&&C.trkInfo(nid))||{},z=L.ziel,pz=ti>=0?tb.T.findIndex(t=>t.i===ti)+1:0;
+  const vor=L.state==='fertig'?'':'<div class="knext">'+(C.trkSvg?C.trkSvg(nid,'tsvg'):'')+'<div><small class="hint">Rennen '+nr+' von '+L.n+'</small><b>'+esc(C.TRKS[nid]?C.TRKS[nid].name:trkOrt(nid))+'</b><small class="hint">'+esc(trkOrt(nid))+' · '+(NI.len?C.kmT(NI.len)+' · '+L.laps+' Runden ≈ '+Math.round(NI.len*L.laps/1000)+' km · '+NI.txt:L.laps+' Runden')+'</small></div></div>';
+  const zl=z?'<p class="kziel">Ziel des Vorstands: <b>Platz '+z.pos+' oder besser</b> in der Teamwertung'+(L.res.length?' · jetzt Platz '+pz:'')+' · Prämie '+mio(z.bel)+' und '+z.lp+' LP</p>':'';
   const akt=lauf?'<p class="hint">Rennen '+nr+' läuft.</p>':'<button class="btn big on" data-k="start">Rennen '+nr+' von '+L.n+' starten</button>';
   const gegner='<h4>Gegner</h4><table class="res">'+L.teams.filter(t=>!t.pid).map(t=>'<tr><td><span class="bar" style="display:inline-block;width:4px;height:14px;background:'+t.col+';margin-right:7px;vertical-align:-2px"></span><b>'+esc(t.n)+'</b><br><small class="hint">'+t.drv.map(d=>esc(d.n)).join(', ')+'</small></td><td><small class="hint">'+['mo','ae','bx'].map(k=>UPN[k][0]+' '+(t.up?t.up[k]|0:0)).join('<br>')+'</small></td></tr>').join('')+'</table>';
-  return '<section><p class="kbig">'+esc(L.name)+'</p><div class="kakt">'+akt+'</div>'+rr+gegner+'</section><section>'+tw+'</section><section>'+dw+'</section>';}
+  return '<section><p class="kbig">'+esc(L.name)+'</p>'+zl+vor+'<div class="kakt">'+akt+'</div>'+rr+gegner+'</section><section>'+tw+'</section><section>'+dw+'</section>';}
 function ligaAnsicht(){const L=CUR,K=kar();
   if(!L.teams)return zeig('<div class="md-in">'+kopf('Liga '+L.code,'Verbinde …')+'<div class="md-b k1"><section><p class="hint">'+(N.err?esc(N.err):N.joined?'Warte auf den Gastgeber dieser Liga. Er muss das Spiel gerade geöffnet haben.':'Verbinde mit dem Server …')+'</p></section></div>'+fuss('<button class="btn big" data-k="tab" data-v="ligen">Zurück</button>')+'</div>');
   const tb=tabelle(L),on=k=>k===PID||!!N.P[k],mi=L.teams.findIndex(t=>t.pid===PID),lauf=rennen(),nr=Math.min(L.n,L.res.length+1),hostOn=on(L.host);
@@ -497,8 +529,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b
   else if(k==='jweg'){const j=K.aka.j[+v];if(!j||!confirm(j.n+' aus der Akademie entlassen?'))return;K.aka.j.splice(+v,1);}
   else if(k==='jhoch'){const [i,s]=v.split(':').map(Number),j=K.aka.j[i];if(!j||!K.drv[s])return;if(!confirm(j.n+' ins Renncockpit befördern? '+K.drv[s].n+' verlässt dafür das Team.'))return;
     const alt=K.drv[s];K.drv[s]={n:j.n,t:j.t,k:j.k,xp:0,a:j.a,g:Math.round(24+Math.random()*7),l:80,f:'b',p:j.p};K.aka.j.splice(i,1);post(K,'n','Beförderung',j.n+' steigt aus der Akademie ins Renncockpit auf. '+alt.n+' verlässt das Team.');}
-  else if(k==='snc'){S.sn.cls=v;return ansicht();}else if(k==='snn'){S.sn.n=+v;return ansicht();}else if(k==='snl'){S.sn.laps=+v;return ansicht();}
-  else if(k==='sgo'){if(K.saison)return;neueSaison({cls:S.sn.cls,n:S.sn.n,laps:S.sn.laps});S.tab='saison';return ansicht();}
+  else if(k==='snc'){S.sn.cls=v;return ansicht();}else if(k==='snn'){S.sn.n=+v;return ansicht();}else if(k==='snl'){S.sn.laps=+v;return ansicht();}else if(k==='ska'){S.sn.ka=v;return ansicht();}
+  else if(k==='sgo'){if(K.saison)return;neueSaison({cls:S.sn.cls,n:S.sn.n,laps:S.sn.laps,ka:S.sn.ka||'echt'});S.tab='saison';return ansicht();}
   else if(k==='nlc'){S.nl.cls=v;return ansicht();}else if(k==='nln'){S.nl.n=+v;return ansicht();}else if(k==='nll'){S.nl.laps=+v;return ansicht();}
   else if(k==='nlgo'){const nm=($('#kname').value||'').trim()||K.tn+' Cup';S.nl.name='';const L=neueLiga({name:nm.slice(0,28),cls:S.nl.cls,n:S.nl.n,laps:S.nl.laps});return oeffneLiga(L.code);}
   else if(k==='join')return oeffneLiga($('#kcode').value);
