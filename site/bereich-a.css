@@ -1,0 +1,50 @@
+/* GFL Mein Bereich und Grand Casino im Look der Hauptseite (Pitwall): gleiche Kopfleiste, dunkles Glas, Rot */
+:root{--bg:#07080b;--panel:#0f1117;--panel-2:#171a23;--line:#242833;--fg:#f3f4f6;--muted:#a7adbb;--dim:#5b6170;--red:#e10600;--hover:#161922}
+body{background:radial-gradient(1400px 700px at 85% -12%,rgba(225,6,0,.13),transparent 60%),var(--bg);background-attachment:fixed}
+
+/* Kopfleiste wie auf der Hauptseite */
+header.top{background:rgba(7,8,11,.76);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,.08)}
+header.top .top-in{max-width:none;min-height:66px;padding:0 28px;gap:20px;flex-wrap:nowrap}
+header.top .brand{gap:12px;flex:none;text-decoration:none}
+header.top .brand img{width:auto;height:30px}
+.brand-t{font:700 15px var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.gnav{display:flex;gap:2px;margin:0 auto;overflow-x:auto;scrollbar-width:none;min-width:0}
+.gnav::-webkit-scrollbar{display:none}
+.gnav a{display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:10px;font:600 15px var(--f-body);color:var(--muted);text-decoration:none;position:relative;white-space:nowrap;transition:color .2s,background .2s}
+.gnav a:hover{color:var(--fg);background:rgba(255,255,255,.05)}
+.gnav a.on{color:var(--fg)}
+.gnav a.on::after{content:'';position:absolute;left:13px;right:13px;bottom:-14px;height:3px;border-radius:3px;background:var(--red);box-shadow:0 0 14px var(--red)}
+.gic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.gnav a.g-mb .gic{color:#c4b5fd}.gnav a.g-cz .gic{color:#34d399}
+header.top .hud{margin-left:0;flex:none}
+.me-chip{border-color:rgba(255,255,255,.1)!important;background:#171a23!important}
+.me-chip:hover{border-color:rgba(255,255,255,.28)!important}
+.me-chip em{color:#c4b5fd}
+
+/* Reiter von Mein Bereich: runde Knöpfe statt Unterstrich */
+.pnav,body.cz-on .pnav{background:rgba(9,10,14,.92);border-top:1px solid rgba(255,255,255,.06)}
+.pnav-in{padding:8px 16px;gap:6px}
+.pnav-t{font:800 12px var(--f-display);letter-spacing:.18em;color:#c4b5fd}
+.pnav button{border:1px solid transparent;border-radius:99px;padding:7px 15px;font:600 14.5px var(--f-body);text-transform:none;letter-spacing:0;color:var(--muted);transition:background .2s,color .2s,border-color .2s}
+.pnav button:hover{background:rgba(255,255,255,.06);color:var(--fg)}
+.pnav button.on{background:var(--red);border-color:transparent;color:#fff;box-shadow:0 8px 22px -10px var(--red)}
+.pnav button.pn-cz{color:#6ee7b7}.pnav button.pn-cz.on{background:#059669;color:#fff;box-shadow:0 8px 22px -10px #10b981}
+.pnav button svg{opacity:.85}
+
+/* Flächen etwas weicher */
+.panel{border-radius:16px;border-color:rgba(255,255,255,.07)}
+.btn{border-radius:10px}
+
+@media (min-width:901px) and (max-width:1320px){.brand-t{display:none}header.top .top-in{gap:12px;padding:0 18px}.gnav a{padding:9px 10px;font-size:14px}}
+@media (min-width:901px) and (max-width:1100px){.gnav a .gic{display:none}}
+@media (max-width:900px){
+ header.top .top-in{flex-wrap:wrap!important;min-height:0;padding:8px 10px 0;gap:6px 10px}
+ header.top .hud{margin-left:auto;width:auto;flex:0 1 auto;min-width:0}
+ .brand-t{display:none}
+ .gnav{order:3;flex:1 1 100%;margin:0 -10px;padding:0 6px;justify-content:space-between;border-top:1px solid rgba(255,255,255,.06)}
+ .gnav a{padding:11px 10px}.gnav a span{display:none}.gnav a .gic{width:21px;height:21px}.gnav a.on::after{left:8px;right:8px;bottom:0}
+ .pnav-in{padding:6px 10px}.pnav button{padding:6px 12px;font-size:13.5px}
+}
+@media (min-width:901px) and (max-width:1700px){.brand-t{display:none}}
+@media (min-width:901px) and (max-width:1500px){.gnav a{padding:9px 9px;gap:6px;font-size:14px}.gnav a.on::after{left:9px;right:9px}}
+@media (min-width:901px) and (max-width:1250px){.gnav a .gic{display:none}}
