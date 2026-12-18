@@ -3,6 +3,75 @@
   "takt": 2,
   "ausgaben": [
     {
+      "id": "bf11",
+      "no": 11,
+      "date": "2026-12-18",
+      "ha": "FABIO GEGEN DEN REST,",
+      "hb": "DAS FINALWOCHENENDE BEGINNT!",
+      "sub": "Heute Barcelona, morgen Spa, Sonntag Mexiko: Drei Rennen in drei Tagen entscheiden die Mini-Saison. Und der Kalender für Saison 2 ist da, mit zwei alten Bekannten aus unserer Gerüchteküche.",
+      "intro": "Diese Ausgabe kommt einen Tag später als geplant, dafür pünktlich zum Start des zweiten Wochenendes. Seit Miami ist auf der Strecke nichts passiert, im Fahrerlager dafür umso mehr gerechnet. Fabio führt mit 20 Punkten, die Konkurrenz hat drei Rennen Zeit, um ihn einzufangen. Hier ist alles, was ihr vor dem Start in Barcelona wissen müsst.",
+      "items": [
+        {
+          "tag": "BESTÄTIGT",
+          "h": "Die Lage vor dem Finalwochenende",
+          "t": "Fabio führt mit 82 Punkten vor JokerFinn06 mit 62 und Jonas mit 52. Dahinter folgen DON-FUCHSER88 mit 46, Crashturtle2000 mit 38, Max mit 33 und rpd mit 32. Drei Rennen sind noch offen. Meister werden kann Fabio frühestens morgen in Spa, und auch das nur, wenn er heute in Barcelona alles abräumt und Joker leer ausgeht."
+        },
+        {
+          "tag": "HEISS",
+          "h": "Joker braucht eine Antwort, und zwar heute",
+          "t": "JokerFinn06 war in allen drei Rennen in den Punkten, aber Fabio hat jedes Mal gewonnen. Zwanzig Punkte Rückstand sind bei drei Rennen machbar, nur muss die Serie heute reißen. Im Fahrerlager heißt es, Joker habe sich für Barcelona voll aufs Qualifying konzentriert. Bestätigt ist das nicht, aber es wäre die richtige Idee."
+        },
+        {
+          "tag": "GERÜCHT",
+          "h": "Vipex will mehr als einen Podestplatz",
+          "t": "Nach Platz 2 bei seinem Debüt in Miami steht Vipex mit 23 Punkten auf Rang 8, obwohl er nur ein Rennen gefahren ist. Wenn er alle drei Rennen am Wochenende bestreitet, könnte er bis in die Top 5 klettern. Es heißt, einige Teams hätten sich seinen Namen schon für Saison 2 notiert."
+        },
+        {
+          "tag": "THEORIE",
+          "h": "Max und die Safety-Car-Regeln",
+          "t": "In Miami kosteten Max zwei Durchfahrtsstrafen unter Safety-Car und VSC wohl das Podium, sein Speed reichte für die drittschnellste Runde. Unsere Theorie: Fährt er an diesem Wochenende ohne Strafen, gehört er wieder nach vorne. Für ihn geht es auch um seinen Marktwert, der nach Miami auf 24 Millionen gefallen ist."
+        },
+        {
+          "tag": "BESTÄTIGT",
+          "h": "Der Kalender für Saison 2 steht",
+          "t": "Die Ligaleitung hat 14 Grands Prix für Saison 2 eingetragen. Los geht es am 10. Januar in Melbourne, das Finale steigt am 14. März in Abu Dhabi. Neu im Vergleich zu Saison 1 sind Jeddah, Monaco, der Hungaroring, Austin und Mexiko-Stadt. Barcelona, Silverstone und Las Vegas fehlen, für Barcelona ist das heutige Rennen also vorerst das letzte in der Liga."
+        },
+        {
+          "tag": "BESTÄTIGT",
+          "h": "Monaco kommt, Suzuka und Baku nicht",
+          "t": "In unserer ersten Ausgabe hatten wir Monaco, Suzuka, Baku, Silverstone und Las Vegas als mögliche neue Strecken genannt. Monaco ist tatsächlich dabei, am 31. Januar wird es eng zwischen den Leitplanken. Suzuka und Baku stehen nicht im Kalender, und Silverstone und Las Vegas fallen nach ihrem Sprint-Auftritt in Saison 1 wieder raus."
+        },
+        {
+          "tag": "GERÜCHT",
+          "h": "Wer bekommt den zweiten Mercedes-Platz?",
+          "t": "Für Saison 2 sind bisher zehn Fahrer fest einem Team zugeteilt. Bei Mercedes steht nur Max fest, bei Alpine nur Luca, McLaren, Williams, Aston Martin und Kick Sauber haben noch gar keinen bestätigten Fahrer. Fabio, Jonas, Vipex und rpd sind in der Mini-Saison noch ohne Team unterwegs. Im Fahrerlager glaubt niemand, dass das nach diesem Wochenende so bleibt."
+        }
+      ],
+      "strecken": [
+        {
+          "tag": "AUSBLICK",
+          "n": "Barcelona (heute, 18.12.)",
+          "t": "4,657 km, 14 Kurven, im Uhrzeigersinn. Die beste Überholchance gibt es mit DRS am Ende der Start-Ziel-Geraden in Kurve 1, eine zweite beim Anbremsen der Haarnadel in Kurve 10. Die schnelle letzte Kurve entscheidet, wer mit Windschatten auf die Gerade kommt."
+        },
+        {
+          "tag": "AUSBLICK",
+          "n": "Spa-Francorchamps (Samstag, 19.12.)",
+          "t": "7,004 km, 19 Kurven, im Uhrzeigersinn. Nach La Source geht es bergab durch Eau Rouge und Raidillon auf die Kemmel-Gerade, in Les Combes wird am meisten überholt. Hier kann Fabio frühestens Meister werden."
+        },
+        {
+          "tag": "FINALE",
+          "n": "Mexiko-Stadt (Sonntag, 20.12.)",
+          "t": "4,304 km, 17 Kurven, im Uhrzeigersinn und auf rund 2.200 Metern Höhe. Die dünne Luft kostet Abtrieb, auf der langen Geraden zu Kurve 1 wird gebremst und überholt. Am Ende geht es durch das Stadion, wo die Mini-Saison entschieden wird."
+        },
+        {
+          "tag": "SAISON 2",
+          "n": "Jeddah Corniche Circuit (17.01.2027)",
+          "t": "6,174 km, 27 Kurven, gegen den Uhrzeigersinn: der schnellste Stadtkurs im Kalender. Schnelle Kurven zwischen Mauern, kaum Auslaufzonen, überholt wird vor allem beim Anbremsen von Kurve 1 und in der Haarnadel Kurve 27. Ein Fehler, und das Rennen ist vorbei."
+        }
+      ],
+      "fz": "Fabio hat es selbst in der Hand, die anderen brauchen ein perfektes Wochenende und ein bisschen Glück. Drei Rennen in drei Tagen, dazu ein neuer Kalender mit Monaco und Jeddah: Langweilig wird es in der GFL nicht. Der nächste Paddock Magazin kommt am 19.12."
+    },
+    {
       "id": "bf10",
       "no": 10,
       "date": "2026-12-15",
