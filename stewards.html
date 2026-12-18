@@ -2499,7 +2499,7 @@ function sprintEditor(s,r,list,posOpts,teamOpts){
   sp.forEach(function(x){if(x.p&&!x.s)count[x.p]=(count[x.p]||0)+1;});
   Object.keys(count).forEach(function(p){if(count[p]>1)warn.push('P'+p+' ist '+count[p]+'-mal vergeben.');});
   var sv=sprintVenue(r),gi='';if(sv.own)GP.forEach(function(g,i){if(gi===''&&g[2]===sv.track&&g[1]===sv.name)gi=i;});
-  var hv='<label class="f sp-gp">Strecke des Sprints<select id="sp-gp" data-f="sp-gp">'+opts([['','Gleiche Strecke wie das Rennen ('+(r.track||r.name)+')']].concat(GP.map(function(g,i){return [i,gpLabel(g,i)];})),gi)+'</select></label>';
+  var hv='<label class="f sp-gp">Strecke des Sprints<select id="sp-gp" data-f="sp-gp">'+opts([['','Gleiche Strecke wie das Rennen ('+(r.track||r.name)+')']].concat(GP.map(function(g,i){return [i,gpLabel(g,i)];})),gi)+'</select></label>'+'<label class="f sp-gp">Datum des Sprints<input type="date" id="sp-date" data-f="sp-date" value="'+esc((r.sprint&&r.sprint.date)||r.date||'')+'"></label>';
   var h=hv+'<p>Sprint-Ergebnis eintragen. Der Sprint gibt '+esc(sprintInfo(s))+'. Das lässt sich bei der Saison ändern. Dazu kommt der Anwesenheitspunkt fürs Dabeibleiben bis zum Ende. Pole, schnellste Runde, sauberster Fahrer, Überholungen und Driver of the Day gibt es nur im Hauptrennen.</p>';
   if(warn.length) h+='<p class="warn">'+warn.map(esc).join(' ')+'</p>';
   h+='<div class="tbl-wrap"><table class="res"><thead><tr><th>Fahrer</th><th>Platz</th><th>Status</th><th>Team im Sprint</th><th>Zeit / Abstand</th><th class="c" title="Bis zum Ende dabei (auch nach DNF)">Anwes.</th><th class="num">Pkt</th></tr></thead><tbody>';
@@ -2633,7 +2633,8 @@ function applyField(f,el){
       case 'sp-team':if(sprintRes(r,id))sprintRes(r,id).t=v;break;
       case 'sp-tm':{var sx=sprintRes(r,id);if(sx){if(v.trim())sx.tm=v.trim();else delete sx.tm;}break;}
       case 'sp-attend':{var sa=sprintRes(r,id);if(sa){if(v)delete sa.a;else sa.a=false;}break;}
-      case 'sp-gp':if(r.sprint){if(v===''){['name','track','flag','short'].forEach(function(k){delete r.sprint[k];});}else{var g3=GP[+v];r.sprint.name=g3[1];r.sprint.track=g3[2];r.sprint.flag=g3[0];r.sprint.short=g3[3];}}break;
+      case 'sp-date':if(r.sprint){if(/^\d{4}-\d\d-\d\d$/.test(v)&&v!==r.date)r.sprint.date=v;else delete r.sprint.date;}break;
+    case 'sp-gp':if(r.sprint){if(v===''){['name','track','flag','short'].forEach(function(k){delete r.sprint[k];});}else{var g3=GP[+v];r.sprint.name=g3[1];r.sprint.track=g3[2];r.sprint.flag=g3[0];r.sprint.short=g3[3];}}break;
     }
     ['pole','fl','dotd','ot','clean'].forEach(function(k){if(!r[k])delete r[k];});
   }

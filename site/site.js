@@ -84,7 +84,8 @@ function model(DATA,BEW,MWJ,GER,ZEI){
  const TRK=window.STRECKEN||{},byN={};for(const k in TRK)byN[TRK[k].n[0].toLowerCase()]=k;
  const tkOf=(track,short)=>{const t=String(track||'').toLowerCase();if(byN[t])return byN[t];for(const n in byN)if(t&&(t.includes(n)||n.includes(t)))return byN[n];const s=String(short||'').toLowerCase();return TRK[s]?s:({emi:'imo'}[s]||'')};
  const mres=a=>(a||[]).map(x=>[x.d,x.t||'',+x.p||0,x.tm||'',x.s||'',x.bl||'']).sort((a,b)=>(RES_O[a[4]]-RES_O[b[4]])||((a[2]||99)-(b[2]||99)));
- const spDate=r=>{const m=String(r.dateLabel||'').match(/(\d+)\.\s*[–-]\s*(\d+)\./);if(!m||!r.date)return r.date;const day=+r.date.slice(8,10);if(day===+m[2]&&+m[1]!==+m[2]){const d=new Date(r.date+'T12:00:00');d.setDate(d.getDate()-1);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}return r.date};
+ /* Sprint am eigenen Tag (sprint.date), sonst am Tag des Rennens */
+ const spDate=r=>(r.sprint&&/^\d{4}-\d\d-\d\d$/.test(r.sprint.date||''))?r.sprint.date:r.date;
  const seasons=DATA.seasons.filter(s=>!s.demo),stand={};
  const out=seasons.map(s=>{stand[s.id]=calc(s);const S={id:s.id,name:s.name,note:s.note||'',points:s.points,noTeams:!!s.noTeams,raw:s,
   teams:Object.fromEntries(s.teams.map(t=>[t.id,[t.name,t.color]])),drivers:Object.fromEntries(s.drivers.map(d=>[d.id,[d.name,d.team||'',d.role||'',d.nat||'de',d.active!==false]])),races:[]};
@@ -93,6 +94,7 @@ function model(DATA,BEW,MWJ,GER,ZEI){
     tk:tkOf(own?p.track:r.track,own?p.short:r.short),date:spDate(r),res:mres(p.results)}))}
    S.races.push(Object.assign({},base,{id:r.id,name:r.name,short:r.short||'',flag:r.flag||'',track:r.track||'',tk:tkOf(r.track,r.short),date:r.date,full:!!r.full,hasSp:!!r.sprint,laps:+r.laps||0,
     res:mres(r.results),pole:r.pole||'',fl:r.fl||'',dotd:r.dotd||'',ot:r.ot||'',clean:r.clean||'',poleTime:r.poleTime||'',flTime:r.flTime||'',quali:(r.quali||[]).map(q=>[q.d,+q.p||0,q.tm||''])}))});
+  S.races.sort((a,b)=>String(a.date||'9').localeCompare(String(b.date||'9'))||((b.sp?1:0)-(a.sp?1:0)));
   return S});
  /* Marktwerte */
  const M=MWJ||{fahrer:[],verlauf:{}};
@@ -321,7 +323,7 @@ function s2Empty(sid){const S=SE[sid],by={};Object.entries(S.drivers).forEach(([
 
 /* ---------- Kalender ---------- */
 const KS={s:NEXT.sid};
-function pgKalender(){const ss=ORDER.slice().reverse();return head('Kalender','Rennkalender','Alle Rennwochenenden mit Strecken, Startzeiten und Ergebnissen. Sprints stehen am Tag vor dem Hauptrennen. Klick auf ein Rennen für Vorschau oder Ergebnis.','mia_a')+
+function pgKalender(){const ss=ORDER.slice().reverse();return head('Kalender','Rennkalender','Alle Rennwochenenden mit Strecken, Startzeiten und Ergebnissen. Sprints fahren an dem Tag, an dem ihre Strecke in der Reihenfolge des F1-Kalenders dran ist. Klick auf ein Rennen für Vorschau oder Ergebnis.','mia_a')+
  `<section class="wrap"><div class="bar">${seg('ks',ss.map(s=>[s,esc(SE[s].name)]),KS.s)}<span class="bar-i" id="ks-i"></span></div><div id="kal"></div></section>`}
 function kalRender(){const el=$('#kal');if(!el)return;const s=SE[KS.s],w={};s.races.forEach(r=>(w[r.we]=w[r.we]||[]).push(r));
  $('#ks-i').innerHTML=`${ic('flag')}${s.mains} Rennen${s.sprints?' · '+s.sprints+' Sprints':''} · ${Object.keys(w).length} Wochenenden${s.note?' · '+esc(s.note):''}${s.races.some(r=>!r.time&&!done(r))?' · Start jeweils 20:00 Uhr, wenn nicht anders angegeben':''}`;
