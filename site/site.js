@@ -152,7 +152,9 @@ const sTeam=(sid,id)=>{const d=SE[sid]&&SE[sid].drivers[id];return d&&d[1]||''};
 const ORDER=G.seasons.map(s=>s.id).sort((a,b)=>{const f=x=>(SE[x].races[0]||{}).date||'9999';return f(a)<f(b)?-1:1});
 const LATEST=ORDER.slice().reverse();
 const dTeam=id=>{for(const sid of LATEST){const t=sTeam(sid,id);if(t)return t}return''};
-const role=id=>{for(const sid of LATEST){const d=SE[sid].drivers[id];if(d&&d[2])return d[2]}return''};
+/* Rolle wie im Stewards-Büro: maßgeblich ist die aktuelle Saison; jeder aktive Fahrer, der nicht Ersatzfahrer ist, ist Stammfahrer */
+const CURS=LATEST.find(sid=>Object.keys(SE[sid].drivers).length)||LATEST[0];
+const role=id=>{const d=SE[CURS]&&SE[CURS].drivers[id];if(!d||!d[4])return'';return d[2]==='ersatz'?'ersatz':'stamm'};
 const roleTxt=id=>({stamm:'Stammfahrer',ersatz:'Ersatzfahrer'})[role(id)]||'Gastfahrer';
 G.seasons.forEach(s=>{let n=0;s.races.forEach(r=>{r.sid=s.id;r.key=s.id+'/'+r.id;if(!r.sp)r.n=++n});s.mains=n;s.sprints=s.races.filter(r=>r.sp).length});
 const RK={};G.seasons.forEach(s=>s.races.forEach(r=>RK[r.key]=r));
