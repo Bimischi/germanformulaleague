@@ -104,8 +104,8 @@ function model(DATA,BEW,MWJ,GER,ZEI){
  const bew={stand:'',skala:[],niv:[],f:[]};
  if(BEW){bew.stand=BEW.stand||'';bew.skala=(BEW.skala||[]).map(x=>[x.k,x.name,x.max,x.info||'']);bew.niv=(BEW.niveaus||[]).map(x=>[x.t,x.name,x.ab]);
   (BEW.fahrer||[]).forEach(f=>{const rr=(f.rennen||[]).filter(r=>['tempo','rv','kon','sau'].every(k=>typeof r[k]==='number'));if(!rr.length)return;
-   const a={};['tempo','rv','kon','sau'].forEach(k=>a[k]=Math.round(rr.reduce((s,r)=>s+r[k],0)/rr.length*10)/10);
-   bew.f.push({id:f.id,sc:Math.round((a.tempo+a.rv+a.kon+a.sau)*10)/10,n:rr.length,a,k:(f.gesamt&&f.gesamt.kritik)||'',r:rr.map(r=>[r.s||'',r.r||'',r.tempo+r.rv+r.kon+r.sau,r.kurz||''])})});
+   const a={};['tempo','rv','kon','sau'].forEach(k=>a[k]=Math.round(rr.reduce((s,r)=>s+r[k],0)/rr.length));
+   bew.f.push({id:f.id,sc:a.tempo+a.rv+a.kon+a.sau,n:rr.length,a,k:(f.gesamt&&f.gesamt.kritik)||'',r:rr.map(r=>[r.s||'',r.r||'',r.tempo+r.rv+r.kon+r.sau,r.kurz||''])})});
   bew.f.sort((a,b)=>b.sc-a.sc)}
  /* News: Paddock Magazin, Racing News (TikTok), Rennberichte */
  const today=isoToday(),news=[];
@@ -130,7 +130,7 @@ function model(DATA,BEW,MWJ,GER,ZEI){
   ['yt','YouTube','thewhiteepic','https://www.youtube.com/@thewhiteepic','Kanal von The_White_Epic'],
   ['yt','YouTube','m_w0609','https://www.youtube.com/@m_w0609','Kanal']];
  const pen={};seasons.forEach(s=>pen[s.id]=(s.penalties||[]).map(p=>[p.d||'',p.r||'',p.p??1,p.lap||'',p.why||'']));
- return{seasons:out,stand,raw:DATA,tracks:TRK,mw,bew,news,links:LINKS,kofi:'https://ko-fi.com/germanformulaleague',pen,penRules:DATA.penaltyRules||{},impressum:DATA.impressum||{}};
+ return{seasons:out,stand,raw:DATA,bewRaw:BEW||null,mwRaw:MWJ||null,tracks:TRK,mw,bew,news,links:LINKS,kofi:'https://ko-fi.com/germanformulaleague',pen,penRules:DATA.penaltyRules||{},impressum:DATA.impressum||{}};
 }
 
 /* ---------- Start ---------- */
@@ -293,7 +293,7 @@ function startA(){const r=NEXT,t=TK(r.tk),tp=SRs(CUR).slice(0,10),L=tp[0],d=rt(r
  ${S2?`<div class="b b-s2 tilt"><span class="tag">Saison 2 · ab ${dlong(new Date(S2T))} ${new Date(S2T).getFullYear()}</span><h3>${S2T>Date.now()?`Start in <b data-days="${S2T}">0</b> Tagen`:'Läuft'}</h3><p>${S2.mains} Rennen und ${S2.sprints} Sprints an ${new Set(S2.races.map(x=>x.we)).size} Wochenenden.</p><div class="s2dots">${S2.races.map(x=>`<i data-race="${x.key}" class="${x.sp?'spr':''}" title="${esc(gp(x))} · ${dd(rt(x))}">${esc(x.short)}</i>`).join('')}</div><a class="lnk" href="#kalender/s2">Zum Kalender ${ic('arrow')}</a></div>`:''}
  ${s1c?`<a class="b b-ch tilt" href="#fahrer/${s1c.id}"><img src="${BI('t_wdc')}" alt=""><div><span class="tag">Weltmeister Saison 1</span><h3>${esc(nm(s1c.id))}</h3><p>${fP(s1c.pts)} Punkte · ${s1c.w} Siege · ${s1c.pod} Podien${s1t?' · Konstrukteure: '+esc(tn(s1t.id)):''}</p></div></a>`:''}
  <a class="b b-me tilt" href="${BER(b.me?'acc':'')}"><span class="tag">Mein Bereich</span>${b.me?`<h3>${b.cash!=null?mio(b.cash):esc(b.me)}</h3><p>Kontostand von ${esc(b.me)} · Spielgeld</p>`:`<h3>Als Fahrer anmelden</h3><p>Konto, Börse, Trophäen, Villen und Autos. Nur Spielgeld.</p>`}<div class="me-q">${[['shop','Shop','cart'],['mkt','Börse','chart'],['home','Zuhause','home'],['hub','Trophäen','trophy']].map(([k,t,i])=>`<span>${ic(i)}${t}</span>`).join('')}</div></a>
- ${topB.length?`<a class="b b-bw tilt" href="#bewertung"><span class="tag">Fahrer-Bewertung · Top 3</span><div class="bw3">${topB.map((f,i)=>`<div style="--tc:${tc(dTeam(f.id))}">${ring(f.sc,fN(f.sc,1))}<b>${esc(nm(f.id))}</b><small>${esc(tierOf(f.sc)[1])}</small></div>`).join('')}</div><span class="lnk">Alle Bewertungen ${ic('arrow')}</span></a>`:''}
+ ${topB.length?`<a class="b b-bw tilt" href="#bewertung"><span class="tag">Fahrer-Bewertung · Top 3</span><div class="bw3">${topB.map((f,i)=>`<div style="--tc:${tc(dTeam(f.id))}">${ring(f.sc,fN(f.sc))}<b>${esc(nm(f.id))}</b><small>${esc(tierOf(f.sc)[1])}</small></div>`).join('')}</div><span class="lnk">Alle Bewertungen ${ic('arrow')}</span></a>`:''}
  ${movers.length?`<a class="b b-mv tilt" href="#markt"><span class="tag">Marktwerte · Gewinner</span>${movers.slice(0,4).map(x=>`<div class="mv" style="--tc:${tc(dTeam(x.id))}">${av(x.id,'sm')}<span>${esc(nm(x.id))}</span><em class="up">+${fN(x.d,1)}</em><b>${fN(x.w,1)} Mio.</b></div>`).join('')}<span class="lnk">Zum Fahrermarkt ${ic('arrow')}</span></a>`:''}
  ${rm.length?`<a class="b b-rm tilt" href="roadmap/GFL_Roadmap.webp" target="_blank" rel="noopener"><span class="tag">Roadmap · bis Ende Saison 2</span><h3>Was als Nächstes kommt</h3><ol>${rm.map(x=>`<li><b>${x[0].slice(8,10)}.${x[0].slice(5,7)}.</b><span>${esc(x[1])}</span></li>`).join('')}</ol><span class="lnk">Ganze Roadmap ${ic('ext')}</span></a>`:''}
  <div class="b b-so"><span class="tag">Community</span><h3>Sei dabei</h3><div class="so-q">${G.links.slice(0,3).map(([k,p,h,u])=>`<a class="s-${k}" href="${u}" target="_blank" rel="noopener">${ic({yt:'play',tt:'play',dc:'chat',tw:'live'}[k])}<span>${p}<small>${esc(h)}</small></span></a>`).join('')}<a class="s-kf" href="#support">${ic('heart')}<span>Ko-fi<small>Liga unterstützen</small></span></a></div></div>
@@ -464,7 +464,7 @@ function frRender(){const el=$('#fgrid');if(!el)return;const C=Object.fromEntrie
  const sec=[['stamm','Stammfahrer','Die festen Fahrer der Teams in Saison 2'],['ersatz','Ersatzfahrer','Springen ein, wenn ein Stammfahrer fehlt'],['','Gastfahrer und Ehemalige','Sind schon GFL-Rennen gefahren']];
  let n=0;el.innerHTML=sec.map(([r,t,s])=>{const a=ROSTER.filter(id=>(role(id)||'')===r).sort(bwSort);if(!a.length)return'';
   return`<div class="fsec"><div class="fsec-h"><h2>${t}</h2><span>${a.length} Fahrer · ${s}</span></div><div class="fgrid">${a.map(id=>{const c=C[id],b=BW[id];n++;
-  return`<a class="dc tilt" href="#fahrer/${id}" style="--tc:${tc(dTeam(id))};--i:${Math.min(n,20)}"><div class="dc-t">${av(id,'lg')}${b?ring(b.sc,fN(b.sc,1),'sm'):'<span class="dc-nb">neu</span>'}</div><h3>${esc(nm(id))}</h3><p>${esc(tn(sTeam('s2',id)))} · ${roleTxt(id)}</p>
+  return`<a class="dc tilt" href="#fahrer/${id}" style="--tc:${tc(dTeam(id))};--i:${Math.min(n,20)}"><div class="dc-t">${av(id,'lg')}${b?ring(b.sc,fN(b.sc),'sm'):'<span class="dc-nb">neu</span>'}</div><h3>${esc(nm(id))}</h3><p>${esc(tn(sTeam('s2',id)))} · ${roleTxt(id)}</p>
  <div class="dc-s"><div><b>${MW[id]!=null?fN(MW[id],1):'–'}</b><small>Mio. € Wert</small></div><div><b>${fP(c.pts)}</b><small>Punkte</small></div><div><b>${c.w}</b><small>Siege</small></div></div></a>`}).join('')}</div></div>`}).join('')||'<div class="empty"><p>Noch keine Fahrer.</p></div>';tilt(el)}
 function pgDriver(id){if(!NAME[id])return`<section class="wrap"><div class="card empty"><h3>Fahrer nicht gefunden</h3><p><a class="lnk" href="#fahrer">Zur Fahrerliste ${ic('arrow')}</a></p></div></section>`;
  const t=sTeam('s2',id)||dTeam(id),c=career(id),b=BW[id],tr=b?tierOf(b.sc):null,m=MW[id];
@@ -475,7 +475,7 @@ function pgDriver(id){if(!NAME[id])return`<section class="wrap"><div class="card
  <div class="dp-row">${av(id,'xxl')}<div><span class="tag">${esc(tn(t))} · Saison 2 · ${roleTxt(id)}</span><h1>${esc(nm(id))}</h1><p>${c.seasons.length?c.seasons.map(x=>esc(SE[x.sid].name)+' P'+x.r.pos).join(' · '):'Noch kein GFL-Rennen gefahren'}</p></div></div></div></header>
  <section class="wrap dp">
  <div class="dk-g">${kp(m!=null?'#markt/'+id:'','Marktwert',m!=null?fN(m,1)+' Mio. €':'–',m!=null?`Platz ${rk} von ${Object.keys(MW).length}`:'noch nicht bewertet','k-mw')}
- ${kp(b?'#bewertung/'+id:'','Fahrer-Bewertung',b?fN(b.sc,1)+'<small> / 100</small>':'–',b?`${esc(tr[1])} · Platz ${brk} von ${G.bew.f.length}`:'noch nicht bewertet','k-bw')}
+ ${kp(b?'#bewertung/'+id:'','Fahrer-Bewertung',b?fN(b.sc)+'<small> / 100</small>':'–',b?`${esc(tr[1])} · Platz ${brk} von ${G.bew.f.length}`:'noch nicht bewertet','k-bw')}
  ${kp('','Punkte gesamt',fP(c.pts),`${c.st} Starts in ${c.seasons.length} ${c.seasons.length===1?'Saison':'Saisons'}`)}
  ${kp('','Siege · Podien',c.w+' · '+c.pod,`${c.pl} Poles · ${c.fl} schnellste Runden`)}</div>
  <div class="dp-g">
@@ -483,7 +483,7 @@ function pgDriver(id){if(!NAME[id])return`<section class="wrap"><div class="card
  ${[[avgP?fN(avgP,1):'–','Ø Zielplatz',avgP?Math.max(4,100-(avgP-1)*5):0],[avgQ?fN(avgQ,1):'–','Ø Startplatz',avgQ?Math.max(4,100-(avgQ-1)*5):0],[c.st?fN(ppr,1):'–','Ø Punkte pro Rennen',Math.min(100,ppr/25*100)],[c.st?fN(fq,0)+' %':'–','Zielankünfte',fq]].map(([v,k,p])=>`<div>${ring(p,v)}<span>${k}</span></div>`).join('')}</div>
  <ul class="facts"><li><span>Bestes Ergebnis</span><b>${c.best?'Platz '+c.best+(br?' · '+esc(gp(br))+' ('+esc(SE[br.sid].name)+')':''):'–'}</b></li><li><span>Ausfälle</span><b>${c.dnf}</b></li><li><span>Sprintsiege</span><b>${c.spW}</b></li><li><span>Fahrer des Tages</span><b>${c.dotd}×</b></li><li><span>Sauberster Fahrer</span><b>${c.clean}×</b></li><li><span>Meiste Überholungen</span><b>${c.ot}×</b></li><li><span>Strafpunkte</span><b>${pt}</b></li></ul></div>
  <a class="card dp-c dp-bw" ${b?`href="#bewertung/${id}"`:''}><div class="c-h"><h3>${ic('star')}Fahrer-Bewertung</h3>${b?`<span class="tier t${tr[0]}">${tr[0]}</span>`:''}</div>
- ${b?`<div class="bwx">${ring(b.sc,fN(b.sc,1),'lg')}<div class="bw-bars v">${G.bew.skala.map(([k,n,mx])=>`<i><small>${n}</small><u><em style="width:${(b.a[k]/mx*100).toFixed(0)}%"></em></u><b>${fN(b.a[k],1)}<small>/${mx}</small></b></i>`).join('')}</div></div>
+ ${b?`<div class="bwx">${ring(b.sc,fN(b.sc),'lg')}<div class="bw-bars v">${G.bew.skala.map(([k,n,mx])=>`<i><small>${n}</small><u><em style="width:${(b.a[k]/mx*100).toFixed(0)}%"></em></u><b>${fN(b.a[k])}<small>/${mx}</small></b></i>`).join('')}</div></div>
  ${b.k?`<p class="bw-kr">${esc(b.k)}</p>`:''}<span class="lnk">Ganze Bewertung ansehen ${ic('arrow')}</span>`:'<p class="xmu">Dieser Fahrer wurde noch nicht bewertet. Bewertet wird nach jedem Rennen, nur Fahren und Fehler.</p>'}</a>
  <div class="card dp-c dp-ss"><div class="c-h"><h3>${ic('trophy')}Saisons</h3></div>${c.seasons.length?c.seasons.slice().reverse().map(({sid,r,e})=>`<div class="ssn"><div class="ssn-h"><b>${esc(SE[sid].name)}</b><span>Platz ${r.pos} · ${fP(r.pts)} Punkte</span>${sTeam(sid,id)&&!SE[sid].noTeams?`<em style="--tc:${tc(sTeam(sid,id))}"><i></i>${esc(tn(sTeam(sid,id)))}</em>`:''}</div><div class="kpi">${[['Siege',r.w],['Podien',r.pod],['Poles',e.pl],['Schn. Runden',e.fl],['Starts',r.st],['Ø Platz',e.fin?fN(e.sumP/e.fin,1):'–']].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join('')}</div></div>`).join(''):'<p class="xmu">Noch keine Rennen in der GFL gefahren.</p>'}</div>
  </div><div class="dp-f"><a class="btn" href="${BER('mkt')}">${ic('chart')}In der Fahrerbörse handeln</a><a class="btn gh" href="#tabelle">${ic('trophy')}Zur Tabelle</a></div></section>`}
@@ -533,7 +533,7 @@ function pgMehr(){const T=(o)=>`<a class="mh-t tilt ${o.cls||''}" href="${o.href
   {t:'Wetter',p:'Echte Vorhersage für die Strecken der nächsten Rennen, Stunde für Stunde',i:'sun',href:'#wetter',c:'#38bdf8',cls:'big',img:px('mia_a'),x:'Live von Open-Meteo'},
   {t:'Tabelle',p:'Fahrer, Teams, Ergebnis-Matrix und Auszeichnungen',i:'trophy',href:'#tabelle',c:'#e10600',x:lead?esc(nm(lead.id))+' führt':''},
   {t:'Marktwerte',p:'Was jeder Fahrer wert ist, mit Verlauf',i:'chart',href:'#markt',c:'#22c55e',x:mvTop?esc(mvTop[1])+' · '+fN(mvTop[2],1)+' Mio.':''},
-  {t:'Fahrer-Bewertung',p:'Tempo, Rennvermögen, Konstanz, Sauberkeit',i:'star',href:'#bewertung',c:'#f59e0b',x:bTop?'Spitze: '+esc(nm(bTop.id))+' '+fN(bTop.sc,1):''},
+  {t:'Fahrer-Bewertung',p:'Tempo, Rennvermögen, Konstanz, Sauberkeit',i:'star',href:'#bewertung',c:'#f59e0b',x:bTop?'Spitze: '+esc(nm(bTop.id))+' '+fN(bTop.sc):''},
   {t:'Strafen',p:'Strafpunkte, Vorfälle und Strafkatalog',i:'shield',href:'#strafen',c:'#f97316',x:pc+' Vorfälle'},
   {t:'Hall of Fame',p:'Meister, Streckenrekorde und ewige Bestenlisten aller Saisons',i:'trophy',href:'#rekorde',c:'#eab308',cls:'big',img:px('can_j'),x:'Weltmeister Saison 1: '+esc(nm((SRs('s1')[0]||{}).id||''))},
   {t:'Kalender',p:'Alle Wochenenden, Sprints und Startzeiten',i:'cal',href:'#kalender',c:'#ef4444'},
@@ -592,30 +592,141 @@ function wxDraw(d,R,t){const H=d.hourly,c=d.current||{},w=RD().atRace(d,R.date,R
  const days=d.daily.time.slice(0,10).map((x,i)=>{const k=RD().kind(d.daily.weather_code[i]),dt=new Date(x+'T12:00:00'),isR=x===R.date;return`<div class="card wx-d${isR?' race':''}"><small>${i===0?'Heute':WD[dt.getDay()]+' '+p2(dt.getDate())+'.'+p2(dt.getMonth()+1)+'.'}</small>${RD().icon(k,true)}<b>${Math.round(d.daily.temperature_2m_max[i])}°<span>${Math.round(d.daily.temperature_2m_min[i])}°</span></b><em>${RD().NAME[k]}</em><em>${d.daily.precipitation_probability_max[i]??0} % Regen</em></div>`}).join('');
  $('#wx').innerHTML=`<div class="wx-top">${rec}${now}</div><h3 class="xh">${lab}</h3><div class="card wx-hs drag">${hrs}</div><h3 class="xh">Zehn Tage</h3><div class="wx-ds drag">${days}</div>`;dragScroll($('#wx'))}
 
-/* ---------- Marktwerte ---------- */
-const MK={s:'w'};
-function mkRows(){return G.mw.f.map(([id,n,w])=>{const i=id||Object.keys(NAME).find(k=>NAME[k]===n)||n,s=mwArr(i),pv=s.length>1?s[s.length-2]:w;return{id:i,n,w,d:+(w-pv).toFixed(1),s}})}
-function pgMarkt(){const R=mkRows();if(!R.length)return head('Marktwerte','Fahrermarkt','Noch keine Marktwerte eingetragen.','can_f',bwTabs('mw'));const top=R.slice().sort((a,b)=>b.w-a.w)[0],sum=R.reduce((a,r)=>a+r.w,0),up=R.slice().sort((a,b)=>b.d-a.d)[0];
- return head('Marktwerte','Fahrermarkt','Was jeder Fahrer wert ist. Die Liga setzt die Werte nach jedem Rennwochenende, getrennt von der Bewertung. Klick auf einen Fahrer zeigt den ganzen Verlauf.','can_f',bwTabs('mw'))+
- `<section class="wrap"><div class="xkpis">${[['Fahrer am Markt',R.length,''],['Höchster Wert',esc(top.n),fN(top.w,1)+' Mio. €'],['Größter Sprung',up&&up.d>0?esc(up.n):'–',up&&up.d>0?'+'+fN(up.d,1)+' Mio. €':''],['Gesamtwert',fN(sum,1)+' Mio. €','Ø '+fN(sum/R.length,1)+' Mio. €']].map(([k,v,s])=>`<div class="card kp"><span>${k}</span><b>${v}</b><small>${s}</small></div>`).join('')}</div>
- <div class="bar">${seg('mk',[['w','Nach Wert'],['d','Nach Änderung'],['n','Nach Name']],MK.s)}<a class="btn pri" href="${BER('mkt')}">${ic('chart')}An der Börse handeln</a></div><div id="mk" class="card mk"></div><p class="xnote">${esc(G.mw.stand)}</p></section>`}
-function mkRender(){const el=$('#mk');if(!el)return;const R=mkRows().sort((a,b)=>MK.s==='d'?b.d-a.d:MK.s==='n'?a.n.localeCompare(b.n,'de'):b.w-a.w),mx=Math.max(...R.map(r=>r.w));
- el.innerHTML=R.map((r,i)=>`<a class="mk-r" href="#markt/${esc(r.id)}" style="--tc:${tc(dTeam(r.id))};--w:${(r.w/mx*100).toFixed(1)}%"><b class="mk-p">${i+1}</b>${av(r.id,'sm')}<span class="mk-n">${esc(r.n)}<small>${esc(tn(dTeam(r.id)))}</small></span><span class="mk-b"><i></i></span>${spark(r.s,90,26)}<em class="${r.d>0?'up':r.d<0?'down':''}">${r.d?(r.d>0?'+':'')+fN(r.d,1):'±0'}</em><strong>${fN(r.w,1)} Mio. €</strong></a>`).join('')}
-function openMw(id){const m=MW[id];if(m==null)return;const ser=mwSer(id),a=ser.map(x=>x.v),hi=Math.max(...a),lo=Math.min(...a),st=a[0],rk=Object.keys(MW).sort((x,y)=>MW[y]-MW[x]).indexOf(id)+1,t=dTeam(id);
- overlay('md mw',`<div class="mwo-h" style="--tc:${tc(t)}">${av(id,'xl')}<div><span class="tag">Fahrermarkt · Platz ${rk} von ${Object.keys(MW).length}</span><h2>${esc(nm(id))}</h2><p>${esc(tn(t))} · ${roleTxt(id)}</p></div><b class="mwo-v">${fN(m,1)}<small>Mio. €</small></b></div>
- <div class="mwo-c">${area(ser,'mw',220)}</div>
- <div class="rm-f">${[['Aktuell',fN(m,1)+' Mio. €'],['Start',fN(st,1)+' Mio. €'],['Höchster Wert',fN(hi,1)+' Mio. €'],['Tiefster Wert',fN(lo,1)+' Mio. €'],['Seit Start',(m-st>=0?'+':'')+fN(m-st,1)+' Mio. €'],['Börsenkurs',eur(m*1e4)]].map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>
- <div class="mwo-l">${ser.slice().reverse().map((x,i,arr)=>{const p=arr[i+1],d=p?x.v-p.v:0;return`<div><span>${esc(x.l)}</span><em class="${d>0?'up':d<0?'down':''}">${p?(d>0?'+':'')+fN(d,1):'Start'}</em><b>${fN(x.v,1)} Mio. €</b></div>`}).join('')}</div>
- <div class="rm-a"><a class="btn pri" href="#fahrer/${id}">${ic('helmet')}Zum Fahrerprofil</a><a class="btn" href="${BER('mkt')}">${ic('chart')}An der Börse handeln</a></div>`,()=>{if(/^#markt\//.test(location.hash))history.replaceState(null,'','#markt')})}
-
-/* ---------- Bewertung ---------- */
+/* ---------- Bewertung und Marktwerte: Aufbau wie auf der bisherigen Seite (Wunsch des Nutzers), im neuen Look ---------- */
 function bwTabs(cur){return`<nav class="subt" aria-label="Fahrer-Bereiche"><a href="#fahrer" class="${cur===''?'on':''}">${ic('helmet')}Alle Fahrer</a><a href="#bewertung" class="${cur==='bw'?'on':''}">${ic('star')}Bewertung</a><a href="#markt" class="${cur==='mw'?'on':''}">${ic('chart')}Marktwerte</a></nav>`}
-function pgBewertung(){const B=G.bew;if(!B.f.length)return head('Bewertung','Fahrer-Rating','Noch keine Bewertungen.','can_i',bwTabs('bw'));
- return head('Bewertung','Fahrer-Rating','Jeder Fahrer wird nach jedem Rennen bewertet. Es zählen nur Fahren und Fehler. Der Wert ist der Schnitt aller bewerteten Rennen, höchstens 100.','can_i',bwTabs('bw'))+
- `<section class="wrap"><div class="bw-k">${B.skala.map(([k,n,m,info])=>`<div class="card bw-s"><b>${n}<em>${m}</em></b><p>${esc(info)}</p></div>`).join('')}</div>
- <div class="fsec-h"><h2>Rangliste</h2><span>${B.f.length} Fahrer · sortiert nach Punkten</span></div>
- <div class="bw-l">${B.f.map((f,i)=>`<details class="card bw-f" id="bw-${f.id}" style="--tc:${tc(dTeam(f.id))}"><summary><b class="bw-no">${i+1}</b>${av(f.id)}<span class="bw-n"><b>${esc(nm(f.id))}</b><small>${f.n} Rennen bewertet${dTeam(f.id)?' · '+esc(tn(dTeam(f.id))):''}</small></span><span class="bw-bars">${B.skala.map(([k,nn,m])=>`<i><small>${nn}</small><u><em style="width:${(f.a[k]/m*100).toFixed(0)}%"></em></u><b>${fN(f.a[k],1)}</b></i>`).join('')}</span><span class="bw-ring" style="--p:${f.sc}"><b>${fN(f.sc,1)}</b></span></summary><div class="bw-d">${f.k?`<p class="bw-kr">${esc(f.k)}</p>`:''}<ul>${f.r.map(([s,r,sc,kz])=>{const R=RK[s+'/'+r];return`<li><b>${fN(sc,0)}</b><span><em>${R?esc(gp(R))+' · '+esc(SE[s].name):esc(s+' '+r)}</em>${esc(kz)}</span></li>`}).join('')}</ul><a class="lnk" href="#fahrer/${f.id}">Zum Fahrerprofil ${ic('arrow')}</a></div></details>`).join('')}</div>
- <p class="xnote">Stand: ${esc(B.stand)}. Ein Klick auf einen Fahrer zeigt die Bewertung jedes einzelnen Rennens.</p></section>`}
+const RSE=((G.raw&&G.raw.seasons)||[]).filter(x=>!x.demo);
+const rS=id=>RSE.find(x=>x.id===id)||null;
+const rSort=x=>x.races.map((r,i)=>({r,i})).sort((a,b)=>{const p=a.r.date||'9999-99-99',q=b.r.date||'9999-99-99';return p<q?-1:p>q?1:a.i-b.i}).map(o=>o.r);
+const rRes=(r,d)=>(r.results||[]).find(x=>x.d===d)||null;
+const rDone=r=>!!(r&&r.results&&r.results.length);
+const rCounted=r=>rDone(r)||!!(r&&r.sprint&&r.sprint.results&&r.sprint.results.length);
+const rName=r=>(r.slot?r.slot+' ':'')+(r.name||'').replace(/^Großer Preis (von |der |des )?/,'');
+const natOf=id=>{for(let i=RSE.length-1;i>=0;i--){const d=RSE[i].drivers.find(x=>x.id===id);if(d&&d.nat)return d.nat}return''};
+const flg=c=>c&&window.GFL_TAB&&GFL_TAB.flag?GFL_TAB.flag(c):'';
+const fP1=n=>String(Math.round((+n||0)*10)/10).replace('.',',');
+const mwFmt=v=>fP1(v)+' Mio. €';
+const rbar=(v,m)=>`<span class="rbar"><i style="width:${Math.max(0,Math.min(100,Math.round(v/m*100)))}%"></i></span>`;
+
+/* Bewertung */
+const BR=G.bewRaw||{},RKS=['tempo','rv','kon','sau'],TIERS={S:'Elite',A:'Spitze',B:'Mittelfeld',C:'Ausbaufähig',D:'Einsteiger'},RB={s:'all',r:'all',f:null};
+const rbTier=v=>{for(const n of (BR.niveaus||[]))if(v>=n.ab)return n.t;return'D'};
+const rbF=id=>(BR.fahrer||[]).find(f=>f.id===id)||null;
+const rbE=(f,sid,rid)=>(f.rennen||[]).filter(e=>(sid==='all'||e.s===sid)&&(rid==='all'||e.r===rid));
+const rbSc=(f,sid,rid)=>{const es=rbE(f,sid,rid);if(!es.length)return null;const o={id:f.id,n:es.length};RKS.forEach(k=>{o[k]=Math.round(es.reduce((t,e)=>t+(+e[k]||0),0)/es.length)});o.total=o.tempo+o.rv+o.kon+o.sau;o.tier=rbTier(o.total);return o};
+const rbList=(sid,rid)=>(BR.fahrer||[]).map(f=>rbSc(f,sid,rid)).filter(Boolean).sort((a,b)=>b.total-a.total||nm(a.id).localeCompare(nm(b.id),'de'));
+const rbRated=(sid,rid)=>(BR.fahrer||[]).some(f=>rbE(f,sid,rid).length>0);
+const rbTeam=id=>{const x=RB.s!=='all'&&SE[RB.s]&&!SE[RB.s].noTeams?sTeam(RB.s,id):'';return x||dTeam(id)};
+const tierB=(t,cls='sm')=>`<span class="tier t${t} ${cls}" title="Niveau ${t} · ${TIERS[t]||''}">${t}</span>`;
+function pgBewertung(){return head('Bewertung','Fahrer-Rating','Jeder Fahrer wird nach jedem Rennen bewertet. Es zählen nur Fahren und Fehler. Klick auf einen Fahrer zeigt die Kritik, Stärken und Schwächen und jedes einzelne Rennen.','can_i',bwTabs('bw'))+`<section class="wrap" id="rb"></section>`}
+function rbRender(scroll){const el=$('#rb');if(!el)return;
+ if(!BR.fahrer||!BR.fahrer.length){el.innerHTML='<div class="card empty"><h3>Noch keine Bewertung</h3><p>Bewertet wird nach jedem Rennen.</p></div>';return}
+ const sk=BR.skala||[],ss=RB.s!=='all'?rS(RB.s):null;if(!ss)RB.s='all';
+ const races=ss?rSort(ss):[];if(!races.some(r=>r.id===RB.r))RB.r='all';
+ const rr=RB.r!=='all'?races.find(r=>r.id===RB.r):null,list=rbList(RB.s,RB.r);
+ let nR=0;(ss?[ss]:RSE).forEach(x=>rSort(x).forEach(r=>{if(rbRated(x.id,r.id))nR++}));
+ const title=rr?flg(rr.flag)+esc(rr.name):ss?esc(ss.name):'Gesamtbewertung';
+ const meta=rr?'Bewertung nur für dieses Rennen'+(rr.track?' · '+esc(rr.track):''):ss?`${nR} von ${races.length} Rennen gewertet · Durchschnitt der gewerteten Rennen`:`Alle Saisons · ${nR} ${nR===1?'gewertetes Rennen':'gewertete Rennen'}${BR.stand?' · '+esc(BR.stand):''}`;
+ let h=`<div class="card rb-f"><div class="rb-fr"><span>Ansicht</span><div class="rb-ch"><button data-rb="s" data-v="all" class="${RB.s==='all'?'on':''}">Gesamt</button>${RSE.map(x=>`<button data-rb="s" data-v="${esc(x.id)}" class="${RB.s===x.id?'on':''}">${esc(x.name)}</button>`).join('')}</div></div>`;
+ if(ss)h+=`<div class="rb-fr"><span>Rennen</span><div class="rb-ch"><button data-rb="r" data-v="all" class="${RB.r==='all'?'on':''}">Ganze Saison</button>${races.map(r=>{const ok=rbRated(ss.id,r.id);return`<button data-rb="r" data-v="${esc(r.id)}" class="${RB.r===r.id?'on':''}"${ok?'':' disabled title="Noch nicht gewertet"'}>${flg(r.flag)}${esc(r.short||r.name)}${r.slot?` <small>${esc(r.slot)}</small>`:''}</button>`}).join('')}</div></div>`;
+ h+=`</div><div class="rb-h"><h2>${title}</h2><p>${meta}</p></div>`;
+ h+=`<details class="card rb-info"><summary>So wird bewertet</summary>${BR.basis?`<p>${esc(BR.basis)}</p>`:''}<ul>${sk.map(k=>`<li><b>${esc(k.name)} (${k.max} Punkte)</b> · ${esc(k.info)}</li>`).join('')}</ul><p>${esc(BR.niveauInfo||'')} In der Gesamt- und Saisonansicht zählt der Durchschnitt aller gewerteten Rennen.</p><p class="rb-tiers">${(BR.niveaus||[]).map(n=>`<span>${tierB(n.t)}${esc(n.name)}${n.ab?' ab '+n.ab:''}</span>`).join('')}</p></details>`;
+ const F=RB.f&&rbF(RB.f),dh=F?(rr?rbRace(ss,rr,F):rbGen(F)):'',inL=F&&list.some(x=>x.id===F.id);
+ if(!list.length)h+=`<div class="card empty"><h3>Noch keine Bewertung</h3><p>Für diese Auswahl gibt es noch keine gewerteten Rennen.</p></div>`;
+ else h+=`<div class="card rb-tw"><table class="rbt"><thead><tr><th class="c">#</th><th>Fahrer</th><th class="c">Niveau</th>${sk.map(k=>`<th>${esc(k.name)} <small>/ ${k.max}</small></th>`).join('')}<th class="c">Gesamt</th></tr></thead><tbody>${list.map((f,i)=>{const t=rbTeam(f.id),sel=RB.f===f.id;
+  return`<tr class="${sel?'sel':''}" data-rb="f" data-v="${esc(f.id)}" tabindex="0" role="button" aria-expanded="${sel}" style="--tc:${tc(t)}"><td class="c pos">${i+1}</td><td class="dn"><b>${flg(natOf(f.id))}${esc(nm(f.id))}</b><small>${t?esc(tn(t)):roleTxt(f.id)}${f.n>1?' · '+f.n+' Rennen':f.n===1&&RB.r==='all'?' · 1 Rennen':''}</small></td><td class="c tr">${tierB(f.tier)}</td>${sk.map(k=>`<td class="sc" data-l="${esc(k.name)}"><b>${f[k.k]}<small>/${k.max}</small></b>${rbar(f[k.k],k.max)}</td>`).join('')}<td class="c tot">${f.total}</td></tr>${sel&&dh?`<tr class="rbx"><td colspan="${sk.length+4}">${dh}</td></tr>`:''}`}).join('')}</tbody></table></div>`;
+ if(F&&!inL)h+=dh;
+ else if(!F&&list.length)h+=`<p class="rb-hint">Klick auf einen Fahrer zeigt ${rr?'seine Analyse zu diesem Rennen':'die allgemeine Kritik und seine einzelnen Rennen'}.</p>`;
+ const rated=new Set(list.map(x=>x.id)),base=ss||rS(ORDER[ORDER.length-1])||RSE[RSE.length-1];
+ const rest=base?base.drivers.filter(d=>d.active!==false&&!rated.has(d.id)):[];
+ if(rest.length&&list.length)h+=`<div class="rb-rest"><div class="fsec-h"><h2>${rr?'In diesem Rennen nicht gewertet':'Noch keine Wertung'}</h2><span>${esc(base.name)}</span></div><div class="rb-ch">${rest.map(d=>`<span>${flg(d.nat)}${esc(d.name)}${d.role==='ersatz'?' <small>Ersatz</small>':''}</span>`).join('')}</div></div>`;
+ el.innerHTML=h;
+ if(scroll){const d=$('.rbt tr.sel')||$('#rb-d');if(d)setTimeout(()=>scrollTo({top:d.getBoundingClientRect().top+scrollY-90,behavior:ST?'auto':'smooth'}),30)}}
+const rbHead=(f,sc,label)=>{const t=rbTeam(f.id);return`<div class="rd-h">${sc?tierB(sc.tier,'big'):''}<div class="rd-n"><span class="tag">${label}</span><h3>${flg(natOf(f.id))}${esc(nm(f.id))}</h3><p>${t?esc(tn(t)):roleTxt(f.id)}${sc?' · Niveau '+sc.tier+' – '+esc(TIERS[sc.tier]||''):''}</p></div>${sc?`<div class="rd-t"><b>${sc.total}</b><span>von 100</span></div>`:''}<button class="btn sm" data-rb="f" data-v="${esc(f.id)}">${ic('close')}Schließen</button></div>`};
+const rbScores=(sc,no)=>`<div class="rd-s">${(BR.skala||[]).map(k=>`<div><div class="rd-st"><span>${esc(k.name)}</span><b>${sc[k.k]} <small>/ ${k.max}</small></b></div>${rbar(sc[k.k],k.max)}${no&&no[k.k]?`<p>${esc(no[k.k])}</p>`:''}</div>`).join('')}</div>`;
+const rbLi=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+const rbCols=(a,b,c,la,lb,lc)=>(a&&a.length)||(b&&b.length)||(c&&c.length)?`<div class="rd-c"><div class="p"><h4>${la}</h4><ul>${rbLi(a)}</ul></div><div class="n"><h4>${lb}</h4><ul>${rbLi(b)}</ul></div><div class="i"><h4>${lc}</h4><ul>${rbLi(c)}</ul></div></div>`:'';
+function rbGen(f){const ss=RB.s!=='all'?rS(RB.s):null,sc=rbSc(f,RB.s,'all'),g=f.gesamt||{};
+ let h=`<section class="card rd" id="rb-d" style="--tc:${tc(rbTeam(f.id))}">${rbHead(f,sc,ss?'Allgemeine Kritik · '+esc(ss.name):'Allgemeine Kritik')}`;
+ if(g.kritik)h+=`<p class="rd-k">${esc(g.kritik)}</p>`;
+ if(sc)h+=rbScores(sc);
+ h+=rbCols(g.staerken,g.schwaechen,g.fokus,'Stärken','Schwächen','Daran arbeiten');
+ (ss?[ss]:RSE).forEach(x=>{const rs=rSort(x);if(!rs.some(r=>rRes(r,f.id)||rbE(f,x.id,r.id).length))return;
+  h+=`<h4 class="rd-sh">Rennen ${esc(x.name)}</h4><div class="rd-l">${rs.map(r=>{const e=rbE(f,x.id,r.id)[0],res=rRes(r,f.id),out=!rDone(r)?'noch nicht gefahren':!res?'nicht dabei':res.s?res.s:res.p?'P'+res.p:'–';
+   if(!e)return`<div class="rli off">${flg(r.flag)}<span><b>${esc(rName(r))}</b><small>${esc(out)}</small></span><em>${rDone(r)&&res&&!res.s?'nicht gewertet':'–'}</em></div>`;
+   const es=rbSc(f,x.id,r.id);return`<button class="rli" data-rb="race" data-s="${esc(x.id)}" data-v="${esc(r.id)}">${flg(r.flag)}<span><b>${esc(rName(r))}</b><small>${esc(out)}${e.kurz?' · '+esc(e.kurz):''}</small></span><em>${tierB(es.tier)}<b>${es.total}</b>${ic('arrow')}</em></button>`}).join('')}</div>`});
+ return h+`<div class="rd-a"><a class="btn" href="#fahrer/${esc(f.id)}">${ic('helmet')}Zum Fahrerprofil</a></div></section>`}
+function rbRace(x,r,f){const e=rbE(f,x.id,r.id)[0],back=`<button class="btn" data-rb="r" data-v="all">${ic('back')}Allgemeine Kritik und alle Rennen</button>`;
+ if(!e)return`<section class="card rd" id="rb-d" style="--tc:${tc(rbTeam(f.id))}">${rbHead(f,null,flg(r.flag)+esc(rName(r)))}<p class="rb-hint">Für dieses Rennen gibt es keine Wertung von ${esc(nm(f.id))}.</p><div class="rd-a">${back}</div></section>`;
+ const sc=rbSc(f,x.id,r.id),fk=e.fakten||{},facts=[['Qualifying',fk.quali],['Start',fk.start],['Ziel',fk.ziel],['Beste Runde',fk.runde],['Boxenstopps',fk.stopps],['Warnungen und Strafen',fk.strafen]].filter(y=>y[1]);
+ let h=`<section class="card rd" id="rb-d" style="--tc:${tc(rbTeam(f.id))}">${rbHead(f,sc,flg(r.flag)+esc(rName(r))+' · '+esc(x.name))}`;
+ if(e.kurz)h+=`<p class="rd-k">${esc(e.kurz)}</p>`;
+ if(facts.length)h+=`<dl class="rd-f">${facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+ h+=rbScores(sc,e.noten)+rbCols(e.pos,e.neg,e.besser,'Positiv','Negativ','Ausbaufähig');
+ if(e.analyse&&e.analyse.length)h+=`<h4 class="rd-sh">Ausführliche Analyse</h4><div class="rd-an">${e.analyse.map(a=>`<div><h5>${esc(a.t)}</h5><p>${esc(a.x)}</p></div>`).join('')}</div>`;
+ if(e.quelle)h+=`<p class="rd-src">Grundlage: ${esc(e.quelle)}</p>`;
+ return h+`<div class="rd-a">${back}<a class="btn gh" href="#fahrer/${esc(f.id)}">${ic('helmet')}Zum Fahrerprofil</a></div></section>`}
+D.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-rb]');if(!b||!b.closest('#rb'))return;const k=b.dataset.rb,v=b.dataset.v;let sc=false;
+ if(k==='s'){RB.s=v;RB.r='all'}else if(k==='r'){RB.r=v;sc=!!RB.f}else if(k==='f'){RB.f=RB.f===v?null:v;sc=!!RB.f}else if(k==='race'){RB.s=b.dataset.s;RB.r=v;sc=true}
+ try{history.replaceState(null,'','#bewertung'+(RB.f?'/'+RB.f:''));curKey='bewertung'}catch(_){}
+ rbRender(sc)});
+D.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const t=e.target.closest&&e.target.closest('tr[data-rb]');if(t){e.preventDefault();t.click()}});
+
+/* Marktwerte */
+const MR=G.mwRaw||{teams:[],fahrer:[]},MA=(G.raw&&G.raw.marktZuteilung)||{},SEATS=2,MS={open:null,sc:'all',sel:null};
+const mwId=f=>f.id||Object.keys(NAME).find(k=>NAME[k]===f.name)||'';
+const mwVals=(x,name,rs)=>{const VL=MR.verlauf&&MR.verlauf[x.id]&&MR.verlauf[x.id][name],d=x.drivers.find(y=>y.name===name),id=d?d.id:'';let on=false;
+ const f=(MR.fahrer||[]).find(y=>y.name===name),E=MR.saisonEnde&&MR.saisonEnde[x.id]&&MR.saisonEnde[x.id][name],base=E!=null?E:(f?f.wert:null);
+ return{id,v:rs.map((r,i)=>{const z=id&&rRes(r,id);if(z&&z.s!=='DNS')on=true;if(VL&&i<VL.length)return VL[i]==null?null:+VL[i];return on&&base!=null?base:null})}};
+const mwPre=x=>x.id==='mini'?'M ':String(x.id).toUpperCase()+' ';
+const mwHistFor=sc=>{const parts=sc==='all'?RSE:RSE.filter(x=>x.id===sc),races=[],rows={},order=[];
+ (MR.fahrer||[]).forEach(f=>{rows[f.name]={name:f.name,id:mwId(f),v:[]};order.push(f.name)});
+ parts.forEach(x=>{const rs=rSort(x).filter(rCounted);rs.forEach(r=>races.push({name:(RSE.length>1?x.name+' · ':'')+r.name,short:(sc==='all'&&RSE.length>1?mwPre(x):'')+(r.short||'')}));
+  order.forEach(n=>{const m=mwVals(x,n,rs),row=rows[n];if(m.id&&!row.id)row.id=m.id;row.v=row.v.concat(m.v)})});
+ return{races,rows:order.map(n=>rows[n])}};
+function pgMarkt(){return head('Marktwerte','Fahrermarkt','Was jeder Fahrer wert ist und für welche Teams es reicht. Die Liga-Leitung setzt die Werte nach den Rennwochenenden, getrennt von der Bewertung.','can_f',bwTabs('mw'))+`<section class="wrap" id="mw"></section>`}
+function mwChart(H){const R=H.races,n=R.length;if(n<2)return'';
+ const sel=MS.sel||(MR.fahrer||[]).slice(0,5).map(f=>f.name),seen={},W=900,Ht=340,pl=44,pr=120,pt=16,pb=34,rows=H.rows.filter(r=>r.v.some(v=>v!==null));let mx=0;
+ rows.forEach(r=>r.v.forEach(v=>{if(v!==null&&v>mx)mx=v}));mx=Math.ceil((mx+2)/10)*10;
+ const X=i=>pl+i/(n-1)*(W-pl-pr),Y=v=>pt+(1-v/mx)*(Ht-pt-pb);
+ let g='';for(let y=0;y<=mx;y+=10)g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(y)}" y2="${Y(y)}" class="g"/><text x="${pl-8}" y="${Y(y)+4}" text-anchor="end" class="ax">${y}</text>`;
+ R.forEach((r,i)=>{g+=`<text x="${X(i)}" y="${Ht-10}" text-anchor="middle" class="ax">${esc(r.short||'R'+(i+1))}</text>`});
+ let lines='',top='';const labels=[];
+ rows.forEach(r=>{const c=tc(dTeam(r.id)),dash=seen[c]?' stroke-dasharray="7 5"':'',on=sel.includes(r.name);seen[c]=1;
+  let sg='',path='';r.v.forEach((v,i)=>{if(v===null){path+=sg;sg='';return}sg+=(sg?' L':' M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)});path+=sg;if(!path)return;
+  if(!on){lines+=`<path d="${path}" fill="none" stroke="${c}" stroke-width="1.5" opacity=".22"${dash}/>`;return}
+  let dots='';r.v.forEach((v,i)=>{if(v!==null)dots+=`<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="4" fill="${c}" stroke="#0b0c0f" stroke-width="1.5"><title>${esc(r.name)} · ${esc(R[i].name)}: ${mwFmt(v)}</title></circle>`});
+  top+=`<path d="${path}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"${dash}/>`+dots;
+  let li=r.v.length-1;while(li>=0&&r.v[li]===null)li--;if(li>=0)labels.push({y:Y(r.v[li]),x:X(li),t:r.name,c})});
+ labels.sort((a,b)=>a.y-b.y);for(let k=1;k<labels.length;k++)if(labels[k].y-labels[k-1].y<15)labels[k].y=labels[k-1].y+15;
+ labels.forEach(l=>{top+=`<text x="${l.x+10}" y="${l.y+4}" class="lb" fill="${l.c}">${esc(l.t)}</text>`});
+ return`<div class="fsec-h"><h2>Verlauf pro Rennen</h2><span>Fahrer antippen, um sie im Diagramm hervorzuheben · Werte in Mio. €</span></div>
+ <div class="rb-ch mw-pk"><button data-mw="sel" data-v="*top" class="${MS.sel?'':'on'}">Top 5</button><button data-mw="sel" data-v="*all">Alle</button>${rows.map(r=>`<button data-mw="sel" data-v="${esc(r.name)}" class="dot${sel.includes(r.name)?' on':''}" style="--tc:${tc(dTeam(r.id))}">${esc(r.name)}</button>`).join('')}</div>
+ <div class="card mw-ch"><svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Marktwert-Verlauf pro Rennen">${g}${lines}${top}</svg></div>
+ <div class="card mw-tw"><table class="mwt mwr"><thead><tr><th>Fahrer</th>${R.map(r=>`<th title="${esc(r.name)}">${esc(r.short||'')}</th>`).join('')}<th>Gesamt</th></tr></thead><tbody>${rows.map(r=>{let prev=null,first=null;const cells=r.v.map(v=>{if(v===null)return'<td class="na">–</td>';if(first===null)first=v;const d=prev===null?0:v-prev;prev=v;return`<td><b>${fP1(v)}</b>${d?`<small class="${d>0?'up':'dn'}">${d>0?'▲ ':'▼ '}${fP1(Math.abs(d))}</small>`:''}</td>`}).join(''),tot=prev!==null&&first!==null?prev-first:0;
+  return`<tr style="--tc:${tc(dTeam(r.id))}"><th><i></i>${esc(r.name)}</th>${cells}<td class="${tot>0?'up':tot<0?'dn':''}"><b>${tot>0?'+':tot<0?'−':'±'}${fP1(Math.abs(tot))}</b></td></tr>`}).join('')}</tbody></table></div>`}
+function mwRender(open){const el=$('#mw');if(!el)return;const F=MR.fahrer||[],T=MR.teams||[];
+ if(!F.length){el.innerHTML='<div class="card empty"><h3>Noch keine Marktwerte</h3><p>Die Liga-Leitung trägt sie nach den Rennwochenenden ein.</p></div>';return}
+ const inT=id=>F.filter(f=>MA[f.name]===id),tnm=id=>(T.find(t=>t.id===id)||{}).name||'';
+ let h=`<div class="card mw-i"><p>Zur neuen Saison werden die Teams neu zusammengestellt. Jeder Fahrer hat einen <b>Marktwert</b>, den die Liga-Leitung nach seinen Leistungen in der Liga festlegt. Jedes Team hat einen <b>Mindestwert</b>: Ein Fahrer kann für ein Team fahren, wenn sein Marktwert mindestens so hoch ist. Pro Team gibt es ${SEATS} Plätze.</p><p class="mw-st">${esc(MR.saison||'')}${MR.stand?' · Stand: '+esc(MR.stand):''}</p></div>`;
+ h+=`<div class="fsec-h"><h2>Teams und Mindestwerte</h2><span>${T.length} Teams · ${SEATS} Plätze pro Team · Namen antippen</span></div><div class="mw-tg">${T.map(t=>{const ds=inT(t.id);return`<div class="card mw-t${ds.length>SEATS?' over':''}" style="--tc:${tc(t.id)}"><b>${esc(t.name)}</b><span>${t.min>0?'ab '+mwFmt(t.min):'kein Mindestwert'}</span><div class="mw-se">${ds.map(f=>`<button data-mw="go" data-v="${esc(f.name)}">${esc(f.name)}</button>`).join('')}${ds.length<SEATS?`<em>${SEATS-ds.length} frei</em>`:''}</div>${ds.length>SEATS?`<small class="no">mehr als ${SEATS} Fahrer</small>`:''}</div>`}).join('')}</div>`;
+ const sc=RSE.some(x=>x.id===MS.sc)?MS.sc:'all',H=mwHistFor(sc);
+ const st=H.rows.map(r=>{const v=r.v.filter(x=>x!==null);if(!v.length)return null;return{name:r.name,id:r.id,a:v[0],z:v[v.length-1],hi:Math.max(...v),lo:Math.min(...v),n:v.length}}).filter(Boolean).sort((a,b)=>b.z-a.z);
+ h+=`<div class="fsec-h"><h2>Marktwert-Entwicklung</h2><span>${sc==='all'?'Über alle Saisons: erster Wert in der Liga bis heute':'Nur diese Saison: erster Wert der Saison bis zum letzten Rennen'} · Werte in Mio. €</span></div>
+ <div class="rb-ch mw-pk"><button data-mw="sc" data-v="all" class="${sc==='all'?'on':''}">Gesamt</button>${RSE.map(x=>`<button data-mw="sc" data-v="${esc(x.id)}" class="${sc===x.id?'on':''}">${esc(x.name)}</button>`).join('')}</div>`;
+ h+=st.length?`<div class="card mw-tw"><table class="mwt"><thead><tr><th>Fahrer</th><th>Start</th><th>Aktuell</th><th>Veränderung</th><th>Höchster</th><th>Tiefster</th><th>Rennen</th></tr></thead><tbody>${st.map(r=>{const d=r.z-r.a;return`<tr style="--tc:${tc(dTeam(r.id))}"><th><i></i>${esc(r.name)}</th><td>${fP1(r.a)}</td><td><b>${fP1(r.z)}</b></td><td class="${d>0?'up':d<0?'dn':''}"><b>${d>0?'▲ +':d<0?'▼ −':'± '}${fP1(Math.abs(d))}</b>${r.a?`<small>(${d>=0?'+':'−'}${Math.round(Math.abs(d)/r.a*100)} %)</small>`:''}</td><td>${fP1(r.hi)}</td><td>${fP1(r.lo)}</td><td>${r.n}</td></tr>`}).join('')}</tbody></table></div>`:`<div class="card empty"><p>In dieser Saison gibt es noch keine Rennen mit Marktwerten.</p></div>`;
+ h+=mwChart(H);
+ const mx=Math.max(...F.map(f=>f.wert))||1;
+ h+=`<div class="fsec-h"><h2>Marktwerte der Fahrer</h2><span>Fahrer anklicken: Für welche Teams reicht der Marktwert?</span></div><div class="card mw-l">${F.slice().sort((a,b)=>b.wert-a.wert).map((f,i)=>{const op=MS.open===f.name,at=MA[f.name],ok=T.filter(t=>f.wert>=t.min),no=T.filter(t=>f.wert<t.min),id=mwId(f);
+  let r=`<button class="mw-r${op?' open':''}" data-mw="o" data-v="${esc(f.name)}" aria-expanded="${op}" style="--tc:${tc(id?dTeam(id):'')}"><b class="p">${i+1}</b><span class="n">${flg(natOf(id))}${esc(f.name)}${at?`<em style="--tc:${tc(at)}">${esc(tnm(at))}</em>`:''}</span><span class="bar"><i style="width:${Math.max(2,Math.round(f.wert/mx*100))}%"></i></span><strong>${mwFmt(f.wert)}</strong>${ic('down')}</button>`;
+  if(op)r+=`<div class="mw-d"><p>Kann fahren für (${ok.length} von ${T.length})</p><div class="mw-cs">${ok.map(t=>`<span style="--tc:${tc(t.id)}">${esc(t.name)}</span>`).join('')||'<span class="off">Noch für kein Team</span>'}</div>${no.length?`<p>Noch nicht möglich</p><div class="mw-cs">${no.map(t=>`<span class="off">${esc(t.name)}<small>fehlen ${fP1(Math.round((t.min-f.wert)*10)/10)}</small></span>`).join('')}</div>`:''}${at?`<p>Eingeteilt: <b>${esc(tnm(at))}</b></p>`:''}${id&&NAME[id]?`<a class="lnk" href="#fahrer/${esc(id)}">Zum Fahrerprofil ${ic('arrow')}</a>`:''}</div>`;
+  return r}).join('')}</div><div class="dp-f"><a class="btn pri" href="${BER('mkt')}">${ic('chart')}An der Börse handeln</a></div>`;
+ el.innerHTML=h;
+ if(open){const b=[...el.querySelectorAll('.mw-r')].find(x=>x.dataset.v===open);if(b)setTimeout(()=>scrollTo({top:b.getBoundingClientRect().top+scrollY-110,behavior:ST?'auto':'smooth'}),30)}}
+D.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mw]');if(!b||!b.closest('#mw'))return;const k=b.dataset.mw,v=b.dataset.v;
+ if(k==='o'){MS.open=MS.open===v?null:v;mwRender()}
+ else if(k==='go'){MS.open=v;mwRender(v)}
+ else if(k==='sc'){MS.sc=v;mwRender()}
+ else if(k==='sel'){const top=(MR.fahrer||[]).slice(0,5).map(f=>f.name);if(v==='*top')MS.sel=null;else if(v==='*all')MS.sel=(MR.fahrer||[]).map(f=>f.name);else{const a=(MS.sel||top).slice(),i=a.indexOf(v);if(i>=0)a.splice(i,1);else a.push(v);MS.sel=a}mwRender()}});
 
 /* ---------- Strafen ---------- */
 const PCON=s=>s.type==='quali'?'Ausschluss vom Qualifying':s.type==='season'?'Ausschluss aus der laufenden Saison':'Grid-Strafe, '+s.grid+(s.grid>1?' Startplätze':' Startplatz')+' zurück';
@@ -682,7 +793,7 @@ function welcome(){let seen=false;try{seen=!!localStorage.getItem('gfl-hinweis')
 /* ---------- Router ---------- */
 const LEGACY={championship:'tabelle',marktwerte:'markt',unterstuetzen:'support',vorschau:'start',rennen:'kalender'};
 const PAGES={start:startA,tabelle:pgTabelle,kalender:pgKalender,fahrer:pgFahrer,news:pgNews,mehr:pgMehr,wetter:pgWetter,markt:pgMarkt,bewertung:pgBewertung,strafen:pgStrafen,rekorde:pgRekorde,socials:pgSocials,support:pgSupport,impressum:()=>pgLegal('impressum'),datenschutz:()=>pgLegal('datenschutz')};
-const AFTER={wetter:wxRender,markt:mkRender,tabelle:tbRender,kalender:kalRender,fahrer:frRender,news:nwRender};
+const AFTER={wetter:wxRender,markt:mwRender,bewertung:rbRender,tabelle:tbRender,kalender:kalRender,fahrer:frRender,news:nwRender};
 const TITLE={start:'',tabelle:'Tabelle',kalender:'Kalender',fahrer:'Fahrer',news:'News',mehr:'Alle Bereiche',wetter:'Wetter',markt:'Marktwerte',bewertung:'Bewertung',strafen:'Strafen',rekorde:'Hall of Fame',socials:'Socials',support:'Unterstützen',impressum:'Impressum',datenschutz:'Datenschutz'};
 let curP=null,curKey='';
 function route(){let h=decodeURIComponent(location.hash.slice(1)).split('/');if(/^[ABCD]$/.test(h[0]))h=h.slice(1);
@@ -703,8 +814,8 @@ function route(){let h=decodeURIComponent(location.hash.slice(1)).split('/');if(
  if(!ST){m.classList.remove('enter');void m.offsetWidth;m.classList.add('enter')}after(p,sub)}
 function after(p,sub){if(!sub)return;
  if(p==='news'&&NI[sub]!=null)openNews(sub);
- if(p==='markt'&&MW[sub]!=null)openMw(sub);
- if(p==='bewertung'){const d=$('#bw-'+CSS.escape(sub));if(d){d.open=true;setTimeout(()=>{const y=d.getBoundingClientRect().top+scrollY-130;scrollTo({top:y,behavior:ST?'auto':'smooth'});d.classList.add('flash')},60)}}}
+ if(p==='markt'){const f=(MR.fahrer||[]).find(x=>x.id===sub);if(f){MS.open=f.name;mwRender(f.name)}}
+ if(p==='bewertung'&&rbF(sub)){RB.f=sub;rbRender(true)}}
 addEventListener('hashchange',route);
 
 D.addEventListener('click',e=>{if(kaClick(e))return;const a=e.target.closest('[data-act]');
@@ -714,7 +825,7 @@ D.addEventListener('click',e=>{if(kaClick(e))return;const a=e.target.closest('[d
   else if(k==='ics'){ics(a.dataset.key);return}}
  const wr=e.target.closest('[data-wxr]');if(wr){WX.r=wr.dataset.wxr;$$('[data-wxr]').forEach(b=>b.classList.toggle('on',b===wr));const R=RK[WX.r];if(R)wxShow(R);return}
  const sg=e.target.closest('[data-seg] button');if(sg){const n=sg.parentNode.dataset.seg,k=sg.dataset.k;$$('button',sg.parentNode).forEach(b=>b.classList.toggle('on',b===sg));
-  if(n==='mk'){MK.s=k;mkRender()}else if(n==='ks'){KS.s=k;kalRender()}else if(n==='nw-f'){NW.f=k;nwRender()}return}
+  if(n==='ks'){KS.s=k;kalRender()}else if(n==='nw-f'){NW.f=k;nwRender()}return}
  const tq=e.target.closest('[data-tb-s],[data-tb-cat],[data-tb-race],[data-tb-sess]');if(tq&&tq.closest('#tb')){const d=tq.dataset;
   if(d.tbS){TB.s=d.tbS;TB.race='all'}else if(d.tbCat){TB.cat=d.tbCat;TB.race='all'}else if(d.tbRace){TB.race=d.tbRace;TB.sess='rennen'}else if(d.tbSess)TB.sess=d.tbSess;
   tbRender();if(d.tbRace&&d.tbRace!=='all'){const t=$('#tb').getBoundingClientRect().top;if(t<0)window.scrollBy({top:t-90,behavior:'smooth'})}return}
