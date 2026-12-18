@@ -1766,21 +1766,22 @@ function viewTabelle(){
 function viewKalender(){
   var s=S(ui.season);
   if(!s) return emptyBox('Noch keine Saison','Lege in der Verwaltung die erste Saison an.');
-  var races=sortedRaces(s),t=today(),nextId=null;
-  function lastDay(r){if(!r.weekend)return r.date;var d=new Date(r.date+'T12:00:00');d.setDate(d.getDate()+2);return d.toISOString().slice(0,10);}
-  races.forEach(function(r){if(!nextId&&!done(r)&&(!r.date||lastDay(r)>=t))nextId=r.id;});
-  var weekends={};races.forEach(function(r){if(r.weekend)weekends[r.weekend]=1;});
-  var nWe=Object.keys(weekends).length;
-  var h=filters(s,false)+demoBanner(s)+'<div class="sec-head"><div><h2>Rennkalender</h2><p class="meta">'+esc(s.name)+(nWe?' · '+nWe+' Rennwochenenden':'')+' · '+races.length+' Rennen</p>'+(s.note?'<p class="meta"><b>'+esc(s.note)+'</b></p>':'')+'</div></div>';
-  if(!races.length) return h+emptyBox('Noch keine Rennen eingetragen','In der Verwaltung fügst du Rennen mit Datum und Uhrzeit hinzu.');
+  var items=calItems(s),t=today(),nextK=null;
+  function lastDay(o){if(!o.r.weekend||o.multi)return o.date;var d=new Date(o.date+'T12:00:00');d.setDate(d.getDate()+2);return d.toISOString().slice(0,10);}
+  items.forEach(function(o){if(!nextK&&!itemDone(o)&&(!o.date||lastDay(o)>=t))nextK=o;});
+  var weekends={};items.forEach(function(o){if(o.r.weekend)weekends[o.r.weekend]=1;});
+  var nWe=Object.keys(weekends).length,nR=items.filter(function(o){return !o.sp;}).length,nS=items.length-nR;
+  var h=filters(s,false)+demoBanner(s)+'<div class="sec-head"><div><h2>Rennkalender</h2><p class="meta">'+esc(s.name)+(nWe?' · '+nWe+' Rennwochenenden':'')+' · '+nR+' Rennen'+(nS?' · '+nS+(nS>1?' Sprints':' Sprint'):'')+'</p>'+(s.note?'<p class="meta"><b>'+esc(s.note)+'</b></p>':'')+'</div></div>';
+  if(!items.length) return h+emptyBox('Noch keine Rennen eingetragen','In der Verwaltung fügst du Rennen mit Datum und Uhrzeit hinzu.');
   h+='<div class="tbl-wrap"><table><thead><tr><th>Rennen</th><th>Grand Prix</th><th>Strecke</th><th>Datum</th><th>Uhrzeit</th><th>Wetter</th><th>Sieger</th><th></th></tr></thead><tbody>';
   var lastWe=null;
-  races.forEach(function(r,i){
+  items.forEach(function(o){
+    var r=o.r;
     if(r.weekend&&r.weekend!==lastWe){lastWe=r.weekend;h+='<tr class="wk"><td colspan="8">Rennwochenende '+esc(r.weekend)+(r.weLabel||r.dateLabel?' · '+esc(r.weLabel||r.dateLabel):'')+'</td></tr>';}
-    var win=done(r)?raceOrder(r)[0]:null;
-    var status=done(r)?(win&&!win.s?'<span class="drv">'+esc(dName(s,win.d))+'</span>':'–'):r.id===nextId?'<span class="badge next">Nächstes Rennen</span>':'<span class="badge open">Ausstehend</span>';
-    h+='<tr><td>'+(r.slot?'<span class="slot">'+esc(r.slot)+'</span>':'<span class="pos">'+(i+1)+'</span>')+'</td><td>'+flag(r.flag)+' '+esc(r.name)+(r.full?'<span class="badge full sm">100 % · ×2</span>':'')+(r.sprint?'<span class="badge sprint sm">Sprint'+(sprintVenue(r).own?' · '+esc(sprintVenue(r).track):'')+'</span>':'')+'</td><td class="muted">'+esc(r.track)+'</td><td>'+esc(dLabel(r))+'</td><td>'+(r.time?esc(r.time)+' Uhr':done(r)?'–':'<span class="muted">folgt</span>')+'</td><td>'+(wx(r.weather)||'<span class="muted">–</span>')+'</td><td>'+status+'</td>'+
-      '<td><button class="btn small" data-act="openRace" data-id="'+esc(r.id)+'">'+(done(r)?'Ergebnis':'Details')+'</button></td></tr>';
+    var win=o.sp?(sprintDone(r)?sprintWinner(r):null):(done(r)?raceOrder(r)[0]:null);
+    var status=itemDone(o)?(win&&!win.s?'<span class="drv">'+esc(dName(s,win.d))+'</span>':'–'):o===nextK?'<span class="badge next">Nächstes Rennen</span>':'<span class="badge open">Ausstehend</span>';
+    h+='<tr><td>'+(o.sp?'<span class="slot">Sprint</span>':'<span class="pos">'+o.n+'</span>')+'</td><td>'+flag(itemFlag(o))+' '+esc(itemName(o))+(!o.sp&&r.full?'<span class="badge full sm">100 % · ×2</span>':'')+(o.sp?'<span class="badge sprint sm">Sprint'+(sprintVenue(r).own?' · eigene Strecke':'')+'</span>':'')+'</td><td class="muted">'+esc(itemTrack(o))+'</td><td>'+esc(itemDate(o))+'</td><td>'+(r.time?esc(r.time)+' Uhr':itemDone(o)?'–':'<span class="muted">folgt</span>')+'</td><td>'+(o.sp?'<span class="muted">–</span>':(wx(r.weather)||'<span class="muted">–</span>'))+'</td><td>'+status+'</td>'+
+      '<td><button class="btn small" data-act="openRace" data-id="'+esc(r.id)+'">'+(itemDone(o)?'Ergebnis':'Details')+'</button></td></tr>';
   });
   return h+'</tbody></table></div>';
 }
@@ -2211,11 +2212,11 @@ function sbHero(sub,right){
   return '<section class="sb-hero"><span class="wm-shine"></span><div class="sb-badge">'+ico('shield-check')+'</div><div class="sb-txt"><span class="wm-kick">Liga-Leitung · Stewards</span><h2>Stewards-Büro</h2><p>'+sub+'</p></div>'+(right||'')+'</section>';
 }
 function sbStats(s){
-  var rs=sortedRaces(s),dn=rs.filter(done).length,nx=rs.filter(function(r){return !done(r);})[0],act=s.drivers.filter(function(d){return d.active!==false;}).length,pen=(s.penalties||[]).length;
+  var rs=calItems(s),dn=rs.filter(itemDone).length,nx=rs.filter(function(o){return !itemDone(o);})[0],nS=rs.filter(function(o){return o.sp;}).length,act=s.drivers.filter(function(d){return d.active!==false;}).length,pen=(s.penalties||[]).length;
   var c=function(ic,l,v,sub){return '<div class="sc-c"><span class="sc-l">'+ico(ic)+l+'</span><b>'+v+'</b><small>'+sub+'</small></div>';};
   var fl=ui.sbFlash?' sb-flash':'';ui.sbFlash=0;
-  return '<section class="sc-board sb-stats'+fl+'"><div class="sc-c sc-race"><span class="sc-l">'+ico('timer')+'Nächstes offenes Rennen</span><b>'+(nx?esc(nx.name):'Alles eingetragen')+'</b><small>'+(nx?esc(dLabel(nx))+(nx.time?' · '+esc(nx.time)+' Uhr':''):esc(s.name)+' ist komplett')+'</small></div>'+
-    c('flag','Ergebnisse',dn+' / '+rs.length,'Rennen eingetragen')+c('users','Fahrer',String(act),'aktiv in '+esc(s.name))+c('gavel','Strafen',String(pen),'in '+esc(s.name))+'</section>';
+  return '<section class="sc-board sb-stats'+fl+'"><div class="sc-c sc-race"><span class="sc-l">'+ico('timer')+'Nächstes offenes Rennen</span><b>'+(nx?esc(itemName(nx)):'Alles eingetragen')+'</b><small>'+(nx?esc(itemDate(nx))+(nx.r.time?' · '+esc(nx.r.time)+' Uhr':''):esc(s.name)+' ist komplett')+'</small></div>'+
+    c('flag','Ergebnisse',dn+' / '+rs.length,nS?'Rennen und Sprints eingetragen':'Rennen eingetragen')+c('users','Fahrer',String(act),'aktiv in '+esc(s.name))+c('gavel','Strafen',String(pen),'in '+esc(s.name))+'</section>';
 }
 var SB_SEC={'Saison':'calendar-days','Teams':'flag','Fahrer':'users','Strafen':'gavel','Rennen und Ergebnisse':'list-ordered','Impressum':'newspaper','Sicherung':'lock','So bekommst du einen Schlüssel':'list-ordered','Anmelden':'lock'};
 function sbWrap(h){
@@ -2373,12 +2374,13 @@ function viewAdmin(){
   }).join('')+'</div><div class="acts"><button class="btn small" data-act="addDriver">+ Fahrer</button></div></section>';
   h+=penAdminPanel(s);
   // Rennen
-  var races=sortedRaces(s);
-  h+='<section class="panel"><h3>Rennen und Ergebnisse</h3><p>Die Reihenfolge ergibt sich aus dem Datum.</p>';
-  if(races.length){
-    h+='<div class="tbl-wrap"><table class="rlist"><thead><tr><th>Runde</th><th>Grand Prix</th><th>Datum</th><th>Ergebnis</th><th></th></tr></thead><tbody>'+races.map(function(r,i){
-      return '<tr'+(ui.admRace===r.id?' class="sel"':'')+'><td class="pos">'+(i+1)+(r.slot?' <span class="slot">'+esc(rLabel(r,i))+'</span>':'')+'</td><td>'+flag(r.flag)+' '+esc(r.name)+'</td><td>'+esc(dLabel(r))+'</td><td>'+(done(r)?'<span class="ok">eingetragen</span>':'<span class="muted">offen</span>')+'</td>'+
-        '<td><button class="btn small'+(ui.admRace===r.id?' primary':'')+'" data-act="editRace" data-id="'+esc(r.id)+'">'+(ui.admRace===r.id?'Geöffnet':'Bearbeiten')+'</button></td></tr>';
+  var items=calItems(s);
+  h+='<section class="panel"><h3>Rennen und Ergebnisse</h3><p>Die Reihenfolge ergibt sich aus dem Datum. Sprints stehen als eigene Zeile an ihrem Tag. Ihr Datum und ihre Strecke änderst du beim Rennen im Tab „Sprint“.</p>';
+  if(items.length){
+    h+='<div class="tbl-wrap"><table class="rlist"><thead><tr><th>Runde</th><th>Grand Prix</th><th>Datum</th><th>Ergebnis</th><th></th></tr></thead><tbody>'+items.map(function(o){
+      var r=o.r;
+      return '<tr><td class="pos">'+(o.sp?'<span class="slot">Sprint</span>':o.n+(r.weekend?' <span class="slot">WE'+esc(r.weekend)+'</span>':''))+'</td><td>'+flag(itemFlag(o))+' '+esc(itemName(o))+'</td><td>'+esc(itemDate(o))+'</td><td>'+(itemDone(o)?'<span class="ok">eingetragen</span>':'<span class="muted">offen</span>')+'</td>'+
+        '<td><button class="btn small" data-act="'+(o.sp?'editSprint':'editRace')+'" data-id="'+esc(r.id)+'">Bearbeiten</button></td></tr>';
     }).join('')+'</tbody></table></div>';
   }
   h+='<div class="acts"><button class="btn small" data-act="addRace">+ Rennen</button></div></section>';
@@ -2399,11 +2401,11 @@ function raceEditor(s,r){
     (prev?'<button class="btn small" data-act="editRace" data-id="'+esc(prev.id)+'">← '+esc(prev.short||'Zurück')+'</button>':'')+
     (next?'<button class="btn small" data-act="editRace" data-id="'+esc(next.id)+'">'+esc(next.short||'Weiter')+' →</button>':'')+'</div></div>';
   h+='<section class="race-head">'+(flag(r.flag,'big')||'<span></span>')+'<div><p class="eyebrow">Rennen bearbeiten · '+esc(s.name)+' · Rennen '+(idx+1)+' von '+races.length+(r.slot?' · '+esc(rLabel(r,idx)):'')+'</p><h2>'+esc(r.name)+'</h2>'+
-    '<p class="meta">'+[esc(r.track||''),esc(dLabel(r,true))].filter(Boolean).join(' · ')+raceBadges(r)+'</p></div>'+
+    '<p class="meta">'+[esc(r.track||''),esc(itemDate(calItems(s).filter(function(o){return o.r===r&&!o.sp;})[0]||{r:r,date:r.date},true))].filter(Boolean).join(' · ')+raceBadges(r)+'</p></div>'+
     '<div class="rnav"><button class="btn small" data-act="openRace" data-id="'+esc(r.id)+'" data-season="'+esc(s.id)+'">Öffentlich ansehen</button></div></section>';
   // Sessions
   var tabs=[['rennen','Rennergebnis',done(r)?'eingetragen':'offen'],['quali','Qualifying',(r.quali&&r.quali.length)?'eingetragen':'offen']];
-  if(r.sprint) tabs.push(['sprint','Sprint',(sprintDone(r)?'eingetragen':'offen')+(sprintVenue(r).own?' · '+(sprintVenue(r).short||sprintVenue(r).track):'')]);
+  if(r.sprint) tabs.push(['sprint','Sprint',(sprintDone(r)?'eingetragen':'offen')+(sprintVenue(r).own?' · '+(sprintVenue(r).short||sprintVenue(r).track):'')+(spDate(r)?' · '+fmtDate(spDate(r)):'')]);
   h+='<div class="ed-tabs" role="tablist">'+tabs.map(function(o){return '<button class="ed-tab" role="tab" data-act="admSess" data-id="'+o[0]+'" aria-selected="'+(sess===o[0])+'"><b>'+o[1]+'</b><small>'+o[2]+'</small></button>';}).join('')+
     (r.sprint?'':'<button class="ed-tab add" data-act="addSprint" data-id="'+esc(r.id)+'"><b>+ Sprint</b><small>hinzufügen</small></button>')+
     '<button class="ed-tab full'+(r.full?' on':' add')+'" data-act="toggleFull" data-id="'+esc(r.id)+'" aria-pressed="'+!!r.full+'" title="'+(r.full?'Klicken, um wieder ein normales Rennen daraus zu machen':'Alle Punkte dieses Rennens zählen doppelt')+'"><b>'+(r.full?'100-%-Rennen':'+ 100-%-Rennen')+'</b><small>'+(r.full?'an · alle Punkte doppelt':'doppelte Punkte')+'</small></button></div>';
@@ -2482,6 +2484,21 @@ function sprintInfo(s){return s.sprintPoints&&s.sprintPoints.length?'eigene Spri
 function sprintRes(r,d){var l=r.sprint&&r.sprint.results||[];for(var i=0;i<l.length;i++)if(l[i].d===d)return l[i];return null;}
 /* Sprint auf eigener Strecke: r.sprint {name,track,flag,short}; ohne Angabe gleiche Strecke wie das Rennen */
 function sprintVenue(r){var p=r.sprint||{};if(p.track)return {name:p.name||p.track,track:p.track,flag:p.flag||'',short:p.short||'',own:true};return {name:r.name,track:r.track,flag:r.flag,short:r.short,own:false};}
+/* Kalender-Einträge: Rennen und Sprints als eigene Zeilen, jeweils an ihrem eigenen Tag (Sprint-Datum: r.sprint.date) */
+function spDate(r){return (r.sprint&&/^\d{4}-\d\d-\d\d$/.test(r.sprint.date||''))?r.sprint.date:r.date;}
+function calItems(s){
+  var a=[];s.races.forEach(function(r,i){a.push({r:r,sp:false,date:r.date||'',i:i});if(r.sprint)a.push({r:r,sp:true,date:spDate(r)||'',i:i});});
+  a.sort(function(x,y){var dx=x.date||'9999-99-99',dy=y.date||'9999-99-99';return dx<dy?-1:dx>dy?1:(x.sp===y.sp?x.i-y.i:(x.sp?-1:1));});
+  var we={},n=0;a.forEach(function(o){var k=o.r.weekend||('d'+o.date);(we[k]=we[k]||{})[o.date]=1;if(!o.sp)o.n=++n;});
+  a.forEach(function(o){var k=o.r.weekend||('d'+o.date);o.multi=Object.keys(we[k]).length>1;});
+  return a;
+}
+function itemDone(o){return o.sp?sprintDone(o.r):done(o.r);}
+function itemName(o){return o.sp?'Sprint · '+sprintVenue(o.r).name:o.r.name;}
+function itemFlag(o){return o.sp?sprintVenue(o.r).flag:o.r.flag;}
+function itemTrack(o){return o.sp?sprintVenue(o.r).track:o.r.track;}
+function itemDate(o,long){if(o.multi||(o.sp&&o.date!==o.r.date)){if(!o.date)return 'Datum offen';var dt=new Date(o.date+'T12:00:00');if(isNaN(dt))return o.date;return dt.toLocaleDateString('de-DE',long?{weekday:'long',day:'numeric',month:'long',year:'numeric'}:{weekday:'long',day:'numeric',month:'long'});}return dLabel(o.r,long);}
+function sprintWinner(r){var l=(r.sprint&&r.sprint.results||[]).filter(function(x){return !x.s&&x.p;}).sort(function(a,b){return a.p-b.p;});return l[0]||null;}
 function gpLabel(g,i){return (i<GP_2025?'R'+(i+1)+' · ':'')+g[1]+' ('+g[2]+')'+(g[4]?' · Sprint 2025':'')+(i>=GP_2025?' · nicht im Kalender 2025':'');}
 function sprintDone(r){return !!(r&&r.sprint&&r.sprint.results&&r.sprint.results.length);}
 function counted(r){return done(r)||sprintDone(r);}
@@ -2709,6 +2726,7 @@ function doAction(act,el){
       }
       s.races.push(nr);ui.admRace=nr.id;changed();break;}
     case 'editRace':ui.admRace=id;ui.confirm=null;ui.admSess='rennen';window.scrollTo(0,0);break;
+    case 'editSprint':ui.admRace=id;ui.confirm=null;ui.admSess='sprint';window.scrollTo(0,0);break;
     case 'closeRace':ui.admRace=null;ui.confirm=null;window.scrollTo(0,0);break;
     case 'toggleFull':{s=S(ui.admSeason);var fr=null;if(s)s.races.forEach(function(x){if(x.id===id)fr=x;});if(fr){if(fr.full)delete fr.full;else fr.full=true;changed();}break;}
     case 'addSprint':{s=S(ui.admSeason);var sr=null;if(s)s.races.forEach(function(x){if(x.id===id)sr=x;});if(sr&&!sr.sprint){sr.sprint={results:[]};ui.admSess='sprint';changed();}break;}
