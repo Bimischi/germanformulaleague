@@ -33,7 +33,7 @@ cal:'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',helmet:'M3 15a9 9 0 0 1 18-2v4H7a4 4 0 
 wallet:'M3 7h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l11-4 2 4M15 13h5',chip:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 3v4M12 17v4M3 12h4M17 12h4',
 search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',arrow:'M5 12h14M13 6l6 6-6 6',back:'M19 12H5M11 6l-6 6 6 6',close:'M6 6l12 12M18 6L6 18',grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
 flag:'M5 21V4M5 4h12l-2 4 2 4H5',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',bolt:'M13 3L5 14h6l-1 7 8-11h-6z',star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',
-plus:'M12 5v14M5 12h14',down:'M12 4v13M6 12l6 6 6-6',cart:'M3 4h2l2.5 11h11L21 7H7M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM18 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM3 4h2',lock:'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3',
+edit:'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',check:'M5 12.5l4.5 4.5L19 7',trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',grip:'M8 7h8M8 12h8M8 17h8',plus:'M12 5v14M5 12h14',down:'M12 4v13M6 12l6 6 6-6',cart:'M3 4h2l2.5 11h11L21 7H7M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM18 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM3 4h2',lock:'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3',
 sun:'M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z',cloud:'M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.2 4.5 4.5 0 0 0 7 18z',drop:'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z',
 chart:'M4 20V11M10 20V5M16 20v-6M21 20H3',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',play:'M7 4l13 8-13 8z',heart:'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',chat:'M4 5h16v11H9l-5 4z',
 live:'M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7 7a7 7 0 0 0 0 10M17 7a7 7 0 0 1 0 10M4.2 4.2a11 11 0 0 0 0 15.6M19.8 4.2a11 11 0 0 1 0 15.6',ext:'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',moon:'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z',
@@ -130,13 +130,14 @@ function model(DATA,BEW,MWJ,GER,ZEI){
   ['yt','YouTube','thewhiteepic','https://www.youtube.com/@thewhiteepic','Kanal von The_White_Epic'],
   ['yt','YouTube','m_w0609','https://www.youtube.com/@m_w0609','Kanal']];
  const pen={};seasons.forEach(s=>pen[s.id]=(s.penalties||[]).map(p=>[p.d||'',p.r||'',p.p??1,p.lap||'',p.why||'']));
- return{seasons:out,stand,tracks:TRK,mw,bew,news,links:LINKS,kofi:'https://ko-fi.com/germanformulaleague',pen,penRules:DATA.penaltyRules||{},impressum:DATA.impressum||{}};
+ return{seasons:out,stand,raw:DATA,tracks:TRK,mw,bew,news,links:LINKS,kofi:'https://ko-fi.com/germanformulaleague',pen,penRules:DATA.penaltyRules||{},impressum:DATA.impressum||{}};
 }
 
 /* ---------- Start ---------- */
 function boot(){
  $('#app').innerHTML='<div class="boot"><img src="logo.png" alt=""><i></i><span>German Formula League</span></div>';
- Promise.all([J('daten.json'),J('bewertung.json').catch(()=>null),J('marktwerte.json').catch(()=>null),J('geruechte.json').catch(()=>null),J('zeitungen.json').catch(()=>null)])
+ const pend=(()=>{try{const q=JSON.parse(sessionStorage.getItem('gfl-dat-pending')||'null');if(q&&Date.now()-q.t<6*60e3)return JSON.parse(q.j);sessionStorage.removeItem('gfl-dat-pending')}catch(e){}return null})();
+ Promise.all([pend?Promise.resolve(pend):J('daten.json'),J('bewertung.json').catch(()=>null),J('marktwerte.json').catch(()=>null),J('geruechte.json').catch(()=>null),J('zeitungen.json').catch(()=>null)])
  .then(a=>app(model(...a))).catch(e=>{console.error(e);$('#app').innerHTML=`<div class="boot err"><img src="logo.png" alt=""><h2>Die Ligadaten konnten nicht geladen werden</h2><p>Bitte lade die Seite in einem Moment neu.</p><button onclick="location.reload()">Neu laden</button></div>`})}
 
 function app(G){
@@ -232,7 +233,7 @@ function seg(name,opts,val,cls=''){return`<div class="seg ${cls}" data-seg="${na
 function spark(a,w=96,h=28,cls='sp'){if(a.length<2)a=[a[0]||0,a[0]||0];const mn=Math.min(...a),mx=Math.max(...a),r=mx-mn||1,pts=a.map((v,i)=>`${(i/(a.length-1)*w).toFixed(1)},${(h-2-(v-mn)/r*(h-4)).toFixed(1)}`);const up=a[a.length-1]>=a[0];return`<svg class="${cls} ${up?'up':'down'}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline points="${pts.join(' ')}"/></svg>`}
 function head(t,k,p,img,extra=''){return`<header class="ph" style="--img:url('${px(img)}')"><div class="ph-bg"></div><div class="ph-in"><span class="ph-k">${k}</span><h1>${t}</h1><p>${p}</p>${extra}</div></header>`}
 const av=(id,cls='')=>`<i class="av ${cls}" style="--tc:${tc(dTeam(id))}">${esc(ini(nm(id)))}</i>`;
-const badge=r=>[r.sp?`<em class="b-sp">Sprint${r.own?' · eigene Strecke':''}</em>`:'',r.wx==='night'?'<em>Nachtrennen</em>':'',r.wx==='mixed'?'<em>Wechselwetter</em>':'',r.full?'<em class="b-full">100 % · doppelte Punkte</em>':''].join('');
+const badge=r=>[r.sp?`<em class="b-sp">Sprint${r.own?' · eigene Strecke':''}</em>`:'',r.wx==='night'?'<em>Nachtrennen</em>':'',r.wx==='mixed'?'<em>Wechselwetter</em>':r.wx==='wet'?'<em>Regenrennen</em>':r.wx==='nightwet'?'<em>Nacht und Regen</em>':'',r.full?'<em class="b-full">100 % · doppelte Punkte</em>':''].join('');
 function count(root){$$('[data-n]',root).forEach(e=>{const n=+e.dataset.n,d=+(e.dataset.dec||0);if(ST){e.textContent=fN(n,d);return}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900),v=n*(1-Math.pow(1-k,3));e.textContent=fN(v,d);if(k<1)requestAnimationFrame(f)})(t0)})}
 function tilt(root){if(matchMedia('(pointer:coarse)').matches)return;$$('.tilt:not([data-tl])',root).forEach(el=>{el.dataset.tl=1;el.addEventListener('pointermove',e=>{const b=el.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;el.style.setProperty('--rx',(-y*6).toFixed(2)+'deg');el.style.setProperty('--ry',(x*8).toFixed(2)+'deg');el.style.setProperty('--mx',((x+.5)*100).toFixed(1)+'%');el.style.setProperty('--my',((y+.5)*100).toFixed(1)+'%')});el.addEventListener('pointerleave',()=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')})})}
 function dragScroll(root){$$('.drag:not([data-dg])',root).forEach(el=>{el.dataset.dg=1;let x0=0,s0=0,dn=false,mv=false;el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dn=true;mv=false;x0=e.clientX;s0=el.scrollLeft});addEventListener('pointermove',e=>{if(!dn)return;if(Math.abs(e.clientX-x0)>4)mv=true;el.scrollLeft=s0-(e.clientX-x0)});addEventListener('pointerup',()=>{dn=false});el.addEventListener('click',e=>{if(mv){e.preventDefault();e.stopPropagation();mv=false}},true)})}
@@ -311,10 +312,146 @@ function s2Empty(sid){const S=SE[sid],by={};Object.entries(S.drivers).forEach(([
 /* ---------- Kalender ---------- */
 const KS={s:NEXT.sid};
 function pgKalender(){const ss=ORDER.slice().reverse();return head('Kalender','Rennkalender','Alle Rennwochenenden mit Strecken, Startzeiten und Ergebnissen. Sprints fahren an dem Tag, an dem ihre Strecke in der Reihenfolge des F1-Kalenders dran ist. Klick auf ein Rennen für Vorschau oder Ergebnis.','mia_a')+
- `<section class="wrap"><div class="bar">${seg('ks',ss.map(s=>[s,esc(SE[s].name)]),KS.s)}<span class="bar-i" id="ks-i"></span></div><div id="kal"></div></section>`}
-function kalRender(){const el=$('#kal');if(!el)return;const s=SE[KS.s],w={};s.races.forEach(r=>(w[r.we]=w[r.we]||[]).push(r));
+ `<section class="wrap"><div class="bar">${seg('ks',ss.map(s=>[s,esc(SE[s].name)]),KS.s)}<span class="bar-i" id="ks-i"></span>${kTok()?`<button type="button" class="btn pri ka-go" data-ka-go>${ic('edit')}Kalender bearbeiten</button>`:''}</div><div id="kal"></div></section>`}
+function kalRender(){const el=$('#kal');if(!el)return;const gb=$('[data-ka-go]');if(gb)gb.style.display=KA.on?'none':'';if(KA.on){kaRender(el);return}const s=SE[KS.s],w={};s.races.forEach(r=>(w[r.we]=w[r.we]||[]).push(r));
  $('#ks-i').innerHTML=`${ic('flag')}${s.mains} Rennen${s.sprints?' · '+s.sprints+' Sprints':''} · ${Object.keys(w).length} Wochenenden${s.note?' · '+esc(s.note):''}${s.races.some(r=>!r.time&&!done(r))?' · Start jeweils 20:00 Uhr, wenn nicht anders angegeben':''}`;
- el.innerHTML=`<div class="kal">${Object.values(w).map(rs=>`<div class="wk ${rs.includes(NEXT)?'cur':''} ${rs.length>2?'w3':''}" style="--n:${rs.length}"><div class="wk-h"><b>Wochenende ${rs[0].we}</b><span>${esc(rs[0].wl||rs[0].dl)}</span>${rs.includes(NEXT)?'<em><i class="ld"></i>Jetzt</em>':rs.every(done)?'<em class="ok">Gefahren</em>':''}</div><div class="wk-g">${rs.map(r=>{const d=rt(r),wn=done(r)&&r.res[0];return`<a class="rc tilt ${r===NEXT?'nx':''} ${done(r)?'dn':''} ${r.sp?'is-sp':''}" data-race="${r.key}">${trk(r.tk,r===NEXT?'run':'',r===NEXT?{cars:[{c:'#fff',r:4}]}:{})}<div class="rc-t"><span class="rc-c">${esc(r.short)}<small>${r.sp?'Sprint':'R'+r.n}</small></span><h3>${esc(gp(r))}</h3><p>${esc(r.track)}</p><small>${WDL[d.getDay()]}, ${dd(d).slice(3)} · ${hh(d)} Uhr</small><div class="bdg">${badge(r)}</div>${wn&&!wn[4]?`<span class="win">${av(wn[0],'sm')}${esc(nm(wn[0]))}</span>`:r===NEXT?`<span class="nxt"><i class="ld"></i><b data-cdmini="${d.getTime()}"></b></span>`:''}</div></a>`}).join('')}</div></div>`).join('')}</div>`;fit(el);cars(el);tilt(el);tick()}
+ let ok='';try{ok=sessionStorage.getItem('gfl-kal-saved')||'';sessionStorage.removeItem('gfl-kal-saved')}catch(e){}
+ el.innerHTML=(ok?`<div class="ka-ok">${ic('check')}<div><b>Kalender gespeichert.</b><span>${esc(ok)}</span></div></div>`:'')+`<div class="kal">${Object.values(w).map(rs=>`<div class="wk ${rs.includes(NEXT)?'cur':''} ${rs.length>2?'w3':''}" style="--n:${rs.length}"><div class="wk-h"><b>Wochenende ${rs[0].we}</b><span>${esc(rs[0].wl||rs[0].dl)}</span>${rs.includes(NEXT)?'<em><i class="ld"></i>Jetzt</em>':rs.every(done)?'<em class="ok">Gefahren</em>':''}</div><div class="wk-g">${rs.map(r=>{const d=rt(r),wn=done(r)&&r.res[0];return`<a class="rc tilt ${r===NEXT?'nx':''} ${done(r)?'dn':''} ${r.sp?'is-sp':''}" data-race="${r.key}">${trk(r.tk,r===NEXT?'run':'',r===NEXT?{cars:[{c:'#fff',r:4}]}:{})}<div class="rc-t"><span class="rc-c">${esc(r.short)}<small>${r.sp?'Sprint':'R'+r.n}</small></span><h3>${esc(gp(r))}</h3><p>${esc(r.track)}</p><small>${WDL[d.getDay()]}, ${dd(d).slice(3)} · ${hh(d)} Uhr</small><div class="bdg">${badge(r)}</div>${wn&&!wn[4]?`<span class="win">${av(wn[0],'sm')}${esc(nm(wn[0]))}</span>`:r===NEXT?`<span class="nxt"><i class="ld"></i><b data-cdmini="${d.getTime()}"></b></span>`:''}</div></a>`}).join('')}</div></div>`).join('')}</div>`;fit(el);cars(el);tilt(el);tick()}
+
+/* ---------- Kalender bearbeiten: nur für Admins mit Stewards-Login (gfl-token), direkt im Kalender, ohne Overlays.
+   Speichert daten.json über die GitHub-API wie das Stewards-Büro. Beim Speichern werden nur die Kalenderfelder
+   mit dem aktuellen Stand auf GitHub zusammengeführt, Ergebnisse von anderen bleiben erhalten. ---------- */
+const KGH='https://api.github.com/repos/Bimischi/germanformulaleague';
+const kTok=()=>{try{return localStorage.getItem('gfl-token')||sessionStorage.getItem('gfl-token')||''}catch(e){return''}};
+const KA={on:false,base:null,draft:null,open:'',ask:'',busy:false,err:'',drag:null};
+const KGP=[['aus','au','Großer Preis von Australien','AUS'],['chn','cn','Großer Preis von China','CHN'],['jpn','jp','Großer Preis von Japan','JPN'],['bhr','bh','Großer Preis von Bahrain','BHR'],['ksa','sa','Großer Preis von Saudi-Arabien','KSA'],['mia','us','Großer Preis von Miami','MIA'],['imo','it','Großer Preis der Emilia-Romagna','EMI'],['mon','mc','Großer Preis von Monaco','MON'],['esp','es','Großer Preis von Spanien','ESP'],['can','ca','Großer Preis von Kanada','CAN'],['aut','at','Großer Preis von Österreich','AUT'],['gbr','gb','Großer Preis von Großbritannien','GBR'],['bel','be','Großer Preis von Belgien','BEL'],['hun','hu','Großer Preis von Ungarn','HUN'],['ned','nl','Großer Preis der Niederlande','NED'],['ita','it','Großer Preis von Italien','ITA'],['aze','az','Großer Preis von Aserbaidschan','AZE'],['sgp','sg','Großer Preis von Singapur','SGP'],['usa','us','Großer Preis der USA','USA'],['mex','mx','Großer Preis von Mexiko','MEX'],['bra','br','Großer Preis von Brasilien','BRA'],['lvg','us','Großer Preis von Las Vegas','LVG'],['qat','qa','Großer Preis von Katar','QAT'],['abu','ae','Großer Preis von Abu Dhabi','ABU']];
+const KWX=[['','Standard'],['night','Nacht'],['mixed','Wechselwetter'],['wet','Regen'],['nightwet','Nacht und Regen']];
+const KMON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const KF=['name','short','flag','track','date','time','weekend','slot','dateLabel','weLabel','weather','laps','full'],KSF=['name','short','flag','track','date'];
+const kClone=o=>JSON.parse(JSON.stringify(o));
+const kId=()=>'x'+Math.random().toString(36).slice(2,9);
+const kAdd=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.getFullYear()+'-'+p2(x.getMonth()+1)+'-'+p2(x.getDate())};
+const kDays=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);
+const kEq=(a,b)=>JSON.stringify(a===undefined?null:a)===JSON.stringify(b===undefined?null:b);
+const kSig=r=>JSON.stringify([KF.map(f=>r[f]===undefined?null:r[f]),r.sprint?KSF.map(f=>r.sprint[f]===undefined?null:r.sprint[f]):0]);
+const kHasRes=r=>!!((r.results&&r.results.length)||(r.quali&&r.quali.length)||(r.sprint&&r.sprint.results&&r.sprint.results.length));
+const kTk=(track,short)=>{const t=String(track||'').toLowerCase();for(const k in G.tracks)if(G.tracks[k].n.some(n=>n.toLowerCase()===t))return k;const g=KGP.find(x=>x[3]===short);return g?g[0]:''};
+const kGpOf=o=>{const k=kTk(o.track,o.short);return KGP.find(g=>g[0]===k)||KGP.find(g=>g[3]===o.short)};
+const kSetGp=(o,key)=>{const g=KGP.find(x=>x[0]===key);if(!g)return;o.name=g[2];o.short=g[3];o.flag=g[1];o.track=(G.tracks[g[0]]||{n:[g[2]]}).n[0]};
+const kGpName=(o,sp)=>sp?'Sprint '+String(o.name||'').replace(/^Großer Preis (von |der |des )?/,''):String(o.name||'').replace(/^Großer Preis (von |der |des )?/,'GP ');
+const kS=()=>KA.draft&&KA.draft.seasons.find(s=>s.id===KS.s);
+const kEnc=s=>btoa(unescape(encodeURIComponent(s)));
+const kDec=c=>decodeURIComponent(escape(atob(String(c).replace(/\s/g,''))));
+function kRange(ds){if(!ds.length)return'';const a=new Date(ds[0]+'T12:00:00'),b=new Date(ds[ds.length-1]+'T12:00:00');if(ds[0]===ds[ds.length-1])return a.getDate()+'. '+KMON[a.getMonth()];
+ return a.getMonth()===b.getMonth()?a.getDate()+'.–'+b.getDate()+'. '+KMON[b.getMonth()]:a.getDate()+'. '+KMON[a.getMonth()]+' – '+b.getDate()+'. '+KMON[b.getMonth()]}
+function kWeeks(s){const m={};s.races.forEach(r=>{const w=+r.weekend||0;(m[w]=m[w]||[]).push(r)});
+ return Object.keys(m).map(w=>{const g={w:+w,rs:m[w],dates:[]};g.rs.forEach(r=>{if(r.date)g.dates.push(r.date);if(r.sprint&&r.sprint.date)g.dates.push(r.sprint.date)});g.dates.sort();g.start=g.dates[0]||'9999';g.done=g.rs.some(kHasRes);return g})
+ .sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:a.w-b.w)}
+/* Wochenenden nach Datum durchnummerieren, Slots R1, R2 … neu setzen, Datumstexte nur für betroffene Wochenenden neu schreiben */
+function kNorm(s,t){const mini=s.races.some(r=>r.weLabel),slots=s.races.some(r=>r.slot);
+ kWeeks(s).forEach((g,i)=>{const nw=i+1,mains=g.rs.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+  const tl=t.has(g.w)||t.has('all'),lab=kRange(g.dates);
+  mains.forEach((r,j)=>{if(r.weekend!==nw)r.weekend=nw;if(slots&&r.slot!=='R'+(j+1))r.slot='R'+(j+1);
+   if(tl){if(mini){r.weLabel=lab;const d=new Date(r.date+'T12:00:00');r.dateLabel=WDL[d.getDay()]+', '+d.getDate()+'. '+KMON[d.getMonth()]}else r.dateLabel=lab}})})}
+function kOp(fn){const s=kS();if(!s)return;const t=new Set();fn(s,t);kNorm(s,t);KA.ask='';KA.err='';kalRender()}
+function kRegroup(s,r,t){const ds=[r.date];if(r.sprint&&r.sprint.date)ds.push(r.sprint.date);
+ const near=g=>g.dates.some(d=>ds.some(x=>Math.abs(kDays(d,x))<=2)),others=kWeeks({races:s.races.filter(x=>x!==r)}),own=others.find(g=>g.w===r.weekend);
+ if(own&&near(own))return;const hit=others.find(near);t.add(r.weekend);
+ if(hit){r.weekend=hit.w;t.add(hit.w)}else if(own){r.weekend=Math.max(0,...s.races.map(x=>+x.weekend||0))+1;t.add(r.weekend)}}
+function kMoveWeek(s,from,to,t){const W=kWeeks(s).filter(g=>!g.done),a=W.findIndex(g=>g.w===from),b=W.findIndex(g=>g.w===to);if(a<0||b<0||a===b)return;
+ const starts=W.map(g=>g.start),order=W.slice(),[x]=order.splice(a,1);order.splice(b,0,x);
+ order.forEach((g,i)=>{const off=kDays(g.start,starts[i]);if(!off)return;t.add(g.w);g.rs.forEach(r=>{r.date=kAdd(r.date,off);if(r.sprint&&r.sprint.date)r.sprint.date=kAdd(r.sprint.date,off)})})}
+/* Rennen tauschen: der Grand Prix wandert, Termine bleiben an ihrem Platz */
+function kSwap(a,b){kOp((s,t)=>{const P=k=>{const sp=/-s$/.test(k),r=s.races.find(x=>x.id===(sp?k.slice(0,-2):k));return r&&(sp?r.sprint:r)?{r,sp,o:sp?r.sprint:r}:null};const A=P(a),B=P(b);if(!A||!B)return;
+ const F=['name','short','flag','track'].concat(!A.sp&&!B.sp?['laps','weather','full']:[]);
+ F.forEach(f=>{const x=A.o[f],y=B.o[f];if(y===undefined)delete A.o[f];else A.o[f]=y;if(x===undefined)delete B.o[f];else B.o[f]=x});t.add(A.r.weekend);t.add(B.r.weekend)})}
+function kDiff(){let n=0;if(!KA.base)return 0;KA.base.seasons.forEach(b=>{const d=KA.draft.seasons.find(x=>x.id===b.id);if(!d)return;const bm=new Map(b.races.map(r=>[r.id,r])),dm=new Map(d.races.map(r=>[r.id,r]));
+ dm.forEach((r,id)=>{const o=bm.get(id);if(!o||kSig(o)!==kSig(r))n++});bm.forEach((r,id)=>{if(!dm.has(id))n++})});return n}
+function kStart(){if(!G.raw)return;KA.base=kClone(G.raw);KA.draft=kClone(G.raw);KA.on=true;KA.open='';KA.ask='';KA.err='';kalRender();
+ const tok=kTok();fetch(KGH,{headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'},cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!KA.on)return;
+  if(!j||!j.permissions||!j.permissions.push){KA.err='Dein Stewards-Login ist abgelaufen oder hat keine Schreibrechte. Bitte im Stewards-Büro neu anmelden, dann hier speichern.';kalRender()}}).catch(()=>{})}
+function kaRender(el){const s=kS();if(!s){KA.on=false;kalRender();return}const W=kWeeks(s),n=kDiff(),mv=W.filter(g=>!g.done);
+ const card=(r,sp)=>{const o=sp?r.sprint:r,key=r.id+(sp?'-s':''),tk=kTk(o.track||r.track,o.short||r.short),d=new Date((sp?(o.date||r.date):r.date)+'T'+(r.time||'20:00')+':00'),lock=sp?!!(o.results&&o.results.length):!!(r.results&&r.results.length);
+  return`<div class="rc ka-c ${sp?'is-sp':''} ${KA.open===key?'on':''} ${lock?'dn':''}" data-kc="${key}" ${lock?'':'draggable="true"'} tabindex="0" role="button" aria-expanded="${KA.open===key}">${trk(tk)}<div class="rc-t"><span class="rc-c">${esc(o.short||'?')}<small>${sp?'Sprint':r.full?'100 %':'Rennen'}</small></span><h3>${esc(kGpName(o,sp))}</h3><p>${esc(o.track||'')}</p><small>${isNaN(d)?'Datum fehlt':WDL[d.getDay()]+', '+dd(d).slice(3)+' · '+hh(d)+' Uhr'}</small><span class="ka-hint">${lock?ic('lock')+'Ergebnis eingetragen':KA.open===key?ic('edit')+'Wird bearbeitet':ic('edit')+'Klicken zum Bearbeiten'}</span></div></div>`};
+ const editor=(r,sp)=>{const o=sp?r.sprint:r,key=r.id+(sp?'-s':''),cur=kGpOf(o),has=sp?!!(o.results&&o.results.length):kHasRes(r);
+  const opts=KGP.map(g=>`<option value="${g[0]}" ${g===cur?'selected':''}>${esc(g[2].replace(/^Großer Preis (von |der |des )?/,''))} · ${esc((G.tracks[g[0]]||{n:['']}).n[0])}</option>`).join('');
+  return`<div class="ka-ed" data-ke="${key}"><div class="ka-eh"><b>${ic('edit')}${sp?'Sprint':'Rennen'} bearbeiten · ${esc(kGpName(o,sp))}</b><button type="button" class="ka-x" data-ka="close" aria-label="Schließen">${ic('close')}</button></div>
+  <div class="ka-f"><label class="w2"><span>Grand Prix und Strecke</span><select data-kf="gp">${cur?'':'<option value="" selected>Bitte wählen</option>'}${opts}</select></label>
+  <label><span>Datum</span><input type="date" data-kf="date" value="${esc(sp?(o.date||r.date):r.date)}"></label>
+  ${sp?'':`<label><span>Startzeit</span><input type="time" data-kf="time" value="${esc(r.time||'')}"><em>leer heißt 20:00 Uhr</em></label>
+  <label><span>Wetter im Spiel</span><select data-kf="weather">${KWX.map(([v,t])=>`<option value="${v}" ${v===(r.weather||'')?'selected':''}>${t}</option>`).join('')}</select></label>
+  <label><span>Runden</span><input type="number" min="1" max="99" inputmode="numeric" data-kf="laps" value="${esc(r.laps||'')}" placeholder="Standard"></label>
+  <label class="ka-tg"><input type="checkbox" data-kf="full" ${r.full?'checked':''}><i></i><span>100-%-Rennen</span></label>`}</div>
+  <div class="ka-eb">${sp?(KA.ask==='dels:'+r.id?`<button type="button" class="btn ka-dang" data-ka="dels" data-r="${r.id}">${has?'Hat Ergebnisse! ':''}Sprint wirklich entfernen?</button>`:`<button type="button" class="btn gh" data-ka="asks" data-r="${r.id}">${ic('trash')}Sprint entfernen</button>`)
+   :(r.sprint?'':`<button type="button" class="btn gh" data-ka="adds" data-r="${r.id}">${ic('plus')}Sprint hinzufügen</button>`)+(KA.ask==='delr:'+r.id?`<button type="button" class="btn ka-dang" data-ka="delr" data-r="${r.id}">${has?'Hat Ergebnisse! ':''}Rennen wirklich löschen?</button>`:`<button type="button" class="btn gh" data-ka="askr" data-r="${r.id}">${ic('trash')}Rennen löschen</button>`)}
+  <a class="btn gh ka-res" href="stewards.html#verwaltung" data-ka-res="${esc(s.id+'/'+r.id+(sp?'/s':''))}">${ic('trophy')}Ergebnis eintragen</a></div></div>`};
+ const week=(g,i)=>{const mi=mv.indexOf(g),ent=[];g.rs.forEach(r=>{ent.push([r,false,r.date||'']);if(r.sprint)ent.push([r,true,r.sprint.date||r.date||''])});ent.sort((a,b)=>a[2].localeCompare(b[2])||(b[1]-a[1]));
+  const op=ent.find(e=>KA.open===e[0].id+(e[1]?'-s':''));
+  return`<div class="wk ka-wk ${g.done?'ka-lock':''}" data-kw="${g.w}" ${g.done?'':'draggable="true"'} style="--n:${ent.length}"><div class="wk-h">${g.done?`<span class="ka-grip off">${ic('lock')}</span>`:`<span class="ka-grip" title="Ziehen zum Verschieben">${ic('grip')}</span>`}<b>Wochenende ${i+1}</b><span>${esc(kRange(g.dates))}</span>
+  <span class="ka-wa">${g.done?'<em class="ok">Gefahren</em>':`${mi>0?`<button type="button" data-ka="wup" data-w="${g.w}" title="Eine Woche früher" aria-label="Früher">${ic('up')}</button>`:''}${mi<mv.length-1?`<button type="button" class="dn" data-ka="wdn" data-w="${g.w}" title="Eine Woche später" aria-label="Später">${ic('up')}</button>`:''}<button type="button" data-ka="addr" data-w="${g.w}">${ic('plus')}Rennen</button>${KA.ask==='delw:'+g.w?`<button type="button" class="ka-del on" data-ka="delw" data-w="${g.w}">Wochenende löschen?</button>`:`<button type="button" class="ka-del" data-ka="askw" data-w="${g.w}" aria-label="Wochenende löschen">${ic('trash')}</button>`}`}</span></div>
+  <div class="wk-g">${ent.map(e=>card(e[0],e[1])).join('')}</div>${op?editor(op[0],op[1]):''}</div>`};
+ $('#ks-i').innerHTML=`${ic('edit')}Bearbeitungsmodus · ${esc(s.name)}`;
+ el.innerHTML=`<div class="ka-bar"><div class="ka-bi"><b>Kalender bearbeiten</b><small>Rennen anklicken zum Bearbeiten. Wochenenden und Rennen mit der Maus aufeinander ziehen, um sie zu tauschen. Gefahrene Rennen bleiben fest.</small>${KA.err?`<span class="ka-err">${esc(KA.err)}</span>`:''}</div>
+ <div class="ka-act"><button type="button" class="btn gh" data-ka="undo" ${n&&!KA.busy?'':'disabled'}>Verwerfen</button><button type="button" class="btn pri" data-ka="save" ${n&&!KA.busy?'':'disabled'}>${KA.busy?'Speichert …':'Speichern'+(n?' · '+n+(n===1?' Änderung':' Änderungen'):'')}</button><button type="button" class="btn gh" data-ka="exit">${KA.ask==='exit'?'Ohne Speichern beenden?':'Fertig'}</button></div></div>
+ <div class="kal ka">${W.map(week).join('')}<button type="button" class="ka-addw" data-ka="addw">${ic('plus')}<b>Rennwochenende hinzufügen</b><small>eine Woche nach dem letzten Wochenende</small></button></div>`;fit(el)}
+function kaClick(e){if(e.target.closest('[data-ka-go]')){kStart();return true}if(!KA.on)return false;
+ const lr=e.target.closest('[data-ka-res]');if(lr){try{sessionStorage.setItem('gfl-open-race',lr.dataset.kaRes)}catch(_){}return true}
+ const b=e.target.closest('[data-ka]');if(b&&b.closest('#kal')){const a=b.dataset.ka,w=+b.dataset.w,id=b.dataset.r;
+  if(a==='exit'){if(kDiff()&&KA.ask!=='exit'){KA.ask='exit';kalRender();return true}KA.on=false;KA.ask='';KA.err='';kalRender();return true}
+  if(a==='undo'){KA.draft=kClone(KA.base);KA.open='';KA.ask='';KA.err='';kalRender();return true}
+  if(a==='save'){kSave();return true}
+  if(a==='close'){KA.open='';KA.ask='';kalRender();return true}
+  if(a==='askw'||a==='askr'||a==='asks'){KA.ask={askw:'delw:'+w,askr:'delr:'+id,asks:'dels:'+id}[a];kalRender();return true}
+  kOp((s,t)=>{const r=id&&s.races.find(x=>x.id===id),used=new Set(s.races.flatMap(x=>[x.short,x.sprint&&x.sprint.short])),free=(KGP.find(g=>!used.has(g[3]))||KGP[0])[0];
+   if(a==='addr'){const g=kWeeks(s).find(x=>x.w===w);if(!g)return;const nr={id:kId(),name:'',short:'',flag:'',track:'',date:kAdd(g.dates[g.dates.length-1]||g.start,1),time:'',weekend:w,slot:'',dateLabel:'',weather:'',laps:'',results:[]};kSetGp(nr,free);s.races.push(nr);t.add(w);KA.open=nr.id}
+   else if(a==='addw'){const W=kWeeks(s),L=W[W.length-1],st=L?kAdd(L.start,7):kAdd(new Date().toISOString().slice(0,10),7),nw=Math.max(0,...s.races.map(x=>+x.weekend||0))+1;
+    const nr={id:kId(),name:'',short:'',flag:'',track:'',date:st,time:'',weekend:nw,slot:'',dateLabel:'',weather:'',laps:'',results:[]};kSetGp(nr,free);s.races.push(nr);t.add(nw);KA.open=nr.id}
+   else if(a==='delw'){s.races=s.races.filter(x=>+x.weekend!==w||kHasRes(x));KA.open=''}
+   else if(a==='delr'&&r){s.races=s.races.filter(x=>x!==r);t.add(r.weekend);KA.open=''}
+   else if(a==='adds'&&r&&!r.sprint){const d=new Date(r.date+'T12:00:00');r.sprint={name:'',track:'',flag:'',short:'',date:kAdd(r.date,d.getDay()===6?1:-1),results:[]};kSetGp(r.sprint,free);t.add(r.weekend);KA.open=r.id+'-s'}
+   else if(a==='dels'&&r){delete r.sprint;t.add(r.weekend);KA.open=r.id}
+   else if(a==='wup'||a==='wdn'){const mv=kWeeks(s).filter(g=>!g.done),i=mv.findIndex(g=>g.w===w),o=mv[i+(a==='wup'?-1:1)];if(o)kMoveWeek(s,w,o.w,t)}});
+  return true}
+ const c=e.target.closest('[data-kc]');if(c&&c.closest('#kal')){KA.open=KA.open===c.dataset.kc?'':c.dataset.kc;KA.ask='';kalRender();const o=$('.ka-ed');if(o)o.scrollIntoView({block:'nearest',behavior:ST?'auto':'smooth'});return true}
+ return false}
+function kaChange(e){const f=e.target.closest('[data-kf]');if(!f||!KA.on)return;const ed=f.closest('[data-ke]');if(!ed)return;const key=ed.dataset.ke,sp=/-s$/.test(key),id=sp?key.slice(0,-2):key;
+ kOp((s,t)=>{const r=s.races.find(x=>x.id===id);if(!r)return;const o=sp?r.sprint:r;if(!o)return;const k=f.dataset.kf,v=f.type==='checkbox'?f.checked:f.value;t.add(r.weekend);
+  if(k==='gp')kSetGp(o,v);
+  else if(k==='date'){if(!/^\d{4}-\d\d-\d\d$/.test(v))return;o.date=v;kRegroup(s,r,t)}
+  else if(k==='full'){if(v)r.full=true;else delete r.full}
+  else if(k==='laps')r.laps=v?String(Math.max(1,Math.min(99,+v||0))||''):'';
+  else r[k]=v})}
+function kMerge(remote){const warn=[];KA.base.seasons.forEach(bs=>{const ds=KA.draft.seasons.find(x=>x.id===bs.id),rs=remote.seasons&&remote.seasons.find(x=>x.id===bs.id);if(!ds||!rs)return;
+ const bm=new Map(bs.races.map(r=>[r.id,r])),rm=new Map(rs.races.map(r=>[r.id,r]));
+ ds.races.forEach(d=>{const b=bm.get(d.id),m=rm.get(d.id);
+  if(!b){const nn=kClone(d);if(m)nn.id=kId();rs.races.push(nn);return}
+  if(!m)return;
+  KF.forEach(f=>{if(!kEq(d[f],b[f])){if(d[f]===undefined)delete m[f];else m[f]=d[f]}});
+  if(d.sprint&&!b.sprint){m.sprint=m.sprint||{results:[]};KSF.forEach(f=>{if(d.sprint[f]!==undefined)m.sprint[f]=d.sprint[f]})}
+  else if(!d.sprint&&b.sprint){if(m.sprint&&m.sprint.results&&m.sprint.results.length)warn.push('Der Sprint bei '+kGpName(m,false)+' hat inzwischen Ergebnisse und wurde nicht entfernt.');else delete m.sprint}
+  else if(d.sprint&&b.sprint){m.sprint=m.sprint||{results:[]};KSF.forEach(f=>{if(!kEq(d.sprint[f],b.sprint[f])){if(d.sprint[f]===undefined)delete m.sprint[f];else m.sprint[f]=d.sprint[f]}})}});
+ bs.races.forEach(b=>{if(ds.races.some(x=>x.id===b.id))return;const i=rs.races.findIndex(x=>x.id===b.id);if(i<0)return;if(kHasRes(rs.races[i])){warn.push(kGpName(rs.races[i],false)+' hat inzwischen Ergebnisse und wurde nicht gelöscht.');return}rs.races.splice(i,1)})});
+ return warn}
+async function kSave(){if(KA.busy||!kDiff())return;const tok=kTok();if(!tok){KA.err='Nicht angemeldet. Bitte erst im Stewards-Büro anmelden.';kalRender();return}
+ KA.busy=true;KA.err='';kalRender();const H={Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'};
+ try{for(let n=0;n<3;n++){const g=await fetch(KGH+'/contents/daten.json?ref=main',{headers:H,cache:'no-store'});
+   if(!g.ok)throw new Error(g.status===401||g.status===403?'Dein Stewards-Login ist abgelaufen. Bitte im Stewards-Büro neu anmelden.':'Die Ligadaten konnten nicht geladen werden ('+g.status+').');
+   const j=await g.json(),remote=JSON.parse(kDec(j.content)),warn=kMerge(remote),txt=JSON.stringify(remote,null,1)+'\n';
+   const res=await fetch(KGH+'/contents/daten.json',{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},H),body:JSON.stringify({message:'Kalender bearbeitet ('+kDiff()+' Änderungen, über die Website)',content:kEnc(txt),sha:j.sha,branch:'main'})});
+   if(res.ok){try{sessionStorage.setItem('gfl-dat-pending',JSON.stringify({t:Date.now(),j:txt}));sessionStorage.setItem('gfl-kal-saved',(warn.length?warn.join(' ')+' ':'')+'Für alle Besucher ist die Änderung in etwa zwei bis fünf Minuten sichtbar.')}catch(_){}
+    KA.on=false;KA.busy=false;location.reload();return}
+   if(res.status!==409&&res.status!==422)throw new Error('Speichern hat nicht geklappt ('+res.status+').')}
+  throw new Error('Gerade hat jemand anderes gespeichert. Bitte nochmal auf Speichern drücken.')}
+ catch(x){KA.busy=false;KA.err=x.message||'Speichern hat nicht geklappt.';kalRender()}}
+D.addEventListener('change',kaChange);
+D.addEventListener('dragstart',e=>{if(!KA.on||!e.target.closest)return;const c=e.target.closest('[data-kc][draggable]'),w=!c&&e.target.closest('[data-kw][draggable]');if(!c&&!w)return;
+ KA.drag=c?{t:'c',k:c.dataset.kc}:{t:'w',w:+w.dataset.kw};e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain','gfl')}catch(_){}(c||w).classList.add('ka-dragging');e.stopPropagation()});
+D.addEventListener('dragover',e=>{if(!KA.on||!KA.drag||!e.target.closest)return;const tg=KA.drag.t==='c'?e.target.closest('[data-kc]'):e.target.closest('[data-kw]');
+ $$('.ka-over').forEach(x=>x!==tg&&x.classList.remove('ka-over'));if(!tg||tg.classList.contains('dn')||tg.classList.contains('ka-lock')||tg.classList.contains('ka-dragging'))return;e.preventDefault();e.dataTransfer.dropEffect='move';tg.classList.add('ka-over')});
+D.addEventListener('drop',e=>{if(!KA.on||!KA.drag)return;const dg=KA.drag;KA.drag=null;e.preventDefault();
+ if(dg.t==='c'){const tg=e.target.closest('[data-kc]');if(tg&&!tg.classList.contains('dn')&&tg.dataset.kc!==dg.k)kSwap(dg.k,tg.dataset.kc);else kalRender()}
+ else{const tg=e.target.closest('[data-kw]');if(tg&&+tg.dataset.kw!==dg.w)kOp((s,t)=>kMoveWeek(s,dg.w,+tg.dataset.kw,t));else kalRender()}});
+D.addEventListener('dragend',()=>{KA.drag=null;$$('.ka-over,.ka-dragging').forEach(x=>x.classList.remove('ka-over','ka-dragging'))});
 
 /* ---------- Fahrer ---------- */
 const bwSort=(x,y)=>{const a=BW[x]?BW[x].sc:-1,b=BW[y]?BW[y].sc:-1;return b-a||nm(x).localeCompare(nm(y),'de')};
@@ -550,10 +687,11 @@ const TITLE={start:'',tabelle:'Tabelle',kalender:'Kalender',fahrer:'Fahrer',news
 let curP=null,curKey='';
 function route(){let h=decodeURIComponent(location.hash.slice(1)).split('/');if(/^[ABCD]$/.test(h[0]))h=h.slice(1);
  if(h[0]==='verwaltung'){location.replace('stewards.html#verwaltung');return}
+ if(h[0]==='rennen'&&h[1]){const k=h[1]+'/'+(h[2]||'');location.replace('#kalender/'+h[1]);setTimeout(()=>openRace(k),450);return}
  if(h[0]==='bereich'||h[0]==='casino'){location.replace(BER(h[0]==='casino'?'casino':(h[1]||'acc')));return}
  if(LEGACY[h[0]]){const v=h[0]==='vorschau';h[0]=LEGACY[h[0]];if(v)setTimeout(()=>openRace(NEXT.key),400)}
  const p=PAGES[h[0]]?h[0]:'start',sub=h[1]||'';
- if(p==='kalender'&&SE[sub])KS.s=sub;if(p==='tabelle'){const cm={d:'fahrer',t:'team',m:'fahrer',a:'fl'};if(cm[sub]){TB.cat=cm[sub];TB.race='all'}else if(SE[sub]){TB.s=sub;TB.race='all'}}
+ if(p==='kalender'&&SE[sub])KS.s=sub;if(p==='kalender'&&h[2]==='bearbeiten'&&kTok())setTimeout(()=>{if(!KA.on)kStart()},80);if(p==='tabelle'){const cm={d:'fahrer',t:'team',m:'fahrer',a:'fl'};if(cm[sub]){TB.cat=cm[sub];TB.race='all'}else if(SE[sub]){TB.s=sub;TB.race='all'}}
  const key=p+(p==='fahrer'&&sub?'/'+sub:'');
  if(key===curKey&&(p==='news'||p==='markt'||p==='bewertung')){closeOv(true);after(p,sub);return}
  curKey=key;curP=p;closeOv(true);const m=$('#pg');m.className='pg-'+p+(p==='fahrer'&&sub?' pg-driver':'');
@@ -569,7 +707,7 @@ function after(p,sub){if(!sub)return;
  if(p==='bewertung'){const d=$('#bw-'+CSS.escape(sub));if(d){d.open=true;setTimeout(()=>{const y=d.getBoundingClientRect().top+scrollY-130;scrollTo({top:y,behavior:ST?'auto':'smooth'});d.classList.add('flash')},60)}}}
 addEventListener('hashchange',route);
 
-D.addEventListener('click',e=>{const a=e.target.closest('[data-act]');
+D.addEventListener('click',e=>{if(kaClick(e))return;const a=e.target.closest('[data-act]');
  if(a){const k=a.dataset.act;
   if(k==='close'){closeOv();return}
   else if(k==='cmd'){cmd();return}

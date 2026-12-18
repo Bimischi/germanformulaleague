@@ -967,6 +967,7 @@ header.top{background:#0a0b0e;border-bottom:3px solid var(--red)}
 .u-det-in p{margin:4px 0}.u-det-in ul{margin:4px 0 0 18px;padding:0;font-size:13px}
 .rsub{display:flex;gap:8px;margin:0 0 14px}.rsub .chip:not([aria-pressed="true"]){color:var(--fg)}.rsub .chip{text-decoration:none;display:inline-flex;align-items:center;gap:7px;font-size:15px;padding:8px 16px}.rsub .chip svg{width:16px;height:16px}
 </style>
+<link rel="stylesheet" href="site/stewards.css?v=20261218f">
 </head>
 <body>
 <div id="ticker"></div>
@@ -1409,6 +1410,10 @@ function viewSocials(){
 
 function header(){
   var TICO=window.GFL_TICO={start:'house',news:'newspaper',verwaltung:'shield-check',championship:'flag',tabelle:'list-ordered',kalender:'calendar-days',wetter:'cloud-rain',vorschau:'flag',fahrer:'users',marktwerte:'badge-euro',bewertung:'clipboard-list',strafen:'gavel',rekorde:'trophy',socials:'share-2',unterstuetzen:'heart'};
+  if(ui.view==='verwaltung'){var ksid=ui.admSeason||'';
+    return '<header class="sbt"><div class="sbt-in"><a class="sbt-brand" href="index.html#start" title="Zur Website"><img src="logo.png" width="38" height="38" alt=""><span><b>Stewards-Büro</b><small>German Formula League</small></span></a>'+
+      '<nav class="sbt-nav" aria-label="Website"><a href="index.html#start">'+ico('house')+'<span>Website</span></a><a href="index.html#kalender'+(ksid?'/'+esc(ksid)+'/bearbeiten':'')+'">'+ico('calendar-days')+'<span>Kalender bearbeiten</span></a><a href="index.html#tabelle">'+ico('list-ordered')+'<span>Tabelle</span></a></nav>'+
+      (auth.token?'<div class="sbt-who"><i>'+ico('shield-check')+'</i><span><small>Angemeldet</small>'+esc(auth.user||'Admin')+'</span><button type="button" class="sbt-out" data-act="logout">Abmelden</button></div>':'')+'</div></header>';}
   var tabs=[['championship','Championship'],['tabelle','Tabelle'],['kalender','Kalender'],['wetter','Wetter'],['bewertung','Bewertung'],['strafen','Strafen'],['socials','Socials'],['verwaltung','Stewards-Büro']];
   /* Fahrer, Bewertung und Hall of Fame nur über die Kachel „Allgemeines“ auf der Startseite (Wunsch 07.12.) */
   /* Stewards-Büro (#verwaltung): eigener Tab, Login für Liga-Leitung und Stewards */
@@ -2218,12 +2223,12 @@ function sbStats(s){
   return '<section class="sc-board sb-stats'+fl+'"><div class="sc-c sc-race"><span class="sc-l">'+ico('timer')+'Nächstes offenes Rennen</span><b>'+(nx?esc(itemName(nx)):'Alles eingetragen')+'</b><small>'+(nx?esc(itemDate(nx))+(nx.r.time?' · '+esc(nx.r.time)+' Uhr':''):esc(s.name)+' ist komplett')+'</small></div>'+
     c('flag','Ergebnisse',dn+' / '+rs.length,nS?'Rennen und Sprints eingetragen':'Rennen eingetragen')+c('users','Fahrer',String(act),'aktiv in '+esc(s.name))+c('gavel','Strafen',String(pen),'in '+esc(s.name))+'</section>';
 }
-var SB_SEC={'Saison':'calendar-days','Teams':'flag','Fahrer':'users','Strafen':'gavel','Rennen und Ergebnisse':'list-ordered','Impressum':'newspaper','Sicherung':'lock','So bekommst du einen Schlüssel':'list-ordered','Anmelden':'lock'};
+var SB_SEC={'Ergebnisse eintragen':'list-ordered','Zeiten':'timer','Saison':'calendar-days','Teams':'flag','Fahrer':'users','Strafen':'gavel','Rennen und Ergebnisse':'list-ordered','Impressum':'newspaper','Sicherung':'lock','So bekommst du einen Schlüssel':'list-ordered','Anmelden':'lock'};
 function sbWrap(h){
   var jump=[];
   h=h.replace(/<section class="panel( login)?"><h3>([^<]+)<\/h3>/g,function(m,lg,ti){var id='sb-'+ti.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-+$/,'');if(!lg&&auth.token)jump.push([id,ti]);
     return '<section class="panel'+(lg||'')+'" id="'+id+'"><h3>'+(SB_SEC[ti]?ico(SB_SEC[ti]):'')+esc(ti)+'</h3>';});
-  if(jump.length>2)h=h.replace(/<section class="sc-board sb-stats( sb-flash)?">/,function(m){return '<nav class="sb-jump" aria-label="Bereiche im Stewards-Büro">'+jump.map(function(j){return '<button type="button" data-act="sbJump" data-id="'+j[0]+'">'+(SB_SEC[j[1]]?ico(SB_SEC[j[1]]):'')+esc(j[1])+'</button>';}).join('')+'</nav>'+m;});
+  if(jump.length>2){var ix=h.search(/<section class="sc-board sb-stats/);if(ix>=0)return '<div class="sb">'+h.slice(0,ix)+'<div class="sb-grid"><aside class="sb-side"><nav class="sb-jump" aria-label="Bereiche im Stewards-Büro">'+jump.map(function(j,n){return '<button type="button" data-act="sbJump" data-id="'+j[0]+'"'+(n?'':' class="on"')+'>'+(SB_SEC[j[1]]?ico(SB_SEC[j[1]]):'')+esc(j[1])+'</button>';}).join('')+'</nav></aside><div class="sb-main">'+h.slice(ix)+'</div></div></div>';}
   return '<div class="sb">'+h+'</div>';
 }
 function viewLogin(){
@@ -2326,8 +2331,8 @@ function usageDetail(d){var u=d.use||{},t=u.t||{},a=u.a||{},g=u.g;
 
 function viewAdmin(){
   if(!auth.token) return viewLogin();
-  var h=sbHero('Änderungen sind erst ein Entwurf. Mit „Speichern &amp; veröffentlichen“ landen sie im GitHub-Projekt, etwa eine Minute später sehen sie alle.',
-    '<div class="who sb-who"><span>Angemeldet'+(auth.user?' als <strong>'+esc(auth.user)+'</strong>':'')+'</span><button class="btn small" data-act="logout">Abmelden</button></div>');
+  var h=sbHero('Hier tragt ihr Ergebnisse, Strafen, Fahrer und Teams ein. Änderungen sind erst ein Entwurf. Mit „Speichern &amp; veröffentlichen“ sehen sie alle nach etwa einer Minute. Termine, Strecken, Sprints und 100-%-Rennen ändert ihr direkt im Kalender der Website.',
+    '<div class="sb-cta"><a class="btn primary" href="index.html#kalender'+(S(ui.admSeason)?'/'+esc(ui.admSeason)+'/bearbeiten':'')+'">'+ico('calendar-days')+'Kalender bearbeiten</a></div>');
   if(ui.stash) h+='<p class="banner info">Es gibt einen nicht veröffentlichten Entwurf aus deiner letzten Sitzung. <button class="btn small primary" data-act="restore">Entwurf wiederherstellen</button><button class="btn small" data-act="dropStash">Verwerfen</button></p>';
   var s=S(ui.admSeason)||draft.seasons[0];
   h+='<section class="filters"><div class="frow"><span class="flab">Saison</span><div class="chips">'+(s?seasonChips('admSeason',ui.admUsage?null:s.id):'')+'<button class="chip add" data-act="newSeason">+ Neue Saison</button></div></div>'+
@@ -2338,6 +2343,35 @@ function viewAdmin(){
   h+=sbStats(s);
   var er=null;s.races.forEach(function(x){if(x.id===ui.admRace)er=x;});
   if(er) return raceEditor(s,er);
+  // Rennen
+  var items=calItems(s);
+  h+='<section class="panel"><h3>Ergebnisse eintragen</h3><p>Rennen anklicken, dann Qualifying, Rennen und Sprint eintragen. Termine, Strecken, Wetter, Runden, Sprints und 100-%-Rennen ändert ihr direkt im <a class="sb-link" href="index.html#kalender/'+esc(s.id)+'/bearbeiten">Kalender der Website</a>.</p>';
+  if(items.length){
+    h+='<div class="tbl-wrap"><table class="rlist"><thead><tr><th>Runde</th><th>Grand Prix</th><th>Datum</th><th>Ergebnis</th><th></th></tr></thead><tbody>'+items.map(function(o){
+      var r=o.r;
+      return '<tr class="rrow'+(itemDone(o)?' done':'')+'" data-act="'+(o.sp?'editSprint':'editRace')+'" data-id="'+esc(r.id)+'"><td class="pos">'+(o.sp?'<span class="slot">Sprint</span>':o.n+(r.weekend?' <span class="slot">WE'+esc(r.weekend)+'</span>':''))+'</td><td>'+flag(itemFlag(o))+' '+esc(itemName(o))+'</td><td>'+esc(itemDate(o))+'</td><td>'+(itemDone(o)?'<span class="ok">eingetragen</span>':'<span class="muted">offen</span>')+'</td>'+
+        '<td class="act"><button class="btn small'+(itemDone(o)?'':' primary')+'" data-act="'+(o.sp?'editSprint':'editRace')+'" data-id="'+esc(r.id)+'">'+(itemDone(o)?'Ändern':'Eintragen')+'</button></td></tr>';
+    }).join('')+'</tbody></table></div>';
+  }
+  h+='<div class="acts"><a class="btn small" href="index.html#kalender/'+esc(s.id)+'/bearbeiten">'+ico('calendar-days')+'Rennen im Kalender hinzufügen oder verschieben</a></div></section>';
+
+  h+=penAdminPanel(s);
+  // Fahrer
+  var teamOpts=[['','Ohne Team']].concat(s.teams.map(function(t){return [t.id,t.name];}));
+  h+='<section class="panel"><h3>Fahrer</h3><p>Inaktive Fahrer bleiben mit ihren Ergebnissen in der Tabelle und werden als „Ehemaliger“ geführt.</p><div class="erows">'+s.drivers.map(function(d){
+    return '<div class="erow drow"><input type="text" id="dn-'+esc(d.id)+'" data-f="d-name" data-id="'+esc(d.id)+'" value="'+esc(d.name)+'" aria-label="Fahrername">'+
+      '<select id="dt-'+esc(d.id)+'" data-f="d-team" data-id="'+esc(d.id)+'" aria-label="Team">'+opts(teamOpts,d.team)+'</select>'+
+      '<select id="dx-'+esc(d.id)+'" data-f="d-nat" data-id="'+esc(d.id)+'" aria-label="Nationalität">'+opts(NATS,d.nat)+'</select>'+
+      '<select id="dr-'+esc(d.id)+'" data-f="d-role" data-id="'+esc(d.id)+'" aria-label="Rolle">'+opts([['stamm','Stammfahrer'],['ersatz','Ersatzfahrer']],d.role==='ersatz'?'ersatz':'stamm')+'</select>'+
+      '<label class="chk"><input type="checkbox" id="da-'+esc(d.id)+'" data-f="d-active" data-id="'+esc(d.id)+'"'+(d.active!==false?' checked':'')+'> aktiv</label>'+
+      askBtn('delDriver:'+d.id,'Entfernen',usedDriver(s,d.id)?'Alle Ergebnisse von '+(d.name||'diesem Fahrer')+' in dieser Saison werden mit gelöscht.':'')+'</div>';
+  }).join('')+'</div><div class="acts"><button class="btn small" data-act="addDriver">+ Fahrer</button></div></section>';
+  // Teams
+  h+='<section class="panel"><h3>Teams</h3><div class="erows">'+s.teams.map(function(t){
+    return '<div class="erow trow"><input type="color" id="tc-'+esc(t.id)+'" data-f="t-color" data-id="'+esc(t.id)+'" value="'+esc(t.color)+'" aria-label="Farbe '+esc(t.name)+'">'+
+      '<input type="text" id="tn-'+esc(t.id)+'" data-f="t-name" data-id="'+esc(t.id)+'" value="'+esc(t.name)+'" aria-label="Teamname">'+
+      askBtn('delTeam:'+t.id,'Entfernen',usedTeam(s,t.id)?'Die Ergebnisse bleiben, zählen aber für kein Team mehr.':'')+'</div>';
+  }).join('')+'</div><div class="acts"><button class="btn small" data-act="addTeam">+ Team</button></div></section>';
   // Saison
   h+='<section class="panel"><h3>Saison</h3><div class="fgrid">'+
     '<label class="f">Name<input type="text" id="s-name" data-f="s-name" value="'+esc(s.name)+'"></label>'+
@@ -2356,35 +2390,6 @@ function viewAdmin(){
     '<label class="chk"><input type="checkbox" id="s-salary" data-f="s-salary"'+(s.noSalary?'':' checked')+'> Festgehälter für Teams zahlen (Mein Bereich)</label></div>'+
     '<p class="muted">Geld pro Punkt: normal 25.000 €. Änderst du den Betrag, werden schon gebuchte Rennen dieser Saison auf den neuen Betrag umgerechnet.</p><p class="muted">Festgehälter sind in jeder neuen Saison automatisch an. Ohne Haken gibt es in dieser Saison kein Festgehalt, und schon gezahltes Festgehalt dieser Saison wird zurückgebucht. Mit Haken wird es für gefahrene Rennen nachgezahlt.</p>'+
     '<div class="acts">'+askBtn('delSeason:'+s.id,'Saison löschen')+'</div></section>';
-  // Teams
-  h+='<section class="panel"><h3>Teams</h3><div class="erows">'+s.teams.map(function(t){
-    return '<div class="erow trow"><input type="color" id="tc-'+esc(t.id)+'" data-f="t-color" data-id="'+esc(t.id)+'" value="'+esc(t.color)+'" aria-label="Farbe '+esc(t.name)+'">'+
-      '<input type="text" id="tn-'+esc(t.id)+'" data-f="t-name" data-id="'+esc(t.id)+'" value="'+esc(t.name)+'" aria-label="Teamname">'+
-      askBtn('delTeam:'+t.id,'Entfernen',usedTeam(s,t.id)?'Die Ergebnisse bleiben, zählen aber für kein Team mehr.':'')+'</div>';
-  }).join('')+'</div><div class="acts"><button class="btn small" data-act="addTeam">+ Team</button></div></section>';
-  // Fahrer
-  var teamOpts=[['','Ohne Team']].concat(s.teams.map(function(t){return [t.id,t.name];}));
-  h+='<section class="panel"><h3>Fahrer</h3><p>Inaktive Fahrer bleiben mit ihren Ergebnissen in der Tabelle und werden als „Ehemaliger“ geführt.</p><div class="erows">'+s.drivers.map(function(d){
-    return '<div class="erow drow"><input type="text" id="dn-'+esc(d.id)+'" data-f="d-name" data-id="'+esc(d.id)+'" value="'+esc(d.name)+'" aria-label="Fahrername">'+
-      '<select id="dt-'+esc(d.id)+'" data-f="d-team" data-id="'+esc(d.id)+'" aria-label="Team">'+opts(teamOpts,d.team)+'</select>'+
-      '<select id="dx-'+esc(d.id)+'" data-f="d-nat" data-id="'+esc(d.id)+'" aria-label="Nationalität">'+opts(NATS,d.nat)+'</select>'+
-      '<select id="dr-'+esc(d.id)+'" data-f="d-role" data-id="'+esc(d.id)+'" aria-label="Rolle">'+opts([['stamm','Stammfahrer'],['ersatz','Ersatzfahrer']],d.role==='ersatz'?'ersatz':'stamm')+'</select>'+
-      '<label class="chk"><input type="checkbox" id="da-'+esc(d.id)+'" data-f="d-active" data-id="'+esc(d.id)+'"'+(d.active!==false?' checked':'')+'> aktiv</label>'+
-      askBtn('delDriver:'+d.id,'Entfernen',usedDriver(s,d.id)?'Alle Ergebnisse von '+(d.name||'diesem Fahrer')+' in dieser Saison werden mit gelöscht.':'')+'</div>';
-  }).join('')+'</div><div class="acts"><button class="btn small" data-act="addDriver">+ Fahrer</button></div></section>';
-  h+=penAdminPanel(s);
-  // Rennen
-  var items=calItems(s);
-  h+='<section class="panel"><h3>Rennen und Ergebnisse</h3><p>Die Reihenfolge ergibt sich aus dem Datum. Sprints stehen als eigene Zeile an ihrem Tag. Ihr Datum und ihre Strecke änderst du beim Rennen im Tab „Sprint“.</p>';
-  if(items.length){
-    h+='<div class="tbl-wrap"><table class="rlist"><thead><tr><th>Runde</th><th>Grand Prix</th><th>Datum</th><th>Ergebnis</th><th></th></tr></thead><tbody>'+items.map(function(o){
-      var r=o.r;
-      return '<tr><td class="pos">'+(o.sp?'<span class="slot">Sprint</span>':o.n+(r.weekend?' <span class="slot">WE'+esc(r.weekend)+'</span>':''))+'</td><td>'+flag(itemFlag(o))+' '+esc(itemName(o))+'</td><td>'+esc(itemDate(o))+'</td><td>'+(itemDone(o)?'<span class="ok">eingetragen</span>':'<span class="muted">offen</span>')+'</td>'+
-        '<td><button class="btn small" data-act="'+(o.sp?'editSprint':'editRace')+'" data-id="'+esc(r.id)+'">Bearbeiten</button></td></tr>';
-    }).join('')+'</tbody></table></div>';
-  }
-  h+='<div class="acts"><button class="btn small" data-act="addRace">+ Rennen</button></div></section>';
-
   h+=impAdminPanel();
   // Sicherung
   h+='<section class="panel"><h3>Sicherung</h3><p>Lade die Daten als JSON, um sie zu kopieren oder zu sichern. Eingefügtes JSON ersetzt den ganzen Entwurf.</p>'+
@@ -2402,13 +2407,12 @@ function raceEditor(s,r){
     (next?'<button class="btn small" data-act="editRace" data-id="'+esc(next.id)+'">'+esc(next.short||'Weiter')+' →</button>':'')+'</div></div>';
   h+='<section class="race-head">'+(flag(r.flag,'big')||'<span></span>')+'<div><p class="eyebrow">Rennen bearbeiten · '+esc(s.name)+' · Rennen '+(idx+1)+' von '+races.length+(r.slot?' · '+esc(rLabel(r,idx)):'')+'</p><h2>'+esc(r.name)+'</h2>'+
     '<p class="meta">'+[esc(r.track||''),esc(itemDate(calItems(s).filter(function(o){return o.r===r&&!o.sp;})[0]||{r:r,date:r.date},true))].filter(Boolean).join(' · ')+raceBadges(r)+'</p></div>'+
-    '<div class="rnav"><button class="btn small" data-act="openRace" data-id="'+esc(r.id)+'" data-season="'+esc(s.id)+'">Öffentlich ansehen</button></div></section>';
+    '<div class="rnav"><a class="btn small" href="index.html#rennen/'+esc(s.id)+'/'+esc(r.id)+'" target="_blank" rel="noopener">Öffentlich ansehen</a></div></section>';
   // Sessions
   var tabs=[['rennen','Rennergebnis',done(r)?'eingetragen':'offen'],['quali','Qualifying',(r.quali&&r.quali.length)?'eingetragen':'offen']];
   if(r.sprint) tabs.push(['sprint','Sprint',(sprintDone(r)?'eingetragen':'offen')+(sprintVenue(r).own?' · '+(sprintVenue(r).short||sprintVenue(r).track):'')+(spDate(r)?' · '+fmtDate(spDate(r)):'')]);
   h+='<div class="ed-tabs" role="tablist">'+tabs.map(function(o){return '<button class="ed-tab" role="tab" data-act="admSess" data-id="'+o[0]+'" aria-selected="'+(sess===o[0])+'"><b>'+o[1]+'</b><small>'+o[2]+'</small></button>';}).join('')+
-    (r.sprint?'':'<button class="ed-tab add" data-act="addSprint" data-id="'+esc(r.id)+'"><b>+ Sprint</b><small>hinzufügen</small></button>')+
-    '<button class="ed-tab full'+(r.full?' on':' add')+'" data-act="toggleFull" data-id="'+esc(r.id)+'" aria-pressed="'+!!r.full+'" title="'+(r.full?'Klicken, um wieder ein normales Rennen daraus zu machen':'Alle Punkte dieses Rennens zählen doppelt')+'"><b>'+(r.full?'100-%-Rennen':'+ 100-%-Rennen')+'</b><small>'+(r.full?'an · alle Punkte doppelt':'doppelte Punkte')+'</small></button></div>';
+    (r.full?'<div class="ed-tab full on" aria-disabled="true"><b>100-%-Rennen</b><small>alle Punkte doppelt</small></div>':'')+'</div>';
   var list=[],seen={};
   s.drivers.forEach(function(d){if(d.active!==false||resOf(r,d.id)||sprintRes(r,d.id)){seen[d.id]=1;list.push(d.id);}});
   r.results.forEach(function(x){if(!seen[x.d]){seen[x.d]=1;list.push(x.d);}});
@@ -2419,24 +2423,12 @@ function raceEditor(s,r){
   else if(sess==='sprint') h+=sprintEditor(s,r,list,posOpts,teamOpts);
   else h+=resultEditor(s,r,list,posOpts,teamOpts);
   h+='</section>';
-  // Renndaten
-  h+='<section class="panel"><h3>Renndaten</h3><div class="fgrid">'+
-    '<label class="f">Grand Prix aus Liste<select id="r-gp" data-f="r-gp">'+opts([['','Eigener Name']].concat(GP.map(function(g,i){return [i,gpLabel(g,i)];})),gpIdx)+'</select></label>'+
-    '<label class="f">Name<input type="text" id="r-name" data-f="r-name" value="'+esc(r.name)+'"></label>'+
-    '<label class="f">Strecke<input type="text" id="r-track" data-f="r-track" value="'+esc(r.track||'')+'"></label>'+
-    '<label class="f">Kürzel (3 Buchstaben)<input type="text" id="r-short" data-f="r-short" maxlength="4" value="'+esc(r.short||'')+'"></label>'+
-    '<label class="f">Flagge<select id="r-flag" data-f="r-flag">'+opts(flagOpts,r.flag)+'</select></label>'+
-    '<label class="f">Rennwochenende (Nr.)<input type="number" min="1" id="r-weekend" data-f="r-weekend" value="'+esc(r.weekend||'')+'"></label>'+
-    '<label class="f">Rennen am Wochenende<select id="r-slot" data-f="r-slot">'+opts([['','–'],['R1','R1'],['R2','R2'],['R3','R3']],r.slot||'')+'</select></label>'+
-    '<label class="f">Datum (für die Reihenfolge)<input type="date" id="r-date" data-f="r-date" value="'+esc(r.date||'')+'"></label>'+
-    '<label class="f">Datumsangabe (z. B. 6.–8. November)<input type="text" id="r-dateLabel" data-f="r-dateLabel" value="'+esc(r.dateLabel||'')+'"></label>'+
-    '<label class="f">Uhrzeit<input type="time" id="r-time" data-f="r-time" value="'+esc(r.time||'')+'"></label>'+
-    '<label class="f">Wetter<select id="r-weather" data-f="r-weather">'+opts(Object.keys(WX).map(function(k){return [k,WX[k][0]];}),r.weather)+'</select></label>'+
-    '<label class="f">Runden<input type="number" min="1" id="r-laps" data-f="r-laps" value="'+esc(r.laps||'')+'"></label>'+
+  // Zeiten (Termin, Strecke, Wetter und Runden stehen im Kalender der Website)
+  h+='<section class="panel"><h3>Zeiten</h3><div class="fgrid">'+
     '<label class="f">Pole-Zeit<input type="text" id="r-poleTime" data-f="r-poleTime" placeholder="1:18.113" value="'+esc(r.poleTime||'')+'"></label>'+
     '<label class="f">Schnellste Runde (Zeit)<input type="text" id="r-flTime" data-f="r-flTime" placeholder="1:19.565" value="'+esc(r.flTime||'')+'"></label>'+
-    '</div></section>';
-  h+='<div class="acts ed-foot"><button class="btn small" data-act="closeRace">← Alle Rennen</button>'+askBtn('delRace:'+r.id,'Rennen löschen')+'</div>';
+    '</div><p class="muted">Strecke, Datum, Startzeit, Wetter, Runden, Sprint und 100 % ändert ihr im <a class="sb-link" href="index.html#kalender/'+esc(s.id)+'/bearbeiten">Kalender der Website</a>.</p></section>';
+  h+='<div class="acts ed-foot"><button class="btn small" data-act="closeRace">← Alle Rennen</button></div>';
   return h;
 }
 function raceBadges(r){return (r.full?' <span class="badge full">100-%-Rennen · doppelte Punkte</span>':'')+(r.sprint?' <span class="badge sprint">'+(sprintVenue(r).own?'Sprint in '+esc(sprintVenue(r).track):'mit Sprint')+'</span>':'');}
@@ -2448,7 +2440,7 @@ function resultEditor(s,r,list,posOpts,teamOpts){
   for(var k=0;k<classified.length;k++){if(classified[k]!==k+1){warn.push('Die Plätze haben eine Lücke vor P'+classified[k]+'.');break;}}
   if(r.fl&&!parseT(r.flTime)&&r.flTime)warn.push('Die Zeit der schnellsten Runde hat nicht das Format 1:19.565.');
   if(r.poleTime&&!parseT(r.poleTime))warn.push('Die Pole-Zeit hat nicht das Format 1:18.113.');
-  var h='<label class="full-toggle'+(r.full?' on':'')+'"><input type="checkbox" id="r-full" data-f="r-full"'+(r.full?' checked':'')+'><span><b>100-%-Rennen</b> Alle Punkte zählen doppelt: Platzierung (P1 '+(2*(+s.points[0]||0))+' statt '+(+s.points[0]||0)+'), Pole, schnellste Runde, sauberster Fahrer, Überholungen, Driver of the Day und Anwesenheit.</span></label>';
+  var h=r.full?'<p class="banner info"><b>100-%-Rennen:</b> Alle Punkte zählen doppelt (P1 '+(2*(+s.points[0]||0))+' statt '+(+s.points[0]||0)+'). Umstellen im Kalender der Website.</p>':'';
   h+='<p>Platz oder Status je Fahrer wählen. Wer nicht dabei war, bleibt auf „–“. Zeiten sind freiwillig: Abstand wie „+3.214“ oder „+1 Runde“, beste Runde wie „1:19.565“.</p>';
   if(warn.length) h+='<p class="warn">'+warn.map(esc).join(' ')+'</p>';
   h+='<div class="tbl-wrap"><table class="res"><thead><tr><th>Fahrer</th><th>Platz</th><th>Status</th><th>Team im Rennen</th><th>Zeit / Abstand</th><th>Beste Runde</th><th class="c">Pole</th><th class="c">FL</th><th class="c">DotD</th><th class="c" title="Meiste Überholungen">Überh.</th><th class="c" title="Sauberster Fahrer">Sauber</th><th class="c" title="Bis zum Rennende dabei (auch nach DNF)">Anwes.</th><th class="num">Pkt</th></tr></thead><tbody>';
@@ -2517,7 +2509,7 @@ function sprintEditor(s,r,list,posOpts,teamOpts){
   Object.keys(count).forEach(function(p){if(count[p]>1)warn.push('P'+p+' ist '+count[p]+'-mal vergeben.');});
   var sv=sprintVenue(r),gi='';if(sv.own)GP.forEach(function(g,i){if(gi===''&&g[2]===sv.track&&g[1]===sv.name)gi=i;});
   var hv='<label class="f sp-gp">Strecke des Sprints<select id="sp-gp" data-f="sp-gp">'+opts([['','Gleiche Strecke wie das Rennen ('+(r.track||r.name)+')']].concat(GP.map(function(g,i){return [i,gpLabel(g,i)];})),gi)+'</select></label>'+'<label class="f sp-gp">Datum des Sprints<input type="date" id="sp-date" data-f="sp-date" value="'+esc((r.sprint&&r.sprint.date)||r.date||'')+'"></label>';
-  var h=hv+'<p>Sprint-Ergebnis eintragen. Der Sprint gibt '+esc(sprintInfo(s))+'. Das lässt sich bei der Saison ändern. Dazu kommt der Anwesenheitspunkt fürs Dabeibleiben bis zum Ende. Pole, schnellste Runde, sauberster Fahrer, Überholungen und Driver of the Day gibt es nur im Hauptrennen.</p>';
+  var h='<p>Sprint-Ergebnis eintragen. Der Sprint gibt '+esc(sprintInfo(s))+'. Das lässt sich bei der Saison ändern. Dazu kommt der Anwesenheitspunkt fürs Dabeibleiben bis zum Ende. Pole, schnellste Runde, sauberster Fahrer, Überholungen und Driver of the Day gibt es nur im Hauptrennen.</p>';
   if(warn.length) h+='<p class="warn">'+warn.map(esc).join(' ')+'</p>';
   h+='<div class="tbl-wrap"><table class="res"><thead><tr><th>Fahrer</th><th>Platz</th><th>Status</th><th>Team im Sprint</th><th>Zeit / Abstand</th><th class="c" title="Bis zum Ende dabei (auch nach DNF)">Anwes.</th><th class="num">Pkt</th></tr></thead><tbody>';
   list.forEach(function(id){
@@ -2530,7 +2522,7 @@ function sprintEditor(s,r,list,posOpts,teamOpts){
       '<td class="c"><input type="checkbox" id="spa-'+e+'" data-f="sp-attend" data-id="'+e+'"'+(x&&x.a!==false&&x.s!=='DNS'?' checked':'')+(x&&x.s!=='DNS'?'':' disabled')+' aria-label="Bis Sprint-Ende dabei"></td>'+
       '<td class="num">'+(x?fmtP(sPts(s,r,id)):'')+'</td></tr>';
   });
-  return h+'</tbody></table></div><div class="acts">'+askBtn('delSprint:'+r.id,'Sprint entfernen')+'</div>';
+  return h+'</tbody></table></div>';
 }
 function viewSprint(s,r){
   var l=(r.sprint.results||[]).slice().sort(function(a,b){var o={'':0,DNF:1,DSQ:2,DNS:3};return (o[a.s||'']-o[b.s||''])||((a.p||99)-(b.p||99));});
@@ -2821,7 +2813,7 @@ function login(token,remember,silent){
     if(!repo.permissions||!repo.permissions.push)throw new Error('perm');
     return ghFetch('https://api.github.com/user').then(function(r){return r.ok?r.json():{};}).then(function(u){auth.user=u.login||'';});
   }).then(loadRemote).then(function(){
-    storeToken(token,remember);ui.busy=false;ui.loginMsg='';checkStash();
+    storeToken(token,remember);ui.busy=false;ui.loginMsg='';checkStash();openPendingRace();
     if(!S(ui.season))ui.season=defaultSeason();
     if(!S(ui.admSeason))ui.admSeason=ui.season;
     render();
@@ -3183,7 +3175,7 @@ function newsArticle(n){
 function render(anim){
   var a=document.activeElement,fid=a&&a.id;
   if(!S(ui.season))ui.season=defaultSeason();
-  var v=ui.view;
+  var v=ui.view;document.documentElement.classList.toggle('sb-mode',v==='verwaltung');
   var tk=document.getElementById('ticker');if(tk){var th=newsTicker();if(tk.getAttribute('data-h')!==String(th.length)+th.slice(-80)){tk.innerHTML=th;tk.setAttribute('data-h',String(th.length)+th.slice(-80));}}
   var body=v==='start'?viewStart():v==='news'?viewNews():v==='championship'?viewChampionship():v==='kalender'?viewKalender():v==='wetter'?viewWetter():v==='vorschau'?viewVorschau():v==='bewertung'?viewBewertung():v==='rekorde'?viewRekorde():v==='strafen'?viewStrafen():v==='socials'?viewSocials():v==='fahrer'?viewFahrer():v==='marktwerte'?viewMarktwerte():v==='verwaltung'?sbWrap(viewAdmin()):v==='unterstuetzen'?viewSupport():v==='impressum'?viewImpressum():v==='datenschutz'?viewDatenschutz():viewTabelle();
   document.getElementById('app').innerHTML=header()+'<main class="wrap'+(anim?' enter':'')+'">'+body+'</main>'+footer()+'<div id="savebar-slot"></div>';var hh0=document.querySelector('#app main .sec-head h2');if(hh0&&window.GFL_TICO&&GFL_TICO[ui.view]&&!hh0.querySelector('svg'))hh0.insertAdjacentHTML('afterbegin',ico(GFL_TICO[ui.view]));
@@ -3240,6 +3232,13 @@ function checkStash(){
     if(raw===JSON.stringify(DATA)){localStorage.removeItem('gfl-draft');return;}
     ui.stash=raw;}catch(e){}
 }
+/* Link "Ergebnis eintragen" aus dem Kalender der Website (sessionStorage gfl-open-race = Saison/Rennen[/s]) */
+function openPendingRace(){try{var k=sessionStorage.getItem('gfl-open-race');if(!k)return;sessionStorage.removeItem('gfl-open-race');
+  var p=k.split('/'),s=S(p[0]),r=null;if(!s)return;s.races.forEach(function(x){if(x.id===p[1])r=x;});if(!r)return;
+  ui.admSeason=s.id;ui.admRace=r.id;ui.admSess=p[2]==='s'&&r.sprint?'sprint':'rennen';ui.confirm=null;}catch(e){}}
+/* Seitenleiste: aktiven Bereich beim Scrollen markieren */
+window.addEventListener('scroll',function(){if(ui.view!=='verwaltung')return;var b=document.querySelectorAll('.sb-jump button[data-id]');if(!b.length)return;var cur=b[0];
+  b.forEach(function(x){var el=document.getElementById(x.dataset.id);if(el&&el.getBoundingClientRect().top<160)cur=x;});b.forEach(function(x){x.classList.toggle('on',x===cur);});},{passive:true});
 function load(){
   fetch('daten.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
     if(!d||!Array.isArray(d.seasons))throw new Error('format');
