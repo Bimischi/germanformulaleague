@@ -278,7 +278,7 @@ function startA(){const r=NEXT,t=TK(r.tk),tp=SRs(CUR).slice(0,10),L=tp[0],d=rt(r
  const movers=G.mw.f.map(([id,n,w])=>{const k=id||Object.keys(NAME).find(k=>NAME[k]===n),a=mwArr(k);return{id:k,w,d:a[a.length-1]-a[a.length-2]}}).filter(x=>x.id&&x.d).sort((a,b)=>b.d-a.d);
  const topB=G.bew.f.slice(0,3),hero=NEWS.find(a=>a.held&&(a.held.bis?a.held.bis>=isoToday():(Date.now()-new Date(a.date+'T12:00:00'))<5*864e5));
  const s1c=SRs('s1')[0],s1t=TR('s1')[0];
- return`<section class="hero">${ST?`<img class="hero-v" src="${IMG}hero3_poster.jpg" alt="">`:`<video class="hero-v" src="${IMG}hero3.mp4" poster="${IMG}hero3_poster.jpg" autoplay muted loop playsinline preload="auto"></video>`}<div class="hero-sh"></div>
+ return`<section class="hero">${(()=>{const m=matchMedia('(max-width:760px)').matches?'_m':'';return ST?`<img class="hero-v" src="${IMG}hero4${m}_poster.jpg" alt="">`:`<video class="hero-v" src="${IMG}hero4${m}.mp4" poster="${IMG}hero4${m}_poster.jpg" autoplay muted loop playsinline preload="auto"></video>`})()}<div class="hero-sh"></div>
  <div class="hero-in"><div class="hero-l"><span class="eyb"><i class="ld"></i>${esc(NS.name)} · ${weLabel()} · ${rLabel(r)}</span>
  <h1>${h1gp(r)}</h1><p class="meta">${metaLine(r)}</p>${cd(d.getTime(),'big')}
  <div class="btns"><a class="btn pri" data-race="${r.key}">${ic('flag')}Rennvorschau</a><a class="btn" href="#kalender">${ic('cal')}Kalender</a></div></div>
