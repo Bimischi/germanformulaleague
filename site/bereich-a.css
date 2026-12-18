@@ -48,3 +48,63 @@ header.top .hud{margin-left:0;flex:none}
 @media (min-width:901px) and (max-width:1700px){.brand-t{display:none}}
 @media (min-width:901px) and (max-width:1500px){.gnav a{padding:9px 9px;gap:6px;font-size:14px}.gnav a.on::after{left:9px;right:9px}}
 @media (min-width:901px) and (max-width:1250px){.gnav a .gic{display:none}}
+
+/* ===== Übersicht als kompaktes Dashboard (seit 18.12.2026) ===== */
+main{max-width:1480px}
+.panel{border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.022),rgba(255,255,255,0) 120px),var(--panel)}
+.sec-head{margin-bottom:14px}
+.cb{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);border-radius:18px;margin-bottom:12px;border-color:rgba(255,255,255,.08);box-shadow:0 26px 60px -34px rgba(0,0,0,.9)}
+.cb-drv{padding:20px 22px}
+.cb-drv h1{font-size:44px}
+.cb-num{font-size:112px}
+.cb-pill{font-size:13.5px;padding:5px 11px;margin:10px 6px 0 0;border-radius:99px;background:rgba(0,0,0,.28)}
+.cb-tele{background:rgba(13,15,20,.96)}
+.cb-c{padding:14px 18px}
+.cb-l{font-size:12px}
+.cb-c b{font-size:28px;margin-top:4px}
+.cb-c small{font-size:13px}
+/* Schnellzugriff: eine schmale Leiste mit runden Knöpfen */
+.cb-quick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.cb-q{flex-direction:row;gap:9px;padding:6px 15px 6px 6px;border-radius:99px;font:600 14.5px var(--f-body);text-transform:none;letter-spacing:0;background:var(--panel);border-color:rgba(255,255,255,.08);transition:border-color .2s,background .2s,transform .2s}
+.cb-q:hover{border-color:rgba(255,255,255,.3);background:var(--panel-2);transform:translateY(-1px)}
+.cb-q .cb-qi{width:30px;height:30px}
+.cb-q .cb-qi svg{width:16px;height:16px}
+/* Zwei Spalten: links Erfolge, Minigames, Konto; rechts Rennen, Depot, Buchungen */
+.ov2{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px;align-items:start}
+.ov2-l,.ov2-r{display:grid;gap:14px;min-width:0}
+.ov2-l>*,.ov2-r>*{margin-top:0!important;margin-bottom:0!important}
+.ov2 .panel{padding:16px 18px}
+.ov2 .panel h3{font-size:17px;margin-bottom:10px}
+.ov2-r .cb-card{border-top-width:2px}
+.ov2-r .cb-cd b{font-size:28px}
+.ov2-r .depot{overflow-x:auto}
+.ov2-l .ach{width:92px}
+.ov2-l .ach i{width:52px;height:58px}
+.ov2-l .ach i svg.ico{width:23px;height:23px}
+.ov2-l .ach-bar{margin:10px 0 12px}
+.acc-konto h3{display:flex;align-items:center;gap:9px}
+.acc-konto .acc-split{grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr)}
+.acc-konto .ledger{max-height:250px!important}
+/* Erklärungen eingeklappt */
+.how-d{margin-top:14px;background:var(--panel);border:1px solid rgba(255,255,255,.07);border-radius:16px}
+.how-d>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:14px 18px;font:700 13.5px var(--f-display);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.how-d>summary::-webkit-details-marker{display:none}
+.how-d>summary:hover{color:var(--fg)}
+.how-d>summary svg{width:16px;height:16px;transition:transform .2s}
+.how-d[open]>summary svg{transform:rotate(90deg)}
+.how-d .how{margin:0;padding:0 14px 14px}
+.how-d .how .panel{background:var(--panel-2);padding:14px 16px}
+@media (min-width:901px){.how-d .how{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1150px){.ov2{grid-template-columns:minmax(0,1fr)}.ov2-r{order:-1;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}}
+/* Reiter nicht abschneiden, lieber seitlich wischen */
+.pnav button{flex:none}
+@media (max-width:900px){
+ .cb{grid-template-columns:minmax(0,1fr)}
+ .cb-drv h1{font-size:36px}.cb-num{font-size:86px}
+ .cb-c{padding:12px 14px}.cb-c b{font-size:21px}
+ .cb-quick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 12px;padding:2px 16px}
+ .cb-quick::-webkit-scrollbar{display:none}
+ .cb-q{flex:none;font-size:13.5px}
+ .acc-konto .acc-split{grid-template-columns:minmax(0,1fr)}
+ .ov2 .panel{padding:14px}
+}
