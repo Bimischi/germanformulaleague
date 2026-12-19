@@ -82,6 +82,11 @@ function plan(q,d,date,k,sp){const h=rz(k),s0=h*60-60,s1=h*60,s2=s1+(sp?60:90),T
   Q.push(Object.assign(o,{m,lab:T(m),pp:j>=0?H.precipitation_probability[j]||0:null,ses:m<s1?'q':'r'}))}
  const join=S=>{for(let i=S.length-1;i>0;i--){const a=S[i-1],b=S[i];if(a.game===b.game){a.y=b.y;a.n+=b.n;if(SEV[b.k]>SEV[a.k])a.k=b.k;S.splice(i,1)}}return S};
  const seg=(a,b,mx)=>{const S=join(Q.filter(o=>o.m>=a&&o.m<b).map(o=>({x:o.m,y:o.m+15,n:1,k:o.k,game:GAME[o.k],day:o.day})));
+  /* Jedes Modul mindestens 30 Minuten (Wunsch der Ligaleitung, 19.12.2026): kurzer Regen wird auf 30 Minuten verlängert
+     (z. B. Regen um 14:00, danach trocken: Leichter Regen 14:00 bis 14:30), kurze trockene Phasen gehen im Nachbarn mit dem ähnlichsten Wetter auf. */
+  for(let g=0;g<24&&S.length>1;g++){const i=S.findIndex(s=>s.n<2);if(i<0)break;const s=S[i],L=S[i-1],R=S[i+1];
+   if(SEV[s.k]>=3){const t=[R,L].filter(x=>x&&x.n>=2&&SEV[x.k]<3).sort((x,y)=>y.n-x.n)[0];if(t){if(t===R){t.x+=15;s.y+=15}else{t.y-=15;s.x-=15}t.n--;s.n++;continue}}
+   const t=!L?R:!R?L:Math.abs(GI(L)-GI(s))<=Math.abs(GI(R)-GI(s))?L:R;t.x=Math.min(t.x,s.x);t.y=Math.max(t.y,s.y);t.n+=s.n;if(SEV[s.k]>=3&&SEV[s.k]>SEV[t.k]){t.k=s.k;t.game=s.game}S.splice(i,1);join(S)}
   const jn=i=>S[i-1]&&S[i+1]&&S[i-1].game===S[i+1].game?1:0;
   while(S.length>mx){let bi=0;S.forEach((s,i)=>{const c=S[bi];if(s.n<c.n||s.n===c.n&&(jn(i)<jn(bi)||jn(i)===jn(bi)&&SEV[s.k]<SEV[c.k]))bi=i});
    const s=S[bi],L=S[bi-1],R=S[bi+1],t=!L?R:!R?L:Math.abs(GI(L)-GI(s))<=Math.abs(GI(R)-GI(s))?L:R;
