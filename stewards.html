@@ -717,6 +717,7 @@ tr.wk td{background:var(--panel-2);font-family:var(--f-display);font-weight:700;
 .sb .rlist{border-radius:10px;overflow:hidden}
 .sb-login{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:18px;align-items:start}
 .sb-login .panel{margin-top:0}
+.ll-hint{margin:0 0 18px}.ll-hint p{margin:0 0 12px;max-width:820px}.ll-hint .acts{display:flex;flex-wrap:wrap;gap:10px}
 .sb .steps{counter-reset:sb;list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .sb .steps li{counter-increment:sb;position:relative;padding:10px 12px 10px 52px;border-radius:10px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.05);line-height:1.5}
 .sb .steps li:before{content:counter(sb);position:absolute;left:12px;top:9px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font:900 italic 15px var(--f-display)}
@@ -2279,8 +2280,21 @@ function sbWrap(h){
   if(jump.length>2){var ix=h.search(/<section class="sc-board sb-stats/);if(ix>=0)return '<div class="sb">'+h.slice(0,ix)+'<div class="sb-grid"><aside class="sb-side"><nav class="sb-jump" aria-label="Bereiche im Stewards-Büro">'+sbNav(jump)+'</nav></aside><div class="sb-main">'+h.slice(ix)+'</div></div></div>';}
   return '<div class="sb">'+h+'</div>';
 }
+/* Ligaleitung ohne GitHub (19.12.2026): Mesota, The_White_Epic und Max melden sich in Mein Bereich mit ihrem Zugangscode an
+   und bearbeiten den Kalender direkt auf der Website. Hier zeigen wir ihnen den Weg, statt nach einem GitHub-Schlüssel zu fragen. */
+function llHint(){
+  var me='',ll=null;try{me=JSON.parse(localStorage.getItem('gfl-bereich-me')||'null')||'';ll=JSON.parse(sessionStorage.getItem('gfl-ll')||'null');}catch(e){}
+  var isLL=!!(me&&ll&&ll.n&&ll.me===me&&ll.t>Date.now()-30*60e3);
+  var txt=isLL?'Du bist in Mein Bereich als <strong>'+esc(me)+'</strong> angemeldet und gehörst zur Ligaleitung. Termine, Uhrzeiten und Strecken änderst du direkt im Kalender der Website. Einen GitHub-Schlüssel brauchst du dafür nicht.':
+    me?'Du bist in Mein Bereich als <strong>'+esc(me)+'</strong> angemeldet. Die Ligaleitung (Mesota, The_White_Epic, Max) ändert Termine, Uhrzeiten und Strecken direkt im Kalender der Website, ohne GitHub-Schlüssel.':
+    'Mesota, The_White_Epic und Max brauchen hier keinen Schlüssel: In <strong>Mein Bereich</strong> mit dem eigenen Zugangscode anmelden, dann im Kalender der Website auf <strong>Kalender bearbeiten</strong> klicken. Der Zugangscode gehört nicht in das Feld unten.';
+  return '<section class="panel login ll-hint"><h3>Ligaleitung ohne GitHub</h3><p>'+txt+'</p><div class="acts">'+
+    (me?'':'<a class="btn primary" href="bereich.html">'+ico('users')+'In Mein Bereich anmelden</a>')+
+    '<a class="btn'+(me?' primary':'')+'" href="index.html#kalender">'+ico('calendar-days')+(isLL?'Kalender bearbeiten':'Zum Kalender')+'</a></div></section>';
+}
 function viewLogin(){
   return sbHero('Hier tragen Liga-Leitung und Stewards Ergebnisse, Strafen, Rennen, Fahrer und Teams ein. Gespeichert wird direkt im GitHub-Projekt der Seite, danach sehen es alle.','')+
+    llHint()+
     '<div class="sb-login"><section class="panel login"><h3>Anmelden</h3><form id="login-form" autocomplete="off"><label class="f">GitHub-Zugangsschlüssel<input type="password" id="login-token" autocomplete="off" spellcheck="false" placeholder="github_pat_… oder ghp_…"></label>'+
     '<label class="chk"><input type="checkbox" id="login-remember" checked> Auf diesem Gerät angemeldet bleiben</label>'+
     '<div class="acts"><button class="btn primary" type="submit"'+(ui.busy?' disabled':'')+'>Anmelden</button></div>'+(ui.loginMsg?'<p class="warn" role="status">'+esc(ui.loginMsg)+'</p>':'')+'</form></section>'+
@@ -2850,6 +2864,7 @@ function loadRemote(){
 function login(token,remember,silent){
   token=String(token||'').trim();
   if(!token){ui.loginMsg='Bitte füge deinen Zugangsschlüssel ein.';render();return;}
+  if(!/^(ghp_|github_pat_|gho_|ghu_|ghs_|ghr_)/.test(token)){if(silent){forgetToken();render();return;}ui.loginMsg='Das ist kein GitHub-Schlüssel. Ein Zugangscode aus Mein Bereich gilt hier nicht. Melde dich damit in Mein Bereich an, als Ligaleitung bearbeitest du danach den Kalender direkt auf der Website (Kasten oben).';render();return;}
   ui.busy=true;ui.loginMsg=silent?'':'Prüfe den Schlüssel …';if(!silent)render();
   auth.token=token;
   ghFetch(GH).then(function(r){
