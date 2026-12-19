@@ -248,8 +248,8 @@ function areaHover(root){$$('svg.area:not([data-hv])',root).forEach(s=>{s.datase
  w.addEventListener('pointermove',e=>{const b=s.getBoundingClientRect();show(Math.round(Math.max(0,Math.min(1,(e.clientX-b.left)/b.width))*(P.length-1)))});w.addEventListener('pointerleave',()=>{w.classList.remove('hov');$$('.ad',w).forEach(d=>d.classList.remove('on'))})})}
 
 /* ---------- Kopf, Ticker, Fuß ---------- */
-const NAV=[['start','Start','home'],['championship','Championship','trophy'],['tabelle','Tabelle','flag'],['kalender','Kalender','cal'],['fahrer','Fahrer','helmet'],['bewertung','Bewertung','star'],['news','News','news'],['@acc','Mein Bereich','wallet'],['mehr','Mehr','grid']];
-const MORE=['mehr','wetter','strafen','rekorde','socials','support','impressum','datenschutz'];
+const NAV=[['start','Start','home'],['championship','Championship','trophy'],['tabelle','Tabelle','flag'],['kalender','Kalender','cal'],['fahrer','Fahrer','helmet'],['news','News','news'],['@acc','Mein Bereich','wallet'],['mehr','Mehr','grid']];
+const MORE=['mehr','wetter','bewertung','markt','strafen','rekorde','socials','support','impressum','datenschutz'];
 function tickerItems(){const a=NEWS.filter(x=>x.src!=='rb').slice(0,5).map(m=>`<a href="#news/${esc(m.id)}"><b>${m.date.slice(8,10)}.${m.date.slice(5,7)}.</b>${esc((m.ha+' '+m.hb).trim())}</a>`);const top=SRs(CUR)[0];
  a.splice(1,0,`<a data-race="${NEXT.key}"><b>Nächstes Rennen</b>${esc(NEXT.sp?'Sprint · '+NEXT.name:NEXT.name)} · ${dayWord(rt(NEXT))} ${hh(rt(NEXT))} Uhr</a>`);
  if(top)a.splice(3,0,`<a href="#fahrer/${top.id}"><b>Tabelle</b>${esc(nm(top.id))} führt die ${esc(SE[CUR].name)} mit ${fP(top.pts)} Punkten an</a>`);
@@ -275,9 +275,9 @@ function newsCard(a,cls=''){if(!a)return'';return`<a class="mgc ${cls} src-${a.s
 function podium(r){const p=r.res.filter(x=>!x[4]).slice(0,3);return`<div class="podi">${[1,0,2].map(i=>p[i]?`<div class="pdx p${i+1}" style="--tc:${tc(p[i][1]||dTeam(p[i][0]))}">${av(p[i][0])}<b>${esc(nm(p[i][0]))}</b><span>${i+1}</span></div>`:'').join('')}</div>`}
 function startA(){const r=NEXT,t=TK(r.tk),tp=SRs(CUR).slice(0,10),L=tp[0],d=rt(r),b=bstate(),cs=SE[CUR];
  const rm=ROADMAP.filter(x=>x[0]>=isoToday()).slice(0,4);
- const movers=G.mw.f.map(([id,n,w])=>{const k=id||Object.keys(NAME).find(k=>NAME[k]===n),a=mwArr(k);return{id:k,w,d:a[a.length-1]-a[a.length-2]}}).filter(x=>x.id&&x.d).sort((a,b)=>b.d-a.d);
- const topB=G.bew.f.slice(0,3),hero=NEWS.find(a=>a.held&&(a.held.bis?a.held.bis>=isoToday():(Date.now()-new Date(a.date+'T12:00:00'))<5*864e5));
- const s1c=SRs('s1')[0],s1t=TR('s1')[0];
+ const mwTop=G.mw.f.map(([id,n,w])=>{const k=id||Object.keys(NAME).find(k=>NAME[k]===n);if(!k)return null;const a=mwArr(k);return{id:k,w,d:a[a.length-1]-a[a.length-2]}}).filter(Boolean).sort((a,b)=>b.w-a.w).slice(0,4);
+ const bwS=rbList(CUR,'all'),bwL=(bwS.length?bwS:rbList('all','all')).slice(0,3),hero=NEWS.find(a=>a.held&&(a.held.bis?a.held.bis>=isoToday():(Date.now()-new Date(a.date+'T12:00:00'))<5*864e5));
+ const nw=NEWS.filter(a=>a.src!=='rb').slice(0,3);
  return`<section class="hero">${(()=>{const m=matchMedia('(max-width:760px)').matches?'_m':'';return ST?`<img class="hero-v" src="${IMG}hero4${m}_poster.jpg" alt="">`:`<video class="hero-v" src="${IMG}hero4${m}.mp4" poster="${IMG}hero4${m}_poster.jpg" autoplay muted loop playsinline preload="auto"></video>`})()}<div class="hero-sh"></div>
  <div class="hero-in"><div class="hero-l"><span class="eyb"><i class="ld"></i>${esc(NS.name)} · ${weLabel()} · ${rLabel(r)}</span>
  <h1>${h1gp(r)}</h1><p class="meta">${metaLine(r)}</p>${cd(d.getTime(),'big')}
@@ -288,18 +288,16 @@ function startA(){const r=NEXT,t=TK(r.tk),tp=SRs(CUR).slice(0,10),L=tp[0],d=rt(r
  <div class="hero-trk">${trk(r.tk,'run',{cars:[{c:'#fff',r:4}]})}<span>${esc(t.n[0])}</span></div></div></section>
  ${hero?`<section class="wrap"><a class="held tilt" href="#news/${esc(hero.id)}"><span class="held-k">${esc(hero.held.kick||'Sonderausgabe')}</span><b>${esc(hero.held.titel||hero.ha)}</b><span>${esc(hero.held.sub||hero.sub)}</span>${hero.bild?`<img src="${esc(hero.bild)}" alt="">`:''}</a></section>`:''}
  <section class="wrap"><div class="sec-h"><h2>${FINAL?'Das Finalwochenende':'Dieses Wochenende'}</h2><span>${esc(r.wl||r.dl)} · ${esc(NS.name)}</span><a href="#kalender">Ganzer Kalender ${ic('arrow')}</a></div><div class="wks">${WEEK.map(wkCard).join('')}</div></section>
- <section class="wrap"><div class="stats"><div><b data-n="${L?L.pts:0}">0</b><span>Punkte hat ${esc(L?nm(L.id):'')} als Spitzenreiter der ${esc(cs.name)}</span></div><div><b data-n="${NS.races.filter(x=>!done(x)).length}">0</b><span>Rennen sind in der ${esc(NS.name)} noch offen</span></div>${S2T>Date.now()?`<div><b data-days="${S2T}">0</b><span>Tage bis Saison 2 startet</span></div>`:`<div><b data-n="${G.news.length}">0</b><span>Ausgaben in den News</span></div>`}<div><b data-n="${ROSTER.length}">0</b><span>Fahrer im Feld der GFL</span></div></div></section>
  <section class="wrap bento">
- ${newsCard(NEWS.filter(a=>a.src!=='rb')[0],'b b-mag tilt')}
  ${LAST?`<a class="b b-last tilt" data-race="${LAST.key}"><span class="tag">Letztes Rennen · ${esc(SE[LAST.sid].name)}</span><h3>${esc(gp(LAST))}</h3><p>${dd(rt(LAST))} · ${esc(LAST.track)}</p>${podium(LAST)}</a>`:''}
  ${S2?`<div class="b b-s2 tilt"><span class="tag">Saison 2 · ab ${dlong(new Date(S2T))} ${new Date(S2T).getFullYear()}</span><h3>${S2T>Date.now()?`Start in <b data-days="${S2T}">0</b> Tagen`:'Läuft'}</h3><p>${S2.mains} Rennen und ${S2.sprints} Sprints an ${new Set(S2.races.map(x=>x.we)).size} Wochenenden.</p><div class="s2dots">${S2.races.map(x=>`<i data-race="${x.key}" class="${x.sp?'spr':''}" title="${esc(gp(x))} · ${dd(rt(x))}">${esc(x.short)}</i>`).join('')}</div><a class="lnk" href="#kalender/s2">Zum Kalender ${ic('arrow')}</a></div>`:''}
- ${s1c?`<a class="b b-ch tilt" href="#fahrer/${s1c.id}"><img src="${BI('t_wdc')}" alt=""><div><span class="tag">Weltmeister Saison 1</span><h3>${esc(nm(s1c.id))}</h3><p>${fP(s1c.pts)} Punkte · ${s1c.w} Siege · ${s1c.pod} Podien${s1t?' · Konstrukteure: '+esc(tn(s1t.id)):''}</p></div></a>`:''}
  <a class="b b-me tilt" href="${BER(b.me?'acc':'')}"><span class="tag">Mein Bereich</span>${b.me?`<h3>${b.cash!=null?mio(b.cash):esc(b.me)}</h3><p>Kontostand von ${esc(b.me)} · Spielgeld</p>`:`<h3>Als Fahrer anmelden</h3><p>Konto, Börse, Trophäen, Villen und Autos. Nur Spielgeld.</p>`}<div class="me-q">${[['shop','Shop','cart'],['mkt','Börse','chart'],['home','Zuhause','home'],['hub','Trophäen','trophy']].map(([k,t,i])=>`<span>${ic(i)}${t}</span>`).join('')}</div></a>
- ${topB.length?`<a class="b b-bw tilt" href="#bewertung"><span class="tag">Fahrer-Bewertung · Top 3</span><div class="bw3">${topB.map((f,i)=>`<div style="--tc:${tc(dTeam(f.id))}">${ring(f.sc,fN(f.sc))}<b>${esc(nm(f.id))}</b><small>${esc(tierOf(f.sc)[1])}</small></div>`).join('')}</div><span class="lnk">Alle Bewertungen ${ic('arrow')}</span></a>`:''}
- ${movers.length?`<a class="b b-mv tilt" href="#markt"><span class="tag">Marktwerte · Gewinner</span>${movers.slice(0,4).map(x=>`<div class="mv" style="--tc:${tc(dTeam(x.id))}">${av(x.id,'sm')}<span>${esc(nm(x.id))}</span><em class="up">+${fN(x.d,1)}</em><b>${fN(x.w,1)} Mio.</b></div>`).join('')}<span class="lnk">Zum Fahrermarkt ${ic('arrow')}</span></a>`:''}
+ ${bwL.length?`<a class="b b-bw tilt" href="#bewertung${bwS.length?'/'+CUR:''}"><span class="tag">Fahrer-Bewertungen · ${bwS.length?esc(cs.name):'alle Saisons'}</span><div class="bw3">${bwL.map(f=>`<div style="--tc:${tc(dTeam(f.id))}">${ring(f.total,fN(f.total))}<b>${esc(nm(f.id))}</b><small>${esc(tierOf(f.total)[1])}</small></div>`).join('')}</div><span class="lnk">Alle Bewertungen ${ic('arrow')}</span></a>`:''}
+ ${mwTop.length?`<a class="b b-mv tilt" href="#markt"><span class="tag">Marktwerte · ${esc(cs.name)}</span>${mwTop.map(x=>`<div class="mv" style="--tc:${tc(dTeam(x.id))}">${av(x.id,'sm')}<span>${esc(nm(x.id))}</span><em class="${x.d>0?'up':x.d<0?'dn':''}">${x.d>0?'+'+fN(x.d,1):x.d<0?'−'+fN(-x.d,1):''}</em><b>${fN(x.w,1)} Mio.</b></div>`).join('')}<span class="lnk">Zum Fahrermarkt ${ic('arrow')}</span></a>`:''}
  ${rm.length?`<a class="b b-rm tilt" href="roadmap/GFL_Roadmap.webp" target="_blank" rel="noopener"><span class="tag">Roadmap · bis Ende Saison 2</span><h3>Was als Nächstes kommt</h3><ol>${rm.map(x=>`<li><b>${x[0].slice(8,10)}.${x[0].slice(5,7)}.</b><span>${esc(x[1])}</span></li>`).join('')}</ol><span class="lnk">Ganze Roadmap ${ic('ext')}</span></a>`:''}
- <div class="b b-so"><span class="tag">Community</span><h3>Sei dabei</h3><div class="so-q">${G.links.slice(0,3).map(([k,p,h,u])=>`<a class="s-${k}" href="${u}" target="_blank" rel="noopener">${ic({yt:'play',tt:'play',dc:'chat',tw:'live'}[k])}<span>${p}<small>${esc(h)}</small></span></a>`).join('')}<a class="s-kf" href="#support">${ic('heart')}<span>Ko-fi<small>Liga unterstützen</small></span></a></div></div>
- </section>`}
+ <div class="b b-so"><span class="tag">Community</span><h3>Sei dabei</h3><p>Rennen live, Highlights, Clips und der Discord der Liga.</p><div class="so-q">${G.links.slice(0,3).map(([k,p,h,u])=>`<a class="s-${k}" href="${u}" target="_blank" rel="noopener">${ic({yt:'play',tt:'play',dc:'chat',tw:'live'}[k])}<span>${p}<small>${esc(h)}</small></span></a>`).join('')}<a class="s-kf" href="#support">${ic('heart')}<span>Ko-fi<small>Liga unterstützen</small></span></a></div></div>
+ </section>
+ ${nw.length?`<section class="wrap hm-nw"><div class="sec-h"><h2><i class="hm-nw-k">${ic('news')}</i>GFL News</h2><span>Paddock Magazin · Racing News</span><a href="#news">Alle News ${ic('arrow')}</a></div><div class="nw">${nw.map(a=>newsCard(a,'nwc tilt')).join('')}</div></section>`:''}`}
 
 /* ---------- Championship (wie auf der bisherigen Seite: Fahrer- und Konstrukteurswertung, Podium, Weg zum Titel) ---------- */
 const CH={s:CUR,mode:'drivers',open:null,rivId:null,twMe:3,twRiv:1};
@@ -543,31 +541,33 @@ function openNews(id){const i=NI[id],a=NEWS[i];if(!a)return;if(a.src==='rb'){ope
  <div class="mg-n">${j>0?`<a class="btn" href="#news/${esc(nb[j-1].id)}">${ic('back')}Neuere Ausgabe</a>`:'<span></span>'}${j<nb.length-1?`<a class="btn" href="#news/${esc(nb[j+1].id)}">Ältere Ausgabe ${ic('arrow')}</a>`:''}</div></div>`,()=>{if(/^#news\//.test(location.hash))history.replaceState(null,'','#news')})}
 
 /* ---------- Mehr ---------- */
-function pgMehr(){const T=(o)=>`<a class="mh-t tilt ${o.cls||''}" href="${o.href}" style="--c:${o.c}"${o.ext?' target="_blank" rel="noopener"':''}>${o.img?`<img class="mh-img ${o.fit?'fit':''}" src="${o.img}" alt="" loading="lazy">`:''}<i class="mh-i">${ic(o.i)}</i><b>${o.t}</b><span>${o.p}</span>${o.x?`<em class="mh-x">${o.x}</em>`:''}<u>${ic(o.ext?'ext':'arrow')}</u></a>`;
- const grp=(t,s,a,cls='')=>`<div class="mh-sec"><h2 class="mh-h">${t}<small>${s}</small></h2><div class="mh-g ${cls}">${a.map(T).join('')}</div></div>`;
- const b=bstate(),mvTop=G.mw.f.slice().sort((x,y)=>y[2]-x[2])[0],bTop=G.bew.f[0],pc=Object.values(G.pen).reduce((s,a)=>s+a.length,0),nx=ROADMAP.find(x=>x[0]>=isoToday()),lead=SRs(CUR)[0];
+const MH={o:{}};
+function pgMehr(){const T=(o,k=0)=>`<a class="mh-t tilt ${o.cls||''}" href="${o.href}" style="--c:${o.c};--k:${k}"${o.ext?' target="_blank" rel="noopener"':''}>${o.img?`<img class="mh-img ${o.fit?'fit':''}" src="${o.img}" alt="" loading="lazy">`:''}<i class="mh-i">${ic(o.i)}</i><b>${o.t}</b><span>${o.p}</span>${o.x?`<em class="mh-x">${o.x}</em>`:''}<u>${ic(o.ext?'ext':'arrow')}</u></a>`;
+ const grp=(t,s,a,cls='')=>`<div class="mh-sec"><h2 class="mh-h">${t}<small>${s}</small></h2><div class="mh-g ${cls}">${a.map(o=>T(o)).join('')}</div></div>`;
+ /* Aufklappbare Gruppe: Kopf mit Bild, Inhalt fährt beim Klick animiert aus (Zustand bleibt beim Zurückkommen) */
+ const acc=(k,t,s,i,c,img,a)=>`<div class="acc${MH.o[k]?' open':''}" data-acc="${k}" style="--c:${c}"><button type="button" class="acc-h" aria-expanded="${MH.o[k]?'true':'false'}"><img class="acc-img" src="${img}" alt="" loading="lazy"><i class="mh-i">${ic(i)}</i><span class="acc-t"><b>${t}</b><small>${s}</small><span class="acc-c">${a.map(o=>`<em>${o.t}</em>`).join('')}</span></span><u class="acc-x">${ic('down')}</u></button><div class="acc-b"><div><div class="mh-g">${a.map((o,j)=>T(o,j)).join('')}</div></div></div></div>`;
+ const b=bstate(),mvTop=G.mw.f.slice().sort((x,y)=>y[2]-x[2])[0],bTop=G.bew.f[0],pc=Object.values(G.pen).reduce((s,a)=>s+a.length,0),nx=ROADMAP.find(x=>x[0]>=isoToday()),lead=SRs(CUR)[0],nd=rt(NEXT);
  return head('Alle Bereiche','Mehr','Alles, was es auf der GFL-Website gibt: Liga-Daten, Mein Bereich und die Community.','esp_e')+`<section class="wrap mh">
- ${grp('Liga','Wertungen, Daten und Rekorde',[
+ <div class="mh-sec"><h2 class="mh-h">Liga<small>Zum Aufklappen antippen</small></h2>
+ ${acc('rennen','Nächstes Rennen',`${esc(gp(NEXT))} · ${dayWord(nd)} ${hh(nd)} Uhr`,'flag','#e10600',px('can_i'),[
   {t:'Wetter',p:'Echte Vorhersage für die Strecken der nächsten Rennen, Stunde für Stunde',i:'sun',href:'#wetter',c:'#38bdf8',cls:'big',img:px('mia_a'),x:'Live von Open-Meteo'},
   {t:'Tabelle',p:'Fahrer, Teams, Ergebnis-Matrix und Auszeichnungen',i:'trophy',href:'#tabelle',c:'#e10600',x:lead?esc(nm(lead.id))+' führt':''},
   {t:'Marktwerte',p:'Was jeder Fahrer wert ist, mit Verlauf',i:'chart',href:'#markt',c:'#22c55e',x:mvTop?esc(mvTop[1])+' · '+fN(mvTop[2],1)+' Mio.':''},
   {t:'Fahrer-Bewertung',p:'Tempo, Rennvermögen, Konstanz, Sauberkeit',i:'star',href:'#bewertung',c:'#f59e0b',x:bTop?'Spitze: '+esc(nm(bTop.id))+' '+fN(bTop.sc):''},
-  {t:'Strafen',p:'Strafpunkte, Vorfälle und Strafkatalog',i:'shield',href:'#strafen',c:'#f97316',x:pc+' Vorfälle'},
-  {t:'Hall of Fame',p:'Meister, Streckenrekorde und ewige Bestenlisten aller Saisons',i:'trophy',href:'#rekorde',c:'#eab308',cls:'big',img:px('can_j'),x:'Weltmeister Saison 1: '+esc(nm((SRs('s1')[0]||{}).id||''))},
-  {t:'Kalender',p:'Alle Wochenenden, Sprints und Startzeiten',i:'cal',href:'#kalender',c:'#ef4444'},
+  {t:'Strafen',p:'Strafpunkte, Vorfälle und Strafkatalog',i:'shield',href:'#strafen',c:'#f97316',x:pc+' Vorfälle'}])}
+ ${acc('kalender','Kalender',S2T>Date.now()?`${esc(NS.name)} · Saison 2 ab ${dlong(new Date(S2T))}`:'Alle Wochenenden, Fahrer und Rekorde','cal','#ef4444',px('can_j'),[
+  {t:'Kalender',p:'Alle Wochenenden, Sprints und Startzeiten',i:'cal',href:'#kalender',c:'#ef4444',cls:'big',img:px('can_g')},
   {t:'Fahrer',p:'Alle Profile mit Bewertung und Marktwert',i:'helmet',href:'#fahrer',c:'#3b82f6',x:ROSTER.length+' Fahrer'},
   {t:'News',p:'Paddock Magazin, Racing News und Rennberichte',i:'news',href:'#news',c:'#a855f7'},
-  {t:'Roadmap',p:'Was bis zum Ende von Saison 2 kommt',i:'route',href:'roadmap/GFL_Roadmap.webp',c:'#06b6d4',ext:1,x:nx?'Als Nächstes: '+esc(nx[1]):''}])}
+  {t:'Hall of Fame',p:'Meister, Streckenrekorde und ewige Bestenlisten',i:'trophy',href:'#rekorde',c:'#eab308',x:'Meister S1: '+esc(nm((SRs('s1')[0]||{}).id||''))},
+  {t:'Roadmap',p:'Was bis zum Ende von Saison 2 kommt',i:'route',href:'roadmap/GFL_Roadmap.webp',c:'#06b6d4',ext:1,x:nx?'Als Nächstes: '+esc(nx[1]):''}])}</div>
  ${grp('Mein Bereich',b.me?'Angemeldet als '+esc(b.me):'Mit Zugangscode als Fahrer anmelden, nur Spielgeld',[
-  {t:'Übersicht',p:'Konto, Vermögen, Gehalt und dein Marktwert',i:'gauge',href:BER('acc'),c:'#8b5cf6',cls:'big',img:BI('h_dub_ext'),x:b.cash!=null?mio(b.cash):'Anmelden'},
+  {t:'Übersicht',p:'Konto, Vermögen, Gehalt, dein Marktwert, Tresor, Fahrerlager und Teamchef',i:'gauge',href:BER('acc'),c:'#8b5cf6',cls:'big',img:BI('h_dub_ext'),x:b.cash!=null?mio(b.cash):'Anmelden'},
   {t:'Shop',p:'Villen, Autos, Uhren und Extras',i:'cart',href:BER('shop'),c:'#a855f7',img:BI('c_911'),fit:1},
   {t:'Zuhause',p:'Haus, Garage und Trophäenschrank',i:'home',href:BER('home'),c:'#6366f1'},
   {t:'Börse',p:'Fahrer-Aktien kaufen und verkaufen',i:'chart',href:BER('mkt'),c:'#14b8a6'},
-  {t:'Tresor und Gold',p:'Goldbarren und Bitcoin',i:'coins',href:BER('vault'),c:'#d4a017'},
   {t:'Trophäen',p:'Erfolge und Medaillen sammeln',i:'trophy',href:BER('hub'),c:'#f59e0b',img:BI('t_bel'),fit:1},
-  {t:'Fahrerlager',p:'Alle Fahrer mit Vermögen, Punkten und Trophäen',i:'users',href:BER('drv'),c:'#3b82f6'},
-  {t:'Rangliste',p:'Die reichsten Fahrer der Liga',i:'star',href:BER('rank'),c:'#ec4899'},
-  {t:'GFL Teamchef',p:'Das Teammanager-Spiel der Liga im Browser',i:'flag',href:'teamchef/',c:'#e10600'}],'mb')}
+  {t:'Rangliste',p:'Die reichsten Fahrer der Liga',i:'star',href:BER('rank'),c:'#ec4899'}],'mb')}
 
  ${grp('Community','Videos, Clips, Livestreams und der Liga-Server',[
   {t:'Discord',p:'Anmeldung, Absprachen, Ergebnisse und Rennleitung. Hier läuft die Liga.',i:'chat',href:'https://discord.gg/K2BtH2Ebwy',c:'#5865f2',ext:1,cls:'big',img:px('esp_d'),x:'Server beitreten'},
@@ -823,7 +823,7 @@ function route(){let h=decodeURIComponent(location.hash.slice(1)).split('/');if(
  if(p==='kalender'&&SE[sub])KS.s=sub;if(p==='kalender'&&h[2]==='bearbeiten'&&kTok())setTimeout(()=>{if(!KA.on)kStart()},80);if(p==='championship'){if(sub==='teams'||sub==='fahrer'||sub==='drivers'){CH.mode=sub==='teams'?'teams':'drivers';CH.open=null}else if(SE[sub]){CH.s=sub;CH.open=null}}if(p==='tabelle'){const cm={d:'fahrer',t:'team',m:'fahrer',a:'fl'};if(cm[sub]){TB.cat=cm[sub];TB.race='all'}else if(SE[sub]){TB.s=sub;TB.race='all'}}
  const key=p+(p==='fahrer'&&sub?'/'+sub:'');
  if(key===curKey&&(p==='news'||p==='markt'||p==='bewertung')){closeOv(true);after(p,sub);return}
- curKey=key;curP=p;closeOv(true);const m=$('#pg');m.className='pg-'+p+(p==='fahrer'&&sub?' pg-driver':'');
+ curKey=key;curP=p;D.body.classList.toggle('p-start',p==='start');closeOv(true);const m=$('#pg');m.className='pg-'+p+(p==='fahrer'&&sub?' pg-driver':'');
  m.innerHTML=p==='fahrer'&&sub?pgDriver(sub):PAGES[p]();
  D.title=(p==='fahrer'&&sub&&NAME[sub]?nm(sub)+' · ':TITLE[p]?TITLE[p]+' · ':'')+'German Formula League';
  $$('header.nav nav a[data-k]').forEach(a=>a.classList.toggle('on',a.dataset.k===p||(a.dataset.k==='bewertung'&&p==='markt')||(a.dataset.k==='mehr'&&MORE.includes(p))));
@@ -833,8 +833,10 @@ function route(){let h=decodeURIComponent(location.hash.slice(1)).split('/');if(
 function after(p,sub){if(!sub)return;
  if(p==='news'&&NI[sub]!=null)openNews(sub);
  if(p==='markt'){const f=(MR.fahrer||[]).find(x=>x.id===sub);if(f){MS.open=f.name;mwRender(f.name)}}
- if(p==='bewertung'&&rbF(sub)){RB.f=sub;rbRender(true)}}
+ if(p==='bewertung'&&rbF(sub)){RB.f=sub;rbRender(true)}
+ else if(p==='bewertung'&&rS(sub)){RB.s=sub;RB.r='all';RB.f=null;rbRender()}}
 addEventListener('hashchange',route);
+D.addEventListener('click',e=>{const h=e.target.closest('.acc-h');if(!h)return;const a=h.parentNode,o=!a.classList.contains('open');a.classList.toggle('open',o);h.setAttribute('aria-expanded',o?'true':'false');MH.o[a.dataset.acc]=o});
 
 D.addEventListener('click',e=>{if(kaClick(e))return;const a=e.target.closest('[data-act]');
  if(a){const k=a.dataset.act;
