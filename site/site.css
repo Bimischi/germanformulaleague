@@ -1209,3 +1209,54 @@ button.rli:hover{border-color:rgba(255,255,255,.28);background:var(--s3)}
 @media (max-width:640px){.acc-h{min-height:96px;padding:16px;gap:14px}.acc-h .mh-i{width:46px;height:46px}.acc-h .mh-i .ic{width:23px;height:23px}.acc-t b{font-size:24px}.acc-t small{font-size:13.5px}.acc-c{display:none}.acc-x{width:38px;height:38px}.acc-b .mh-g{padding:4px 12px 14px}}
 @media (max-width:560px){.mh-g.mb{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.acc-b,.acc-x,.acc-img{transition:none}.acc.open .acc-b .mh-t{animation:none}}
+
+/* ===== Wetter: Renntag-Fenster in Viertelstunden und F1-25-Blaupause für die Ligaleitung (19.12.2026) ===== */
+.wx-rt{gap:0;padding:14px 10px 12px}
+.wx-sg{display:flex;flex-direction:column;gap:8px;flex:none;padding:0 6px}
+.wx-sg>span{font:800 11px var(--fh);letter-spacing:.14em;text-transform:uppercase;color:var(--mu);padding:0 4px;white-space:nowrap}
+.wx-sg.r>span{color:#ff6b61}
+.wx-sg>div{display:flex;gap:4px}
+.wx-sg+.wx-sg{border-left:1px solid var(--ln);padding-left:12px}
+.wx-sg.r>div{border-radius:var(--radb);background:rgba(225,6,0,.05)}
+.wx-rt .wx-h{flex:0 0 66px;padding-top:12px}
+.wx-rt .wx-h.race::after{content:"Start";top:0}
+.xh-s{display:inline-flex;align-items:center;gap:6px;margin-left:12px;padding:5px 11px;border-radius:99px;background:rgba(225,6,0,.14);color:#ff8a80;font:800 11px var(--fh);letter-spacing:.12em;vertical-align:middle}
+.xh-s .ic{width:13px;height:13px}
+.wx-bp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.wx-bs{padding:18px 18px 16px;display:flex;flex-direction:column;gap:14px}
+.wx-bs.r{background:linear-gradient(180deg,rgba(225,6,0,.09),var(--s1) 65%)}
+.wx-bh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wx-bh b{font:800 22px/1 var(--fh);text-transform:uppercase}
+.wx-bh small{color:var(--mu);margin-left:auto;font-size:13px}
+.wx-bm{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.wx-m{display:flex;flex-direction:column;align-items:center;gap:6px;padding:11px 4px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--ln);border-top:3px solid var(--mc,#8D97A8);text-align:center;min-width:0}
+.wx-m small{font:700 11.5px var(--fh);letter-spacing:.06em;color:var(--mu)}
+.wx-m .wx-ic{width:40px;height:40px}
+.wx-m b{font:800 13px/1.15 var(--fh);text-transform:uppercase;letter-spacing:.02em;overflow-wrap:anywhere}
+.wx-m.k-clear{--mc:#FFCC00}.wx-m.k-part{--mc:#e8c766}
+.wx-m.k-cloud,.wx-m.k-fog,.wx-m.k-snow{--mc:#8D97A8}
+.wx-m.k-rain{--mc:#4FA3FF;background:rgba(79,163,255,.08)}
+.wx-m.k-heavy{--mc:#2F86FF;background:rgba(47,134,255,.14)}
+.wx-m.k-storm{--mc:#FFCC00;background:rgba(255,204,0,.08)}
+@media (max-width:900px){.wx-bp{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.wx-bs{padding:14px 12px}.wx-bh b{font-size:18px}.wx-bh small{margin-left:0;width:100%}.wx-bm{gap:5px}.wx-m{padding:9px 2px 10px}.wx-m .wx-ic{width:30px;height:30px}.wx-m small{font-size:10.5px;letter-spacing:0}.wx-m b{font-size:10.5px}.xh-s{margin:6px 0 0;display:flex;width:max-content}}
+
+/* ===== Kalender bearbeiten: Datum und Uhrzeit immer deutsch, Leiste rastet direkt unter dem Menü ein (19.12.2026) ===== */
+.ka-bar{top:66px;background:#0f1016;backdrop-filter:none;-webkit-backdrop-filter:none}
+.ka-tm,.ka-dt{position:relative;display:flex;align-items:center;gap:4px;height:44px;padding:0 6px;border-radius:12px;border:1px solid var(--ln);background:#0c0d11;color-scheme:dark}
+.ka-tm:focus-within,.ka-dt:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px rgba(225,6,0,.25)}
+.ka-f .ka-tm select{appearance:none;-webkit-appearance:none;width:52px;flex:none;height:34px;padding:0;border:0;border-radius:8px;background:rgba(255,255,255,.06);text-align:center;text-align-last:center;font:800 18px var(--fh);cursor:pointer;box-shadow:none}
+.ka-f .ka-tm select:hover{background:rgba(255,255,255,.12)}
+.ka-f .ka-tm select:focus{box-shadow:none;background:rgba(225,6,0,.25)}
+.ka-tm b{font:800 18px var(--fh);color:var(--mu)}
+.ka-tm i{margin-left:auto;padding-right:6px;font:800 12px var(--fh);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+.ka-dt input[type=text]{flex:1;min-width:0;height:40px;padding:0 6px;border:0;background:transparent;color:#fff;font:600 15px var(--fb,inherit);outline:none}
+.ka-dt input.bad{color:#ff8a80}
+.ka-cal{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:9px;border:1px solid var(--ln);background:var(--s2);color:#fff;cursor:pointer}
+.ka-cal .ic{width:16px;height:16px}
+.ka-cal:hover{border-color:var(--acc)}
+.ka-dt .ka-nat{position:absolute;left:0;bottom:0;width:100%;height:1px;padding:0;border:0;opacity:0;pointer-events:none}
+.ka-f label>.ka-dt,.ka-f label>.ka-tm{font:600 16px Barlow,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#fff}
+@media (max-width:900px){.ka-bar{top:60px}}
+.wx-sg.q{flex:4 0 auto}.wx-sg.r{flex:6 0 auto}
+.wx-sg>div>.wx-h{flex:1 0 66px}

@@ -38,7 +38,9 @@ function icon(k,day){
  return'<svg class="wx-ic" viewBox="0 0 64 64" aria-hidden="true">'+b+'</svg>'}
 
 /* ---------- Renntag: typische F1-Startzeit der Strecke in Ortszeit (STRECKEN[k].rz) ---------- */
-const rz=k=>{const t=STR()[k];return t&&t.rz!=null?+t.rz:15};
+/* Offizielle F1-Startzeiten (Ortszeit, Kalender 2025), falls in STRECKEN keine eigene steht */
+const RZ={aus:15,chn:15,jpn:14,bhr:18,ksa:20,mia:16,imo:15,mon:15,esp:15,can:14,aut:15,gbr:15,bel:15,hun:15,ned:15,ita:15,aze:15,sgp:20,usa:14,mex:14,bra:14,lvg:20,qat:19,abu:17};
+const rz=k=>{const t=STR()[k];return t&&t.rz!=null?+t.rz:RZ[k]!=null?RZ[k]:15};
 const local=(d,h)=>new Date(Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10),h)).toISOString().slice(0,13)+':00';
 const approx=(d,k)=>Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10),rz(k));
 const raceOk=(d,k)=>{const ts=approx(d,k);return ts+3*36e5>Date.now()&&ts<Date.now()+15*864e5};
@@ -52,9 +54,34 @@ function point(k){const t=STR()[k];if(!t||t.lat==null)return Promise.resolve(nul
  const p=fetch(u).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{if(!d)delete PT[k];return d});
  PT[k]={at:Date.now(),p};return p}
 /* Wetter zur Rennzeit aus einer Punkt-Vorhersage */
+/* Open-Meteo: Werte zur Stunde X gelten für die Stunde davor. Das Rennen (Start bis +1,5 h) steckt also in den Stunden X+1 und X+2. */
+const SEV={clear:0,part:1,cloud:2,fog:2,snow:2,rain:3,heavy:4,storm:5};
 function atRace(d,date,k){if(!d||!d.hourly)return null;const H=d.hourly,i=H.time.indexOf(local(date,rz(k)));if(i<0)return null;
- const pp=Math.max(H.precipitation_probability[i]||0,H.precipitation_probability[i+1]||0),mm=(H.precipitation[i]||0)+(H.precipitation[i+1]||0),kd=kind(H.weather_code[i],H.precipitation[i]);
+ const j=Math.min(i+1,H.time.length-1),j2=Math.min(i+2,H.time.length-1),ka=kind(H.weather_code[j],H.precipitation[j]),kb=kind(H.weather_code[j2],H.precipitation[j2]),kd=SEV[kb]>SEV[ka]?kb:ka;
+ const pp=Math.max(H.precipitation_probability[j]||0,H.precipitation_probability[j2]||0),mm=(H.precipitation[j]||0)+(H.precipitation[j2]||0)*.5;
  return{i,k:kd,day:!!H.is_day[i],t:H.temperature_2m[i],pp,mm,w:H.wind_speed_10m[i],cc:H.cloud_cover[i],hum:H.relative_humidity_2m[i],game:GAME[kd]}}
+
+/* Renntag in Viertelstunden (Open-Meteo minutely_15, nur der eine Tag, 15 Minuten im Speicher) */
+const QH={};
+function qh(k,date){const t=STR()[k];if(!t||t.lat==null||!/^\d{4}-\d\d-\d\d$/.test(date||''))return Promise.resolve(null);
+ const id=k+'|'+date,c=QH[id];if(c&&c.at>Date.now()-15*60e3)return c.p;
+ const u=`https://api.open-meteo.com/v1/forecast?latitude=${t.lat}&longitude=${t.lon}&minutely_15=temperature_2m,precipitation,weather_code,is_day&timezone=auto&start_date=${date}&end_date=${date}`;
+ const p=fetch(u).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{if(!d||!d.minutely_15){delete QH[id];return null}return d});
+ QH[id]={at:Date.now(),p};return p}
+/* Fenster: eine Stunde vor dem Start (Qualifying) bis 1,5 Stunden nach dem Start (Rennen, Sprint 1 Stunde).
+   Jede Session in 5 gleich lange Abschnitte wie die 5 Wetter-Module in F1 25; pro Abschnitt zählt das Wetter, das am längsten darin liegt. */
+function plan(q,d,date,k,sp){const h=rz(k),s0=h*60-60,s1=h*60,s2=s1+(sp?60:90),T=m=>p2(Math.floor(m/60))+':'+p2(m%60);
+ const H=d&&d.hourly,hi=m=>H?H.time.indexOf(date+'T'+p2(Math.ceil(m/60))+':00'):-1,Q=[];
+ for(let m=s0;m<s2;m+=15){let o=null;const e=m+15,j=hi(e);
+  if(q){const M=q.minutely_15,i=M.time.indexOf(date+'T'+T(e));if(i>=0&&M.weather_code[i]!=null)o={k:kind(M.weather_code[i],(M.precipitation[i]||0)*4),t:M.temperature_2m[i],day:M.is_day[i]!==0}}
+  if(!o&&j>=0)o={k:kind(H.weather_code[j],H.precipitation[j]),t:H.temperature_2m[j],day:!!H.is_day[j]};
+  if(!o)return null;
+  Q.push(Object.assign(o,{m,lab:T(m),pp:j>=0?H.precipitation_probability[j]||0:null,ses:m<s1?'q':'r'}))}
+ const cut=(a,b)=>{const L=(b-a)/5;return[0,1,2,3,4].map(n=>{const x=a+n*L,y=x+L,W={};let day=true;
+  Q.forEach(o=>{const ov=Math.min(y,o.m+15)-Math.max(x,o.m);if(ov>0)W[o.k]=(W[o.k]||0)+ov;if(o.m<=x+L/2&&x+L/2<o.m+15)day=o.day});
+  let b2=null;for(const kk in W)if(!b2||W[kk]>W[b2]+1e-6||Math.abs(W[kk]-W[b2])<1e-6&&SEV[kk]>SEV[b2])b2=kk;
+  return{x,y,k:b2,game:GAME[b2],day,lab:T(Math.round(x))}})};
+ return{h,s0,s1,s2,sp:!!sp,Q,q:cut(s0,s1),r:cut(s1,s2),fine:!!q,T}}
 
 /* ---------- Karte ---------- */
 const TILE={},GRID={};let WR=null,LOOP=0;
@@ -215,5 +242,5 @@ function panel(m){const D=m.data,el=m.el;if(!D)return;
  const pb=el.querySelector('.wr-play'),st=m.playing?'pause':'play';if(pb.dataset.s!==st){pb.dataset.s=st;pb.innerHTML=SVG[st]}}
 window.addEventListener('resize',()=>{if(WR)size()});
 
-window.GFLRadar={html,mount,point,atRace,kind,icon,NAME,GAME,GAMES,rz,local,raceOk,from};
+window.GFLRadar={html,mount,point,atRace,kind,icon,NAME,GAME,GAMES,SEV,rz,local,raceOk,from,qh,plan};
 })();

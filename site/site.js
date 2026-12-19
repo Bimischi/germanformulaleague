@@ -387,8 +387,8 @@ function kaRender(el){const s=kS();if(!s){KA.on=false;kalRender();return}const W
   const opts=KGP.map(g=>`<option value="${g[0]}" ${g===cur?'selected':''}>${esc(g[2].replace(/^Großer Preis (von |der |des )?/,''))} · ${esc((G.tracks[g[0]]||{n:['']}).n[0])}</option>`).join('');
   return`<div class="ka-ed" data-ke="${key}"><div class="ka-eh"><b>${ic('edit')}${sp?'Sprint':'Rennen'} bearbeiten · ${esc(kGpName(o,sp))}</b><button type="button" class="ka-x" data-ka="close" aria-label="Schließen">${ic('close')}</button></div>
   <div class="ka-f"><label class="w2"><span>Grand Prix und Strecke</span><select data-kf="gp">${cur?'':'<option value="" selected>Bitte wählen</option>'}${opts}</select></label>
-  <label><span>Datum</span><input type="date" data-kf="date" value="${esc(sp?(o.date||r.date):r.date)}"></label>
-  ${sp?'':`<label><span>Startzeit</span><input type="time" data-kf="time" value="${esc(r.time||'')}"><em>leer heißt 20:00 Uhr</em></label>
+  <label><span>Datum</span>${kDateF(sp?(o.date||r.date):r.date)}</label>
+  ${sp?'':`<label><span>Startzeit</span>${kTimeF(r.time)}<em>${r.time?'Deutsche Zeit, 24 Stunden':'Standard: 20:00 Uhr'}</em></label>
   <label><span>Wetter im Spiel</span><select data-kf="weather">${KWX.map(([v,t])=>`<option value="${v}" ${v===(r.weather||'')?'selected':''}>${t}</option>`).join('')}</select></label>
   <label><span>Runden</span><input type="number" min="1" max="99" inputmode="numeric" data-kf="laps" value="${esc(r.laps||'')}" placeholder="Standard"></label>
   <label class="ka-tg"><input type="checkbox" data-kf="full" ${r.full?'checked':''}><i></i><span>100-%-Rennen</span></label>`}</div>
@@ -424,8 +424,19 @@ function kaClick(e){if(e.target.closest('[data-ka-go]')){kStart();return true}if
   return true}
  const c=e.target.closest('[data-kc]');if(c&&c.closest('#kal')){KA.open=KA.open===c.dataset.kc?'':c.dataset.kc;KA.ask='';kalRender();const o=$('.ka-ed');if(o)o.scrollIntoView({block:'nearest',behavior:ST?'auto':'smooth'});return true}
  return false}
+/* Datum und Uhrzeit immer deutsch (TT.MM.JJJJ, 24 Stunden), unabhängig von der Spracheinstellung des Browsers (Wunsch 19.12.2026) */
+function kDateF(iso){const ok=/^\d{4}-\d\d-\d\d$/.test(iso||'');
+ return`<span class="ka-dt" data-kf="date"><input type="text" inputmode="numeric" maxlength="10" placeholder="TT.MM.JJJJ" autocomplete="off" data-dt="t" value="${ok?iso.slice(8,10)+'.'+iso.slice(5,7)+'.'+iso.slice(0,4):''}"><button type="button" class="ka-cal" data-dt="p" aria-label="Kalender öffnen">${ic('cal')}</button><input type="date" class="ka-nat" tabindex="-1" aria-hidden="true" data-dt="n" value="${ok?iso:''}"></span>`}
+function kTimeF(t){const v=/^\d\d:\d\d$/.test(t||'')?t:'20:00',h=v.slice(0,2),m=v.slice(3),M=[...new Set([...Array(12)].map((x,i)=>p2(i*5)).concat(m))].sort();
+ return`<span class="ka-tm" data-kf="time"><select data-tp="h" aria-label="Stunde">${[...Array(24)].map((x,i)=>`<option ${p2(i)===h?'selected':''}>${p2(i)}</option>`).join('')}</select><b>:</b><select data-tp="m" aria-label="Minute">${M.map(x=>`<option ${x===m?'selected':''}>${x}</option>`).join('')}</select><i>Uhr</i></span>`}
+function kVal(f,e){if(f.type==='checkbox')return f.checked;
+ if(f.classList.contains('ka-tm'))return f.querySelector('[data-tp=h]').value+':'+f.querySelector('[data-tp=m]').value;
+ if(f.classList.contains('ka-dt')){const x=e.target;if(x.dataset.dt==='n')return x.value;const m=/^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})$/.exec(x.value.trim());
+  const iso=m?(m[3].length===2?'20'+m[3]:m[3])+'-'+p2(+m[2])+'-'+p2(+m[1]):'',d=iso&&new Date(iso+'T12:00:00'),ok=d&&!isNaN(d)&&d.getDate()===+m[1];x.classList.toggle('bad',!ok);return ok?iso:''}
+ return f.value}
+D.addEventListener('click',e=>{const b=e.target.closest('[data-dt="p"]');if(!b)return;e.preventDefault();const n=b.parentNode.querySelector('[data-dt="n"]');try{n.showPicker()}catch(x){n.focus()}});
 function kaChange(e){const f=e.target.closest('[data-kf]');if(!f||!KA.on)return;const ed=f.closest('[data-ke]');if(!ed)return;const key=ed.dataset.ke,sp=/-s$/.test(key),id=sp?key.slice(0,-2):key;
- kOp((s,t)=>{const r=s.races.find(x=>x.id===id);if(!r)return;const o=sp?r.sprint:r;if(!o)return;const k=f.dataset.kf,v=f.type==='checkbox'?f.checked:f.value;t.add(r.weekend);
+ kOp((s,t)=>{const r=s.races.find(x=>x.id===id);if(!r)return;const o=sp?r.sprint:r;if(!o)return;const k=f.dataset.kf,v=kVal(f,e);t.add(r.weekend);
   if(k==='gp')kSetGp(o,v);
   else if(k==='date'){if(!/^\d{4}-\d\d-\d\d$/.test(v))return;o.date=v;kRegroup(s,r,t)}
   else if(k==='full'){if(v)r.full=true;else delete r.full}
@@ -577,10 +588,10 @@ const WMO=(c,n)=>c===0?['Klar',n?'moon':'sun']:c<=2?['Leicht bewölkt',n?'moon':
 const RD=()=>window.GFLRadar;
 function wxRaces(){return ALL.filter(r=>!done(r)&&rt(r).getTime()+3*36e5>Date.now()&&G.tracks[r.tk]&&G.tracks[r.tk].lat!=null).slice(0,8)}
 function pgWetter(){const L=wxRaces();if(!L.some(r=>r.key===WX.r))WX.r=L[0]?L[0].key:null;
- return head('Wetter','Wetterradar live','Echte Vorhersage für die Strecken der nächsten Rennen. Weiß sind Wolken, Blau ist Regen. Gezeigt wird das Wetter zur echten F1-Startzeit vor Ort, damit die Admins wissen, was sie in F1 25 einstellen.','mia_b')+
+ return head('Wetter','Wetterradar live','Echte Vorhersage für die Strecken der nächsten Rennen. Weiß sind Wolken, Blau ist Regen. Gezeigt wird das Wetter rund um die offizielle F1-Startzeit vor Ort, damit die Ligaleitung weiß, was sie in F1 25 einstellt.','mia_b')+
  `<section class="wrap">${!RD()||!L.length?'<div class="card empty"><p>Gerade ist kein Rennen mit Wetterdaten geplant.</p></div>':
  `<div class="wxr drag">${L.map(r=>`<button type="button" class="wxr-c${r.key===WX.r?' on':''}" data-wxr="${r.key}">${trk(r.tk,'wxr-t')}<span class="wxr-n"><b>${esc(gp(r))}</b><small>${dd(rt(r))} · ${esc(TK(r.tk).n[1]||TK(r.tk).n[0])}</small></span><span class="wxr-v" data-wxv="${r.key}"><small>lädt …</small></span></button>`).join('')}</div>
- <div id="wxmap" class="wxmap"></div><div id="wx" class="wx"></div><p class="xnote">Rennwetter heißt: Wetter zur typischen F1-Startzeit der Strecke in Ortszeit am Renntag, nicht zur GFL-Startzeit. Die Vorhersage reicht 15 Tage weit. Wetterdaten: Open-Meteo.com (CC BY 4.0), Karte: OpenStreetMap.</p>`}</section>`}
+ <div id="wxmap" class="wxmap"></div><div id="wx" class="wx"></div><p class="xnote">Renntag heißt: eine Stunde vor der offiziellen F1-Startzeit der Strecke (Ortszeit) für das Qualifying bis anderthalb Stunden danach für das Rennen, nicht die GFL-Startzeit. Die Vorhersage reicht 15 Tage weit. Wetterdaten: Open-Meteo.com (CC BY 4.0), Karte: OpenStreetMap.</p>`}</section>`}
 function wxRender(){if(!RD()||!$('#wxmap'))return;const L=wxRaces(),R=RK[WX.r];if(!R)return;
  L.forEach(r=>RD().point(r.tk).then(d=>{const el=$(`[data-wxv="${r.key}"]`);if(!el)return;if(!d){el.innerHTML='<small>nicht verfügbar</small>';return}
   const w=RD().atRace(d,r.date,r.tk);el.innerHTML=w?`${RD().icon(w.k,w.day)}<b>${Math.round(w.t)}°</b><small>${w.game}</small>`:`<small>Vorhersage ab ${RD().from(r.date,r.tk)}</small>`}));
@@ -588,21 +599,31 @@ function wxRender(){if(!RD()||!$('#wxmap'))return;const L=wxRaces(),R=RK[WX.r];i
 function wxShow(R){const m=$('#wxmap'),el=$('#wx');if(!m||!el)return;const t=TK(R.tk);
  m.innerHTML=RD().html({k:R.tk,title:gp(R),track:t.n[0],date:R.date});RD().mount(m.querySelector('.wr'),{k:R.tk,date:R.date,track:t.n[0]});
  el.innerHTML='<div class="card empty">Wetter wird geladen …</div>';
- RD().point(R.tk).then(d=>{if(WX.r!==R.key||!$('#wx'))return;if(!d){$('#wx').innerHTML='<div class="card empty">Die Wetterdaten konnten gerade nicht geladen werden. Versuch es gleich nochmal.</div>';return}wxDraw(d,R,t)})}
-function wxDraw(d,R,t){const H=d.hourly,c=d.current||{},w=RD().atRace(d,R.date,R.tk),h=RD().rz(R.tk),ck=RD().kind(c.weather_code,c.precipitation),G6=RD().GAMES;
+ Promise.all([RD().point(R.tk),RD().qh(R.tk,R.date)]).then(([d,q])=>{if(WX.r!==R.key||!$('#wx'))return;if(!d){$('#wx').innerHTML='<div class="card empty">Die Wetterdaten konnten gerade nicht geladen werden. Versuch es gleich nochmal.</div>';return}wxDraw(d,q,R,t)})}
+function wxDraw(d,q,R,t){const H=d.hourly,c=d.current||{},w=RD().atRace(d,R.date,R.tk),h=RD().rz(R.tk),ck=RD().kind(c.weather_code,c.precipitation),G6=RD().GAMES;
  const dl=new Date(R.date+'T12:00:00'),dlab=WD[dl.getDay()]+' '+p2(dl.getDate())+'.'+p2(dl.getMonth()+1)+'.';
  const trackT=x=>Math.round(x.t+(x.day&&(x.k==='clear'||x.k==='part')?12:x.day&&x.k==='cloud'?5:2));
- const rec=w?`<div class="card wx-rec"><span class="tag">Rennwetter · ${esc(gp(R))} · ${dlab} ${h}:00 Uhr Ortszeit</span>
-  <div class="wx-rh">${RD().icon(w.k,w.day)}<div><small>In F1 25 einstellen</small><h3>${w.game}</h3><p>${RD().NAME[w.k]}${w.mm>=0.2?' · '+fN(w.mm,1)+' mm':''} · ${Math.round(w.t)} °C Luft · etwa ${trackT(w)} °C Strecke</p></div></div>
-  <div class="wx-gs">${G6.map(g=>`<span class="${g===w.game?'on':''}">${g}</span>`).join('')}</div>
+ /* Renntag-Fenster in Viertelstunden: Qualifying eine Stunde vor dem Start, Rennen 1,5 Stunden ab Start (Sprint 1 Stunde) */
+ const P=w?RD().plan(q,d,R.date,R.tk,R.sp):null,T=P?P.T:null,qn=R.sp?'Sprint-Qualifying':'Qualifying',rn=R.sp?'Sprint':'Rennen';
+ let rg=w?w.game:'',seq=[];if(P){const C={};P.r.forEach(s=>C[s.game]=(C[s.game]||0)+1);rg=Object.keys(C).sort((x,y)=>C[y]-C[x]||G6.indexOf(y)-G6.indexOf(x))[0];P.r.forEach(s=>{if(seq[seq.length-1]!==s.game)seq.push(s.game)})}
+ const used=P?new Set(P.r.map(s=>s.game)):new Set([rg]);
+ const rec=w?`<div class="card wx-rec"><span class="tag">Rennwetter · ${esc(gp(R))} · ${dlab} ${p2(h)}:00 Uhr Ortszeit</span>
+  <div class="wx-rh">${RD().icon(w.k,w.day)}<div><small>In F1 25 einstellen</small><h3>${rg}</h3><p>${seq.length>1?'Wechselwetter: '+seq.join(', dann ')+' · ':''}${Math.round(w.t)} °C Luft · etwa ${trackT(w)} °C Strecke${w.mm>=0.2?' · '+fN(w.mm,1)+' mm Regen':''}</p></div></div>
+  <div class="wx-gs">${G6.map(g=>`<span class="${used.has(g)?'on':''}">${g}</span>`).join('')}</div>
   <div class="wx-rr"><div><small>Regenrisiko</small><b>${w.pp} %</b><u><i style="width:${w.pp}%"></i></u></div><div><small>Wind</small><b>${Math.round(w.w)} km/h</b></div><div><small>Wolken</small><b>${Math.round(w.cc)} %</b></div><div><small>Luftfeuchte</small><b>${Math.round(w.hum)} %</b></div></div>
-  ${w.pp>=30&&!/Regen|Gewitter/.test(w.game)?`<p class="wx-tip">Regen ist möglich (${w.pp} %). Kurz vor dem Rennen nochmal reinschauen, eventuell Wechselwetter einstellen.</p>`:''}</div>`
- :`<div class="card wx-rec"><span class="tag">Rennwetter · ${esc(gp(R))} · ${dlab} ${h}:00 Uhr Ortszeit</span><div class="wx-rh"><div><small>In F1 25 einstellen</small><h3>Noch offen</h3><p>Die Vorhersage für den Renntag gibt es ab ${RD().from(R.date,R.tk)}. Bis dahin zeigt die Karte die nächsten 12 Stunden.</p></div></div><div class="wx-gs">${G6.map(g=>`<span>${g}</span>`).join('')}</div></div>`;
+  ${w.pp>=30&&!/Regen|Gewitter/.test([...used].join())?`<p class="wx-tip">Regen ist möglich (${w.pp} %). Kurz vor dem Rennen nochmal reinschauen, eventuell Wechselwetter einstellen.</p>`:''}</div>`
+ :`<div class="card wx-rec"><span class="tag">Rennwetter · ${esc(gp(R))} · ${dlab} ${p2(h)}:00 Uhr Ortszeit</span><div class="wx-rh"><div><small>In F1 25 einstellen</small><h3>Noch offen</h3><p>Die Vorhersage für den Renntag gibt es ab ${RD().from(R.date,R.tk)}. Bis dahin zeigt die Karte die nächsten 12 Stunden.</p></div></div><div class="wx-gs">${G6.map(g=>`<span>${g}</span>`).join('')}</div></div>`;
  const now=`<div class="card wx-nw"><span class="tag">Jetzt vor Ort · ${esc([t.n[0],t.n[1]||t.n[0]].sort((a,b)=>a.length-b.length)[0])}</span><div class="wx-rh">${RD().icon(ck,c.is_day!==0)}<div><h3>${Math.round(c.temperature_2m)}°</h3><p>${RD().NAME[ck]} · Wind ${Math.round(c.wind_speed_10m)} km/h · Wolken ${Math.round(c.cloud_cover||0)} %</p></div></div><small class="xmu">${esc([t.n[0],t.n[1]||t.n[0]].sort((a,b)=>b.length-a.length)[0])}</small></div>`;
- let a,b,lab;if(w){a=Math.max(0,w.i-4);b=Math.min(H.time.length,w.i+5);lab=`Renntag ${dlab} · Stunde für Stunde (Ortszeit)`}else{a=Math.max(0,H.time.findIndex(x=>Date.parse(x+':00Z')-(d.utc_offset_seconds||0)*1e3>=Date.now()-36e5));b=a+24;lab='Die nächsten 24 Stunden (Ortszeit)'}
- const hrs=H.time.slice(a,b).map((x,j)=>{const i=a+j,p=H.precipitation_probability[i]||0;return`<div class="wx-h${w&&i===w.i?' race':''}"><small>${x.slice(11,16)}</small>${RD().icon(RD().kind(H.weather_code[i],H.precipitation[i]),!!H.is_day[i])}<b>${Math.round(H.temperature_2m[i])}°</b><em style="--p:${p}%">${p} %</em></div>`}).join('');
- const days=d.daily.time.slice(0,10).map((x,i)=>{const k=RD().kind(d.daily.weather_code[i]),dt=new Date(x+'T12:00:00'),isR=x===R.date;return`<div class="card wx-d${isR?' race':''}"><small>${i===0?'Heute':WD[dt.getDay()]+' '+p2(dt.getDate())+'.'+p2(dt.getMonth()+1)+'.'}</small>${RD().icon(k,true)}<b>${Math.round(d.daily.temperature_2m_max[i])}°<span>${Math.round(d.daily.temperature_2m_min[i])}°</span></b><em>${RD().NAME[k]}</em><em>${d.daily.precipitation_probability_max[i]??0} % Regen</em></div>`}).join('');
- $('#wx').innerHTML=`<div class="wx-top">${rec}${now}</div><h3 class="xh">${lab}</h3><div class="card wx-hs drag">${hrs}</div><h3 class="xh">Zehn Tage</h3><div class="wx-ds drag">${days}</div>`;dragScroll($('#wx'))}
+ const card=o=>`<div class="wx-h${o.m===P.s1?' race':''}"><small>${o.lab}</small>${RD().icon(o.k,o.day)}<b>${Math.round(o.t)}°</b>${o.pp!=null?`<em style="--p:${o.pp}%">${o.pp} %</em>`:''}</div>`;
+ let strip;
+ if(P)strip=`<h3 class="xh">Renntag ${dlab} · ${T(P.s0)} bis ${T(P.s2)} Uhr Ortszeit</h3><div class="card wx-hs wx-rt drag"><div class="wx-sg q"><span>${qn} · ${T(P.s0)} bis ${T(P.s1)}</span><div>${P.Q.filter(o=>o.ses==='q').map(card).join('')}</div></div><div class="wx-sg r"><span>${rn} · ${T(P.s1)} bis ${T(P.s2)}</span><div>${P.Q.filter(o=>o.ses==='r').map(card).join('')}</div></div></div>`;
+ else{const a=Math.max(0,H.time.findIndex(x=>Date.parse(x+':00Z')-(d.utc_offset_seconds||0)*1e3>=Date.now()-36e5)),b=a+24;
+  strip=`<h3 class="xh">Die nächsten 24 Stunden (Ortszeit)</h3><div class="card wx-hs drag">${H.time.slice(a,b).map((x,j)=>{const i=a+j,p=H.precipitation_probability[i]||0;return`<div class="wx-h"><small>${x.slice(11,16)}</small>${RD().icon(RD().kind(H.weather_code[i],H.precipitation[i]),!!H.is_day[i])}<b>${Math.round(H.temperature_2m[i])}°</b><em style="--p:${p}%">${p} %</em></div>`}).join('')}</div>`}
+ /* Blaupause nur für die Ligaleitung (angemeldet im Stewards-Büro): welche 5 Wetter-Module pro Session in F1 25 */
+ let bp='';if(kTok()){const ses=(n,cls,L,a,b)=>`<div class="card wx-bs ${cls}"><div class="wx-bh"><span class="tag">${n}</span><b>${T(a)} bis ${T(b)} Uhr</b><small>5 Abschnitte zu je ${Math.round((b-a)/5)} Minuten</small></div><div class="wx-bm">${L.map((s,i)=>`<div class="wx-m k-${s.k}"><small>${i+1} · ${s.lab}</small>${RD().icon(s.k,s.day)}<b>${s.game}</b></div>`).join('')}</div></div>`;
+  bp=`<h3 class="xh">Blaupause für F1 25<span class="xh-s">${ic('lock')}Nur Ligaleitung</span></h3>`+(P?`<div class="wx-bp">${ses(qn,'q',P.q,P.s0,P.s1)}${ses(rn,'r',P.r,P.s1,P.s2)}</div><p class="xnote">In F1 25 das Wetter für jede Session selbst festlegen und die fünf Module von links nach rechts so einstellen. Grundlage: echte Vorhersage in Viertelstunden für ${esc(TK(R.tk).n[1]||TK(R.tk).n[0])}, offizielle F1-Startzeit ${p2(h)}:00 Uhr Ortszeit, Stand ${hh(new Date())} Uhr deutscher Zeit. Die Vorhersage ändert sich, kurz vor dem Rennen nochmal reinschauen.</p>`
+   :`<div class="card empty"><p>Die Blaupause gibt es, sobald die Vorhersage für den Renntag da ist (ab ${RD().from(R.date,R.tk)}).</p></div>`)}
+ $('#wx').innerHTML=`<div class="wx-top">${rec}${now}</div>${strip}${bp}`;dragScroll($('#wx'))}
 
 /* ---------- Bewertung und Marktwerte: Aufbau wie auf der bisherigen Seite (Wunsch des Nutzers), im neuen Look ---------- */
 function bwTabs(cur){return`<nav class="subt" aria-label="Fahrer-Bereiche"><a href="#fahrer" class="${cur===''?'on':''}">${ic('helmet')}Alle Fahrer</a><a href="#bewertung" class="${cur==='bw'?'on':''}">${ic('star')}Bewertung</a><a href="#markt" class="${cur==='mw'?'on':''}">${ic('chart')}Marktwerte</a></nav>`}
