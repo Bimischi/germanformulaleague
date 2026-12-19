@@ -2051,7 +2051,7 @@
     {
      "id": "joker",
      "name": "JokerFinn06",
-     "team": "rb",
+     "team": "",
      "nat": "de",
      "active": true,
      "role": "stamm"
@@ -2059,7 +2059,7 @@
     {
      "id": "white",
      "name": "The_White_Epic",
-     "team": "mer",
+     "team": "",
      "nat": "de",
      "active": true,
      "role": "stamm"
@@ -2067,7 +2067,7 @@
     {
      "id": "schuppi",
      "name": "Schuppi2010",
-     "team": "haa",
+     "team": "",
      "nat": "de",
      "active": true,
      "role": "stamm"
@@ -2075,7 +2075,7 @@
     {
      "id": "mesota",
      "name": "Mesota",
-     "team": "mer",
+     "team": "",
      "nat": "de",
      "active": true,
      "role": "stamm"
@@ -2083,7 +2083,7 @@
     {
      "id": "luis",
      "name": "Mehlone",
-     "team": "wil",
+     "team": "",
      "nat": "pt",
      "active": true,
      "role": "stamm"
@@ -2091,7 +2091,7 @@
     {
      "id": "ds4",
      "name": "Italian Gamer",
-     "team": "sau",
+     "team": "",
      "nat": "it",
      "active": true,
      "role": "stamm"
@@ -2099,7 +2099,7 @@
     {
      "id": "fuchs",
      "name": "DON-FUCHSER88",
-     "team": "fer",
+     "team": "",
      "nat": "de",
      "active": true,
      "role": "stamm"
@@ -2107,7 +2107,7 @@
     {
      "id": "dbred",
      "name": "Ben",
-     "team": "haa",
+     "team": "",
      "nat": "",
      "active": true,
      "role": "stamm"
@@ -2115,7 +2115,7 @@
     {
      "id": "tore",
      "name": "Tore79",
-     "team": "sau",
+     "team": "",
      "nat": "it",
      "active": true,
      "role": "stamm"
@@ -2123,7 +2123,7 @@
     {
      "id": "crash",
      "name": "Crashturtle2000",
-     "team": "rbr",
+     "team": "",
      "nat": "de",
      "active": true,
      "role": "stamm"
@@ -2139,21 +2139,21 @@
     {
      "id": "xw9zsshm",
      "name": "Leokobra",
-     "team": "rb",
+     "team": "",
      "nat": "de",
      "active": true
     },
     {
      "id": "x0ts2jvy",
      "name": "Max",
-     "team": "rbr",
+     "team": "",
      "nat": "de",
      "active": true
     },
     {
      "id": "xdqaca26",
      "name": "Danolo Frenzi",
-     "team": "fer",
+     "team": "",
      "nat": "de",
      "active": true
     },
@@ -2168,7 +2168,7 @@
     {
      "id": "xiued451",
      "name": "David",
-     "team": "mcl",
+     "team": "",
      "nat": "de",
      "active": true
     },
@@ -2766,7 +2766,59 @@
      "time": "19:00",
      "weather": "",
      "laps": "",
-     "results": [],
+     "results": [
+      {
+       "d": "xyvlfab1",
+       "t": "",
+       "a": true,
+       "p": 1,
+       "bl": "1:44:758"
+      },
+      {
+       "d": "white",
+       "a": true,
+       "p": 2,
+       "bl": "1:46:474"
+      },
+      {
+       "d": "xr691u1k",
+       "t": "",
+       "a": true,
+       "p": 3,
+       "bl": "1:48:709"
+      },
+      {
+       "d": "mesota",
+       "a": true,
+       "p": 4,
+       "bl": "1:48:311"
+      },
+      {
+       "d": "joker",
+       "a": true,
+       "p": 5,
+       "bl": "1:48:043"
+      },
+      {
+       "d": "x0ts2jvy",
+       "a": true,
+       "p": 6,
+       "bl": "1:48:724"
+      },
+      {
+       "d": "fuchs",
+       "a": true,
+       "p": 7,
+       "bl": "1:48:294"
+      },
+      {
+       "d": "xlj2sgsk",
+       "t": "",
+       "a": true,
+       "s": "DNF",
+       "bl": "1:50:745"
+      }
+     ],
      "weLabel": "18.–20. Dezember",
      "quali": [
       {
@@ -2812,7 +2864,11 @@
      ],
      "pole": "xyvlfab1",
      "poleTime": "1:46:825",
-     "flTime": "1:46:825"
+     "flTime": "1:46:825",
+     "clean": "xyvlfab1",
+     "fl": "xyvlfab1",
+     "ot": "x0ts2jvy",
+     "dotd": "joker"
     },
     {
      "id": "r06",
@@ -2928,7 +2984,7 @@
     {
      "id": "joker",
      "name": "JokerFinn06",
-     "team": "wil",
+     "team": "fer",
      "nat": "de",
      "active": true,
      "role": "stamm"
@@ -2944,7 +3000,7 @@
     {
      "id": "schuppi",
      "name": "Schuppi2010",
-     "team": "wil",
+     "team": "fer",
      "nat": "de",
      "active": true,
      "role": "stamm"
@@ -3067,7 +3123,7 @@
     {
      "id": "xyzfgyko",
      "name": "Luca",
-     "team": "",
+     "team": "alp",
      "nat": "",
      "active": true
     },
