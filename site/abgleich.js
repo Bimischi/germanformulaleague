@@ -8,7 +8,7 @@
 (function () {
   var SB = 'https://vrcofsvkwnauopitufbi.supabase.co/rest/v1/rpc/';
   var KEY = 'sb_publishable_zoC5b-PDcL0FT6MnL7FMNw_kNTcREWl'; // öffentlicher Schlüssel, nur Lesen
-  var KERN = 'site/kern.mjs?v=20261219k', LS = 'gfl-abgleich', MAXW = 3000;
+  var KERN = 'site/kern.mjs?v=20261219l', LS = 'gfl-abgleich', MAXW = 3000;
 
   function rpc(fn, seit, sel) {
     return fetch(SB + fn + (sel ? '?select=' + sel : ''), {
@@ -49,7 +49,9 @@
   // Für die Website: Ligadaten laden und offene Änderungen darauflegen. Die kleine Abfrage startet sofort mit dem
   // zuletzt gesehenen Zeiger; passt er nicht zu daten.json, wird mit dem richtigen nachgefragt.
   function laden(datenPromise) {
-    var g = gemerkt(), vor = g ? ids(g).catch(function () { return null; }) : null;
+    // index.html startet die kleine Abfrage schon vorab (GFLPRE.ids), sonst hier mit dem gemerkten Zeiger
+    var pre = window.GFLPRE && window.GFLPRE.ids; if (pre) delete window.GFLPRE.ids;
+    var g = pre ? pre.z : gemerkt(), vor = pre ? pre.p.catch(function () { return null; }) : g ? ids(g).catch(function () { return null; }) : null;
     var weiter = datenPromise.then(async function (D) {
       var P = zeiger(D);
       try { localStorage.setItem(LS, JSON.stringify(P)); } catch (e) { }

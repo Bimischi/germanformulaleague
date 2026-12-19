@@ -16,17 +16,27 @@
 <link rel="canonical" href="https://germanformulaleague.com/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsOrganization","name":"German Formula League","alternateName":"GFL","sport":"Sim Racing","url":"https://germanformulaleague.com/","logo":"https://germanformulaleague.com/logo.png","sameAs":["https://www.youtube.com/@GermanFormulaLeague","https://discord.gg/K2BtH2Ebwy","https://www.tiktok.com/@germanformulaleague0","https://ko-fi.com/germanformulaleague","https://www.youtube.com/@mesota07"]}</script>
 <link rel="preload" href="site/img/logo.webp" as="image" type="image/webp">
+<link rel="preconnect" href="https://vrcofsvkwnauopitufbi.supabase.co" crossorigin>
+<script>/* Schneller laden: Ligadaten und die kleine Abfrage nach offenen Änderungen der Ligaleitung (site/abgleich.js)
+   starten sofort, während die Skripte noch laden. site.js und abgleich.js übernehmen diese Anfragen. */
+(function(){var P=window.GFLPRE={};['daten','bewertung','marktwerte','geruechte','zeitungen'].forEach(function(n){
+ P[n]=fetch(n+'.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(n+'.json '+r.status);return r.json()});P[n].catch(function(){})});
+ try{var z=JSON.parse(localStorage.getItem('gfl-abgleich')||'null')||{k:0,st:0},S='https://vrcofsvkwnauopitufbi.supabase.co/rest/v1/rpc/',
+  H={apikey:'sb_publishable_zoC5b-PDcL0FT6MnL7FMNw_kNTcREWl','Content-Type':'application/json'};
+  P.ids={z:{k:+z.k||0,st:+z.st||0},p:Promise.all([['kalender_offen',z.k],['stewards_offen',z.st]].map(function(a){
+   return fetch(S+a[0]+'?select=id',{method:'POST',headers:H,body:JSON.stringify({p_seit:+a[1]||0})}).then(function(r){if(r.status===404)return [];if(!r.ok)throw new Error(a[0]+' '+r.status);return r.json()})}))};P.ids.p.catch(function(){})}catch(e){}})();
+</script>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="site/site.css?v=20261219k">
+<link rel="stylesheet" href="site/site.css?v=20261219l">
 </head>
 <body>
 <div id="app"></div>
 <noscript><p style="padding:40px;text-align:center">Für die GFL-Website wird JavaScript benötigt.</p></noscript>
-<script src="strecken.js?v=20261219k"></script>
-<script src="site/legal.js?v=20261219k"></script>
-<script src="site/tabelle.js?v=20261219k"></script>
-<script src="site/radar.js?v=20261219k"></script>
-<script src="site/abgleich.js?v=20261219k"></script>
-<script src="site/site.js?v=20261219k"></script>
+<script src="strecken.js?v=20261219l"></script>
+<script src="site/legal.js?v=20261219l"></script>
+<script src="site/tabelle.js?v=20261219l"></script>
+<script src="site/radar.js?v=20261219l"></script>
+<script src="site/abgleich.js?v=20261219l"></script>
+<script src="site/site.js?v=20261219l"></script>
 </body>
 </html>

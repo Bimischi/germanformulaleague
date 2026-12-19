@@ -41,7 +41,8 @@ map:'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14',users:'M9 11a4 4 0 1 0 0-8 
 gauge:'M4 18a9 9 0 1 1 16 0M12 13l4-5M12 13a1 1 0 1 0 0 .01',coins:'M8 8c0-1.7 2.7-3 6-3s6 1.3 6 3-2.7 3-6 3-6-1.3-6-3zM8 8v4c0 1.7 2.7 3 6 3s6-1.3 6-3V8M4 12c0-1.7 2.7-3 6-3M4 12v4c0 1.7 2.7 3 6 3 1.3 0 2.5-.2 3.5-.6',
 book:'M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6M20 4v14h-6',route:'M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM6 15V9a4 4 0 0 1 4-4h2M18 9v6a4 4 0 0 1-4 4h-2',up:'M12 20V7M6 12l6-6 6 6',info:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.5v.01'};
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]||IC.grid}"/></svg>`;
-const J=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
+/* Ligadaten laden; Anfragen, die index.html schon gestartet hat (GFLPRE), werden einmal übernommen */
+const J=u=>{const k=u.replace(/\.json$/,''),P=window.GFLPRE;if(P&&P[k]){const p=P[k];delete P[k];return p}return fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()})};
 
 /* ---------- Daten aufbereiten (gleiche Rechnung wie das Stewards-Büro) ---------- */
 const RES_O={'':0,DNF:1,DSQ:2,DNS:3};
