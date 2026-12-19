@@ -624,3 +624,6 @@ html{scrollbar-gutter:stable}
 .mg-tab .r{text-align:right}.mg-tab .mono{font-variant-numeric:tabular-nums;font-weight:700}
 .mg-tab tr.ich td{background:rgba(122,162,255,.10)}
 @media (max-width:900px){.mg-tiles{grid-template-columns:1fr}}
+
+/* 3440er 21:9-Bildschirme: noch etwas breiter und größer (19.12.2026) */
+@media (min-width:2900px){.top-in,main,.pnav-in,.bfoot{max-width:1960px}body{zoom:1.3}}

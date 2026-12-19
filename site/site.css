@@ -1261,3 +1261,25 @@ button.rli:hover{border-color:rgba(255,255,255,.28);background:var(--s3)}
 @media (max-width:900px){.ka-bar{top:60px}}
 .wx-sg.q{flex:4 0 auto}.wx-sg.r{flex:6 0 auto}
 .wx-sg>div>.wx-h{flex:1 0 66px}
+
+/* ---------- Breite Bildschirme (21:9, 2560 und 3440 Pixel): Inhalt wächst mit, statt schmal in der Mitte zu stehen ---------- */
+@media (min-width:1800px){.wrap,.ft-in,.ft-l,.dp-in{max-width:1640px}}
+@media (min-width:2200px){.wrap,.ft-in,.ft-l,.dp-in{max-width:1980px}.wrap{padding:0 40px}}
+@media (min-width:2900px){.wrap,.ft-in,.ft-l,.dp-in{max-width:2360px}}
+@media (min-width:2200px){.nw{grid-template-columns:repeat(4,minmax(0,1fr))}.nwc.feat{grid-column:1/-1}.nwc.feat .mgc-i{max-height:520px}}
+
+/* ---------- iPad hochkant und Handys quer (641 bis 900 px): zwei Spalten statt einer langen Handy-Spalte ---------- */
+@media (min-width:641px) and (max-width:900px){
+ .bento{grid-template-columns:repeat(2,minmax(0,1fr))}.bento>.b-so{grid-column:1/-1!important}
+ .nw{grid-template-columns:repeat(2,minmax(0,1fr))}.nwc.feat{grid-column:1/-1}
+ .hf-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* ---------- Touch-Geräte (Handy, iPad): Knöpfe und Filter groß genug zum Tippen ---------- */
+@media (pointer:coarse){
+ .seg button{min-height:40px}.rb-ch button{min-height:38px}.mw-se button{min-height:36px}.dp-back{padding:8px 0;margin-bottom:14px}
+ .wr-rng{height:28px}
+}
+/* Kennzahl-Kacheln (Strafen, Rekorde): Beschriftung oben, Zahl darunter, nicht in einer Zeile zusammengeklebt */
+.xkpis .kp{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+/* Kopfzeile 1321 bis 1600 px (z. B. 1440 mit Scrollbalken): Schriftzug und Tastenkürzel ausblenden, damit "Anmelden" nicht rechts übersteht */
+@media (min-width:1321px) and (max-width:1600px){.brand span,.sbtn kbd{display:none}.nav{gap:16px}}

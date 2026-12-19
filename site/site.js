@@ -322,7 +322,7 @@ function s2Empty(sid){const S=SE[sid],by={};Object.entries(S.drivers).forEach(([
 /* ---------- Kalender ---------- */
 const KS={s:NEXT.sid};
 function pgKalender(){const ss=ORDER.slice().reverse();return head('Kalender','Rennkalender','Alle Rennwochenenden mit Strecken, Startzeiten und Ergebnissen. Sprints fahren an dem Tag, an dem ihre Strecke in der Reihenfolge des F1-Kalenders dran ist. Klick auf ein Rennen für Vorschau oder Ergebnis.','mia_a')+
- `<section class="wrap"><div class="bar">${seg('ks',ss.map(s=>[s,esc(SE[s].name)]),KS.s)}<span class="bar-i" id="ks-i"></span>${kTok()?`<button type="button" class="btn pri ka-go" data-ka-go>${ic('edit')}Kalender bearbeiten</button>`:''}</div><div id="kal"></div></section>`}
+ `<section class="wrap"><div class="bar">${seg('ks',ss.map(s=>[s,esc(SE[s].name)]),KS.s)}<span class="bar-i" id="ks-i"></span>${kAdm()?`<button type="button" class="btn pri ka-go" data-ka-go>${ic('edit')}Kalender bearbeiten</button>`:''}</div><div id="kal"></div></section>`}
 function kalRender(){const el=$('#kal');if(!el)return;const gb=$('[data-ka-go]');if(gb)gb.style.display=KA.on?'none':'';if(KA.on){kaRender(el);return}const s=SE[KS.s],w={};s.races.forEach(r=>(w[r.we]=w[r.we]||[]).push(r));
  $('#ks-i').innerHTML=`${ic('flag')}${s.mains} Rennen${s.sprints?' · '+s.sprints+' Sprints':''} · ${Object.keys(w).length} Wochenenden${s.note?' · '+esc(s.note):''}${s.races.some(r=>!r.time&&!done(r))?' · Start jeweils 20:00 Uhr, wenn nicht anders angegeben':''}`;
  let ok='';try{ok=sessionStorage.getItem('gfl-kal-saved')||'';sessionStorage.removeItem('gfl-kal-saved')}catch(e){}
@@ -334,6 +334,19 @@ function kalRender(){const el=$('#kal');if(!el)return;const gb=$('[data-ka-go]')
 const KGH='https://api.github.com/repos/Bimischi/germanformulaleague';
 const kTok=()=>{try{return localStorage.getItem('gfl-token')||sessionStorage.getItem('gfl-token')||''}catch(e){return''}};
 const KA={on:false,base:null,draft:null,open:'',ask:'',busy:false,err:'',drag:null};
+/* Ligaleitung auch über Mein Bereich (Tabelle liga_admins in Supabase: Mesota, The_White_Epic, Max). Die Seite fragt nur nach, ob der
+   angemeldete Fahrer dazugehört; gespeichert wird über die Edge Function liga-kalender, die den Login selbst prüft und nur Kalenderfelder ändert. */
+const SB_URL='https://vrcofsvkwnauopitufbi.supabase.co',SB_KEY='sb_publishable_zoC5b-PDcL0FT6MnL7FMNw_kNTcREWl';
+const LL={n:''};try{const c=JSON.parse(sessionStorage.getItem('gfl-ll')||'null'),me=JSON.parse(localStorage.getItem('gfl-bereich-me')||'null');if(c&&me&&c.me===me&&c.t>Date.now()-30*60e3)LL.n=c.n||''}catch(e){}
+const kAdm=()=>!!(kTok()||LL.n);
+async function sbTok(){let s=null;try{s=JSON.parse(localStorage.getItem('gfl-sb')||'null')}catch(e){}if(!s||!s.at)return'';if(s.exp>Date.now()+60e3)return s.at;if(!s.rt)return'';
+ const r=await fetch(SB_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.rt})}).catch(()=>null);
+ const j=r&&r.ok?await r.json().catch(()=>null):null;if(!j||!j.access_token)return'';const n={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1e3};try{localStorage.setItem('gfl-sb',JSON.stringify(n))}catch(e){}return n.at}
+async function llCheck(){if(ST)return;let me='';try{me=JSON.parse(localStorage.getItem('gfl-bereich-me')||'null')||''}catch(e){}if(!me){LL.n='';return}
+ try{const c=JSON.parse(sessionStorage.getItem('gfl-ll')||'null');if(c&&c.me===me&&c.t>Date.now()-30*60e3)return}catch(e){}
+ const at=await sbTok();if(!at)return;const r=await fetch(SB_URL+'/rest/v1/rpc/ist_ligaleitung',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+at,'Content-Type':'application/json'},body:'{}'}).catch(()=>null);
+ if(!r||!r.ok)return;const n=await r.json().catch(()=>null),was=LL.n;LL.n=typeof n==='string'?n:'';try{sessionStorage.setItem('gfl-ll',JSON.stringify({me,n:LL.n,t:Date.now()}))}catch(e){}
+ if(was!==LL.n&&!KA.on&&(curP==='kalender'||curP==='wetter')){curKey='';route()}}
 const KGP=[['aus','au','Großer Preis von Australien','AUS'],['chn','cn','Großer Preis von China','CHN'],['jpn','jp','Großer Preis von Japan','JPN'],['bhr','bh','Großer Preis von Bahrain','BHR'],['ksa','sa','Großer Preis von Saudi-Arabien','KSA'],['mia','us','Großer Preis von Miami','MIA'],['imo','it','Großer Preis der Emilia-Romagna','EMI'],['mon','mc','Großer Preis von Monaco','MON'],['esp','es','Großer Preis von Spanien','ESP'],['can','ca','Großer Preis von Kanada','CAN'],['aut','at','Großer Preis von Österreich','AUT'],['gbr','gb','Großer Preis von Großbritannien','GBR'],['bel','be','Großer Preis von Belgien','BEL'],['hun','hu','Großer Preis von Ungarn','HUN'],['ned','nl','Großer Preis der Niederlande','NED'],['ita','it','Großer Preis von Italien','ITA'],['aze','az','Großer Preis von Aserbaidschan','AZE'],['sgp','sg','Großer Preis von Singapur','SGP'],['usa','us','Großer Preis der USA','USA'],['mex','mx','Großer Preis von Mexiko','MEX'],['bra','br','Großer Preis von Brasilien','BRA'],['lvg','us','Großer Preis von Las Vegas','LVG'],['qat','qa','Großer Preis von Katar','QAT'],['abu','ae','Großer Preis von Abu Dhabi','ABU']];
 const KWX=[['','Standard'],['night','Nacht'],['mixed','Wechselwetter'],['wet','Regen'],['nightwet','Nacht und Regen']];
 const KMON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
@@ -378,7 +391,7 @@ function kSwap(a,b){kOp((s,t)=>{const P=k=>{const sp=/-s$/.test(k),r=s.races.fin
 function kDiff(){let n=0;if(!KA.base)return 0;KA.base.seasons.forEach(b=>{const d=KA.draft.seasons.find(x=>x.id===b.id);if(!d)return;const bm=new Map(b.races.map(r=>[r.id,r])),dm=new Map(d.races.map(r=>[r.id,r]));
  dm.forEach((r,id)=>{const o=bm.get(id);if(!o||kSig(o)!==kSig(r))n++});bm.forEach((r,id)=>{if(!dm.has(id))n++})});return n}
 function kStart(){if(!G.raw)return;KA.base=kClone(G.raw);KA.draft=kClone(G.raw);KA.on=true;KA.open='';KA.ask='';KA.err='';kalRender();
- const tok=kTok();fetch(KGH,{headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'},cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!KA.on)return;
+ const tok=kTok();if(tok)fetch(KGH,{headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'},cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!KA.on)return;
   if(!j||!j.permissions||!j.permissions.push){KA.err='Dein Stewards-Login ist abgelaufen oder hat keine Schreibrechte. Bitte im Stewards-Büro neu anmelden, dann hier speichern.';kalRender()}}).catch(()=>{})}
 function kaRender(el){const s=kS();if(!s){KA.on=false;kalRender();return}const W=kWeeks(s),n=kDiff(),mv=W.filter(g=>!g.done);
  const card=(r,sp)=>{const o=sp?r.sprint:r,key=r.id+(sp?'-s':''),tk=kTk(o.track||r.track,o.short||r.short),d=new Date((sp?(o.date||r.date):r.date)+'T'+(r.time||'20:00')+':00'),lock=sp?!!(o.results&&o.results.length):!!(r.results&&r.results.length);
@@ -453,7 +466,16 @@ function kMerge(remote){const warn=[];KA.base.seasons.forEach(bs=>{const ds=KA.d
   else if(d.sprint&&b.sprint){m.sprint=m.sprint||{results:[]};KSF.forEach(f=>{if(!kEq(d.sprint[f],b.sprint[f])){if(d.sprint[f]===undefined)delete m.sprint[f];else m.sprint[f]=d.sprint[f]}})}});
  bs.races.forEach(b=>{if(ds.races.some(x=>x.id===b.id))return;const i=rs.races.findIndex(x=>x.id===b.id);if(i<0)return;if(kHasRes(rs.races[i])){warn.push(kGpName(rs.races[i],false)+' hat inzwischen Ergebnisse und wurde nicht gelöscht.');return}rs.races.splice(i,1)})});
  return warn}
-async function kSave(){if(KA.busy||!kDiff())return;const tok=kTok();if(!tok){KA.err='Nicht angemeldet. Bitte erst im Stewards-Büro anmelden.';kalRender();return}
+const kProj=raw=>raw.seasons.map(s=>({id:s.id,races:s.races.map(r=>{const n={id:r.id};KF.forEach(f=>{if(r[f]!==undefined)n[f]=r[f]});if(r.sprint){n.sprint={};KSF.forEach(f=>{if(r.sprint[f]!==undefined)n.sprint[f]=r.sprint[f]})}return n})}));
+async function kSaveLL(){KA.busy=true;KA.err='';kalRender();
+ try{const at=await sbTok();if(!at)throw new Error('Dein Login in Mein Bereich ist abgelaufen. Bitte Mein Bereich einmal öffnen, dann hier speichern.');
+  const r=await fetch(SB_URL+'/functions/v1/liga-kalender',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+at,'Content-Type':'application/json'},body:JSON.stringify({base:kProj(KA.base),draft:kProj(KA.draft)})}).catch(()=>null);
+  if(!r)throw new Error('Keine Verbindung zum Server. Bitte nochmal versuchen.');
+  const j=await r.json().catch(()=>null);if(!r.ok||!j||!j.ok)throw new Error(j&&j.error||'Speichern hat nicht geklappt ('+r.status+').');
+  try{if(j.j)sessionStorage.setItem('gfl-dat-pending',JSON.stringify({t:Date.now(),j:j.j}));sessionStorage.setItem('gfl-kal-saved',((j.warn||[]).length?j.warn.join(' ')+' ':'')+'Für alle Besucher ist die Änderung in etwa zwei bis fünf Minuten sichtbar.')}catch(_){}
+  KA.on=false;KA.busy=false;location.reload()}
+ catch(x){KA.busy=false;KA.err=x.message||'Speichern hat nicht geklappt.';kalRender()}}
+async function kSave(){if(KA.busy||!kDiff())return;const tok=kTok();if(!tok&&LL.n)return kSaveLL();if(!tok){KA.err='Nicht angemeldet. Bitte erst im Stewards-Büro anmelden.';kalRender();return}
  KA.busy=true;KA.err='';kalRender();const H={Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'};
  try{for(let n=0;n<3;n++){const g=await fetch(KGH+'/contents/daten.json?ref=main',{headers:H,cache:'no-store'});
    if(!g.ok)throw new Error(g.status===401||g.status===403?'Dein Stewards-Login ist abgelaufen. Bitte im Stewards-Büro neu anmelden.':'Die Ligadaten konnten nicht geladen werden ('+g.status+').');
@@ -620,7 +642,7 @@ function wxDraw(d,q,R,t){const H=d.hourly,c=d.current||{},w=RD().atRace(d,R.date
  else{const a=Math.max(0,H.time.findIndex(x=>Date.parse(x+':00Z')-(d.utc_offset_seconds||0)*1e3>=Date.now()-36e5)),b=a+24;
   strip=`<h3 class="xh">Die nächsten 24 Stunden (Ortszeit)</h3><div class="card wx-hs drag">${H.time.slice(a,b).map((x,j)=>{const i=a+j,p=H.precipitation_probability[i]||0;return`<div class="wx-h"><small>${x.slice(11,16)}</small>${RD().icon(RD().kind(H.weather_code[i],H.precipitation[i]),!!H.is_day[i])}<b>${Math.round(H.temperature_2m[i])}°</b><em style="--p:${p}%">${p} %</em></div>`}).join('')}</div>`}
  /* Blaupause nur für die Ligaleitung (angemeldet im Stewards-Büro): welche Wetter-Module pro Session in F1 25 (Qualifying höchstens 3, Rennen höchstens 5) */
- let bp='';if(kTok()){const ses=(n,cls,L,a,b,mx)=>`<div class="card wx-bs ${cls}"><div class="wx-bh"><span class="tag">${n}</span><b>${T(a)} bis ${T(b)} Uhr</b><small>${L.length} ${L.length===1?'Modul':'Module'} · höchstens ${mx}</small></div><div class="wx-bm" style="--n:${L.length}">${L.map((s,i)=>`<div class="wx-m k-${s.k}"><small>Modul ${i+1}</small>${RD().icon(s.k,s.day)}<b>${s.game}</b><em>${s.lab}<br>${s.min} Min.</em></div>`).join('')}</div></div>`;
+ let bp='';if(kAdm()){const ses=(n,cls,L,a,b,mx)=>`<div class="card wx-bs ${cls}"><div class="wx-bh"><span class="tag">${n}</span><b>${T(a)} bis ${T(b)} Uhr</b><small>${L.length} ${L.length===1?'Modul':'Module'} · höchstens ${mx}</small></div><div class="wx-bm" style="--n:${L.length}">${L.map((s,i)=>`<div class="wx-m k-${s.k}"><small>Modul ${i+1}</small>${RD().icon(s.k,s.day)}<b>${s.game}</b><em>${s.lab}<br>${s.min} Min.</em></div>`).join('')}</div></div>`;
   bp=`<h3 class="xh">Blaupause für F1 25<span class="xh-s">${ic('lock')}Nur Ligaleitung</span></h3>`+(P?`<div class="wx-bp">${ses(qn,'q',P.q,P.s0,P.s1,P.qMax)}${ses(rn,'r',P.r,P.s1,P.s2,P.rMax)}</div><p class="xnote">In F1 25 das Wetter für jede Session selbst festlegen und die Module von links nach rechts so einstellen. Gleiches Wetter am Stück ist schon zu einem Modul zusammengefasst, im ${qn} sind es höchstens ${P.qMax}, im ${rn} höchstens ${P.rMax}. Grundlage: echte Vorhersage in Viertelstunden für ${esc(TK(R.tk).n[1]||TK(R.tk).n[0])}, offizielle F1-Startzeit ${p2(h)}:00 Uhr Ortszeit, Stand ${hh(new Date())} Uhr deutscher Zeit. Die Vorhersage ändert sich, kurz vor dem Rennen nochmal reinschauen.</p>`
    :`<div class="card empty"><p>Die Blaupause gibt es, sobald die Vorhersage für den Renntag da ist (ab ${RD().from(R.date,R.tk)}).</p></div>`)}
  $('#wx').innerHTML=`<div class="wx-top">${rec}${now}</div>${strip}${bp}`;dragScroll($('#wx'))}
@@ -835,7 +857,7 @@ function route(){let h=decodeURIComponent(location.hash.slice(1)).split('/');if(
  if(h[0]==='bereich'||h[0]==='casino'){location.replace(BER(h[0]==='casino'?'casino':(h[1]||'acc')));return}
  if(LEGACY[h[0]]){const v=h[0]==='vorschau';h[0]=LEGACY[h[0]];if(v)setTimeout(()=>openRace(NEXT.key),400)}
  const p=PAGES[h[0]]?h[0]:'start',sub=h[1]||'';
- if(p==='kalender'&&SE[sub])KS.s=sub;if(p==='kalender'&&h[2]==='bearbeiten'&&kTok())setTimeout(()=>{if(!KA.on)kStart()},80);if(p==='championship'){if(sub==='teams'||sub==='fahrer'||sub==='drivers'){CH.mode=sub==='teams'?'teams':'drivers';CH.open=null}else if(SE[sub]){CH.s=sub;CH.open=null}}if(p==='tabelle'){const cm={d:'fahrer',t:'team',m:'fahrer',a:'fl'};if(cm[sub]){TB.cat=cm[sub];TB.race='all'}else if(SE[sub]){TB.s=sub;TB.race='all'}}
+ if(p==='kalender'&&SE[sub])KS.s=sub;if(p==='kalender'&&h[2]==='bearbeiten'&&kAdm())setTimeout(()=>{if(!KA.on)kStart()},80);if(p==='championship'){if(sub==='teams'||sub==='fahrer'||sub==='drivers'){CH.mode=sub==='teams'?'teams':'drivers';CH.open=null}else if(SE[sub]){CH.s=sub;CH.open=null}}if(p==='tabelle'){const cm={d:'fahrer',t:'team',m:'fahrer',a:'fl'};if(cm[sub]){TB.cat=cm[sub];TB.race='all'}else if(SE[sub]){TB.s=sub;TB.race='all'}}
  const key=p+(p==='fahrer'&&sub?'/'+sub:'');
  if(key===curKey&&(p==='news'||p==='markt'||p==='bewertung')){closeOv(true);after(p,sub);return}
  curKey=key;curP=p;closeOv(true);const m=$('#pg');m.className='pg-'+p+(p==='fahrer'&&sub?' pg-driver':'');
@@ -872,7 +894,7 @@ D.addEventListener('input',e=>{const t=e.target;if(t.id==='nw-q'){NW.q=t.value;n
 D.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();cmd();return}if(e.key==='Escape'){if(D.querySelector('.ov'))closeOv();$$('details.me-m[open]').forEach(x=>x.removeAttribute('open'))}});
 addEventListener('storage',e=>{if(/^gfl-bereich/.test(e.key||'')){const b=$('#mebox');if(b)b.innerHTML=meChip()}});
 
-shell();route();welcome();
+shell();route();welcome();llCheck();
 window.GFL_DEBUG={G,SR,SE,career};
 }
 boot();
