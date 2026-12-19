@@ -1158,9 +1158,8 @@ button.rli:hover{border-color:rgba(255,255,255,.28);background:var(--s3)}
  .tw{padding:14px 12px}.tw-xl{font-size:10px}
 }
 
-/* Startseite 19.12.2026: Zahlenleiste und Weltmeister-Kachel entfernt, Laufband nur auf der Startseite aus,
+/* Startseite 19.12.2026: Zahlenleiste und Weltmeister-Kachel entfernt, Laufband überall entfernt,
    Kacheln in zwei Dreierreihen, Community-Kachel größer, News als eigener Abschnitt ganz unten */
-body.p-start .tk{display:none}
 .b-last,.b-s2,.b-me{grid-column:span 4}
 .mv em.dn{color:#f87171}
 .b-so{padding:38px 42px;column-gap:44px;grid-template-rows:auto auto 1fr}

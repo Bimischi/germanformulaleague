@@ -250,15 +250,9 @@ function areaHover(root){$$('svg.area:not([data-hv])',root).forEach(s=>{s.datase
 /* ---------- Kopf, Ticker, Fuß ---------- */
 const NAV=[['start','Start','home'],['championship','Championship','trophy'],['tabelle','Tabelle','flag'],['kalender','Kalender','cal'],['fahrer','Fahrer','helmet'],['news','News','news'],['@acc','Mein Bereich','wallet'],['mehr','Mehr','grid']];
 const MORE=['mehr','wetter','bewertung','markt','strafen','rekorde','socials','support','impressum','datenschutz'];
-function tickerItems(){const a=NEWS.filter(x=>x.src!=='rb').slice(0,5).map(m=>`<a href="#news/${esc(m.id)}"><b>${m.date.slice(8,10)}.${m.date.slice(5,7)}.</b>${esc((m.ha+' '+m.hb).trim())}</a>`);const top=SRs(CUR)[0];
- a.splice(1,0,`<a data-race="${NEXT.key}"><b>Nächstes Rennen</b>${esc(NEXT.sp?'Sprint · '+NEXT.name:NEXT.name)} · ${dayWord(rt(NEXT))} ${hh(rt(NEXT))} Uhr</a>`);
- if(top)a.splice(3,0,`<a href="#fahrer/${top.id}"><b>Tabelle</b>${esc(nm(top.id))} führt die ${esc(SE[CUR].name)} mit ${fP(top.pts)} Punkten an</a>`);
- if(LAST&&LAST.res[0]&&!LAST.res[0][4])a.splice(2,0,`<a data-race="${LAST.key}"><b>Ergebnis</b>${esc(nm(LAST.res[0][0]))} gewinnt ${esc(gp(LAST))}</a>`);
- const s1=SRs('s1')[0];if(s1)a.push(`<a href="#rekorde"><b>Saison 1</b>${esc(nm(s1.id))} ist Weltmeister${TR('s1')[0]?' · '+esc(tn(TR('s1')[0].id))+' holt den Konstrukteurstitel':''}</a>`);
- const h=a.join('<i>/</i>');return h+'<i>/</i>'+h}
 function shell(){const nav=NAV.map(([k,t,i])=>`<a href="${k[0]==='@'?BER(k.slice(1)):'#'+k}" data-k="${k}">${ic(i)}<span>${t}</span></a>`).join('');
  $('#app').innerHTML=`<a class="skip" href="#pg">Zum Inhalt</a><header class="nav"><a class="brand" href="#start" aria-label="Zur Startseite"><img src="logo.png" alt=""><span>German Formula League</span></a><nav aria-label="Bereiche">${nav}</nav><button class="sbtn" data-act="cmd" aria-label="Suchen">${ic('search')}<span>Suchen</span><kbd>Strg K</kbd></button><div id="mebox">${meChip()}</div></header>
- <div class="tk"><span class="tk-l">GFL News</span><div class="tk-w"><div class="tk-r">${tickerItems()}</div></div></div><main id="pg" tabindex="-1"></main>
+ <main id="pg" tabindex="-1"></main>
  <footer class="foot"><div class="ft-in"><div class="ft-b"><img src="logo.png" alt=""><div><b>German Formula League</b><span>Private, nicht kommerzielle Sim-Racing-Liga in F1 25. Keine Verbindung zur Formel 1, zur FIA, zu EA oder Codemasters.</span></div></div>
  <div class="ft-c"><h4>Liga</h4><a href="#tabelle">Tabelle</a><a href="#kalender">Kalender</a><a href="#fahrer">Fahrer</a><a href="#bewertung">Bewertung</a><a href="#markt">Marktwerte</a><a href="#strafen">Strafen</a></div>
  <div class="ft-c"><h4>Mehr</h4><a href="#news">News</a><a href="#wetter">Wetter</a><a href="#rekorde">Hall of Fame</a><a href="${BER('acc')}">Mein Bereich</a><a href="stewards.html#verwaltung">Stewards-Büro</a></div>
@@ -823,7 +817,7 @@ function route(){let h=decodeURIComponent(location.hash.slice(1)).split('/');if(
  if(p==='kalender'&&SE[sub])KS.s=sub;if(p==='kalender'&&h[2]==='bearbeiten'&&kTok())setTimeout(()=>{if(!KA.on)kStart()},80);if(p==='championship'){if(sub==='teams'||sub==='fahrer'||sub==='drivers'){CH.mode=sub==='teams'?'teams':'drivers';CH.open=null}else if(SE[sub]){CH.s=sub;CH.open=null}}if(p==='tabelle'){const cm={d:'fahrer',t:'team',m:'fahrer',a:'fl'};if(cm[sub]){TB.cat=cm[sub];TB.race='all'}else if(SE[sub]){TB.s=sub;TB.race='all'}}
  const key=p+(p==='fahrer'&&sub?'/'+sub:'');
  if(key===curKey&&(p==='news'||p==='markt'||p==='bewertung')){closeOv(true);after(p,sub);return}
- curKey=key;curP=p;D.body.classList.toggle('p-start',p==='start');closeOv(true);const m=$('#pg');m.className='pg-'+p+(p==='fahrer'&&sub?' pg-driver':'');
+ curKey=key;curP=p;closeOv(true);const m=$('#pg');m.className='pg-'+p+(p==='fahrer'&&sub?' pg-driver':'');
  m.innerHTML=p==='fahrer'&&sub?pgDriver(sub):PAGES[p]();
  D.title=(p==='fahrer'&&sub&&NAME[sub]?nm(sub)+' · ':TITLE[p]?TITLE[p]+' · ':'')+'German Formula League';
  $$('header.nav nav a[data-k]').forEach(a=>a.classList.toggle('on',a.dataset.k===p||(a.dataset.k==='bewertung'&&p==='markt')||(a.dataset.k==='mehr'&&MORE.includes(p))));
