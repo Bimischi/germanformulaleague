@@ -2158,14 +2158,6 @@
      "active": true
     },
     {
-     "id": "xksekzb1",
-     "name": "Spirit",
-     "team": "",
-     "nat": "de",
-     "active": true,
-     "role": "ersatz"
-    },
-    {
      "id": "xiued451",
      "name": "David",
      "team": "",
@@ -2199,42 +2191,48 @@
      "name": "Diabloo",
      "team": "",
      "nat": "",
-     "active": true
+     "active": true,
+     "role": "ersatz"
     },
     {
      "id": "xwjk30td",
      "name": "SGYT",
      "team": "",
      "nat": "",
-     "active": true
+     "active": true,
+     "role": "ersatz"
     },
     {
      "id": "xukfa7lr",
      "name": "Blackgost",
      "team": "",
      "nat": "",
-     "active": true
+     "active": true,
+     "role": "ersatz"
     },
     {
      "id": "xwhsogjz",
      "name": "Mick",
      "team": "",
      "nat": "",
-     "active": true
+     "active": true,
+     "role": "ersatz"
     },
     {
      "id": "xlj2sgsk",
      "name": "rpd",
      "team": "",
      "nat": "",
-     "active": true
+     "active": true,
+     "role": "stamm"
     },
     {
      "id": "xk7e4w22",
      "name": "Stivie",
      "team": "",
      "nat": "",
-     "active": true
+     "active": true,
+     "role": "ersatz"
     },
     {
      "id": "xyvlfab1",
@@ -2248,7 +2246,8 @@
      "name": "JD",
      "team": "",
      "nat": "",
-     "active": true
+     "active": true,
+     "role": "ersatz"
     },
     {
      "id": "xms0ahm1",
@@ -2312,14 +2311,6 @@
        "p": 5,
        "tm": "+1:00.909",
        "bl": "1:34.579"
-      },
-      {
-       "d": "xksekzb1",
-       "t": "",
-       "a": true,
-       "p": 6,
-       "tm": "+1:10.518",
-       "bl": "1:34.775"
       },
       {
        "d": "xlj2sgsk",
@@ -2393,11 +2384,6 @@
        "d": "fuchs",
        "p": 6,
        "tm": "1:18.537"
-      },
-      {
-       "d": "xksekzb1",
-       "p": 7,
-       "tm": "1:18.818"
       },
       {
        "d": "xyzfgyko",
@@ -2544,12 +2530,6 @@
       {
        "d": "xdqaca26",
        "t": "fer",
-       "a": true,
-       "s": "DNS"
-      },
-      {
-       "d": "xksekzb1",
-       "t": "",
        "a": true,
        "s": "DNS"
       },
@@ -3091,14 +3071,6 @@
      "active": true
     },
     {
-     "id": "xksekzb1",
-     "name": "Spirit",
-     "team": "",
-     "nat": "de",
-     "active": true,
-     "role": "stamm"
-    },
-    {
      "id": "xiued451",
      "name": "David",
      "team": "",
@@ -3505,6 +3477,6 @@
  },
  "abgleich": {
   "k": 0,
-  "st": 6
+  "st": 8
  }
 }
