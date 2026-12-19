@@ -68,20 +68,26 @@ function qh(k,date){const t=STR()[k];if(!t||t.lat==null||!/^\d{4}-\d\d-\d\d$/.te
  const u=`https://api.open-meteo.com/v1/forecast?latitude=${t.lat}&longitude=${t.lon}&minutely_15=temperature_2m,precipitation,weather_code,is_day&timezone=auto&start_date=${date}&end_date=${date}`;
  const p=fetch(u).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{if(!d||!d.minutely_15){delete QH[id];return null}return d});
  QH[id]={at:Date.now(),p};return p}
-/* Fenster: eine Stunde vor dem Start (Qualifying) bis 1,5 Stunden nach dem Start (Rennen, Sprint 1 Stunde).
-   Jede Session in 5 gleich lange Abschnitte wie die 5 Wetter-Module in F1 25; pro Abschnitt zählt das Wetter, das am längsten darin liegt. */
+/* Fenster: eine Stunde vor dem Start (Qualifying) bis 1,5 Stunden nach dem Start (Rennen, Sprint 1 Stunde), in Viertelstunden.
+   Jede Viertelstunde zeigt den Wert, der zu ihrer Uhrzeit vorhergesagt ist (wie bei jeder Wetter-App).
+   Module für F1 25: gleiches Wetter am Stück wird ein Modul; Qualifying höchstens 3, Rennen höchstens 5 (Wunsch der Ligaleitung).
+   Sind es mehr Wechsel, geht die kürzeste Phase im Nachbarn mit dem ähnlichsten Wetter auf (bevorzugt so, dass die erlaubte Zahl Module erhalten bleibt). */
+const GI=s=>GAMES.indexOf(s.game);
 function plan(q,d,date,k,sp){const h=rz(k),s0=h*60-60,s1=h*60,s2=s1+(sp?60:90),T=m=>p2(Math.floor(m/60))+':'+p2(m%60);
  const H=d&&d.hourly,hi=m=>H?H.time.indexOf(date+'T'+p2(Math.ceil(m/60))+':00'):-1,Q=[];
- for(let m=s0;m<s2;m+=15){let o=null;const e=m+15,j=hi(e);
-  if(q){const M=q.minutely_15,i=M.time.indexOf(date+'T'+T(e));if(i>=0&&M.weather_code[i]!=null)o={k:kind(M.weather_code[i],(M.precipitation[i]||0)*4),t:M.temperature_2m[i],day:M.is_day[i]!==0}}
+ for(let m=s0;m<s2;m+=15){let o=null;const j=hi(m);
+  if(q){const M=q.minutely_15,i=M.time.indexOf(date+'T'+T(m));if(i>=0&&M.weather_code[i]!=null)o={k:kind(M.weather_code[i],(M.precipitation[i]||0)*4),t:M.temperature_2m[i],day:M.is_day[i]!==0}}
   if(!o&&j>=0)o={k:kind(H.weather_code[j],H.precipitation[j]),t:H.temperature_2m[j],day:!!H.is_day[j]};
   if(!o)return null;
   Q.push(Object.assign(o,{m,lab:T(m),pp:j>=0?H.precipitation_probability[j]||0:null,ses:m<s1?'q':'r'}))}
- const cut=(a,b)=>{const L=(b-a)/5;return[0,1,2,3,4].map(n=>{const x=a+n*L,y=x+L,W={};let day=true;
-  Q.forEach(o=>{const ov=Math.min(y,o.m+15)-Math.max(x,o.m);if(ov>0)W[o.k]=(W[o.k]||0)+ov;if(o.m<=x+L/2&&x+L/2<o.m+15)day=o.day});
-  let b2=null;for(const kk in W)if(!b2||W[kk]>W[b2]+1e-6||Math.abs(W[kk]-W[b2])<1e-6&&SEV[kk]>SEV[b2])b2=kk;
-  return{x,y,k:b2,game:GAME[b2],day,lab:T(Math.round(x))}})};
- return{h,s0,s1,s2,sp:!!sp,Q,q:cut(s0,s1),r:cut(s1,s2),fine:!!q,T}}
+ const join=S=>{for(let i=S.length-1;i>0;i--){const a=S[i-1],b=S[i];if(a.game===b.game){a.y=b.y;a.n+=b.n;if(SEV[b.k]>SEV[a.k])a.k=b.k;S.splice(i,1)}}return S};
+ const seg=(a,b,mx)=>{const S=join(Q.filter(o=>o.m>=a&&o.m<b).map(o=>({x:o.m,y:o.m+15,n:1,k:o.k,game:GAME[o.k],day:o.day})));
+  const jn=i=>S[i-1]&&S[i+1]&&S[i-1].game===S[i+1].game?1:0;
+  while(S.length>mx){let bi=0;S.forEach((s,i)=>{const c=S[bi];if(s.n<c.n||s.n===c.n&&(jn(i)<jn(bi)||jn(i)===jn(bi)&&SEV[s.k]<SEV[c.k]))bi=i});
+   const s=S[bi],L=S[bi-1],R=S[bi+1],t=!L?R:!R?L:Math.abs(GI(L)-GI(s))<=Math.abs(GI(R)-GI(s))?L:R;
+   t.x=Math.min(t.x,s.x);t.y=Math.max(t.y,s.y);t.n+=s.n;S.splice(bi,1);join(S)}
+  return S.map(s=>Object.assign(s,{lab:T(s.x)+'–'+T(s.y),min:s.y-s.x}))};
+ return{h,s0,s1,s2,sp:!!sp,Q,q:seg(s0,s1,3),r:seg(s1,s2,5),qMax:3,rMax:5,fine:!!q,T}}
 
 /* ---------- Karte ---------- */
 const TILE={},GRID={};let WR=null,LOOP=0;
