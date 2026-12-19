@@ -248,7 +248,7 @@ function areaHover(root){$$('svg.area:not([data-hv])',root).forEach(s=>{s.datase
  w.addEventListener('pointermove',e=>{const b=s.getBoundingClientRect();show(Math.round(Math.max(0,Math.min(1,(e.clientX-b.left)/b.width))*(P.length-1)))});w.addEventListener('pointerleave',()=>{w.classList.remove('hov');$$('.ad',w).forEach(d=>d.classList.remove('on'))})})}
 
 /* ---------- Kopf, Ticker, Fuß ---------- */
-const NAV=[['start','Start','home'],['tabelle','Tabelle','trophy'],['kalender','Kalender','cal'],['fahrer','Fahrer','helmet'],['bewertung','Bewertung','star'],['news','News','news'],['@acc','Mein Bereich','wallet'],['mehr','Mehr','grid']];
+const NAV=[['start','Start','home'],['championship','Championship','trophy'],['tabelle','Tabelle','flag'],['kalender','Kalender','cal'],['fahrer','Fahrer','helmet'],['bewertung','Bewertung','star'],['news','News','news'],['@acc','Mein Bereich','wallet'],['mehr','Mehr','grid']];
 const MORE=['mehr','wetter','strafen','rekorde','socials','support','impressum','datenschutz'];
 function tickerItems(){const a=NEWS.filter(x=>x.src!=='rb').slice(0,5).map(m=>`<a href="#news/${esc(m.id)}"><b>${m.date.slice(8,10)}.${m.date.slice(5,7)}.</b>${esc((m.ha+' '+m.hb).trim())}</a>`);const top=SRs(CUR)[0];
  a.splice(1,0,`<a data-race="${NEXT.key}"><b>Nächstes Rennen</b>${esc(NEXT.sp?'Sprint · '+NEXT.name:NEXT.name)} · ${dayWord(rt(NEXT))} ${hh(rt(NEXT))} Uhr</a>`);
@@ -300,6 +300,22 @@ function startA(){const r=NEXT,t=TK(r.tk),tp=SRs(CUR).slice(0,10),L=tp[0],d=rt(r
  ${rm.length?`<a class="b b-rm tilt" href="roadmap/GFL_Roadmap.webp" target="_blank" rel="noopener"><span class="tag">Roadmap · bis Ende Saison 2</span><h3>Was als Nächstes kommt</h3><ol>${rm.map(x=>`<li><b>${x[0].slice(8,10)}.${x[0].slice(5,7)}.</b><span>${esc(x[1])}</span></li>`).join('')}</ol><span class="lnk">Ganze Roadmap ${ic('ext')}</span></a>`:''}
  <div class="b b-so"><span class="tag">Community</span><h3>Sei dabei</h3><div class="so-q">${G.links.slice(0,3).map(([k,p,h,u])=>`<a class="s-${k}" href="${u}" target="_blank" rel="noopener">${ic({yt:'play',tt:'play',dc:'chat',tw:'live'}[k])}<span>${p}<small>${esc(h)}</small></span></a>`).join('')}<a class="s-kf" href="#support">${ic('heart')}<span>Ko-fi<small>Liga unterstützen</small></span></a></div></div>
  </section>`}
+
+/* ---------- Championship (wie auf der bisherigen Seite: Fahrer- und Konstrukteurswertung, Podium, Weg zum Titel) ---------- */
+const CH={s:CUR,mode:'drivers',open:null,rivId:null,twMe:3,twRiv:1};
+function pgChamp(){return head('Championship','Weltmeisterschaft',"Drivers' und Constructors' Championship. Klick auf einen Fahrer oder ein Team zeigt den Weg zum Titel.",'esp_e')+
+ `<section class="wrap"><div id="ch" class="ct"></div></section>`}
+function chRender(){const el=$('#ch');if(!el)return;
+ if(!window.GFL_TAB||!GFL_TAB.champ){el.innerHTML='<div class="ct-empty">Die Wertung konnte nicht geladen werden. Bitte lade die Seite neu.</div>';return}
+ el.innerHTML=GFL_TAB.champ(ORDER.map(id=>SE[id].raw),CH);tick()}
+const chSeas=()=>ORDER.map(id=>SE[id].raw);
+D.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ch-s],[data-ch-mode],[data-ch-open],[data-ch-avg]');if(!b||!b.closest('#ch'))return;
+ if(e.target.closest('a[href]')&&!b.matches('button'))return;const d=b.dataset;e.preventDefault();
+ if(d.chS){CH.s=d.chS;CH.open=null}else if(d.chMode){CH.mode=d.chMode;CH.open=null}else if(d.chAvg)GFL_TAB.chAvg(chSeas(),CH,d.chAvg);else if(d.chOpen)GFL_TAB.chToggle(chSeas(),CH,d.chOpen);
+ chRender();if(d.chOpen&&CH.open)setTimeout(()=>{const t=$('#tw');if(t&&t.getBoundingClientRect().bottom>innerHeight)t.scrollIntoView({behavior:'smooth',block:'nearest'})},30)});
+D.addEventListener('change',e=>{const t=e.target;if(t.id==='tw-riv'&&t.closest('#ch')){GFL_TAB.chRiv(chSeas(),CH,t.value);chRender()}});
+D.addEventListener('input',e=>{const t=e.target,k=t.dataset&&t.dataset.tw;if(!k||!t.closest('#ch'))return;const r=GFL_TAB.chSlide(chSeas(),CH,k,+t.value);if(!r)return;
+ const lb=$('#lbl-'+k);if(lb)lb.textContent=r.lbl;const o=$('#tw-out');if(o)o.innerHTML=r.out});
 
 /* ---------- Tabelle ---------- */
 const TB={s:CUR,cat:'fahrer',race:'all',sess:'rennen'};
@@ -772,7 +788,7 @@ let ovClose=null;
 function overlay(cls,html,onClose){closeOv(true);const o=D.createElement('div');o.className='ov '+cls;o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.innerHTML=`<div class="ov-bg" data-act="close"></div><div class="ov-p"><button class="ov-x" data-act="close" aria-label="Schließen">${ic('close')}</button>${html}</div>`;D.body.appendChild(o);D.body.classList.add('lock');ovClose=onClose||null;
  requestAnimationFrame(()=>{o.classList.add('in');fit(o);cars(o);count(o);areaHover(o);tick();const x=o.querySelector('.ov-x');if(x)x.focus({preventScroll:true})})}
 function closeOv(silent){$$('.ov').forEach(o=>o.remove());D.body.classList.remove('lock');const f=ovClose;ovClose=null;if(f&&!silent)f()}
-function cmd(){const items=[...[['start','Start','home'],['tabelle','Tabelle','trophy'],['kalender','Kalender','cal'],['fahrer','Fahrer','helmet'],['news','News','news'],['mehr','Alle Bereiche','grid'],['wetter','Wetter','sun'],['markt','Marktwerte','chart'],['bewertung','Bewertung','star'],['strafen','Strafen','shield'],['rekorde','Hall of Fame','trophy'],['socials','Socials','play'],['support','Unterstützen','heart'],['impressum','Impressum','info'],['datenschutz','Datenschutz','shield']].map(([k,t,i])=>({t,s:'Seite',i,go:()=>location.hash=k})),
+function cmd(){const items=[...[['start','Start','home'],['championship','Championship','trophy'],['tabelle','Tabelle','flag'],['kalender','Kalender','cal'],['fahrer','Fahrer','helmet'],['news','News','news'],['mehr','Alle Bereiche','grid'],['wetter','Wetter','sun'],['markt','Marktwerte','chart'],['bewertung','Bewertung','star'],['strafen','Strafen','shield'],['rekorde','Hall of Fame','trophy'],['socials','Socials','play'],['support','Unterstützen','heart'],['impressum','Impressum','info'],['datenschutz','Datenschutz','shield']].map(([k,t,i])=>({t,s:'Seite',i,go:()=>location.hash=k})),
  ...[['acc','Mein Bereich · Übersicht','wallet'],['shop','Shop','cart'],['mkt','Börse','chart'],['home','Zuhause und Garage','home'],['vault','Tresor und Gold','coins'],['hub','Trophäen','trophy'],['rank','Rangliste','star']].map(([k,t,i])=>({t,s:'Mein Bereich',i,go:()=>location.href=BER(k)})),
  {t:'Stewards-Büro',s:'Rennleitung',i:'lock',go:()=>location.href='stewards.html#verwaltung'},
  ...ROSTER.map(id=>({t:nm(id),s:'Fahrer · '+tn(dTeam(id)),i:'helmet',go:()=>location.hash='fahrer/'+id})),
@@ -793,10 +809,10 @@ function welcome(){let seen=false;try{seen=!!localStorage.getItem('gfl-hinweis')
  o.addEventListener('click',e=>{const g=e.target.closest('[data-gate]');if(!g)return;try{localStorage.setItem('gfl-hinweis',isoToday());if(g.dataset.gate==='ok'&&!b.me)localStorage.setItem('gfl-gast','1')}catch(x){}o.classList.remove('in');setTimeout(()=>o.remove(),250)})}
 
 /* ---------- Router ---------- */
-const LEGACY={championship:'tabelle',marktwerte:'markt',unterstuetzen:'support',vorschau:'start',rennen:'kalender'};
-const PAGES={start:startA,tabelle:pgTabelle,kalender:pgKalender,fahrer:pgFahrer,news:pgNews,mehr:pgMehr,wetter:pgWetter,markt:pgMarkt,bewertung:pgBewertung,strafen:pgStrafen,rekorde:pgRekorde,socials:pgSocials,support:pgSupport,impressum:()=>pgLegal('impressum'),datenschutz:()=>pgLegal('datenschutz')};
-const AFTER={wetter:wxRender,markt:mwRender,bewertung:rbRender,tabelle:tbRender,kalender:kalRender,fahrer:frRender,news:nwRender};
-const TITLE={start:'',tabelle:'Tabelle',kalender:'Kalender',fahrer:'Fahrer',news:'News',mehr:'Alle Bereiche',wetter:'Wetter',markt:'Marktwerte',bewertung:'Bewertung',strafen:'Strafen',rekorde:'Hall of Fame',socials:'Socials',support:'Unterstützen',impressum:'Impressum',datenschutz:'Datenschutz'};
+const LEGACY={marktwerte:'markt',unterstuetzen:'support',vorschau:'start',rennen:'kalender'};
+const PAGES={start:startA,championship:pgChamp,tabelle:pgTabelle,kalender:pgKalender,fahrer:pgFahrer,news:pgNews,mehr:pgMehr,wetter:pgWetter,markt:pgMarkt,bewertung:pgBewertung,strafen:pgStrafen,rekorde:pgRekorde,socials:pgSocials,support:pgSupport,impressum:()=>pgLegal('impressum'),datenschutz:()=>pgLegal('datenschutz')};
+const AFTER={championship:chRender,wetter:wxRender,markt:mwRender,bewertung:rbRender,tabelle:tbRender,kalender:kalRender,fahrer:frRender,news:nwRender};
+const TITLE={start:'',championship:'Championship',tabelle:'Tabelle',kalender:'Kalender',fahrer:'Fahrer',news:'News',mehr:'Alle Bereiche',wetter:'Wetter',markt:'Marktwerte',bewertung:'Bewertung',strafen:'Strafen',rekorde:'Hall of Fame',socials:'Socials',support:'Unterstützen',impressum:'Impressum',datenschutz:'Datenschutz'};
 let curP=null,curKey='';
 function route(){let h=decodeURIComponent(location.hash.slice(1)).split('/');if(/^[ABCD]$/.test(h[0]))h=h.slice(1);
  if(h[0]==='verwaltung'){location.replace('stewards.html#verwaltung');return}
@@ -804,7 +820,7 @@ function route(){let h=decodeURIComponent(location.hash.slice(1)).split('/');if(
  if(h[0]==='bereich'||h[0]==='casino'){location.replace(BER(h[0]==='casino'?'casino':(h[1]||'acc')));return}
  if(LEGACY[h[0]]){const v=h[0]==='vorschau';h[0]=LEGACY[h[0]];if(v)setTimeout(()=>openRace(NEXT.key),400)}
  const p=PAGES[h[0]]?h[0]:'start',sub=h[1]||'';
- if(p==='kalender'&&SE[sub])KS.s=sub;if(p==='kalender'&&h[2]==='bearbeiten'&&kTok())setTimeout(()=>{if(!KA.on)kStart()},80);if(p==='tabelle'){const cm={d:'fahrer',t:'team',m:'fahrer',a:'fl'};if(cm[sub]){TB.cat=cm[sub];TB.race='all'}else if(SE[sub]){TB.s=sub;TB.race='all'}}
+ if(p==='kalender'&&SE[sub])KS.s=sub;if(p==='kalender'&&h[2]==='bearbeiten'&&kTok())setTimeout(()=>{if(!KA.on)kStart()},80);if(p==='championship'){if(sub==='teams'||sub==='fahrer'||sub==='drivers'){CH.mode=sub==='teams'?'teams':'drivers';CH.open=null}else if(SE[sub]){CH.s=sub;CH.open=null}}if(p==='tabelle'){const cm={d:'fahrer',t:'team',m:'fahrer',a:'fl'};if(cm[sub]){TB.cat=cm[sub];TB.race='all'}else if(SE[sub]){TB.s=sub;TB.race='all'}}
  const key=p+(p==='fahrer'&&sub?'/'+sub:'');
  if(key===curKey&&(p==='news'||p==='markt'||p==='bewertung')){closeOv(true);after(p,sub);return}
  curKey=key;curP=p;closeOv(true);const m=$('#pg');m.className='pg-'+p+(p==='fahrer'&&sub?' pg-driver':'');

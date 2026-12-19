@@ -201,6 +201,153 @@ function wx(w){var x=WX[w];return x?'<svg class="wx" viewBox="0 0 24 24" role="i
   if(!races.length)return h+'<div class="ct-empty">Noch keine Rennen im Kalender.</div>';
   if(cat.id==='team'&&s.noTeams)return h+`<div class="ct-empty">In der ${ESC(s.name)} fährt jeder für sich, es gibt keine Teamwertung.</div>`;
   return h+(cat.id==='fahrer'?vDrivers(s):cat.id==='team'?vTeams(s):vCount(s,cat))}
- return {render,flag,wx,CATS};
+ /* ---------- Championship wie auf der bisherigen Seite: Fahrer- und Konstrukteurswertung, Podium, Weg zum Titel ---------- */
+ const pointsText=s=>{let t=s.points.join(' · ');
+  if(+s.flPoint)t+=' · +'+s.flPoint+' für die schnellste Runde'+(s.flTop10?' (nur Top 10)':'');
+  if(+s.polePoint)t+=' · +'+s.polePoint+' für die Pole';
+  if(+s.cleanPoint)t+=' · +'+s.cleanPoint+' für den saubersten Fahrer';
+  if(+s.otPoint)t+=' · +'+s.otPoint+' für die meisten Überholungen';
+  if(+s.dotdPoint)t+=' · +'+s.dotdPoint+' für Driver of the Day';
+  if(+s.attendPoint)t+=' · +'+s.attendPoint+' fürs Dabeibleiben bis Rennende';
+  if(s.races.some(r=>r.sprint))t+=' · Sprint: '+(s.sprintPoints&&s.sprintPoints.length?s.sprintPoints.map(fmtP).join(' · '):sprintPts(s).join(' · '))+(+s.attendPoint?' (+'+s.attendPoint+' Anwesenheit, keine Bonuspunkte)':'');
+  if(s.races.some(r=>r.full))t+=' · 100-%-Rennen: alle Punkte doppelt';
+  return t};
+ const maxPerRace=s=>(+s.points[0]||0)+(+s.flPoint||0)+(+s.polePoint||0)+(+s.cleanPoint||0)+(+s.otPoint||0)+(+s.dotdPoint||0)+(+s.attendPoint||0);
+ const dLabel=r=>{if(r.dateLabel)return r.dateLabel;if(!r.date)return 'Datum offen';const d=new Date(r.date+'T12:00:00');return isNaN(d)?r.date:d.toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'})};
+ /* Weg zum Titel: rechnet mit den Punkte-Einstellungen der Saison (Platzierung, 100-%-Rennen doppelt, Anwesenheit, Sprints); Bonuspunkte nur im Maximum */
+ const twEvents=s=>{const ev=[];sortedRaces(s).forEach(r=>{if(r.sprint)ev.push({r,sp:1,done:sprintDone(r)});ev.push({r,sp:0,done:done(r)})});return ev};
+ const twBonus=s=>(+s.flPoint||0)+(+s.polePoint||0)+(+s.cleanPoint||0)+(+s.otPoint||0)+(+s.dotdPoint||0);
+ const twPlaceI=(s,e,p)=>{if(!p)return 0;if(e.sp)return (+sprintPts(s)[p-1]||0)+(+s.attendPoint||0);return ((+s.points[p-1]||0)+(+s.attendPoint||0))*(e.r.full?2:1)};
+ const twPlace=(s,e,p)=>{if(!p)return 0;const lo=Math.floor(p),f=p-lo;if(f<1e-6)return twPlaceI(s,e,lo);return twPlaceI(s,e,lo)*(1-f)+twPlaceI(s,e,lo+1)*f};
+ const twProj=(s,e,p,teams)=>teams?(p?twPlace(s,e,p)+twPlace(s,e,p+1):0):twPlace(s,e,p);
+ const twMax=(s,e,teams)=>twProj(s,e,1,teams)+(e.sp?0:twBonus(s)*(e.r.full?2:1));
+ const twRemain=(s,teams)=>twEvents(s).filter(e=>!e.done).reduce((a,e)=>a+twMax(s,e,teams),0);
+ const twGot=(s,e,id,teams)=>{if(!teams)return e.sp?sPts(s,e.r,id):rPts(s,e.r,id);
+  const l=e.sp?(e.r.sprint.results||[]):(e.r.results||[]);let p=0;l.forEach(x=>{if((x.t||'')===id)p+=e.sp?sPts(s,e.r,x.d):rPts(s,e.r,x.d)});return p};
+ const twAvgRaw=(s,id,teams)=>{let n=0,sum=0;sortedRaces(s).filter(done).forEach(r=>r.results.forEach(x=>{if(x.s||!x.p)return;if(teams?(x.t||'')===id:x.d===id){sum+=x.p;n++}}));return n?Math.round(sum/n*10)/10:null};
+ const twAvg=(s,id,teams)=>{let a=twAvgRaw(s,id,teams);if(a==null)return 3;a=teams?Math.round(a-0.5):Math.round(a);return Math.min(s.points.length-(teams?1:0),Math.max(1,a))};
+ const twLbl=(p,teams)=>!p?'Ausfall':teams?'P'+fmtP(p)+' + P'+fmtP(p+1):'P'+fmtP(p);
+ const chRows=(s,mode)=>mode==='teams'?teamRows(s).filter(r=>r.id||r.total>0):driverRows(s).filter(r=>r.starts>0||r.total>0||(drv(s,r.id)&&drv(s,r.id).role!=='ersatz'));
+ const chSeason=(seasons,st)=>seasons.find(x=>x.id===st.s)||seasons.find(x=>x.races.some(counted))||seasons[0];
+ const champMode=(s,st)=>st.mode==='teams'&&!(s&&s.noTeams)?'teams':'drivers';
+ function twCtx(seasons,st){
+  const s=chSeason(seasons,st);if(!s||!st.open)return null;
+  const mode=champMode(s,st),teams=mode==='teams';
+  if(st.open.indexOf(mode+':')!==0)return null;
+  const id=st.open.slice(mode.length+1),rows=chRows(s,mode),me=rows.find(r=>r.id===id);if(!me)return null;
+  const ev=twEvents(s);let riv=null;
+  if(st.rivId!=null)riv=rows.find(r=>r.id===st.rivId&&r!==me)||null;
+  if(!riv)riv=me===rows[0]?rows[1]||null:rows[0];
+  return {s,teams,rows,me,riv,ev,open:ev.filter(e=>!e.done),maxP:Math.max(1,s.points.length-(teams?1:0)),
+   name:r=>teams?(team(s,r.id)||{name:'Ohne Team'}).name:dName(s,r.id),
+   col:r=>teams?(team(s,r.id)||{color:'#4A505C'}).color:curTeam(s,r.id).color}}
+ const twSum=(c,r,p)=>r.total+c.open.reduce((a,e)=>a+twProj(c.s,e,p,c.teams),0);
+ function twNeed(c,L){const rf=twSum(c,c.riv,L);if(c.me.total>rf)return 0;
+  for(let q=c.maxP;q>=1;q--){if(!c.teams&&q===L)continue;if(twSum(c,c.me,q)>rf)return q}return -1}
+ function twChart(c,st){
+  const s=c.s,ev=c.ev,n=ev.length,sm=window.innerWidth<640,W=sm?380:640,H=sm?250:230,pl=sm?32:40,pr=sm?42:60,pt=14,pb=30;
+  const ser=(r,p)=>{const v=[0];let t=0;ev.forEach(e=>{t+=e.done?twGot(s,e,r.id,c.teams):twProj(s,e,p,c.teams);v.push(t)});return v};
+  const a=ser(c.me,st.twMe),b=c.riv?ser(c.riv,st.twRiv):null;
+  const mx=Math.max(...a.concat(b||[]))||10;
+  const step=[5,10,20,25,50,100,200].filter(x=>mx/x<=5)[0]||500,top=Math.ceil(mx/step)*step;
+  const X=i=>(pl+i*(W-pl-pr)/n).toFixed(1),Y=v=>(pt+(1-v/top)*(H-pt-pb)).toFixed(1);
+  let g='';for(let v=0;v<=top;v+=step)g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" class="tw-gl"/><text x="${pl-7}" y="${+Y(v)+4}" class="tw-yl">${v}</text>`;
+  let last=0;ev.forEach((e,i)=>{if(e.done)last=i+1});
+  if(last>0&&last<n)g+=`<line x1="${X(last)}" x2="${X(last)}" y1="${pt}" y2="${H-pb}" class="tw-now"/><text x="${X(last)}" y="${pt-3}" class="tw-nowl">jetzt</text>`;
+  ev.forEach((e,i)=>{if(!e.sp)g+=`<text x="${X(i+1)}" y="${H-10}" class="tw-xl${e.r.full?' x2':''}">${ESC(e.r.short||'')}${e.r.full?' ×2':''}</text>`});
+  const path=(v,dash)=>{let d='';ev.forEach((e,i)=>{if(!e.done!==dash)return;d+='M'+X(i)+' '+Y(v[i])+'L'+X(i+1)+' '+Y(v[i+1])});return d};
+  let ya=+Y(a[n]),yb=b?+Y(b[n]):0;
+  if(b&&Math.abs(ya-yb)<15){if(ya<=yb){ya-=(15-(yb-ya))/2;yb=ya+15}else{yb-=(15-(ya-yb))/2;ya=yb+15}}
+  const line=(v,col,ye)=>`<path d="${path(v,false)}" stroke="${col}" class="tw-ln"/><path d="${path(v,true)}" stroke="${col}" class="tw-ln dash"/>`+
+   `<circle cx="${X(n)}" cy="${Y(v[n])}" r="4" fill="${col}"/><text x="${+X(n)+9}" y="${(ye+4).toFixed(1)}" class="tw-end" fill="${col}">${fmtP(v[n])}</text>`;
+  const ca=c.col(c.me),cb='#AEB3BD';
+  return `<div class="tw-leg"><span><i style="background:${ESC(ca)}"></i>${ESC(c.name(c.me))}</span>${b?`<span><i style="background:${cb}"></i>${ESC(c.name(c.riv))}</span>`:''}<span class="tw-dash">gestrichelt = Hochrechnung</span></div>`+
+   `<svg class="tw-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Punkteverlauf mit Hochrechnung">${g}${b?line(b,cb,yb):''}${line(a,ESC(ca),ya)}</svg>`}
+ function twOut(c,st){let h='';
+  if(c.open.length&&c.riv){const fa=twSum(c,c.me,st.twMe),fb=twSum(c,c.riv,st.twRiv),d=fa-fb,na=ESC(c.name(c.me)),nb=ESC(c.name(c.riv));
+   h+=`<p class="tw-res"><b>${na}</b> käme auf <b>${fmtP(fa)}</b> Punkte, <b>${nb}</b> auf <b>${fmtP(fb)}</b>. `+
+    (d>0?`<span class="ok">${na} läge ${fmtP(d)} Punkte vorne.</span>`:d<0?`<span class="no">${nb} läge ${fmtP(-d)} Punkte vorne.</span>`:'Gleichstand: Dann entscheiden die besseren Platzierungen.')+'</p>'}
+  return h+twChart(c,st)}
+ function twSlider(c,st,key,r){const p=st[key],v=p?p:c.maxP+1,avg=twAvgRaw(c.s,r.id,c.teams);
+  return `<div class="tw-sl" style="--sc:${ESC(key==='twMe'?c.col(r):'#AEB3BD')}"><span class="tw-slh"><span>${ESC(c.name(r))}${c.teams?' holt':' fährt'} im Schnitt <b id="lbl-${key}">${twLbl(p,c.teams)}</b></span>`+
+   `<button class="tw-avg" data-ch-avg="${key}" title="Bisheriger Schnitt aus den gewerteten Rennen. Klick stellt den Regler auf den nächsten ganzen Platz.">${avg==null?'noch kein Ergebnis':'bisher Ø P'+fmtP(avg)+(c.teams?' pro Fahrer':'')}</button></span>`+
+   `<input type="range" min="1" max="${c.maxP+1}" step="1" value="${v}" data-tw="${key}" aria-label="Durchschnittlicher Platz ${ESC(c.name(r))}">`+
+   `<span class="tw-scale"><small>${twLbl(1,c.teams)}</small><small>Ausfall</small></span></div>`}
+ function twPanel(c,st){
+  const s=c.s,me=c.me,riv=c.riv,lead=c.rows[0],na=ESC(c.name(me)),rem=c.open.reduce((a,e)=>a+twMax(s,e,c.teams),0);
+  const nR=c.open.filter(e=>!e.sp).length,nS=c.open.length-nR,nF=c.open.filter(e=>!e.sp&&e.r.full).length;
+  let chip,txt;
+  if(!c.open.length){chip=me.pos===1?'<span class="tw-chip ok">Meister</span>':'<span class="tw-chip">Saison beendet</span>';txt=me.pos===1?na+' hat die Meisterschaft gewonnen.':na+' beendet die Saison auf Platz '+me.pos+'.'}
+  else if(me===lead){const m=riv?me.total-riv.total:0;
+   if(!riv||m>rem){chip='<span class="tw-chip ok">Titel sicher</span>';txt=na+' ist Meister, egal wie die restlichen Rennen laufen.'}
+   else{chip='<span class="tw-chip ok">Führung</span>';txt=na+' führt mit '+fmtP(m)+' Punkten vor '+ESC(c.name(riv))+'. Es sind noch bis zu '+fmtP(rem)+' Punkte zu holen. Sicher ist der Titel, sobald der Vorsprung größer ist als die Punkte, die noch zu holen sind.'}}
+  else{const gap=lead.total-me.total,ln=ESC(c.name(lead));
+   if(me.total+rem<lead.total){chip='<span class="tw-chip no">Raus</span>';txt=na+' kann '+ln+' nicht mehr einholen: '+fmtP(gap)+' Punkte Rückstand, aber nur noch höchstens '+fmtP(rem)+' Punkte zu holen.'}
+   else{chip='<span class="tw-chip">Im Rennen</span>';txt=fmtP(gap)+' Punkte Rückstand auf '+ln+'. Bei '+c.open.length+' offenen Wertungen sind das im Schnitt '+fmtP(Math.ceil(gap/c.open.length*10)/10)+' Punkte pro Wertung mehr als '+ln+'.'}}
+  let h=`<div class="tw" id="tw" style="--tc:${ESC(c.col(me))}"><div class="tw-head"><h3>Weg zum Titel</h3>${chip}</div><p class="tw-txt">${txt}</p>`;
+  h+=`<div class="tw-facts"><span><b>${fmtP(me.total)}</b>Punkte</span><span><b>${me===lead?(riv?'+'+fmtP(me.total-riv.total):'–'):'−'+fmtP(lead.total-me.total)}</b>${me===lead?'Vorsprung':'Rückstand'}</span>`+
+   `<span><b>${nR}</b>Rennen offen${nF?', davon '+nF+'× 100 %':''}${nS?' + '+nS+' Sprint'+(nS>1?'s':''):''}</span><span><b>${fmtP(rem)}</b>Punkte max. zu holen</span></div>`;
+  if(c.open.length)h+='<div class="tw-evs" aria-label="Offene Rennen">'+c.open.map(e=>{const typ=e.sp?'Sprint':e.r.full?'100 % · ×2':'Rennen';
+   return `<span class="tw-ev${e.sp?' sp':e.r.full?' full':''}" title="${ESC(e.r.name)}: ${typ}, maximal ${fmtP(twMax(s,e,c.teams))} Punkte${c.teams?' pro Team':''}"><b>${e.sp?flag(sprintVenue(e.r).flag)+' '+ESC(sprintVenue(e.r).short||e.r.short||''):flag(e.r.flag)+' '+ESC(e.r.short||'')}</b><small>${typ}</small><i>max. ${fmtP(twMax(s,e,c.teams))}</i></span>`}).join('')+'</div>';
+  if(c.open.length&&riv){const Ls=[1,2,3,4,5,6].filter(L=>L<=c.maxP).concat([0]),rn=ESC(c.name(riv));
+   h+=`<label class="tw-pick">Vergleichen mit <select id="tw-riv" aria-label="Gegner für den Vergleich">${c.rows.filter(r=>r!==me).map(r=>`<option value="${ESC(r.id)}"${r===riv?' selected':''}>P${r.pos} · ${ESC(c.name(r))} (${fmtP(r.total)} Pkt)</option>`).join('')}</select></label>`;
+   h+=`<div class="tw-grid"><div class="tw-box"><h4>Was ${na} gegen ${rn} braucht</h4><table class="tw-tab"><thead><tr><th>${rn}${c.teams?' holt':' fährt'} im Schnitt …</th><th>… dann braucht ${na}</th></tr></thead><tbody>`+
+    Ls.map(L=>{const q=twNeed(c,L);return `<tr><td>${twLbl(L,c.teams)}</td><td>${q===0?'<span class="ok">Titel auch mit Ausfällen</span>':q<0?'<span class="no">reicht nicht</span>':'<b>'+twLbl(q,c.teams)+'</b> oder besser'}</td></tr>`}).join('')+
+    `</tbody></table></div><div class="tw-box"><h4>Selbst durchspielen</h4>${twSlider(c,st,'twMe',me)}${twSlider(c,st,'twRiv',riv)}<div id="tw-out">${twOut(c,st)}</div></div></div>`}
+  else h+=`<div class="tw-box">${twChart(c,st)}</div>`;
+  const bon=twBonus(s);
+  h+=`<p class="tw-note">Gerechnet mit den Punkten der Saison: Platzierungspunkte${+s.attendPoint?' plus Anwesenheitspunkt':''}${s.races.some(r=>r.full)?', 100-%-Rennen doppelt':''}${nS?', eingetragene Sprints':''}. `+
+   (bon?'Bonuspunkte (bis zu +'+bon+' pro Rennen) sind in der Hochrechnung nicht drin und können es noch drehen. ':'')+
+   (c.teams?'Bei Teams zählen zwei Fahrer: „P3 + P4“ heißt, die Fahrer kommen auf diesen Plätzen ins Ziel. ':'')+'Bei Punktgleichheit entscheiden die besseren Platzierungen.</p></div>';
+  return h}
+ /* Seite */
+ function champ(seasons,st){
+  const s=chSeason(seasons,st);if(!s)return '<div class="ct-empty">Noch keine Saison angelegt.</div>';
+  st.s=s.id;const want=st.mode==='teams'?'teams':'drivers',mode=champMode(s,st);
+  const all=sortedRaces(s),fin=all.filter(done),left=all.length-fin.length,next=all.filter(r=>!done(r))[0];
+  const ok=seasons.filter(x=>!x.demo);
+  let h=`<div class="ct-f"><div class="ct-fr"><span class="ct-fl">Saison</span><div class="ct-ch">${ok.map(x=>`<button data-ch-s="${ESC(x.id)}" class="${x.id===s.id?'on':''}">${ESC(x.name)}</button>`).join('')}</div></div></div>`;
+  h+=`<div class="ch-switch" role="tablist">${[['drivers',"Drivers' Championship",'Fahrerwertung'],['teams',"Constructors' Championship",'Konstrukteurswertung']].map(o=>
+   `<button class="ch-tab${o[0]==='teams'&&s.noTeams?' off':''}" role="tab" data-ch-mode="${o[0]}" aria-selected="${want===o[0]}"><b>${o[1]}</b><small>${o[2]}${o[0]==='teams'&&s.noTeams?' · nicht in dieser Saison':''}</small></button>`).join('')}</div>`;
+  if(want==='teams'&&s.noTeams)return h+`<div class="ct-empty">In der ${ESC(s.name)} fährt jeder für sich (My Team), deshalb gibt es keine Konstrukteurswertung. Wähle oben Saison 1 oder Saison 2.</div>`;
+  let meta=fin.length?'Nach '+fin.length+' von '+all.length+' Rennen':'Noch kein Rennen gefahren';
+  if(next)meta+=' · Nächstes Rennen: '+flag(next.flag)+' '+ESC(next.short||next.name)+' '+ESC(next.slot||'')+', '+ESC(dLabel(next));
+  else if(all.length)meta+=' · Saison beendet';
+  const remain=twRemain(s,mode==='teams');
+  h+=`<div class="ct-hd"><div><h2>${mode==='teams'?"Constructors' Championship":"Drivers' Championship"}</h2><p class="ct-meta">${ESC(s.name)}${s.game?' · '+ESC(s.game):''} · ${meta}</p></div>`+
+   (remain&&all.some(counted)?`<p class="ch-left"><b>${fmtP(remain)}</b> Punkte ${mode==='teams'?'pro Team':'pro Fahrer'} noch zu holen</p>`:'')+'</div>';
+  const rows=chRows(s,mode);
+  if(!rows.length)return h+'<div class="ct-empty">Noch keine Wertung. Sobald Ergebnisse eingetragen sind, erscheint hier die Meisterschaft.</div>';
+  const lead=rows[0].total||0,twc=twCtx(seasons,st),started=all.some(counted);
+  const item=r=>{if(mode==='teams'){const t=team(s,r.id)||{name:'Ohne Team',color:'#4A505C'},names=Object.keys(r.names).map(id=>dName(s,id)).join(' · ');
+    return{color:t.color,name:ESC(t.name),sub:ESC(names||'Fahrer folgen'),wins:r.cnt[0],pod:r.cnt[0]+r.cnt[1]+r.cnt[2]}}
+   const d=drv(s,r.id),t2=curTeam(s,r.id);
+   return{color:t2.color,name:(d&&d.nat?flag(d.nat)+' ':'')+dLink(s,r.id),sub:ESC(t2.name)+(d&&d.role==='ersatz'?' · Ersatz':''),wins:r.cnt[0],pod:r.cnt[0]+r.cnt[1]+r.cnt[2]}};
+  if(started){const top=rows.slice(0,3),ord=[top[1],top[0],top[2]];
+   h+='<div class="podium">'+ord.map((r,k)=>{if(!r)return '<div class="pod empty"></div>';const it=item(r),place=[2,1,3][k];
+    return `<div class="pod p${place}" style="--tc:${ESC(it.color)}"><span class="pod-pos">${r.pos}</span><div class="pod-name">${it.name}</div><div class="sub">${it.sub}</div><div class="pod-pts"><b>${fmtP(r.total)}</b><span>Punkte</span></div><div class="pod-gap">${r.total===lead?(r.pos===1?'Führung':'gleichauf'):'−'+fmtP(lead-r.total)}</div></div>`}).join('')+'</div>';
+   h+=`<p class="ch-hint">${mode==='teams'?'Team':'Fahrer'} anklicken: Was braucht ${mode==='teams'?'das Team':'er'} noch für den Titel?</p>`}
+  h+='<div class="ch-list">';
+  rows.forEach(r=>{const it=item(r),w=lead?Math.max(2,Math.round(r.total/lead*100)):0;
+   const out=started&&r.pos>1&&r.total+remain<lead,key=mode+':'+r.id,open=!!(twc&&st.open===key);
+   h+=`<div class="ch-row${r.pos<=3&&started?' top':''}${started?' tw-on':''}${open?' open':''}" style="--tc:${ESC(it.color)}"${started?` data-ch-open="${ESC(key)}"`:''}><span class="ch-pos">${started?r.pos:'–'}</span>`+
+    `<div class="ch-who"><div class="ch-name">${it.name}</div><div class="sub">${it.sub}</div><span class="ch-bar"><i style="width:${w}%"></i></span></div>`+
+    `<div class="ch-st"><span title="Siege"><b>${it.wins}</b> Siege</span><span title="Podien"><b>${it.pod}</b> Podien</span></div>`+
+    `<div class="ch-pts"><b>${fmtP(r.total)}</b><small>${started?(r.pos===1?'Leader':'−'+fmtP(lead-r.total)):'Punkte'}</small></div>`+
+    (started?`<button class="ch-more" data-ch-open="${ESC(key)}" aria-expanded="${open}" aria-label="Weg zum Titel für ${ESC(it.name.replace(/<[^>]*>/g,'').trim())}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`:'<span></span>')+
+    (out?'<span class="ch-alive out" title="Kann den Leader rechnerisch nicht mehr einholen">kein Titel mehr möglich</span>':'')+'</div>';
+   if(open)h+=twPanel(twc,st)});
+  h+='</div>';
+  h+=`<p class="ch-note">${mode==='teams'?'Die Konstrukteurswertung zählt alle Punkte der Fahrer, die im jeweiligen Rennen für das Team gefahren sind.':'Punkte: '+ESC(pointsText(s))}${mode==='drivers'&&left?' · Pro Rennen sind maximal '+maxPerRace(s)+' Punkte möglich.':''}</p>`;
+  return h}
+ /* Klick auf Zeile: Panel auf/zu, Regler auf den bisherigen Schnitt */
+ function chToggle(seasons,st,key){if(st.open===key){st.open=null;return}
+  st.open=key;st.rivId=null;const c=twCtx(seasons,st);
+  if(c){st.twMe=twAvg(c.s,c.me.id,c.teams);st.twRiv=c.riv?twAvg(c.s,c.riv.id,c.teams):1}}
+ function chAvg(seasons,st,key){const c=twCtx(seasons,st);if(!c)return;const r=key==='twMe'?c.me:c.riv;if(r)st[key]=twAvg(c.s,r.id,c.teams)}
+ function chRiv(seasons,st,id){st.rivId=id;const c=twCtx(seasons,st);if(c&&c.riv)st.twRiv=twAvg(c.s,c.riv.id,c.teams)}
+ function chSlide(seasons,st,key,v){const c=twCtx(seasons,st);if(!c)return null;st[key]=v>c.maxP?0:v;return{lbl:twLbl(st[key],c.teams),out:twOut(c,st)}}
+
+ return {render,flag,wx,CATS,champ,chToggle,chAvg,chRiv,chSlide};
 
 })();
