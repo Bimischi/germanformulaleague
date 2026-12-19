@@ -1,17 +1,12 @@
-/* GFL Teamchef: Strecken (12 Formel-1-Kurse). Streckenaufbau aus dem GFL-Rennspiel (rennspiel3d).
+/* GFL Teamchef: Strecken (6 beliebte Formel-1-Kurse, seit 19.12.2026 verkleinert: Melbourne, Spa, Monza, Silverstone,
+   Zandvoort, Abu Dhabi). Streckenaufbau aus dem GFL-Rennspiel (rennspiel3d).
    Welche Strecke gilt, steht in der Adresse (?strecke=spa) oder im Browser (gfl-tc-strecke). Ein Wechsel lädt die Seite neu. */
 var TRKS={
   melbourne:{id:'melbourne',name:'Albert Park Circuit',kurz:'Albert Park',ort:'Melbourne',land:'AU',see:1,pitA:420,pitB:140,lat:-37.85,lon:144.97,tz:'Australia/Melbourne',d:'TRACK_MELBOURNE',g3:1},
   spa:{id:'spa',name:'Circuit de Spa-Francorchamps',kurz:'Spa-Francorchamps',ort:'Spa',land:'BE',see:0,pitA:310,pitB:150,rmin:30,lat:50.437,lon:5.971,tz:'Europe/Brussels',d:'TRACK_SPA',g3:1},
   monza:{id:'monza',name:'Autodromo Nazionale Monza',kurz:'Autodromo Monza',ort:'Monza',land:'IT',see:0,pitA:420,pitB:140,lat:45.616,lon:9.281,tz:'Europe/Rome',d:'TRACK_MONZA',g3:1},
-  barcelona:{id:'barcelona',name:'Circuit de Barcelona-Catalunya',kurz:'Barcelona-Catalunya',ort:'Barcelona',land:'ES',see:0,pitA:420,pitB:300,lat:41.57,lon:2.261,tz:'Europe/Madrid',d:'TRACK_BARCELONA'},
-  montreal:{id:'montreal',name:'Circuit Gilles Villeneuve',kurz:'Gilles Villeneuve',ort:'Montreal',land:'CA',see:0,pitA:360,pitB:150,lat:45.5,lon:-73.526,tz:'America/Toronto',d:'TRACK_MONTREAL'},
   silverstone:{id:'silverstone',name:'Silverstone Circuit',kurz:'Silverstone',ort:'Silverstone',land:'GB',see:0,pitA:300,pitB:220,lat:52.072,lon:-1.016,tz:'Europe/London',d:'TRACK_SILVERSTONE'},
   zandvoort:{id:'zandvoort',name:'Circuit Zandvoort',kurz:'Zandvoort',ort:'Zandvoort',land:'NL',see:0,pitA:340,pitB:220,lat:52.389,lon:4.541,tz:'Europe/Amsterdam',d:'TRACK_ZANDVOORT',g3:1},
-  spielberg:{id:'spielberg',name:'Red Bull Ring',kurz:'Red Bull Ring',ort:'Spielberg',land:'AT',see:0,pitA:300,pitB:250,lat:47.22,lon:14.765,tz:'Europe/Vienna',d:'TRACK_SPIELBERG'},
-  imola:{id:'imola',name:'Autodromo Enzo e Dino Ferrari',kurz:'Imola',ort:'Imola',land:'IT',see:0,pitA:380,pitB:250,lat:44.344,lon:11.717,tz:'Europe/Rome',d:'TRACK_IMOLA'},
-  interlagos:{id:'interlagos',name:'Autódromo José Carlos Pace',kurz:'Interlagos',ort:'São Paulo',land:'BR',see:0,pitA:380,pitB:140,lat:-23.701,lon:-46.697,tz:'America/Sao_Paulo',d:'TRACK_INTERLAGOS'},
-  lasvegas:{id:'lasvegas',name:'Las Vegas Strip Circuit',kurz:'Strip Circuit',ort:'Las Vegas',land:'US',see:0,pitA:300,pitB:120,lat:36.115,lon:-115.169,tz:'America/Los_Angeles',d:'TRACK_LASVEGAS'},
   abudhabi:{id:'abudhabi',name:'Yas Marina Circuit',kurz:'Yas Marina',ort:'Abu Dhabi',land:'AE',see:0,pitA:240,pitB:140,lat:24.467,lon:54.603,tz:'Asia/Dubai',d:'TRACK_ABUDHABI'}};
 var TRK=(function(){var q=null;try{q=new URLSearchParams(location.search).get('strecke')||localStorage.getItem('gfl-tc-strecke');}catch(e){}
   var t=TRKS[q]&&window[TRKS[q].d]?TRKS[q]:TRKS.melbourne;t.laenge=window[t.d].laenge;return t;})();

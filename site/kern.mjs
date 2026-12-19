@@ -1,6 +1,7 @@
-// GFL: Kalender-Abgleich, Kern (19.12.2026). Gleiche Regeln wie kMerge in site/site.js:
-// nur Kalenderfelder, Rennen oder Sprints mit Ergebnissen werden nie gelöscht.
-// Wird von sync.mjs benutzt (GitHub-Ablauf .github/workflows/kalender.yml).
+// GFL: Abgleich der Ligaleitung, Kern (19.12.2026). Kalender: gleiche Regeln wie kMerge in site/site.js,
+// nur Kalenderfelder, Rennen oder Sprints mit Ergebnissen werden nie gelöscht. Stewards-Büro: Dreiwege-Zusammenführung.
+// Benutzt von .github/kalender/sync.mjs (GitHub-Ablauf, schreibt daten.json fest) und von site/abgleich.js
+// (der Browser zeigt noch nicht übernommene Änderungen sofort an). Darf nichts aus Node oder dem Browser brauchen.
 const KF = ['name', 'short', 'flag', 'track', 'date', 'time', 'weekend', 'slot', 'dateLabel', 'weLabel', 'weather', 'laps', 'full'];
 const KSF = ['name', 'short', 'flag', 'track', 'date'];
 const eq = (a, b) => JSON.stringify(a === undefined ? null : a) === JSON.stringify(b === undefined ? null : b);
@@ -38,7 +39,7 @@ function merge(remote, base, draft) {
     const bm = new Map(bs.races.map((r) => [r.id, r])), rm = new Map(rs.races.map((r) => [r.id, r]));
     ds.races.forEach((d) => {
       const b = bm.get(d.id), m = rm.get(d.id);
-      if (!b) { const nn = { ...d, results: [] }; if (d.sprint) nn.sprint = { ...d.sprint, results: [] }; if (m) nn.id = kid(); rs.races.push(nn); n++; return; }
+      if (!b) { if (m && KF.every((f) => eq(d[f], m[f]))) return; const nn = { ...d, results: [] }; if (d.sprint) nn.sprint = { ...d.sprint, results: [] }; if (m) nn.id = kid(); rs.races.push(nn); n++; return; }
       if (!m) return;
       KF.forEach(f => { if (!eq(d[f], b[f])) { n++; if (d[f] === undefined) delete m[f]; else m[f] = d[f]; } });
       if (d.sprint && !b.sprint) { n++; m.sprint = m.sprint || { results: [] }; KSF.forEach(f => { if (d.sprint[f] !== undefined) m.sprint[f] = d.sprint[f]; }); }

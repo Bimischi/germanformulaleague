@@ -41,7 +41,7 @@ map:'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14',users:'M9 11a4 4 0 1 0 0-8 
 gauge:'M4 18a9 9 0 1 1 16 0M12 13l4-5M12 13a1 1 0 1 0 0 .01',coins:'M8 8c0-1.7 2.7-3 6-3s6 1.3 6 3-2.7 3-6 3-6-1.3-6-3zM8 8v4c0 1.7 2.7 3 6 3s6-1.3 6-3V8M4 12c0-1.7 2.7-3 6-3M4 12v4c0 1.7 2.7 3 6 3 1.3 0 2.5-.2 3.5-.6',
 book:'M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6M20 4v14h-6',route:'M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM6 15V9a4 4 0 0 1 4-4h2M18 9v6a4 4 0 0 1-4 4h-2',up:'M12 20V7M6 12l6-6 6 6',info:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.5v.01'};
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]||IC.grid}"/></svg>`;
-const J=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
+const J=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
 
 /* ---------- Daten aufbereiten (gleiche Rechnung wie das Stewards-Büro) ---------- */
 const RES_O={'':0,DNF:1,DSQ:2,DNS:3};
@@ -135,10 +135,12 @@ function model(DATA,BEW,MWJ,GER,ZEI){
 
 /* ---------- Start ---------- */
 function boot(){
- $('#app').innerHTML='<div class="boot"><img src="logo.png" alt=""><i></i><span>German Formula League</span></div>';
+ $('#app').innerHTML='<div class="boot"><img src="site/img/logo.webp" alt=""><i></i><span>German Formula League</span></div>';
  const pend=(()=>{try{const q=JSON.parse(sessionStorage.getItem('gfl-dat-pending')||'null');if(q&&Date.now()-q.t<(q.d||6*60e3))return JSON.parse(q.j);sessionStorage.removeItem('gfl-dat-pending')}catch(e){}return null})();
- Promise.all([pend?Promise.resolve(pend):J('daten.json'),J('bewertung.json').catch(()=>null),J('marktwerte.json').catch(()=>null),J('geruechte.json').catch(()=>null),J('zeitungen.json').catch(()=>null)])
- .then(a=>app(model(...a))).catch(e=>{console.error(e);$('#app').innerHTML=`<div class="boot err"><img src="logo.png" alt=""><h2>Die Ligadaten konnten nicht geladen werden</h2><p>Bitte lade die Seite in einem Moment neu.</p><button onclick="location.reload()">Neu laden</button></div>`})}
+ /* Ligadaten plus Änderungen der Ligaleitung, die GitHub noch nicht übernommen hat (site/abgleich.js) */
+ const dat=pend?Promise.resolve(pend):J('daten.json');
+ Promise.all([window.GFLAbgleich?GFLAbgleich.laden(dat):dat,J('bewertung.json').catch(()=>null),J('marktwerte.json').catch(()=>null),J('geruechte.json').catch(()=>null),J('zeitungen.json').catch(()=>null)])
+ .then(a=>app(model(...a))).catch(e=>{console.error(e);$('#app').innerHTML=`<div class="boot err"><img src="site/img/logo.webp" alt=""><h2>Die Ligadaten konnten nicht geladen werden</h2><p>Bitte lade die Seite in einem Moment neu.</p><button onclick="location.reload()">Neu laden</button></div>`})}
 
 function app(G){
 /* ---------- Daten ---------- */
@@ -251,9 +253,9 @@ function areaHover(root){$$('svg.area:not([data-hv])',root).forEach(s=>{s.datase
 const NAV=[['start','Start','home'],['championship','Championship','trophy'],['tabelle','Tabelle','flag'],['kalender','Kalender','cal'],['fahrer','Fahrer','helmet'],['news','News','news'],['@acc','Mein Bereich','wallet'],['mehr','Mehr','grid']];
 const MORE=['mehr','wetter','bewertung','markt','strafen','rekorde','socials','support','impressum','datenschutz'];
 function shell(){const nav=NAV.map(([k,t,i])=>`<a href="${k[0]==='@'?BER(k.slice(1)):'#'+k}" data-k="${k}">${ic(i)}<span>${t}</span></a>`).join('');
- $('#app').innerHTML=`<a class="skip" href="#pg">Zum Inhalt</a><header class="nav"><a class="brand" href="#start" aria-label="Zur Startseite"><img src="logo.png" alt=""><span>German Formula League</span></a><nav aria-label="Bereiche">${nav}</nav><button class="sbtn" data-act="cmd" aria-label="Suchen">${ic('search')}<span>Suchen</span><kbd>Strg K</kbd></button><div id="mebox">${meChip()}</div></header>
+ $('#app').innerHTML=`<a class="skip" href="#pg">Zum Inhalt</a><header class="nav"><a class="brand" href="#start" aria-label="Zur Startseite"><img src="site/img/logo.webp" alt=""><span>German Formula League</span></a><nav aria-label="Bereiche">${nav}</nav><button class="sbtn" data-act="cmd" aria-label="Suchen">${ic('search')}<span>Suchen</span><kbd>Strg K</kbd></button><div id="mebox">${meChip()}</div></header>
  <main id="pg" tabindex="-1"></main>
- <footer class="foot"><div class="ft-in"><div class="ft-b"><img src="logo.png" alt=""><div><b>German Formula League</b><span>Private, nicht kommerzielle Sim-Racing-Liga in F1 25. Keine Verbindung zur Formel 1, zur FIA, zu EA oder Codemasters.</span></div></div>
+ <footer class="foot"><div class="ft-in"><div class="ft-b"><img src="site/img/logo.webp" alt=""><div><b>German Formula League</b><span>Private, nicht kommerzielle Sim-Racing-Liga in F1 25. Keine Verbindung zur Formel 1, zur FIA, zu EA oder Codemasters.</span></div></div>
  <div class="ft-c"><h4>Liga</h4><a href="#tabelle">Tabelle</a><a href="#kalender">Kalender</a><a href="#fahrer">Fahrer</a><a href="#bewertung">Bewertung</a><a href="#markt">Marktwerte</a><a href="#strafen">Strafen</a></div>
  <div class="ft-c"><h4>Mehr</h4><a href="#news">News</a><a href="#wetter">Wetter</a><a href="#rekorde">Hall of Fame</a><a href="${BER('acc')}">Mein Bereich</a><a href="stewards.html#verwaltung">Stewards-Büro</a></div>
  <div class="ft-c"><h4>Community</h4>${G.links.slice(0,3).map(l=>`<a href="${l[3]}" target="_blank" rel="noopener">${l[1]}</a>`).join('')}<a href="#support">Unterstützen</a></div></div>
@@ -473,9 +475,8 @@ async function kSaveLL(){KA.busy=true;KA.err='';kalRender();
   if(!r)throw new Error('Keine Verbindung zum Server. Bitte nochmal versuchen.');
   const j=await r.json().catch(()=>null);
   if(!r.ok)throw new Error(r.status===401?'Dein Login in Mein Bereich ist abgelaufen. Bitte Mein Bereich einmal öffnen, dann hier speichern.':(j&&j.message)||'Speichern hat nicht geklappt ('+r.status+').');
-  /* Sofort-Ansicht für dich: die Änderung auf die aktuellen Ligadaten legen, bis GitHub sie übernommen hat */
-  let warn=[],txt='';try{const remote=await (await fetch('daten.json?'+Date.now(),{cache:'no-store'})).json();warn=kMerge(remote);txt=JSON.stringify(remote,null,1)+'\n'}catch(_){}
-  try{if(txt)sessionStorage.setItem('gfl-dat-pending',JSON.stringify({t:Date.now(),d:25*60e3,j:txt}));sessionStorage.setItem('gfl-kal-saved',(warn.length?warn.join(' ')+' ':'')+'Für alle Besucher ist die Änderung in etwa 5 bis 20 Minuten sichtbar, bei dir schon jetzt.')}catch(_){}
+  /* Die Website holt gespeicherte, noch nicht übernommene Änderungen beim Laden selbst (site/abgleich.js) */
+  try{sessionStorage.setItem('gfl-kal-saved','Gespeichert. Die Änderung ist sofort für alle sichtbar, die die Seite neu laden.')}catch(_){}
   KA.on=false;KA.busy=false;location.reload()}
  catch(x){KA.busy=false;KA.err=x.message||'Speichern hat nicht geklappt.';kalRender()}}
 async function kSave(){if(KA.busy||!kDiff())return;const tok=kTok();if(!tok&&LL.n)return kSaveLL();if(!tok){KA.err='Nicht angemeldet. Bitte erst im Stewards-Büro anmelden.';kalRender();return}
@@ -537,14 +538,16 @@ function pgDriver(id){if(!NAME[id])return`<section class="wrap"><div class="card
 /* ---------- Rennen (Vorschau und Ergebnis) ---------- */
 function openRace(key){const r=RK[key];if(!r)return;const t=TK(r.tk),d=rt(r),l=lapsOf(r),s=SE[r.sid],fut=!done(r),dist=distF(r);
  const aw=[['Pole',r.pole,r.poleTime],['Schnellste Runde',r.fl,r.flTime],['Fahrer des Tages',r.dotd],['Meiste Überholungen',r.ot],['Sauberster Fahrer',r.clean]].filter(x=>x[1]);
+ /* Driver of the Day wird per Abstimmung ermittelt: Ergebnis steht schon, in der Woche nach dem Rennen „Abstimmung läuft“ */
+ const dv=!fut&&!r.sp&&!r.dotd&&r.date&&Date.now()-new Date(r.date+'T12:00:00')<7*864e5;
  const sib=s.races.filter(x=>x.we===r.we&&x!==r);
  overlay('md',`<div class="rm-h" style="--img:url('${px(POOL[r.tk]?POOL[r.tk][0]:ALLP[hash(key)%ALLP.length])}')">${trk(r.tk,'rm-trk run',{cars:[{c:'#fff',r:4}]})}<div><span class="tag">${esc(s.name)} · Wochenende ${r.we} · ${rLabel(r)}</span><h2>${esc(r.sp?'Sprint '+gpS(r):r.name)}</h2><p>${dlong(d)} ${d.getFullYear()} · ${hh(d)} Uhr · ${esc(t.n[1]||r.track)}</p><div class="bdg">${badge(r)}</div>${fut&&d>Date.now()?cd(d.getTime(),'mid'):''}</div></div>
  <div class="rm-f">${[['Strecke',esc(t.n[0]||r.track)],['Länge',t.km?fN(t.km,3)+' km':'–'],['Kurven',t.ku||'–'],['DRS-Zonen',t.drs||'–'],['Runden',l||'–'],['Distanz',r.sp?'ca. 100 km':l&&TK(r.tk).rd?Math.round(l/TK(r.tk).rd*100)+' %':'–']].map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>
  ${fut?`<div class="rm-x"><div><h4>${ic('route')}Strategie</h4><p>${esc(t.st||'Folgt.')}</p></div><div><h4>${ic('bolt')}Überholen</h4><p>${esc(t.ub||'Folgt.')}</p></div><div><h4>${ic('drop')}Reifen</h4><p>Verschleiß: ${esc(t.rf||'–')}</p></div></div>
  <div class="rm-wx" id="rmwx" data-key="${key}"></div>
  <div class="rm-a"><button class="btn pri" data-act="ics" data-key="${key}">${ic('cal')}In den Kalender eintragen</button></div>`
- :`<div class="rm-r"><table class="tbl sm"><thead><tr><th>Pos</th><th>Fahrer</th><th>Zeit / Abstand</th><th>Beste Runde</th></tr></thead><tbody>${r.res.map(x=>`<tr data-href="#fahrer/${x[0]}" style="--tc:${tc(x[1]||dTeam(x[0]))}"><td class="pos"><b>${x[4]||x[2]}</b></td><td class="dn"><a href="#fahrer/${x[0]}">${av(x[0],'sm')}<span>${esc(nm(x[0]))}<small>${esc(tn(x[1]))}</small></span></a></td><td>${esc(x[4]?({DNS:'Nicht gestartet',DSQ:'Disqualifiziert'}[x[4]]||'Ausgefallen'):x[3]||(x[2]===1?'Sieger':''))}</td><td>${esc(x[5])}</td></tr>`).join('')}</tbody></table></div>
- ${aw.length?`<div class="aw">${aw.map(([k,id,tm])=>`<a href="#fahrer/${id}">${av(id,'sm')}<span><small>${k}</small>${esc(nm(id))}${tm?' · '+esc(tm):''}</span></a>`).join('')}</div>`:''}`}
+ :`<div class="rm-r"><table class="tbl sm"><thead><tr><th>Pos</th><th>Fahrer</th><th>Zeit / Abstand</th><th>Beste Runde</th></tr></thead><tbody>${r.res.map(x=>`<tr data-href="#fahrer/${x[0]}" style="--tc:${tc(x[1]||dTeam(x[0]))}"><td class="pos"><b>${x[4]||x[2]}</b></td><td class="dn"><a href="#fahrer/${x[0]}">${av(x[0],'sm')}<span>${esc(nm(x[0]))}${s.noTeams&&!x[1]?'':`<small>${esc(tn(x[1]))}</small>`}</span></a></td><td>${esc(x[4]?({DNS:'Nicht gestartet',DSQ:'Disqualifiziert'}[x[4]]||'Ausgefallen'):x[3]||(x[2]===1?'Sieger':''))}</td><td>${esc(x[5])}</td></tr>`).join('')}</tbody></table></div>
+ ${(aw.length||dv)?`<div class="aw">${aw.map(([k,id,tm])=>`<a href="#fahrer/${id}">${av(id,'sm')}<span><small>${k}</small>${esc(nm(id))}${tm?' · '+esc(tm):''}</span></a>`).join('')}${dv?'<a class="aw-v" aria-disabled="true"><span><small>Fahrer des Tages</small>Abstimmung läuft</span></a>':''}</div>`:''}`}
  ${sib.length?`<div class="rm-sib"><small>Am selben Wochenende</small>${sib.map(x=>`<a data-race="${x.key}">${esc(gp(x))}<span>${dd(rt(x))}</span></a>`).join('')}</div>`:''}`);
  if(fut&&(rt(r)-Date.now())<7*864e5)rmWx(r)}
 function rmWx(r){const t=TK(r.tk);if(t.lat==null)return;const el=$('#rmwx');if(!el)return;el.innerHTML='<p class="xmu">Wetter für den Rennstart wird geladen …</p>';
@@ -842,9 +845,9 @@ function cmd(){const items=[...[['start','Start','home'],['championship','Champi
 /* ---------- Willkommen und Datenschutzhinweis ---------- */
 function welcome(){let seen=false;try{seen=!!localStorage.getItem('gfl-hinweis')}catch(e){}if(seen||ST)return;const b=bstate();
  const o=D.createElement('div');o.className='gate';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','gate-h');
- o.innerHTML=`<div class="gate-box"><img src="logo.png" alt=""><h2 id="gate-h">Willkommen bei der GFL</h2><p>${b.me?'Schön, dass du wieder da bist, '+esc(b.me)+'.':'Fährst du in der German Formula League? Dann melde dich mit deinem Zugangscode an.'}</p>
+ o.innerHTML=`<div class="gate-box"><img src="site/img/logo.webp" alt=""><h2 id="gate-h">Willkommen bei der GFL</h2><p>${b.me?'Schön, dass du wieder da bist, '+esc(b.me)+'.':'Fährst du in der German Formula League? Dann melde dich mit deinem Zugangscode an.'}</p>
  <div class="gate-b">${b.me?'':`<a class="btn pri" href="${BER()}" data-gate="in">${ic('lock')}Als Fahrer anmelden</a>`}<button class="btn ${b.me?'pri':''}" data-gate="ok">${b.me?'Weiter':'Website ansehen'}</button></div>
- <p class="gate-n"><b>Datenschutz:</b> Wenn du unter 18 Jahre alt bist, nutze diese Seite bitte nur mit Erlaubnis deiner Eltern. Diese Seite verwendet keine Cookies, kein Tracking und keine Werbung. Beim Aufruf verarbeitet unser Hoster GitHub technisch notwendige Daten wie deine IP-Adresse. Mehr in der <a href="#datenschutz" data-gate="ok">Datenschutzerklärung</a> und im <a href="#impressum" data-gate="ok">Impressum</a>.</p></div>`;
+ <p class="gate-n"><b>Datenschutz:</b> Wenn du unter 18 Jahre alt bist, nutze diese Seite bitte nur mit Erlaubnis deiner Eltern. Diese Seite verwendet keine Cookies, kein Tracking und keine Werbung. Beim Aufruf verarbeiten unser Hoster GitHub und unser Datenbank-Dienst Supabase technisch notwendige Daten wie deine IP-Adresse. Mehr in der <a href="#datenschutz" data-gate="ok">Datenschutzerklärung</a> und im <a href="#impressum" data-gate="ok">Impressum</a>.</p></div>`;
  D.body.appendChild(o);requestAnimationFrame(()=>o.classList.add('in'));
  o.addEventListener('click',e=>{const g=e.target.closest('[data-gate]');if(!g)return;try{localStorage.setItem('gfl-hinweis',isoToday());if(g.dataset.gate==='ok'&&!b.me)localStorage.setItem('gfl-gast','1')}catch(x){}o.classList.remove('in');setTimeout(()=>o.remove(),250)})}
 

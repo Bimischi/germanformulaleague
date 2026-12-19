@@ -282,7 +282,7 @@ function kalender(n,art,r){let ids=STRK.slice();const m=ids.length;if(!m)return 
   else if(n<m){const mitte=ids.slice(1,-1);for(let i=mitte.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[mitte[i],mitte[j]]=[mitte[j],mitte[i]];}
     const wahl=new Set(mitte.slice(0,Math.max(0,n-2)));ids=ids.filter((id,i)=>i===0||(i===m-1&&n>1)||wahl.has(id));}
   return Array.from({length:n},(_,i)=>ids[i%ids.length]);}
-const trkFor=(nr,L)=>{const k=L&&L.kal;return k&&k.length?k[(nr-1)%k.length]:(ALT3[(nr-1)%ALT3.length]||'melbourne');},trkOrt=id=>C.TRKS&&C.TRKS[id]?C.TRKS[id].ort:'Melbourne';
+const trkFor=(nr,L)=>{const k=L&&L.kal;if(k&&k.length){const id=k[(nr-1)%k.length];return C.TRKS&&C.TRKS[id]?id:(STRK[(nr-1)%Math.max(1,STRK.length)]||'melbourne');}return ALT3[(nr-1)%ALT3.length]||'melbourne';},trkOrt=id=>C.TRKS&&C.TRKS[id]?C.TRKS[id].ort:'Melbourne';
 const LAV=STRK.reduce((s,id)=>s+((C.trkInfo&&C.trkInfo(id))||{len:5278}).len,0)/Math.max(1,STRK.length)/1000;
 function starten(){const L=CUR;if(!L||!istHost()||L.state==='fertig'||rennen())return;
   const trk=trkFor(L.res.length+1,L);if(C.wechsle&&trk!==C.TRK.id){C.wechsle(trk,{a:'kar',m:MODUS,liga:L.solo?'':L.code,code:L.code,go:1});return;}

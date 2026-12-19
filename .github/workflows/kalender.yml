@@ -1,6 +1,7 @@
 # GFL: übernimmt Kalender- und Stewards-Änderungen der Ligaleitung aus "Mein Bereich" in daten.json (19.12.2026).
-# Mesota, The_White_Epic und Max speichern auf der Website ohne GitHub-Login; die Änderung landet bei Supabase
-# und wird hier alle 5 Minuten abgeholt und mit dem aktuellen Stand zusammengeführt (siehe .github/kalender/).
+# Mesota, The_White_Epic und Max speichern auf der Website ohne GitHub-Login; die Änderung landet bei Supabase.
+# Die Website zeigt sie sofort an (site/abgleich.js). Dieser Ablauf schreibt sie fest in daten.json, wann immer GitHub
+# ihn startet (geplant alle 5 Minuten, GitHub verschiebt das oft), siehe .github/kalender/sync.mjs und site/kern.mjs.
 name: Kalender und Stewards aus Mein Bereich
 
 on:
@@ -10,7 +11,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
 
 concurrency:
   group: kalender-sync
@@ -28,8 +28,6 @@ jobs:
           node-version: 20
 
       - name: Änderungen holen und speichern
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "GFL Kalender"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -44,7 +42,6 @@ jobs:
             git add daten.json kalender-sync.json
             git commit -q -F "$RUNNER_TEMP/msg.txt"
             if git push -q origin HEAD:main; then
-              gh api -X POST "repos/${{ github.repository }}/pages/builds" > /dev/null || echo "Seiten-Neubau konnte nicht angestoßen werden."
               exit 0
             fi
             echo "Jemand hat gleichzeitig gespeichert, neuer Versuch."

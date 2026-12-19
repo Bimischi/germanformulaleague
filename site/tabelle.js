@@ -166,7 +166,9 @@ function wx(w){var x=WX[w];return x?'<svg class="wx" viewBox="0 0 24 24" role="i
   if(se==='sprint')return h+vSprint(s,r);
   if(!done(r))return h+`<div class="ct-empty">Noch nicht gefahren. Geplant für ${ESC(dLong(r))}${r.time?', '+ESC(r.time)+' Uhr':''}.</div>`;
   const order=raceOrder(r),win=order[0],hasTm=r.results.some(x=>x.tm),hasBl=r.results.some(x=>x.bl),hasIg=r.results.some(x=>x.ig);
-  const fact=(c,l,d,t)=>`<div class="ct-fact ${c}"><p>${l}</p><b>${d?ESC(dName(s,d)):'<span class="mu">nicht eingetragen</span>'}${t?` <small>${ESC(t)}</small>`:''}</b></div>`;
+  /* Driver of the Day wird per Abstimmung ermittelt: in der Woche nach dem Rennen steht „Abstimmung läuft“ statt „nicht eingetragen“ */
+  const vote=c=>c==='dotd'&&r.date&&Date.now()-new Date(r.date+'T12:00:00')<7*864e5;
+  const fact=(c,l,d,t)=>`<div class="ct-fact ${c}"><p>${l}</p><b>${d?ESC(dName(s,d)):`<span class="mu">${vote(c)?'Abstimmung läuft':'nicht eingetragen'}</span>`}${t?` <small>${ESC(t)}</small>`:''}</b></div>`;
   h+=`<section class="ct-facts">${fact('win','Sieger',win&&!win.s?win.d:null)}${fact('pole','Pole-Position',r.pole,r.poleTime)}${fact('fl','Schnellste Runde',r.fl,r.flTime)}${fact('dotd','Driver of the Day',r.dotd)}${fact('ot','Meiste Überholungen',r.ot)}${fact('clean','Sauberster Fahrer',r.clean)}</section>`;
   h+=`<div class="ct-w"><table class="ct-t ct-r"><thead><tr class="hd"><th>Pos</th><th>Fahrer</th><th>Team</th>${hasTm?'<th class="num">Zeit / Abstand</th>':''}${hasBl?'<th class="num">Beste Runde</th>':''}${hasIg?'<th>Ingame-Strafe</th>':''}${r.sprint?'<th class="num">Rennen</th><th class="num">Sprint</th><th class="num">Gesamt</th>':'<th class="num">Punkte</th>'}<th>Auszeichnungen</th></tr></thead><tbody>`;
   order.forEach(x=>{const t=team(s,x.t)||NOT,b=[];

@@ -2,12 +2,13 @@
 // 1. Kalender (Website, #kalender): Supabase-Funktion kalender_offen, nur Kalenderfelder.
 // 2. Stewards-Büro (Ergebnisse, Strafen, Rennen, Fahrer, Teams): Supabase-Funktion stewards_offen,
 //    Dreiwege-Zusammenführung mit dem aktuellen Stand, Impressum und Version bleiben unangetastet.
-// Läuft über den GitHub-Ablauf .github/workflows/kalender.yml alle 5 Minuten. Kein eigener Zugangsschlüssel nötig:
-// gelesen wird über öffentliche Supabase-Funktionen, gespeichert mit dem eingebauten GitHub-Token.
-// Merkt sich in kalender-sync.json, bis zu welcher Änderung schon alles übernommen ist.
+// Läuft über den GitHub-Ablauf .github/workflows/kalender.yml (alle 5 Minuten, wenn GitHub ihn startet). Kein eigener
+// Zugangsschlüssel nötig: gelesen wird über öffentliche Supabase-Funktionen, gespeichert mit dem eingebauten GitHub-Token.
+// Bis zu welcher Änderung alles übernommen ist, steht in daten.json (abgleich) und in kalender-sync.json.
+// Die Website selbst zeigt noch offene Änderungen schon vorher an (site/abgleich.js), dieser Ablauf schreibt sie nur fest.
 // Aufruf: node .github/kalender/sync.mjs <Datei für die Commit-Nachricht>
 import fs from 'node:fs';
-import { anwenden, anwendenStewards } from './kern.mjs';
+import { anwenden, anwendenStewards } from '../../site/kern.mjs';
 
 const SB = 'https://vrcofsvkwnauopitufbi.supabase.co';
 const KEY = 'sb_publishable_zoC5b-PDcL0FT6MnL7FMNw_kNTcREWl'; // öffentlicher Schlüssel, steht auch in site/site.js
@@ -16,6 +17,10 @@ const msgFile = process.argv[2] || 'kalender-msg.txt';
 
 let st = { last: 0, lastSt: 0 };
 try { st = Object.assign(st, JSON.parse(fs.readFileSync(SYNC, 'utf8'))); } catch { /* erster Lauf */ }
+try { // Zeiger in daten.json: der größere Stand gilt, damit nichts doppelt übernommen wird
+  const a = JSON.parse(fs.readFileSync('daten.json', 'utf8')).abgleich || {};
+  st.last = Math.max(Number(st.last) || 0, Number(a.k) || 0); st.lastSt = Math.max(Number(st.lastSt) || 0, Number(a.st) || 0);
+} catch { /* ohne Zeiger */ }
 
 async function holen(fn, seit) {
   const r = await fetch(SB + '/rest/v1/rpc/' + fn, {
@@ -51,6 +56,7 @@ if (stw.length) {
   if (res.n) teile.push('Daten aktualisiert über die Verwaltung (' + res.von.join(', ') + ')');
 }
 
+daten.abgleich = { k: st.last, st: st.lastSt };
 const neu = JSON.stringify(daten, null, 1) + '\n';
 if (neu !== vorher.replace(/\r\n/g, '\n')) fs.writeFileSync('daten.json', neu);
 fs.writeFileSync(SYNC, JSON.stringify({ last: st.last, lastSt: st.lastSt }) + '\n');

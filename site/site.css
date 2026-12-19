@@ -142,6 +142,7 @@ button.chip{transition:transform .15s}button.chip:hover{transform:translateY(-3p
 .rm-x{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:26px 34px}.rm-x h4{font-size:18px;text-transform:uppercase;margin-bottom:6px;color:var(--acc)}.rm-x p{color:var(--mu)}
 .rm-a{display:flex;gap:10px;flex-wrap:wrap;padding:0 34px 30px}.rm-r{padding:10px 24px;overflow-x:auto}
 .aw{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;padding:6px 34px 30px}.aw a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--s2);font-weight:600;font-size:14px}.aw small{display:block;font-weight:400;color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.aw a.aw-v{color:var(--mu);cursor:default;border:1px dashed rgba(255,255,255,.14);background:transparent}
 .mg-h{padding:60px 40px 34px;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.85)),var(--img) center/cover;color:#fff}.mg-h h2{font-size:46px;margin:10px 0;text-transform:uppercase}.mg-h p{font-size:18px;opacity:.85}
 .mg-b{padding:28px 40px 36px;max-width:760px}.mg-b .lead{font-size:18px;margin-bottom:22px}.mg-b article{padding:18px 0;border-top:1px solid var(--ln)}.mg-b h3{font-size:24px;margin:8px 0 6px}.mg-b p{color:var(--mu)}
 .mtag{display:inline-block;font:700 11px var(--fh);letter-spacing:.14em;padding:4px 8px;border-radius:6px;background:var(--acc);color:#fff}
