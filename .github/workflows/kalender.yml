@@ -1,0 +1,53 @@
+# GFL: übernimmt Kalender-Änderungen der Ligaleitung aus "Mein Bereich" in daten.json (19.12.2026).
+# Mesota, The_White_Epic und Max speichern auf der Website ohne GitHub-Login; die Änderung landet bei Supabase
+# und wird hier alle 5 Minuten abgeholt. Nur Kalenderfelder, Ergebnisse bleiben unangetastet.
+name: Kalender aus Mein Bereich
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: kalender-sync
+  cancel-in-progress: false
+
+jobs:
+  abgleich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Änderungen holen und speichern
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "GFL Kalender"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for versuch in 1 2 3; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            node .github/kalender/sync.mjs "$RUNNER_TEMP/msg.txt"
+            if git diff --quiet; then
+              echo "Nichts zu speichern."
+              exit 0
+            fi
+            git add daten.json kalender-sync.json
+            git commit -q -F "$RUNNER_TEMP/msg.txt"
+            if git push -q origin HEAD:main; then
+              gh api -X POST "repos/${{ github.repository }}/pages/builds" > /dev/null || echo "Seiten-Neubau konnte nicht angestoßen werden."
+              exit 0
+            fi
+            echo "Jemand hat gleichzeitig gespeichert, neuer Versuch."
+            sleep 5
+          done
+          exit 1

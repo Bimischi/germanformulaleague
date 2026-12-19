@@ -136,7 +136,7 @@ function model(DATA,BEW,MWJ,GER,ZEI){
 /* ---------- Start ---------- */
 function boot(){
  $('#app').innerHTML='<div class="boot"><img src="logo.png" alt=""><i></i><span>German Formula League</span></div>';
- const pend=(()=>{try{const q=JSON.parse(sessionStorage.getItem('gfl-dat-pending')||'null');if(q&&Date.now()-q.t<6*60e3)return JSON.parse(q.j);sessionStorage.removeItem('gfl-dat-pending')}catch(e){}return null})();
+ const pend=(()=>{try{const q=JSON.parse(sessionStorage.getItem('gfl-dat-pending')||'null');if(q&&Date.now()-q.t<(q.d||6*60e3))return JSON.parse(q.j);sessionStorage.removeItem('gfl-dat-pending')}catch(e){}return null})();
  Promise.all([pend?Promise.resolve(pend):J('daten.json'),J('bewertung.json').catch(()=>null),J('marktwerte.json').catch(()=>null),J('geruechte.json').catch(()=>null),J('zeitungen.json').catch(()=>null)])
  .then(a=>app(model(...a))).catch(e=>{console.error(e);$('#app').innerHTML=`<div class="boot err"><img src="logo.png" alt=""><h2>Die Ligadaten konnten nicht geladen werden</h2><p>Bitte lade die Seite in einem Moment neu.</p><button onclick="location.reload()">Neu laden</button></div>`})}
 
@@ -325,7 +325,7 @@ function pgKalender(){const ss=ORDER.slice().reverse();return head('Kalender','R
  `<section class="wrap"><div class="bar">${seg('ks',ss.map(s=>[s,esc(SE[s].name)]),KS.s)}<span class="bar-i" id="ks-i"></span>${kAdm()?`<button type="button" class="btn pri ka-go" data-ka-go>${ic('edit')}Kalender bearbeiten</button>`:''}</div><div id="kal"></div></section>`}
 function kalRender(){const el=$('#kal');if(!el)return;const gb=$('[data-ka-go]');if(gb)gb.style.display=KA.on?'none':'';if(KA.on){kaRender(el);return}const s=SE[KS.s],w={};s.races.forEach(r=>(w[r.we]=w[r.we]||[]).push(r));
  $('#ks-i').innerHTML=`${ic('flag')}${s.mains} Rennen${s.sprints?' · '+s.sprints+' Sprints':''} · ${Object.keys(w).length} Wochenenden${s.note?' · '+esc(s.note):''}${s.races.some(r=>!r.time&&!done(r))?' · Start jeweils 20:00 Uhr, wenn nicht anders angegeben':''}`;
- let ok='';try{ok=sessionStorage.getItem('gfl-kal-saved')||'';sessionStorage.removeItem('gfl-kal-saved')}catch(e){}
+ let ok='';try{ok=sessionStorage.getItem('gfl-kal-saved')||'';if(ok){KA.ok=ok;KA.okT=Date.now()}sessionStorage.removeItem('gfl-kal-saved')}catch(e){}if(!ok&&KA.ok&&Date.now()-KA.okT<20e3)ok=KA.ok;
  el.innerHTML=(ok?`<div class="ka-ok">${ic('check')}<div><b>Kalender gespeichert.</b><span>${esc(ok)}</span></div></div>`:'')+`<div class="kal">${Object.values(w).map(rs=>`<div class="wk ${rs.includes(NEXT)?'cur':''} ${rs.length>2?'w3':''}" style="--n:${rs.length}"><div class="wk-h"><b>Wochenende ${rs[0].we}</b><span>${esc(rs[0].wl||rs[0].dl)}</span>${rs.includes(NEXT)?'<em><i class="ld"></i>Jetzt</em>':rs.every(done)?'<em class="ok">Gefahren</em>':''}</div><div class="wk-g">${rs.map(r=>{const d=rt(r),wn=done(r)&&r.res[0];return`<a class="rc tilt ${r===NEXT?'nx':''} ${done(r)?'dn':''} ${r.sp?'is-sp':''}" data-race="${r.key}">${trk(r.tk,r===NEXT?'run':'',r===NEXT?{cars:[{c:'#fff',r:4}]}:{})}<div class="rc-t"><span class="rc-c">${esc(r.short)}<small>${r.sp?'Sprint':'R'+r.n}</small></span><h3>${esc(gp(r))}</h3><p>${esc(r.track)}</p><small>${WDL[d.getDay()]}, ${dd(d).slice(3)} · ${hh(d)} Uhr</small><div class="bdg">${badge(r)}</div>${wn&&!wn[4]?`<span class="win">${av(wn[0],'sm')}${esc(nm(wn[0]))}</span>`:r===NEXT?`<span class="nxt"><i class="ld"></i><b data-cdmini="${d.getTime()}"></b></span>`:''}</div></a>`}).join('')}</div></div>`).join('')}</div>`;fit(el);cars(el);tilt(el);tick()}
 
 /* ---------- Kalender bearbeiten: nur für Admins mit Stewards-Login (gfl-token), direkt im Kalender, ohne Overlays.
@@ -469,10 +469,13 @@ function kMerge(remote){const warn=[];KA.base.seasons.forEach(bs=>{const ds=KA.d
 const kProj=raw=>raw.seasons.map(s=>({id:s.id,races:s.races.map(r=>{const n={id:r.id};KF.forEach(f=>{if(r[f]!==undefined)n[f]=r[f]});if(r.sprint){n.sprint={};KSF.forEach(f=>{if(r.sprint[f]!==undefined)n.sprint[f]=r.sprint[f]})}return n})}));
 async function kSaveLL(){KA.busy=true;KA.err='';kalRender();
  try{const at=await sbTok();if(!at)throw new Error('Dein Login in Mein Bereich ist abgelaufen. Bitte Mein Bereich einmal öffnen, dann hier speichern.');
-  const r=await fetch(SB_URL+'/functions/v1/liga-kalender',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+at,'Content-Type':'application/json'},body:JSON.stringify({base:kProj(KA.base),draft:kProj(KA.draft)})}).catch(()=>null);
+  const r=await fetch(SB_URL+'/rest/v1/rpc/kalender_speichern',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+at,'Content-Type':'application/json'},body:JSON.stringify({p_base:kProj(KA.base),p_draft:kProj(KA.draft)})}).catch(()=>null);
   if(!r)throw new Error('Keine Verbindung zum Server. Bitte nochmal versuchen.');
-  const j=await r.json().catch(()=>null);if(!r.ok||!j||!j.ok)throw new Error(j&&j.error||'Speichern hat nicht geklappt ('+r.status+').');
-  try{if(j.j)sessionStorage.setItem('gfl-dat-pending',JSON.stringify({t:Date.now(),j:j.j}));sessionStorage.setItem('gfl-kal-saved',((j.warn||[]).length?j.warn.join(' ')+' ':'')+'Für alle Besucher ist die Änderung in etwa zwei bis fünf Minuten sichtbar.')}catch(_){}
+  const j=await r.json().catch(()=>null);
+  if(!r.ok)throw new Error(r.status===401?'Dein Login in Mein Bereich ist abgelaufen. Bitte Mein Bereich einmal öffnen, dann hier speichern.':(j&&j.message)||'Speichern hat nicht geklappt ('+r.status+').');
+  /* Sofort-Ansicht für dich: die Änderung auf die aktuellen Ligadaten legen, bis GitHub sie übernommen hat */
+  let warn=[],txt='';try{const remote=await (await fetch('daten.json?'+Date.now(),{cache:'no-store'})).json();warn=kMerge(remote);txt=JSON.stringify(remote,null,1)+'\n'}catch(_){}
+  try{if(txt)sessionStorage.setItem('gfl-dat-pending',JSON.stringify({t:Date.now(),d:25*60e3,j:txt}));sessionStorage.setItem('gfl-kal-saved',(warn.length?warn.join(' ')+' ':'')+'Für alle Besucher ist die Änderung in etwa 5 bis 20 Minuten sichtbar, bei dir schon jetzt.')}catch(_){}
   KA.on=false;KA.busy=false;location.reload()}
  catch(x){KA.busy=false;KA.err=x.message||'Speichern hat nicht geklappt.';kalRender()}}
 async function kSave(){if(KA.busy||!kDiff())return;const tok=kTok();if(!tok&&LL.n)return kSaveLL();if(!tok){KA.err='Nicht angemeldet. Bitte erst im Stewards-Büro anmelden.';kalRender();return}
