@@ -1,7 +1,7 @@
-# GFL: übernimmt Kalender-Änderungen der Ligaleitung aus "Mein Bereich" in daten.json (19.12.2026).
+# GFL: übernimmt Kalender- und Stewards-Änderungen der Ligaleitung aus "Mein Bereich" in daten.json (19.12.2026).
 # Mesota, The_White_Epic und Max speichern auf der Website ohne GitHub-Login; die Änderung landet bei Supabase
-# und wird hier alle 5 Minuten abgeholt. Nur Kalenderfelder, Ergebnisse bleiben unangetastet.
-name: Kalender aus Mein Bereich
+# und wird hier alle 5 Minuten abgeholt und mit dem aktuellen Stand zusammengeführt (siehe .github/kalender/).
+name: Kalender und Stewards aus Mein Bereich
 
 on:
   schedule:

@@ -1414,11 +1414,11 @@ function header(){
   if(ui.view==='verwaltung'){var ksid=ui.admSeason||'';
     return '<header class="sbt"><div class="sbt-in"><a class="sbt-brand" href="index.html#start" title="Zur Website"><img src="logo.png" width="38" height="38" alt=""><span><b>Stewards-Büro</b><small>German Formula League</small></span></a>'+
       '<nav class="sbt-nav" aria-label="Website"><a href="index.html#start">'+ico('house')+'<span>Website</span></a><a href="index.html#kalender'+(ksid?'/'+esc(ksid)+'/bearbeiten':'')+'">'+ico('calendar-days')+'<span>Kalender bearbeiten</span></a><a href="index.html#tabelle">'+ico('list-ordered')+'<span>Tabelle</span></a></nav>'+
-      (auth.token?'<div class="sbt-who"><i>'+ico('shield-check')+'</i><span><small>Angemeldet</small>'+esc(auth.user||'Admin')+'</span><button type="button" class="sbt-out" data-act="logout">Abmelden</button></div>':'')+'</div></header>';}
+      (canEdit()?'<div class="sbt-who"><i>'+ico('shield-check')+'</i><span><small>Angemeldet</small>'+esc(auth.user||auth.ll||'Admin')+'</span><button type="button" class="sbt-out" data-act="logout">Abmelden</button></div>':'')+'</div></header>';}
   var tabs=[['championship','Championship'],['tabelle','Tabelle'],['kalender','Kalender'],['wetter','Wetter'],['bewertung','Bewertung'],['strafen','Strafen'],['socials','Socials'],['verwaltung','Stewards-Büro']];
   /* Fahrer, Bewertung und Hall of Fame nur über die Kachel „Allgemeines“ auf der Startseite (Wunsch 07.12.) */
   /* Stewards-Büro (#verwaltung): eigener Tab, Login für Liga-Leitung und Stewards */
-  var dirty=isDirty()&&!!auth.token;
+  var dirty=isDirty()&&canEdit();
   return '<header class="top"><div class="top-in"><a class="brand" href="index.html#start" title="Zur neuen Startseite"><img class="emblem" src="logo.png" width="58" height="58" alt=""><span class="brand-name"><b>German Formula League</b><span>Standings</span></span></a><nav class="tabs" aria-label="Bereiche">'+
     tabs.map(function(t){return '<a href="#'+t[0]+'"'+(ui.view===t[0]||(t[0]==='bewertung'&&ui.view==='marktwerte')?' aria-current="page"':'')+'><span>'+ico(TICO[t[0]])+t[1]+'</span>'+(t[0]==='verwaltung'&&dirty?'<i class="dot" title="Unveröffentlichte Änderungen"></i>':'')+'</a>';}).join('')+
     '</nav>'+myArea()+'</div></header>';
@@ -1894,7 +1894,7 @@ function rateSub(on){return '<nav class="chips rsub" aria-label="Bewertung und M
 function viewMarktwerte(){
   var h=rateSub('m')+'<div class="sec-head"><div><h2>Marktwerte</h2><p class="meta">'+(MW?esc(MW.saison)+' · Stand: '+esc(MW.stand):'Wird geladen …')+'</p></div></div>';
   if(!MW) return h+emptyBox('Marktwerte werden geladen','Einen Moment bitte.');
-  var s=S(defaultSeason()),A=mwAssign(),owner=!!auth.token;
+  var s=S(defaultSeason()),A=mwAssign(),owner=canEdit();
   function tm(id){return (s&&team(s,id))||{color:'#4A505C'};}
   function nat(id){var d=s&&id?drv(s,id):null;return d&&d.nat?flag(d.nat)+' ':'';}
   function tname(id){var n='';MW.teams.forEach(function(t){if(t.id===id)n=t.name;});return n;}
@@ -2177,7 +2177,7 @@ function viewDatenschutz(){
     (gmail?'<p>Unser E-Mail-Postfach wird bei Google Gmail geführt (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Dabei kann es zu einer Übermittlung an die Google LLC in den USA kommen; Google ist nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO). Weitere Informationen: <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener">Datenschutzerklärung von Google</a>.</p>':'')+
     '<p>Für Nachrichten über Discord gilt zusätzlich die Datenschutzerklärung von Discord Inc. Die Daten werden gelöscht, sobald die Anfrage erledigt ist und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>';
   b+='<h3>10. Externe Links</h3><p>Links zu Discord, YouTube, Twitch, TikTok und anderen Diensten sind einfache Verweise; es werden keine Inhalte dieser Dienste eingebettet. Erst wenn Sie einen solchen Link anklicken, werden Daten an den jeweiligen Anbieter übertragen. Dann gilt dessen Datenschutzerklärung.</p>';
-  b+='<h3>11. „Mein Bereich“ (Spielgeld) und GFL-Server</h3><p>In „Mein Bereich“ können sich Ligafahrer mit einem Zugangscode der Liga-Leitung anmelden. Dafür legt die Seite eine anonyme Anmeldung ohne E-Mail und ohne Passwort bei unserem Datenbank-Dienstleister Supabase Inc. (970 Toa Payoh North #07-04, Singapur 318992) an; die Datenbank liegt in einem Rechenzentrum in Frankfurt am Main (EU). Gespeichert werden der Fahrername, eine zufällige Geräte-Kennung, der Spielstand (Spielgeld, Kontobewegungen, Aktien, Gold, gekaufte virtuelle Häuser, Autos, Uhren und Extras, Wetten, Casino-Jetons und Spielstatistiken des Glücksspiel-Bereichs, die Altersangabe im Glücksspiel-Bereich, also „18 Jahre oder älter“ oder „unter 18“ (nur die Auswahl und das Datum, kein Geburtsdatum), Zähler, wie oft welche Bereiche und Funktionen genutzt wurden, damit wir selten genutzte Funktionen erkennen und entfernen können) sowie Überweisungen zwischen Fahrern mit optionaler Nachricht. Die Liga-Leitung kann diese Spielstände und Zähler je Fahrer in einer geschützten Auswertung einsehen (wer angemeldet ist, was gekauft wurde, welche Bereiche genutzt werden). Die Auswertung liest die Daten direkt aus der Datenbank und gibt sie nur mit einem geheimen Schlüssel der Liga-Leitung heraus. Gehälter und Prämien im Spiel werden aus den öffentlichen Ligaergebnissen und Fahrerbewertungen berechnet. Häuser, Autos, Uhren, Extras und Goldbestand sind für andere Besucher sichtbar, Kontostand und Kontobewegungen nicht. Es handelt sich ausschließlich um Spielgeld ohne echten Wert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Nutzung des Angebots auf Wunsch des Fahrers). Supabase verarbeitet die Daten in unserem Auftrag auf Grundlage eines Auftragsverarbeitungsvertrags (Art. 28 DSGVO). Soweit Supabase oder dessen Unterauftragnehmer (zum Beispiel Amazon Web Services) im Einzelfall aus einem Land außerhalb der EU auf die Daten zugreifen, erfolgt das auf Grundlage der EU-Standardvertragsklauseln (Art. 46 Abs. 2 lit. c DSGVO) bzw. des EU-US Data Privacy Framework (Art. 45 DSGVO). Zusätzlich speichert Ihr Browser eine Kopie des Spielstands und die Anmeldedaten im lokalen Speicher (Einträge „gfl-bereich…“, „gfl-sb“ und für die Rennstrecke „gfl-tt…“ mit Einstellungen und Rundenzeiten); das ist für die Funktion erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Auf Wunsch löschen wir Ihren Spielstand vollständig.</p>';
+  b+='<h3>11. „Mein Bereich“ (Spielgeld) und GFL-Server</h3><p>In „Mein Bereich“ können sich Ligafahrer mit einem Zugangscode der Liga-Leitung anmelden. Dafür legt die Seite eine anonyme Anmeldung ohne E-Mail und ohne Passwort bei unserem Datenbank-Dienstleister Supabase Inc. (970 Toa Payoh North #07-04, Singapur 318992) an; die Datenbank liegt in einem Rechenzentrum in Frankfurt am Main (EU). Gespeichert werden der Fahrername, eine zufällige Geräte-Kennung, der Spielstand (Spielgeld, Kontobewegungen, Aktien, Gold, gekaufte virtuelle Häuser, Autos, Uhren und Extras, Wetten, Casino-Jetons und Spielstatistiken des Glücksspiel-Bereichs, die Altersangabe im Glücksspiel-Bereich, also „18 Jahre oder älter“ oder „unter 18“ (nur die Auswahl und das Datum, kein Geburtsdatum), Zähler, wie oft welche Bereiche und Funktionen genutzt wurden, damit wir selten genutzte Funktionen erkennen und entfernen können) sowie Überweisungen zwischen Fahrern mit optionaler Nachricht. Die Liga-Leitung kann diese Spielstände und Zähler je Fahrer in einer geschützten Auswertung einsehen (wer angemeldet ist, was gekauft wurde, welche Bereiche genutzt werden). Die Auswertung liest die Daten direkt aus der Datenbank und gibt sie nur mit einem geheimen Schlüssel der Liga-Leitung heraus. Gehälter und Prämien im Spiel werden aus den öffentlichen Ligaergebnissen und Fahrerbewertungen berechnet. Häuser, Autos, Uhren, Extras und Goldbestand sind für andere Besucher sichtbar, Kontostand und Kontobewegungen nicht. Es handelt sich ausschließlich um Spielgeld ohne echten Wert. Für angemeldete Fahrer fragen Website und Stewards-Büro bei Supabase nach, ob sie zur Liga-Leitung gehören. Ändert die Liga-Leitung über ihre Anmeldung in „Mein Bereich“ den Rennkalender oder im Stewards-Büro Ergebnisse, Strafen, Fahrer oder Teams, wird die Änderung mit dem Fahrernamen der ändernden Person bei Supabase abgelegt (Kalender höchstens 14 Tage, Stewards-Büro höchstens 30 Tage) und von einem automatischen Ablauf bei GitHub in die öffentlichen Ligadaten übernommen; der Fahrername steht im Änderungsverlauf. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Nutzung des Angebots auf Wunsch des Fahrers). Supabase verarbeitet die Daten in unserem Auftrag auf Grundlage eines Auftragsverarbeitungsvertrags (Art. 28 DSGVO). Soweit Supabase oder dessen Unterauftragnehmer (zum Beispiel Amazon Web Services) im Einzelfall aus einem Land außerhalb der EU auf die Daten zugreifen, erfolgt das auf Grundlage der EU-Standardvertragsklauseln (Art. 46 Abs. 2 lit. c DSGVO) bzw. des EU-US Data Privacy Framework (Art. 45 DSGVO). Zusätzlich speichert Ihr Browser eine Kopie des Spielstands und die Anmeldedaten im lokalen Speicher (Einträge „gfl-bereich…“, „gfl-sb“ und für die Rennstrecke „gfl-tt…“ mit Einstellungen und Rundenzeiten); das ist für die Funktion erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Auf Wunsch löschen wir Ihren Spielstand vollständig.</p>';
   b+='<h3>12. Wetterdaten und Wetterkarte (Open-Meteo, OpenStreetMap)</h3><p>Im Tab „Wetter“ und in der Rennvorschau zeigen wir die Wettervorhersage für die Rennstrecken. Die Daten ruft Ihr Browser erst beim Öffnen dieser Ansichten direkt beim Wetterdienst Open-Meteo (open-meteo.com) ab, einem Anbieter mit Sitz in der Schweiz. Dabei werden Ihre IP-Adresse, Datum und Uhrzeit sowie Browserangaben an Open-Meteo übermittelt; abgefragt werden nur die Koordinaten der Rennstrecken, keine Angaben zu Ihrem Standort. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist eine aktuelle Wetteranzeige für die Rennen. Für die Schweiz besteht ein Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO). Wenn Sie den Tab „Wetter“ und die Rennvorschau nicht öffnen, findet kein Abruf statt, weder bei Open-Meteo noch bei OpenStreetMap. Weitere Informationen: <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">Nutzungsbedingungen und Datenschutz von Open-Meteo</a>.<p>Die Wetterkarte zeigt Kartenkacheln vom Kartenserver der OpenStreetMap Foundation (tile.openstreetmap.org, Vereinigtes Königreich). Ihr Browser lädt diese Kacheln erst, wenn die Wetterkarte angezeigt wird; dabei werden Ihre IP-Adresse, Datum und Uhrzeit, Browserangaben sowie die Adresse unserer Seite (Referrer) an die OpenStreetMap Foundation übermittelt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist eine anschauliche Wetterkarte der Rennstrecken. Für das Vereinigte Königreich besteht ein Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO). Weitere Informationen: <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">Datenschutzerklärung der OpenStreetMap Foundation</a>.</p>';
   b+='<h3>13. Empfänger und Übermittlung in Drittländer</h3><p>Empfänger personenbezogener Daten sind nur die oben genannten technischen Dienstleister: GitHub (Hosting), Supabase (Datenbank für „Mein Bereich“, Frankfurt), Open-Meteo (Wetterdaten, Schweiz), OpenStreetMap Foundation (Kartenkacheln, Vereinigtes Königreich)'+(gmail?', Google (E-Mail)':'')+' sowie Discord, wenn Sie uns dort schreiben. Eine Übermittlung in die USA erfolgt nur an Anbieter, die nach dem EU-US Data Privacy Framework zertifiziert sind. Wir verkaufen keine Daten und geben sie nicht zu Werbezwecken weiter.</p>';
   b+='<h3>14. Speicherdauer</h3><p>Wir speichern personenbezogene Daten nur so lange, wie es für den jeweiligen Zweck nötig ist. Ergebnisse, Bewertungen und Strafen bleiben als Ligaarchiv erhalten, solange die Liga besteht oder bis ein Fahrer der Veröffentlichung wirksam widerspricht. Strafpunkte gelten nach dem Regelwerk saisonübergreifend. Wie lange GitHub die Server-Logfiles speichert, legt GitHub in seiner Datenschutzerklärung fest.</p>';
@@ -2275,7 +2275,7 @@ function sbSet(box,op,key){if(!box)return;box.classList.toggle('open',op);var b=
 function sbAllLabel(){var a=document.querySelector('.sb-all span');if(!a)return;var all=document.querySelectorAll('.sb-main>.panel.sb-acc'),c=document.querySelectorAll('.sb-main>.panel.sb-acc:not(.open)').length;a.textContent=c||!all.length?'Alle aufklappen':'Alle zuklappen';var bb=a.parentNode;if(bb)bb.classList.toggle('up',!c&&all.length>0);}
 function sbWrap(h){
   var jump=[];
-  h=h.replace(/<section class="panel( login)?"><h3>([^<]+)<\/h3>/g,function(m,lg,ti){var id='sb-'+ti.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-+$/,'');if(!lg&&auth.token)jump.push([id,ti]);
+  h=h.replace(/<section class="panel( login)?"><h3>([^<]+)<\/h3>/g,function(m,lg,ti){var id='sb-'+ti.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-+$/,'');if(!lg&&canEdit())jump.push([id,ti]);
     return '<section class="panel'+(lg||'')+'" id="'+id+'"><h3>'+(SB_SEC[ti]?ico(SB_SEC[ti]):'')+esc(ti)+'</h3>';});
   if(jump.length>2){var ix=h.search(/<section class="sc-board sb-stats/);if(ix>=0)return '<div class="sb">'+h.slice(0,ix)+'<div class="sb-grid"><aside class="sb-side"><nav class="sb-jump" aria-label="Bereiche im Stewards-Büro">'+sbNav(jump)+'</nav></aside><div class="sb-main">'+h.slice(ix)+'</div></div></div>';}
   return '<div class="sb">'+h+'</div>';
@@ -2285,12 +2285,13 @@ function sbWrap(h){
 function llHint(){
   var me='',ll=null;try{me=JSON.parse(localStorage.getItem('gfl-bereich-me')||'null')||'';ll=JSON.parse(sessionStorage.getItem('gfl-ll')||'null');}catch(e){}
   var isLL=!!(me&&ll&&ll.n&&ll.me===me&&ll.t>Date.now()-30*60e3);
-  var txt=isLL?'Du bist in Mein Bereich als <strong>'+esc(me)+'</strong> angemeldet und gehörst zur Ligaleitung. Termine, Uhrzeiten und Strecken änderst du direkt im Kalender der Website. Einen GitHub-Schlüssel brauchst du dafür nicht.':
-    me?'Du bist in Mein Bereich als <strong>'+esc(me)+'</strong> angemeldet. Die Ligaleitung (Mesota, The_White_Epic, Max) ändert Termine, Uhrzeiten und Strecken direkt im Kalender der Website, ohne GitHub-Schlüssel.':
-    'Mesota, The_White_Epic und Max brauchen hier keinen Schlüssel: In <strong>Mein Bereich</strong> mit dem eigenen Zugangscode anmelden, dann im Kalender der Website auf <strong>Kalender bearbeiten</strong> klicken. Der Zugangscode gehört nicht in das Feld unten.';
+  if(ui.llBusy)return '<section class="panel login ll-hint"><h3>Ligaleitung ohne GitHub</h3><p>Prüfe deinen Login aus Mein Bereich …</p></section>';
+  var txt=isLL?'Du bist in Mein Bereich als <strong>'+esc(me)+'</strong> angemeldet und gehörst zur Ligaleitung. Lade die Seite neu, dann bist du hier ohne GitHub-Schlüssel angemeldet.':
+    me?'Du bist in Mein Bereich als <strong>'+esc(me)+'</strong> angemeldet. Ohne GitHub-Schlüssel kann hier nur die Ligaleitung (Mesota, The_White_Epic, Max) speichern.':
+    'Mesota, The_White_Epic und Max brauchen hier keinen Schlüssel: In <strong>Mein Bereich</strong> mit dem eigenen Zugangscode anmelden und danach das Stewards-Büro noch einmal öffnen. Ihr seid dann automatisch angemeldet. Der Zugangscode gehört nicht in das Feld unten.';
   return '<section class="panel login ll-hint"><h3>Ligaleitung ohne GitHub</h3><p>'+txt+'</p><div class="acts">'+
     (me?'':'<a class="btn primary" href="bereich.html">'+ico('users')+'In Mein Bereich anmelden</a>')+
-    '<a class="btn'+(me?' primary':'')+'" href="index.html#kalender">'+ico('calendar-days')+(isLL?'Kalender bearbeiten':'Zum Kalender')+'</a></div></section>';
+    (isLL?'<button class="btn primary" type="button" onclick="location.reload()">'+ico('shield-check')+'Neu laden</button>':'')+'<a class="btn" href="index.html#kalender">'+ico('calendar-days')+'Zum Kalender</a></div></section>';
 }
 function viewLogin(){
   return sbHero('Hier tragen Liga-Leitung und Stewards Ergebnisse, Strafen, Rennen, Fahrer und Teams ein. Gespeichert wird direkt im GitHub-Projekt der Seite, danach sehen es alle.','')+
@@ -2392,7 +2393,7 @@ function usageDetail(d){var u=d.use||{},t=u.t||{},a=u.a||{},g=u.g;
   return h+'</div>';}
 
 function viewAdmin(){
-  if(!auth.token) return viewLogin();
+  if(!canEdit()) return viewLogin();
   var h=sbHero('Hier tragt ihr Ergebnisse, Strafen, Fahrer und Teams ein. Änderungen sind erst ein Entwurf. Mit „Speichern &amp; veröffentlichen“ sehen sie alle nach etwa einer Minute. Termine, Strecken, Sprints und 100-%-Rennen ändert ihr direkt im Kalender der Website.',
     '<div class="sb-cta"><a class="btn primary" href="index.html#kalender'+(S(ui.admSeason)?'/'+esc(ui.admSeason)+'/bearbeiten':'')+'">'+ico('calendar-days')+'Kalender bearbeiten</a></div>');
   if(ui.stash) h+='<p class="banner info">Es gibt einen nicht veröffentlichten Entwurf aus deiner letzten Sitzung. <button class="btn small primary" data-act="restore">Entwurf wiederherstellen</button><button class="btn small" data-act="dropStash">Verwerfen</button></p>';
@@ -2839,7 +2840,7 @@ var NAV={editRace:1,closeRace:1,champ:1,season:1,cat:1,race:1,sess:1,rec:1,admSe
    Die Owner melden sich mit einem eigenen GitHub-Zugangsschlüssel an. Der Schlüssel bleibt in ihrem Browser;
    gespeichert wird daten.json direkt im Projekt über die GitHub-API. */
 var REPO='Bimischi/germanformulaleague',GH='https://api.github.com/repos/'+REPO;
-var auth={token:'',user:'',sha:''};
+var auth={token:'',user:'',sha:'',ll:''};
 function ghFetch(url,opts){
   opts=opts||{};
   var h={'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
@@ -2853,6 +2854,71 @@ function b64dec(s){var bin=atob(String(s).replace(/\s/g,'')),b=new Uint8Array(bi
 function forgetToken(){try{localStorage.removeItem('gfl-token');sessionStorage.removeItem('gfl-token');}catch(e){}}
 function storeToken(t,remember){forgetToken();try{(remember?localStorage:sessionStorage).setItem('gfl-token',t);}catch(e){}}
 function storedToken(){try{return localStorage.getItem('gfl-token')||sessionStorage.getItem('gfl-token')||'';}catch(e){return '';}}
+/* ---------- Ligaleitung über Mein Bereich, ohne GitHub-Schlüssel (19.12.2026) ----------
+   Mesota, The_White_Epic und Max (Supabase-Tabelle liga_admins) melden sich in Mein Bereich mit ihrem Zugangscode an.
+   Hier wird das über die Supabase-Funktion ist_ligaleitung geprüft. Speichern legt den geladenen und den bearbeiteten
+   Stand bei Supabase ab (stewards_speichern); der GitHub-Ablauf .github/workflows/kalender.yml übernimmt das alle
+   5 Minuten in daten.json und führt es mit Änderungen anderer zusammen. */
+var SB_URL='https://vrcofsvkwnauopitufbi.supabase.co',SB_KEY='sb_publishable_zoC5b-PDcL0FT6MnL7FMNw_kNTcREWl';
+function canEdit(){return !!(auth.token||auth.ll);}
+function bereichMe(){try{return JSON.parse(localStorage.getItem('gfl-bereich-me')||'null')||'';}catch(e){return '';}}
+function sbTok(){
+  var s=null;try{s=JSON.parse(localStorage.getItem('gfl-sb')||'null');}catch(e){}
+  if(!s||!s.at)return Promise.resolve('');
+  if(s.exp>Date.now()+60e3)return Promise.resolve(s.at);
+  if(!s.rt)return Promise.resolve('');
+  return fetch(SB_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.rt})})
+    .then(function(r){return r.ok?r.json():null;}).then(function(j){if(!j||!j.access_token)return '';var n={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1e3};try{localStorage.setItem('gfl-sb',JSON.stringify(n));}catch(e){}return n.at;})
+    .catch(function(){return '';});
+}
+function llLogin(){
+  var me=bereichMe();if(!me||auth.token)return;
+  try{if(sessionStorage.getItem('gfl-st-ll-aus'))return;}catch(e){}
+  ui.llBusy=true;if(ui.view==='verwaltung')render();
+  sbTok().then(function(at){
+    if(!at)return '';
+    return fetch(SB_URL+'/rest/v1/rpc/ist_ligaleitung',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+at,'Content-Type':'application/json'},body:'{}'})
+      .then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});
+  }).then(function(n){
+    if(typeof n!=='string'||!n||auth.token){ui.llBusy=false;if(ui.view==='verwaltung')render();return;}
+    try{sessionStorage.setItem('gfl-ll',JSON.stringify({me:me,n:n,t:Date.now()}));}catch(e){}
+    /* möglichst frischer Stand direkt von GitHub (ohne Schlüssel lesbar), sonst der Stand der Seite */
+    return ghFetch(GH+'/contents/daten.json?ref=main').then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(j){
+      var d=null;try{if(j&&j.content)d=JSON.parse(b64dec(j.content));}catch(e){}
+      if(!d||!Array.isArray(d.seasons))d=DATA;
+      /* eigene Speicherung, die GitHub noch nicht übernommen hat */
+      try{var q=JSON.parse(localStorage.getItem('gfl-st-pending')||'null');
+        if(q&&q.me===n&&Date.now()-q.t<30*60e3)d=JSON.parse(q.j);else localStorage.removeItem('gfl-st-pending');}catch(e){}
+      var keep=isDirty()?draft:null;DATA=d;draft=keep||clone(DATA);
+      auth.ll=n;ui.llBusy=false;checkStash();openPendingRace();
+      if(!S(ui.season))ui.season=defaultSeason();
+      if(!S(ui.admSeason))ui.admSeason=ui.season;
+      render();
+    });
+  });
+}
+function saveLL(){
+  ui.busy=true;ui.msg='Wird gespeichert …';updateSavebar();keepMoney(DATA);
+  var base=JSON.stringify(DATA,null,1)+'\n',dr=JSON.stringify(draft,null,1)+'\n';
+  sbTok().then(function(at){
+    if(!at)throw new Error('auth');
+    return fetch(SB_URL+'/rest/v1/rpc/stewards_speichern',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+at,'Content-Type':'application/json'},body:JSON.stringify({p_base:base,p_draft:dr})});
+  }).then(function(r){
+    if(r.status===401)throw new Error('auth');
+    if(r.status===404)throw new Error('Speichern ohne GitHub ist noch nicht eingerichtet (Supabase-Funktion fehlt).');
+    return r.json().catch(function(){return null;}).then(function(j){if(!r.ok)throw new Error((j&&j.message)||'fail');});
+  }).then(function(){
+    DATA=clone(draft);saveStash();
+    try{localStorage.setItem('gfl-st-pending',JSON.stringify({t:Date.now(),me:auth.ll,j:dr}));sessionStorage.setItem('gfl-dat-pending',JSON.stringify({t:Date.now(),d:25*60e3,j:dr}));}catch(e){}
+    ui.busy=false;ui.conflict=false;
+    ui.msg='Gespeichert. Für alle Besucher ist es in etwa 5 bis 20 Minuten sichtbar, hier und auf der Website in diesem Fenster schon jetzt.';render();
+  }).catch(function(e){
+    ui.busy=false;var m=e&&e.message;
+    ui.msg=m==='auth'?'Dein Login in Mein Bereich ist abgelaufen. Öffne Mein Bereich einmal und speichere dann hier noch einmal. Deine Änderungen bleiben in diesem Browser erhalten.':
+      (m&&m!=='fail'&&m!=='Failed to fetch')?m+' Deine Änderungen bleiben in diesem Browser erhalten.':'Speichern hat nicht geklappt. Versuche es gleich noch einmal. Deine Änderungen bleiben in diesem Browser erhalten.';
+    updateSavebar();
+  });
+}
 function loadRemote(){
   return ghFetch(GH+'/contents/daten.json?ref=main').then(function(r){if(!r.ok)throw new Error('load');return r.json();}).then(function(j){
     var d=JSON.parse(b64dec(j.content));
@@ -2864,7 +2930,7 @@ function loadRemote(){
 function login(token,remember,silent){
   token=String(token||'').trim();
   if(!token){ui.loginMsg='Bitte füge deinen Zugangsschlüssel ein.';render();return;}
-  if(!/^(ghp_|github_pat_|gho_|ghu_|ghs_|ghr_)/.test(token)){if(silent){forgetToken();render();return;}ui.loginMsg='Das ist kein GitHub-Schlüssel. Ein Zugangscode aus Mein Bereich gilt hier nicht. Melde dich damit in Mein Bereich an, als Ligaleitung bearbeitest du danach den Kalender direkt auf der Website (Kasten oben).';render();return;}
+  if(!/^(ghp_|github_pat_|gho_|ghu_|ghs_|ghr_)/.test(token)){if(silent){forgetToken();render();return;}ui.loginMsg='Das ist kein GitHub-Schlüssel. Ein Zugangscode aus Mein Bereich gehört nicht in dieses Feld. Melde dich damit in Mein Bereich an und öffne danach das Stewards-Büro noch einmal (Kasten oben).';render();return;}
   ui.busy=true;ui.loginMsg=silent?'':'Prüfe den Schlüssel …';if(!silent)render();
   auth.token=token;
   ghFetch(GH).then(function(r){
@@ -2878,7 +2944,7 @@ function login(token,remember,silent){
     if(!repo.permissions||!repo.permissions.push)throw new Error('perm');
     return ghFetch('https://api.github.com/user').then(function(r){return r.ok?r.json():{};}).then(function(u){auth.user=u.login||'';});
   }).then(loadRemote).then(function(){
-    storeToken(token,remember);ui.busy=false;ui.loginMsg='';checkStash();openPendingRace();
+    storeToken(token,remember);auth.ll='';ui.busy=false;ui.loginMsg='';checkStash();openPendingRace();
     if(!S(ui.season))ui.season=defaultSeason();
     if(!S(ui.admSeason))ui.admSeason=ui.season;
     render();
@@ -2894,11 +2960,12 @@ function login(token,remember,silent){
     render();
   });
 }
-function logout(){auth.token='';auth.user='';auth.sha='';forgetToken();ui.msg='';ui.conflict=false;draft=clone(DATA);go('tabelle');}
+function logout(){if(auth.ll&&!auth.token){try{sessionStorage.setItem('gfl-st-ll-aus','1');}catch(e){}}auth.ll='';auth.token='';auth.user='';auth.sha='';forgetToken();ui.msg='';ui.conflict=false;draft=clone(DATA);go('tabelle');}
 /* Geld-Einstellungen, die ein älterer Entwurf noch nicht kennt, aus dem neuesten Stand übernehmen statt sie zu löschen */
 function keepMoney(remote){((remote&&remote.seasons)||[]).forEach(function(rs){var ds=S(rs.id);if(!ds)return;['noTeams','noSalary','ptMoney','wdcMoney'].forEach(function(k){if(rs[k]!=null&&ds[k]==null)ds[k]=rs[k];});});}
 function saveRemote(force){
-  if(ui.busy||!auth.token)return;
+  if(ui.busy||!canEdit())return;
+  if(!auth.token)return saveLL();
   ui.busy=true;ui.msg='Wird gespeichert …';updateSavebar();
   var pre=force?ghFetch(GH+'/contents/daten.json?ref=main').then(function(r){if(!r.ok)throw new Error('fail');return r.json();}).then(function(j){auth.sha=j.sha;keepMoney(JSON.parse(b64dec(j.content)));}):Promise.resolve(keepMoney(DATA));
   pre.then(function(){
@@ -2942,7 +3009,7 @@ function download(){
 }
 function updateSavebar(){
   var slot=document.getElementById('savebar-slot');if(!slot)return;
-  var dirty=isDirty()&&!!auth.token;
+  var dirty=isDirty()&&canEdit();
   if(!dirty&&!ui.msg){slot.innerHTML='';return;}
   var acts;
   if(ui.conflict&&auth.token) acts='<button class="btn small" data-act="reloadRemote">Neuesten Stand laden</button><button class="btn primary" data-act="saveForce"'+(ui.busy?' disabled':'')+'>Meine Version speichern</button>';
@@ -2955,7 +3022,7 @@ function updateSavebar(){
 /* ---------- Rendern ---------- */
 function footer(){
   var s=S(ui.season);
-  return '<footer class="foot"><div class="foot-in"><span>German Formula League · <a href="#verwaltung">'+(auth.token?'Stewards-Büro'+(auth.user?' ('+esc(auth.user)+')':''):'Stewards-Büro')+'</a> · <a href="#unterstuetzen">Liga unterstützen</a> · <a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a>'+footSocials()+'</span>'+(s?'<span>Punkte '+esc(s.name)+': '+esc(pointsText(s))+'</span>':'')+'</div></footer>';
+  return '<footer class="foot"><div class="foot-in"><span>German Formula League · <a href="#verwaltung">'+(canEdit()?'Stewards-Büro'+((auth.user||auth.ll)?' ('+esc(auth.user||auth.ll)+')':''):'Stewards-Büro')+'</a> · <a href="#unterstuetzen">Liga unterstützen</a> · <a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a>'+footSocials()+'</span>'+(s?'<span>Punkte '+esc(s.name)+': '+esc(pointsText(s))+'</span>':'')+'</div></footer>';
 }
 /* ---------- Startseite: 4 große Felder (Championship, News, Fahrer, Mein Bereich) + Verwaltung für die Liga-Leitung ---------- */
 function stCd(t){var d=Math.max(0,t-Date.now()),p=function(n){return (n<10?'0':'')+n;};return '<div><b>'+p(Math.floor(d/864e5))+'</b><small>Tage</small></div><div><b>'+p(Math.floor(d/36e5)%24)+'</b><small>Std</small></div><div><b>'+p(Math.floor(d/6e4)%60)+'</b><small>Min</small></div>';}
@@ -2992,7 +3059,7 @@ function viewStart(){
   h=h.replace(/<div class="st-grid( st-g3)?">/,function(m){return wdcBanner()+roadmapBanner()+board+m;});
   if(!guest)h+=tile('t-me','bereich.html','Konto · Börse · Trophäen · Villen','Mein Bereich',me?esc(me)+(cash!=null?' · Konto € '+Math.round(cash).toLocaleString('de-DE'):''):'Mit deinem Zugangscode anmelden und loslegen','bereich-img/h_dub_ext.webp');
   h+='</div>';
-  h+='<a class="st-admin" href="#verwaltung">'+ico('shield-check')+'<b>Stewards-Büro</b><span>'+(auth.token?'Ergebnisse, Fahrer, Strafen und Marktwert-Teams pflegen':'Für Liga-Leitung und Stewards · Anmeldung mit Zugangsschlüssel')+'</span><span class="st-go">›</span></a>';
+  h+='<a class="st-admin" href="#verwaltung">'+ico('shield-check')+'<b>Stewards-Büro</b><span>'+(canEdit()?'Ergebnisse, Fahrer, Strafen und Marktwert-Teams pflegen':'Für Liga-Leitung und Stewards · Anmeldung mit Zugangsschlüssel')+'</span><span class="st-go">›</span></a>';
   if(guest)h+='<p class="st-login"><a href="bereich.html">Als Fahrer anmelden</a></p>';
   return h;
 }
@@ -3317,6 +3384,7 @@ function load(){
     fetch("bewertung.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(b){if(b&&b.fahrer){RATE=b;if(ui.view!=="verwaltung")render();}}).catch(function(){});
     var tok=storedToken();
     if(tok){var remember=false;try{remember=!!localStorage.getItem('gfl-token');}catch(e){}login(tok,remember,true);}
+    else llLogin();
   }).catch(function(){
     document.getElementById('app').innerHTML='<p class="loading">Die Ergebnisse konnten nicht geladen werden. Lade die Seite bitte neu.</p>';
   });
