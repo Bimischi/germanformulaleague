@@ -967,7 +967,7 @@ header.top{background:#0a0b0e;border-bottom:3px solid var(--red)}
 .u-det-in p{margin:4px 0}.u-det-in ul{margin:4px 0 0 18px;padding:0;font-size:13px}
 .rsub{display:flex;gap:8px;margin:0 0 14px}.rsub .chip:not([aria-pressed="true"]){color:var(--fg)}.rsub .chip{text-decoration:none;display:inline-flex;align-items:center;gap:7px;font-size:15px;padding:8px 16px}.rsub .chip svg{width:16px;height:16px}
 </style>
-<link rel="stylesheet" href="site/stewards.css?v=20261218f">
+<link rel="stylesheet" href="site/stewards.css?v=20261219a">
 </head>
 <body>
 <div id="ticker"></div>
@@ -2224,11 +2224,59 @@ function sbStats(s){
     c('flag','Ergebnisse',dn+' / '+rs.length,nS?'Rennen und Sprints eingetragen':'Rennen eingetragen')+c('users','Fahrer',String(act),'aktiv in '+esc(s.name))+c('gavel','Strafen',String(pen),'in '+esc(s.name))+'</section>';
 }
 var SB_SEC={'Ergebnisse eintragen':'list-ordered','Zeiten':'timer','Saison':'calendar-days','Teams':'flag','Fahrer':'users','Strafen':'gavel','Rennen und Ergebnisse':'list-ordered','Impressum':'newspaper','Sicherung':'lock','So bekommst du einen Schlüssel':'list-ordered','Anmelden':'lock'};
+/* Stewards-Büro aufräumen (19.12.2026): Bereiche zum Aufklappen, Seitenleiste in Gruppen, Zustand bleibt in der Sitzung */
+var SB_GRP=[['Rennbetrieb',['Ergebnisse eintragen','Strafen']],['Liga',['Fahrer','Teams','Saison']],['Website',['Impressum','Sicherung']]];
+var SB_DEF={'sb-ergebnisse-eintragen':1};
+var SBO=(function(){try{return JSON.parse(sessionStorage.getItem('gfl-sb-open')||'null')||{};}catch(e){return {};}})();
+function sbIsOpen(k,def){return SBO[k]!=null?!!SBO[k]:!!def;}
+function sbSaveOpen(){try{sessionStorage.setItem('gfl-sb-open',JSON.stringify(SBO));}catch(e){}}
+function sbNav(jump){
+  var seen={},h='',first=true;
+  var btn=function(j){var b='<button type="button" data-act="sbJump" data-id="'+j[0]+'"'+(first?' class="on"':'')+'>'+(SB_SEC[j[1]]?ico(SB_SEC[j[1]]):'')+esc(j[1])+'</button>';first=false;seen[j[0]]=1;return b;};
+  SB_GRP.forEach(function(g){var it=jump.filter(function(j){return g[1].indexOf(j[1])>=0;});if(it.length)h+='<span class="sb-jl">'+esc(g[0])+'</span>'+it.map(btn).join('');});
+  var rest=jump.filter(function(j){return !seen[j[0]];});if(rest.length)h+='<span class="sb-jl">Weiteres</span>'+rest.map(btn).join('');
+  return h+'<button type="button" class="sb-all" data-act="sbAll">'+ico('chevron-right')+'<span>Alle aufklappen</span></button>';
+}
+function sbSum(id,s){
+  if(!s)return '';
+  if(id==='sb-ergebnisse-eintragen'){var rs=calItems(s);return rs.filter(itemDone).length+' von '+rs.length+' eingetragen';}
+  if(id==='sb-strafen'){var n=(s.penalties||[]).length;return n?n+(n===1?' Vorfall':' Vorfälle')+' in '+s.name:'Keine Vorfälle in '+s.name;}
+  if(id==='sb-fahrer'){var a=s.drivers.filter(function(d){return d.active!==false;}).length;return a+' aktiv · '+s.drivers.length+' gesamt';}
+  if(id==='sb-teams')return s.noTeams?'Ohne Teams':s.teams.length+' Teams';
+  if(id==='sb-saison')return s.name+' · Punkte '+s.points.slice(0,3).join('-')+' …';
+  if(id==='sb-impressum')return 'Angaben für Impressum und Datenschutz';
+  if(id==='sb-sicherung')return 'Daten als JSON sichern';
+  return '';
+}
+function sbBody(kids){var ab=document.createElement('div'),ai=document.createElement('div'),ac=document.createElement('div');ab.className='sb-ab';ai.className='sb-ai';ac.className='sb-ac';ab.appendChild(ai);ai.appendChild(ac);kids.forEach(function(n){ac.appendChild(n);});return ab;}
+function sbAcc(){
+  var m=document.querySelector('.sb-main');if(!m||ui.admRace||ui.admUsage)return;
+  var s=S(ui.admSeason);
+  Array.prototype.forEach.call(m.querySelectorAll(':scope>.panel[id]'),function(p){
+    var h3=p.querySelector(':scope>h3');if(!h3||p.classList.contains('login'))return;
+    var id=p.id,op=sbIsOpen(id,SB_DEF[id]),sum=sbSum(id,s),kids=[],n=h3.nextSibling;
+    while(n){kids.push(n);n=n.nextSibling;}
+    var b=document.createElement('button');b.type='button';b.className='sb-ah';b.setAttribute('data-act','sbToggle');b.setAttribute('data-id',id);b.setAttribute('aria-expanded',op?'true':'false');
+    b.innerHTML='<span class="sb-at">'+h3.innerHTML+'</span>'+(sum?'<small class="sb-as">'+esc(sum)+'</small>':'')+'<i class="sb-chev">'+ico('chevron-right')+'</i>';
+    h3.innerHTML='';h3.appendChild(b);var body=sbBody(kids);p.appendChild(body);p.classList.add('sb-acc');if(op)p.classList.add('open');
+    /* Unterbereiche wie Strafenkatalog: eigene Klappe, der Katalog startet zu */
+    Array.prototype.forEach.call(body.querySelectorAll('.sb-ac>h4.pen-sub'),function(h4){
+      var t=h4.textContent,key=id+':'+t.toLowerCase().replace(/\(.*\)/,'').replace(/[^a-zäöü]+/g,'-').replace(/^-|-$/g,''),so=sbIsOpen(key,!/katalog/i.test(t)),sk=[],x=h4.nextSibling;
+      while(x&&!(x.nodeType===1&&x.matches('h4.pen-sub'))){sk.push(x);x=x.nextSibling;}
+      var w=document.createElement('div');w.className='sb-sub'+(so?' open':'');h4.parentNode.insertBefore(w,h4);
+      var sb=document.createElement('button');sb.type='button';sb.className='sb-sh';sb.setAttribute('data-act','sbToggle');sb.setAttribute('data-id',key);sb.setAttribute('aria-expanded',so?'true':'false');
+      sb.innerHTML='<span>'+esc(t)+'</span><i class="sb-chev">'+ico('chevron-right')+'</i>';h4.textContent='';h4.appendChild(sb);w.appendChild(h4);w.appendChild(sbBody(sk));
+    });
+  });
+  sbAllLabel();
+}
+function sbSet(box,op,key){if(!box)return;box.classList.toggle('open',op);var b=box.querySelector(':scope>h3>.sb-ah,:scope>h4>.sb-sh');if(b)b.setAttribute('aria-expanded',op?'true':'false');SBO[key||box.id]=op?1:0;sbSaveOpen();sbAllLabel();}
+function sbAllLabel(){var a=document.querySelector('.sb-all span');if(!a)return;var all=document.querySelectorAll('.sb-main>.panel.sb-acc'),c=document.querySelectorAll('.sb-main>.panel.sb-acc:not(.open)').length;a.textContent=c||!all.length?'Alle aufklappen':'Alle zuklappen';var bb=a.parentNode;if(bb)bb.classList.toggle('up',!c&&all.length>0);}
 function sbWrap(h){
   var jump=[];
   h=h.replace(/<section class="panel( login)?"><h3>([^<]+)<\/h3>/g,function(m,lg,ti){var id='sb-'+ti.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-+$/,'');if(!lg&&auth.token)jump.push([id,ti]);
     return '<section class="panel'+(lg||'')+'" id="'+id+'"><h3>'+(SB_SEC[ti]?ico(SB_SEC[ti]):'')+esc(ti)+'</h3>';});
-  if(jump.length>2){var ix=h.search(/<section class="sc-board sb-stats/);if(ix>=0)return '<div class="sb">'+h.slice(0,ix)+'<div class="sb-grid"><aside class="sb-side"><nav class="sb-jump" aria-label="Bereiche im Stewards-Büro">'+jump.map(function(j,n){return '<button type="button" data-act="sbJump" data-id="'+j[0]+'"'+(n?'':' class="on"')+'>'+(SB_SEC[j[1]]?ico(SB_SEC[j[1]]):'')+esc(j[1])+'</button>';}).join('')+'</nav></aside><div class="sb-main">'+h.slice(ix)+'</div></div></div>';}
+  if(jump.length>2){var ix=h.search(/<section class="sc-board sb-stats/);if(ix>=0)return '<div class="sb">'+h.slice(0,ix)+'<div class="sb-grid"><aside class="sb-side"><nav class="sb-jump" aria-label="Bereiche im Stewards-Büro">'+sbNav(jump)+'</nav></aside><div class="sb-main">'+h.slice(ix)+'</div></div></div>';}
   return '<div class="sb">'+h+'</div>';
 }
 function viewLogin(){
@@ -2675,7 +2723,9 @@ function doAction(act,el){
     case 'rateGo':ui.rate=id;ui.rSeason=el.dataset.season||'all';ui.rRace=el.dataset.race||'all';ui.rateScroll=true;go('bewertung');return;
     case 'openRace':if(el.dataset.season)ui.season=el.dataset.season;ui.race=id;go('tabelle');return;
     case 'admSeason':ui.admSeason=id;ui.admRace=null;ui.confirm=null;ui.admUsage=false;ui.sbFlash=1;break;
-    case 'sbJump':{var sj=document.getElementById(id);if(sj)sj.scrollIntoView({behavior:'smooth',block:'start'});return;}
+    case 'sbJump':{var sj=document.getElementById(id);if(sj){if(sj.classList.contains('sb-acc')&&!sj.classList.contains('open'))sbSet(sj,true);sj.scrollIntoView({behavior:'smooth',block:'start'});}return;}
+    case 'sbToggle':{var bx=el.closest('.sb-sub,.panel.sb-acc');if(bx)sbSet(bx,!bx.classList.contains('open'),id);return;}
+    case 'sbAll':{var ps=document.querySelectorAll('.sb-main>.panel.sb-acc'),cl=document.querySelectorAll('.sb-main>.panel.sb-acc:not(.open)').length>0;Array.prototype.forEach.call(ps,function(p){sbSet(p,cl);});return;}
     case 'admUsage':ui.admUsage=true;ui.admRace=null;ui.confirm=null;break;
     case 'usageUnlock':{var uk=document.getElementById('usage-key'),ur=document.getElementById('usage-rem');var kv=uk?uk.value.trim():'';if(!kv){USG.err='Bitte den Schlüssel einfügen.';break;}usageLoad(kv,ur?ur.checked:true);return;}
     case 'usageReload':{var k2=usageKey();USG.data=null;USG.err='';if(k2){usageLoad(k2,false);return;}break;}
@@ -3183,6 +3233,7 @@ function render(anim){
   if(g)document.getElementById('app').insertAdjacentHTML('beforeend',gate());
   document.documentElement.classList.toggle('gate-on',g);
   var tb=document.querySelector('.top-in>.tabs'),ta=tb&&tb.querySelector('[aria-current]');if(tb&&ta&&tb.scrollWidth>tb.clientWidth)tb.scrollLeft=ta.offsetLeft-tb.clientWidth/2+ta.offsetWidth/2;
+  if(v==='verwaltung')sbAcc();
   updateSavebar();
   if(ui.rateScroll&&v==="bewertung"){ui.rateScroll=false;setTimeout(function(){var rd=document.getElementById("rate-detail");if(rd)rd.scrollIntoView({behavior:"smooth",block:"start"});},40);}
   if(fid){var el=document.getElementById(fid);if(el)try{el.focus({preventScroll:true});}catch(e){}}
