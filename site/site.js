@@ -44,7 +44,7 @@ gauge:'M4 18a9 9 0 1 1 16 0M12 13l4-5M12 13a1 1 0 1 0 0 .01',coins:'M8 8c0-1.7 2
 book:'M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6M20 4v14h-6',route:'M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM6 15V9a4 4 0 0 1 4-4h2M18 9v6a4 4 0 0 1-4 4h-2',up:'M12 20V7M6 12l6-6 6 6',info:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.5v.01'};
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]||IC.grid}"/></svg>`;
 /* Ligadaten laden; Anfragen, die index.html schon gestartet hat (GFLPRE), werden einmal übernommen */
-const J=u=>{const k=u.replace(/\.json$/,''),P=window.GFLPRE;if(P&&P[k]){const p=P[k];delete P[k];return p}return fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()})};
+const J=u=>{const k=u.replace(/\.json$/,''),P=window.GFLPRE,I=window.GFLI18N;let p;if(P&&P[k]){p=P[k];delete P[k]}else p=fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});return I?p.then(x=>I.data(k,x)):p};
 
 /* ---------- Daten aufbereiten (gleiche Rechnung wie das Stewards-Büro) ---------- */
 const RES_O={'':0,DNF:1,DSQ:2,DNS:3};
@@ -266,7 +266,7 @@ function shell(){const nav=NAV.map(([k,t,i])=>`<a href="${k[0]==='@'?BER(k.slice
 
 /* ---------- Startseite ---------- */
 const metaLine=r=>{const d=rt(r),t=TK(r.tk),l=lapsOf(r);return`${dayWord(d)} · ${dd(d)} · ${hh(d)} Uhr · ${esc(t.n[1]||r.track)}${t.km?' · '+fN(t.km,3)+' km':''}${l?' · '+l+' Runden':''}`};
-const h1gp=r=>{const m=r.name.match(/^(Großer Preis)\s+(.*)$/);return r.sp?`Sprint<br><span>${esc(gpS(r))}</span>`:m?`${m[1]}<br><span>${esc(m[2])}</span>`:esc(r.name)};
+const h1gp=r=>{const I=window.GFLI18N;if(I&&I.en&&!r.sp){const k=I.t(r.name).match(/^(.*)\s(Grand Prix)$/);if(k)return`${esc(k[1])}<br><span>${k[2]}</span>`}const m=r.name.match(/^(Großer Preis)\s+(.*)$/);return r.sp?`Sprint<br><span>${esc(gpS(r))}</span>`:m?`${m[1]}<br><span>${esc(m[2])}</span>`:esc(r.name)};
 const weLabel=()=>FINAL?'Finalwochenende':'Wochenende '+NEXT.we;
 const rLabel=r=>r.sp?'Sprint':'Rennen '+r.n+' von '+SE[r.sid].mains;
 function wkCard(x){const d=rt(x),w=done(x)&&x.res[0];return`<a class="wkc tilt ${x===NEXT?'nx':''} ${done(x)?'dn':''}" data-race="${x.key}">${trk(x.tk,x===NEXT?'run':'',x===NEXT?{cars:[{c:'#fff',r:4}]}:{})}<div class="wkc-t"><small>${WDL[d.getDay()]} · ${dd(d).slice(3)}${' · '+hh(d)+' Uhr'}</small><h3>${esc(gp(x))}</h3><p>${esc(x.track)}</p><div class="bdg">${badge(x)}</div>${w&&!w[4]?`<span class="win">${av(w[0],'sm')}Sieg ${esc(nm(w[0]))}</span>`:x===NEXT?`<span class="nxt"><i class="ld"></i>${dayWord(d)} · <b data-cdmini="${d.getTime()}"></b></span>`:`<span class="soon">${rLabel(x)}</span>`}</div></a>`}
@@ -803,7 +803,7 @@ function pgStrafen(){const steps=((G.penRules&&G.penRules.steps)||[]).slice().so
  `<section class="wrap"><div class="xkpis">${[['Vorfälle',all.length],['Strafpunkte gesamt',all.reduce((a,x)=>a+x.p,0)],['Fahrer mit Punkten',rk.length],['Höchster Stand',rk[0]?esc(nm(rk[0][0]))+' · '+rk[0][1]:'–']].map(([k,v])=>`<div class="card kp"><span>${k}</span><b>${v}</b></div>`).join('')}</div>
  <div class="st-top"><div class="card st-l"><h3 class="xh">Strafpunkte-Konto</h3>${rk.length?rk.map(([d,n])=>{const nx=steps.find(s=>s.at>n);return`<a class="st-r" href="#fahrer/${d}">${av(d,'sm')}<span><b>${esc(nm(d))}</b><small>${nx?'Nächste Stufe bei '+nx.at+' Punkten: '+PCON(nx):'Höchste Stufe erreicht'}</small></span><em style="--p:${Math.min(100,n/mx*100)}%"><i></i></em><strong>${n}</strong></a>`}).join(''):'<p class="xmu">Noch keine Strafpunkte.</p>'}</div>
  <div class="card st-k"><h3 class="xh">Strafkatalog</h3><ol>${steps.map(s=>`<li class="t-${s.type}"><b>${s.at}</b><span>${PCON(s)}</span></li>`).join('')}</ol></div></div>
- <h3 class="xh">Alle Vorfälle</h3><div class="card tb-card"><table class="tbl"><thead><tr><th>Rennen</th><th>Fahrer</th><th>Runde</th><th>Vorfall</th><th>Strafe</th></tr></thead><tbody>${all.slice().reverse().map(x=>{const R=RK[x.sid+'/'+x.r];return`<tr data-href="#fahrer/${x.d}"><td>${R?esc(gp(R)):esc(x.r)}<small class="xmu"> · ${esc(SE[x.sid].name)}</small></td><td class="dn"><a href="#fahrer/${x.d}">${av(x.d,'sm')}<span>${esc(nm(x.d))}</span></a></td><td>${x.lap?'Runde '+esc(x.lap):'–'}</td><td>${esc(x.why)}</td><td><b class="pen ${x.p?'':'w'}">${x.p?x.p+(x.p>1?' Punkte':' Punkt'):'Verwarnung'}</b></td></tr>`}).join('')}</tbody></table></div></section>`}
+ <h3 class="xh">Alle Vorfälle</h3><div class="card tb-card"><table class="tbl"><thead><tr><th>Rennen</th><th>Fahrer</th><th>Runde</th><th>Vorfall</th><th>Strafe</th></tr></thead><tbody>${all.slice().reverse().map(x=>{const R=RK[x.sid+'/'+x.r];return`<tr data-href="#fahrer/${x.d}"><td>${R?esc(gp(R)):esc(x.r)}<small class="xmu"> · ${esc(SE[x.sid].name)}</small></td><td class="dn"><a href="#fahrer/${x.d}">${av(x.d,'sm')}<span>${esc(nm(x.d))}</span></a></td><td>${x.lap?'Runde '+esc(x.lap):'–'}</td><td data-noi18n>${esc(x.why)}</td><td><b class="pen ${x.p?'':'w'}">${x.p?x.p+(x.p>1?' Punkte':' Punkt'):'Verwarnung'}</b></td></tr>`}).join('')}</tbody></table></div></section>`}
 
 /* ---------- Hall of Fame ---------- */
 const parseT=t=>{const m=String(t||'').trim().match(/^(?:(\d+):)?(\d{1,2})[.,](\d{1,3})$/);return m?(+(m[1]||0))*60000+(+m[2])*1000+(+(m[3]+'00').slice(0,3)):0};
