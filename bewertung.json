@@ -8866,6 +8866,77 @@
                                                       ]
                                       }
                                   ]
+                   },
+                   {
+                       "id":  "xwhsogjz",
+                       "gesamt":  {
+                                      "kritik":  "Mick (im Spiel nachtlich_Leiche) fuhr im Mini-Finale in Mexiko sein erstes bewertetes Rennen. Im Quali war er mit P4 überraschend schnell, im Rennen verlor er in Runde 3 rund 15 s, musste den Frontflügel wechseln und kam mit zwei 3-s-Strafen eine Runde zurück als Zehnter ins Ziel.",
+                                      "staerken":  [
+                                                       "Quali-Tempo"
+                                                   ],
+                                      "schwaechen":  [
+                                                         "Rennpace über die Distanz",
+                                                         "Track Limits",
+                                                         "Boxengasse und Boxenausfahrt"
+                                                     ],
+                                      "fokus":  [
+                                                    "Lange Stints im Training fahren",
+                                                    "Track Limits einhalten",
+                                                    "Boxengasse sauber fahren"
+                                                ]
+                                  },
+                       "rennen":  [
+                                      {
+                                          "s":  "mini",
+                                          "r":  "r06",
+                                          "tempo":  29,
+                                          "rv":  8,
+                                          "kon":  7,
+                                          "sau":  8,
+                                          "kurz":  "Vierter im Quali und Start von P3, nach dem VSC noch Sechster. In Runde 3 verlor er rund 15 s und fiel auf P11 zurück, beim Stopp in Runde 8 bekam er einen neuen Frontflügel. Mit zwei 3-s-Strafen wurde er Zehnter, eine Runde zurück.",
+                                          "quelle":  "Kommentatoren-Stream von Mesota über Qualifying und Rennen in Mexiko (Mini-Saison, Rennen 6) mit Ergebnis-, Ereignis- und Boxenstopp-Reiter, dazu die Onboards von Fabio, JokerFinn06, DON-FUCHSER88 und BLACKGOST23.",
+                                          "fakten":  {
+                                                         "quali":  "P4 · 1:17.290 (+0,457)",
+                                                         "start":  "P3 (nach Rückversetzung von JokerFinn06)",
+                                                         "ziel":  "P10 · eine Runde zurück (6 s Strafe)",
+                                                         "runde":  "1:21.868",
+                                                         "stopps":  "1 (Runde 8, 8,274 s mit neuem Frontflügel)",
+                                                         "strafen":  "Quali: Rasen in der Boxengasse (Verwarnung). Rennen: Track Limits in Runde 1 (zweimal), 4, 5, 6 und 9, dafür 3 s in Runde 4 und 9, weiße Linie an der Boxenausfahrt überfahren in Runde 9 (Verwarnung)"
+                                                     },
+                                          "noten":  {
+                                                        "tempo":  "Vierter im Quali, nur 0,457 s hinter der schnellsten Zeit. Im Rennen war seine schnellste Runde aber 3,3 s langsamer als die von Fabio, bis Runde 8 auch mit beschädigtem Frontflügel.",
+                                                        "rv":  "Von Startplatz 3 lag er nach dem VSC auf P6. In Runde 3 verlor er rund 15 s und fiel hinter BLACKGOST23 auf P11. Danach kam er nur durch die Ausfälle von Max und Luca01547 auf P10, eine Runde zurück.",
+                                                        "kon":  "Der Zeitverlust in Runde 3 und der Frontflügel-Wechsel kosteten das Rennen. Dazu kamen Fehler an der Streckenbegrenzung und an der Boxenausfahrt.",
+                                                        "sau":  "Kein Kontakt, für den er verwarnt wurde, aber sechs Track-Limits-Verstöße mit zwei 3-s-Strafen, eine Verwarnung an der Boxenausfahrt und im Quali eine Verwarnung für zu schnelles Fahren in der Boxengasse."
+                                                    },
+                                          "pos":  [
+                                                      "Vierter im Quali, Start von P3."
+                                                  ],
+                                          "neg":  [
+                                                      "Rund 15 s Verlust in Runde 3, von P6 auf P11.",
+                                                      "Frontflügel-Wechsel beim Stopp.",
+                                                      "Zwei 3-s-Strafen, eine Runde zurück."
+                                                  ],
+                                          "besser":  [
+                                                         "Das Quali-Tempo im Rennen sauber über die Runden bringen.",
+                                                         "Boxengasse und Boxenausfahrt sauber fahren."
+                                                     ],
+                                          "analyse":  [
+                                                          {
+                                                              "t":  "Qualifying",
+                                                              "x":  "nachtlich_Leiche (Mick) fuhr eine 1:17.290 und wurde Vierter. In der Boxengasse bekam er eine Verwarnung für zu schnelles Fahren. Durch die Rückversetzung von JokerFinn06 startete er von P3."
+                                                          },
+                                                          {
+                                                              "t":  "Rennen",
+                                                              "x":  "Unter dem VSC und zu Beginn von Runde 3 lag er auf P6. Im Lauf von Runde 3 verlor er rund 15 s und lag danach auf P11 hinter BLACKGOST23. Was genau passierte, ist im Stream nicht zu sehen. Beim Stopp in Runde 8 bekam er einen neuen Frontflügel (8,3 s). Am Ende lag er eine Runde zurück auf P10."
+                                                          },
+                                                          {
+                                                              "t":  "Sauberkeit",
+                                                              "x":  "Sechs Track-Limits-Verstöße brachten in Runde 4 und 9 je 3 s. In Runde 9 überfuhr er die weiße Linie an der Boxenausfahrt und wurde verwarnt."
+                                                          }
+                                                      ]
+                                      }
+                                  ]
                    }
                ]
 }

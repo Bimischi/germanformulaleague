@@ -1,7 +1,7 @@
 {
  "stand": "Saison 1 nach Rennen 10 · Mini-Saison nach Rennen 6 (Mexiko, Finale), 20.12.2026 · Saison-1-Fahrer unverändert",
  "saison": "Saison 2 (Anfang 2027)",
- "saisonEnde": {"s1": {"The_White_Epic": 46.5, "JokerFinn06": 42, "Mesota": 40.5, "Mehlone": 37, "DON-FUCHSER88": 33.5, "Schuppi2010": 28.5, "Max": 28, "Crashturtle2000": 22, "Italian Gamer": 20.5, "Leokobra": 17, "David": 17, "Danolo Frenzi": 14.5, "Tore79": 6, "TomTom": 2}, "mini": {"The_White_Epic": 46.5, "JokerFinn06": 42, "Mesota": 40.5, "Mehlone": 37, "DON-FUCHSER88": 33.5, "Schuppi2010": 28.5, "Fabio": 27.5, "Max": 24, "Crashturtle2000": 22, "Italian Gamer": 20.5, "Leokobra": 17, "David": 17, "Danolo Frenzi": 14.5, "Jonas": 10, "Luca": 8, "Tore79": 6, "Vipex": 5.5, "rpd": 5, "Blackgost": 3, "TomTom": 2, "SGYT": 1, "JD": 1, "Aceman": 8}},
+ "saisonEnde": {"s1": {"The_White_Epic": 46.5, "JokerFinn06": 42, "Mesota": 40.5, "Mehlone": 37, "DON-FUCHSER88": 33.5, "Schuppi2010": 28.5, "Max": 28, "Crashturtle2000": 22, "Italian Gamer": 20.5, "Leokobra": 17, "David": 17, "Danolo Frenzi": 14.5, "Tore79": 6, "TomTom": 2}, "mini": {"The_White_Epic": 46.5, "JokerFinn06": 42, "Mesota": 40.5, "Mehlone": 37, "DON-FUCHSER88": 33.5, "Schuppi2010": 28.5, "Fabio": 27.5, "Max": 24, "Crashturtle2000": 22, "Italian Gamer": 20.5, "Leokobra": 17, "David": 17, "Danolo Frenzi": 14.5, "Jonas": 10, "Luca": 8, "Tore79": 6, "Vipex": 5.5, "rpd": 5, "Blackgost": 3, "TomTom": 2, "SGYT": 1, "JD": 1, "Aceman": 8, "Mick": 4}},
  "teams": [
   {"id": "mcl", "name": "McLaren", "min": 37.8},
   {"id": "rbr", "name": "Red Bull", "min": 36.7},
@@ -34,13 +34,14 @@
   {"id": "tore", "name": "Tore79", "wert": 6},
   {"id": "xms0ahm1", "name": "Vipex", "wert": 5.5},
   {"id": "xlj2sgsk", "name": "rpd", "wert": 5},
+  {"id": "xwhsogjz", "name": "Mick", "wert": 4},
   {"id": "xukfa7lr", "name": "Blackgost", "wert": 3},
   {"id": "", "name": "TomTom", "wert": 2},
   {"id": "xwjk30td", "name": "SGYT", "wert": 1},
   {"id": "xkcq4g61", "name": "JD", "wert": 1}
  ],
  "verlauf": {
-  "mini": {"Fabio": [24, 25, 26, 26.5, 27, 27.5], "Max": [28, 28, 24, 24, 24, 24], "Jonas": [9, 10.5, 10, 10, 10, 10], "Luca": [9.5, 9, 9, 8.5, 8, 8], "Vipex": [null, null, 7, 6.5, 6, 5.5], "rpd": [6, 6, 5.5, 5, 5, 5], "SGYT": [3, 2.5, 2, 1.5, 1, 1], "JD": [null, 2, 2, 1.5, 1, 1], "Blackgost": [null, null, null, null, null, 3], "Aceman": [null, null, null, null, null, 8]},
+  "mini": {"Fabio": [24, 25, 26, 26.5, 27, 27.5], "Max": [28, 28, 24, 24, 24, 24], "Jonas": [9, 10.5, 10, 10, 10, 10], "Luca": [9.5, 9, 9, 8.5, 8, 8], "Vipex": [null, null, 7, 6.5, 6, 5.5], "rpd": [6, 6, 5.5, 5, 5, 5], "SGYT": [3, 2.5, 2, 1.5, 1, 1], "JD": [null, 2, 2, 1.5, 1, 1], "Blackgost": [null, null, null, null, null, 3], "Aceman": [null, null, null, null, null, 8], "Mick": [null, null, null, null, null, 4]},
   "s1": {
    "The_White_Epic": [34, 39, 42, 42.5, 41.5, 44.5, 45.5, 45, 44.5, 46.5],
    "JokerFinn06": [41, 36, 33.5, 36.5, 37, 42, 41.5, 42, 41, 42],
