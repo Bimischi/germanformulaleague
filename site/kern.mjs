@@ -3,7 +3,7 @@
 // Benutzt von .github/kalender/sync.mjs (GitHub-Ablauf, schreibt daten.json fest) und von site/abgleich.js
 // (der Browser zeigt noch nicht übernommene Änderungen sofort an). Darf nichts aus Node oder dem Browser brauchen.
 const KF = ['name', 'short', 'flag', 'track', 'date', 'time', 'weekend', 'slot', 'dateLabel', 'weLabel', 'weather', 'laps', 'full'];
-const KSF = ['name', 'short', 'flag', 'track', 'date'];
+const KSF = ['name', 'short', 'flag', 'track', 'date', 'time'];
 const eq = (a, b) => JSON.stringify(a === undefined ? null : a) === JSON.stringify(b === undefined ? null : b);
 const hasRes = (r) => !!((r.results && r.results.length) || (r.quali && r.quali.length) || (r.sprint && r.sprint.results && r.sprint.results.length));
 const kid = () => 'x' + Math.random().toString(36).slice(2, 9);

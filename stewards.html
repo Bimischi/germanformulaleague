@@ -975,7 +975,7 @@ header.top{background:#0a0b0e;border-bottom:3px solid var(--red)}
 <div id="app"><p class="loading">Ergebnisse werden geladen …</p></div>
 <script src="bereich-icons.js?v=202612071930"></script>
 <script src="strecken.js?v=202612152000"></script>
-<script src="site/abgleich.js?v=20261219l"></script>
+<script src="site/abgleich.js?v=20261220b"></script>
 <script>
 (function(){
 'use strict';
@@ -1788,7 +1788,7 @@ function viewKalender(){
     if(r.weekend&&r.weekend!==lastWe){lastWe=r.weekend;h+='<tr class="wk"><td colspan="8">Rennwochenende '+esc(r.weekend)+(r.weLabel||r.dateLabel?' · '+esc(r.weLabel||r.dateLabel):'')+'</td></tr>';}
     var win=o.sp?(sprintDone(r)?sprintWinner(r):null):(done(r)?raceOrder(r)[0]:null);
     var status=itemDone(o)?(win&&!win.s?'<span class="drv">'+esc(dName(s,win.d))+'</span>':'–'):o===nextK?'<span class="badge next">Nächstes Rennen</span>':'<span class="badge open">Ausstehend</span>';
-    h+='<tr><td>'+(o.sp?'<span class="slot">Sprint</span>':'<span class="pos">'+o.n+'</span>')+'</td><td>'+flag(itemFlag(o))+' '+esc(itemName(o))+(!o.sp&&r.full?'<span class="badge full sm">100 % · ×2</span>':'')+(o.sp?'<span class="badge sprint sm">Sprint'+(sprintVenue(r).own?' · eigene Strecke':'')+'</span>':'')+'</td><td class="muted">'+esc(itemTrack(o))+'</td><td>'+esc(itemDate(o))+'</td><td>'+(r.time?esc(r.time)+' Uhr':itemDone(o)?'–':'<span class="muted">folgt</span>')+'</td><td>'+(o.sp?'<span class="muted">–</span>':(wx(r.weather)||'<span class="muted">–</span>'))+'</td><td>'+status+'</td>'+
+    h+='<tr><td>'+(o.sp?'<span class="slot">Sprint</span>':'<span class="pos">'+o.n+'</span>')+'</td><td>'+flag(itemFlag(o))+' '+esc(itemName(o))+(!o.sp&&r.full?'<span class="badge full sm">100 % · ×2</span>':'')+(o.sp?'<span class="badge sprint sm">Sprint'+(sprintVenue(r).own?' · eigene Strecke':'')+'</span>':'')+'</td><td class="muted">'+esc(itemTrack(o))+'</td><td>'+esc(itemDate(o))+'</td><td>'+(itemTime(o)?esc(itemTime(o))+' Uhr':itemDone(o)?'–':'<span class="muted">folgt</span>')+'</td><td>'+(o.sp?'<span class="muted">–</span>':(wx(r.weather)||'<span class="muted">–</span>'))+'</td><td>'+status+'</td>'+
       '<td><button class="btn small" data-act="openRace" data-id="'+esc(r.id)+'">'+(itemDone(o)?'Ergebnis':'Details')+'</button></td></tr>';
   });
   return h+'</tbody></table></div>';
@@ -2551,6 +2551,8 @@ function calItems(s){
   return a;
 }
 function itemDone(o){return o.sp?sprintDone(o.r):done(o.r);}
+/* Startzeit: Sprint mit eigener Zeit (r.sprint.time), sonst die des Rennens */
+function itemTime(o){return (o.sp&&o.r.sprint&&o.r.sprint.time)||o.r.time||'';}
 function itemName(o){return o.sp?'Sprint · '+sprintVenue(o.r).name:o.r.name;}
 function itemFlag(o){return o.sp?sprintVenue(o.r).flag:o.r.flag;}
 function itemTrack(o){return o.sp?sprintVenue(o.r).track:o.r.track;}

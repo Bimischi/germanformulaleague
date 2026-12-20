@@ -10,6 +10,8 @@ const POOL={aus:['aus_d','aus_e'],chn:['chn_b','chn_c','chn_d','chn_a'],mia:['mi
 const ALLP=['can_f','chn_b','esp_g','mia_b','can_i','aus_d','esp_d','chn_c','esp_e','mia_c','can_g','esp_f','chn_d','can_k','aus_e','mia_d','chn_a','esp_c','can_j','mia_a','esp_h','can_h','can_e'];
 const px=k=>IMG+(PIC[k]?k:'chn_b')+'.jpg';
 const BI=k=>new URL('bereich-img/'+k+'.webp',location.href).href;
+/* Standard-Startzeit der Saison nach Wochentag (daten.json Saison "startzeiten": {sa,so}, z. B. Saison 2: Sa 19:00, So 14:00); leer = 20:00 */
+const kStd=(s,iso)=>{const z=s&&s.startzeiten,d=z&&iso&&new Date(iso+'T12:00:00');if(!d||isNaN(d))return'';const g=d.getDay();return(g===6?z.sa:g===0?z.so:'')||''};
 
 /* ---------- Helfer ---------- */
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -91,9 +93,9 @@ function model(DATA,BEW,MWJ,GER,ZEI){
  const seasons=DATA.seasons.filter(s=>!s.demo),stand={};
  const out=seasons.map(s=>{stand[s.id]=calc(s);const S={id:s.id,name:s.name,note:s.note||'',points:s.points,noTeams:!!s.noTeams,raw:s,
   teams:Object.fromEntries(s.teams.map(t=>[t.id,[t.name,t.color]])),drivers:Object.fromEntries(s.drivers.map(d=>[d.id,[d.name,d.team||'',d.role||'',d.nat||'de',d.active!==false]])),races:[]};
-  sortRaces(s.races).forEach(r=>{const base={we:r.weekend||0,wl:r.weLabel||'',dl:r.dateLabel||'',time:r.time||'',wx:r.weather||'',slot:r.slot||''};
+  sortRaces(s.races).forEach(r=>{const base={we:r.weekend||0,wl:r.weLabel||'',dl:r.dateLabel||'',time:r.time||kStd(s,r.date),wx:r.weather||'',slot:r.slot||''};
    if(r.sprint){const p=r.sprint,own=!!p.track;S.races.push(Object.assign({},base,{id:r.id+'-s',sp:true,own,main:r.id,name:own?(p.name||p.track):r.name,short:(own?p.short:r.short)||r.short,flag:own?p.flag:r.flag,track:own?p.track:r.track,
-    tk:tkOf(own?p.track:r.track,own?p.short:r.short),date:spDate(r),res:mres(p.results)}))}
+    tk:tkOf(own?p.track:r.track,own?p.short:r.short),date:spDate(r),time:p.time||kStd(s,spDate(r))||r.time||'',res:mres(p.results)}))}
    S.races.push(Object.assign({},base,{id:r.id,name:r.name,short:r.short||'',flag:r.flag||'',track:r.track||'',tk:tkOf(r.track,r.short),date:r.date,full:!!r.full,hasSp:!!r.sprint,laps:+r.laps||0,
     res:mres(r.results),pole:r.pole||'',fl:r.fl||'',dotd:r.dotd||'',ot:r.ot||'',clean:r.clean||'',poleTime:r.poleTime||'',flTime:r.flTime||'',quali:(r.quali||[]).map(q=>[q.d,+q.p||0,q.tm||''])}))});
   S.races.sort((a,b)=>String(a.date||'9').localeCompare(String(b.date||'9'))||((b.sp?1:0)-(a.sp?1:0)));
@@ -353,7 +355,7 @@ async function llCheck(){if(ST)return;let me='';try{me=JSON.parse(localStorage.g
 const KGP=[['aus','au','Großer Preis von Australien','AUS'],['chn','cn','Großer Preis von China','CHN'],['jpn','jp','Großer Preis von Japan','JPN'],['bhr','bh','Großer Preis von Bahrain','BHR'],['ksa','sa','Großer Preis von Saudi-Arabien','KSA'],['mia','us','Großer Preis von Miami','MIA'],['imo','it','Großer Preis der Emilia-Romagna','EMI'],['mon','mc','Großer Preis von Monaco','MON'],['esp','es','Großer Preis von Spanien','ESP'],['can','ca','Großer Preis von Kanada','CAN'],['aut','at','Großer Preis von Österreich','AUT'],['gbr','gb','Großer Preis von Großbritannien','GBR'],['bel','be','Großer Preis von Belgien','BEL'],['hun','hu','Großer Preis von Ungarn','HUN'],['ned','nl','Großer Preis der Niederlande','NED'],['ita','it','Großer Preis von Italien','ITA'],['aze','az','Großer Preis von Aserbaidschan','AZE'],['sgp','sg','Großer Preis von Singapur','SGP'],['usa','us','Großer Preis der USA','USA'],['mex','mx','Großer Preis von Mexiko','MEX'],['bra','br','Großer Preis von Brasilien','BRA'],['lvg','us','Großer Preis von Las Vegas','LVG'],['qat','qa','Großer Preis von Katar','QAT'],['abu','ae','Großer Preis von Abu Dhabi','ABU']];
 const KWX=[['','Standard'],['night','Nacht'],['mixed','Wechselwetter'],['wet','Regen'],['nightwet','Nacht und Regen']];
 const KMON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
-const KF=['name','short','flag','track','date','time','weekend','slot','dateLabel','weLabel','weather','laps','full'],KSF=['name','short','flag','track','date'];
+const KF=['name','short','flag','track','date','time','weekend','slot','dateLabel','weLabel','weather','laps','full'],KSF=['name','short','flag','track','date','time'];
 const kClone=o=>JSON.parse(JSON.stringify(o));
 const kId=()=>'x'+Math.random().toString(36).slice(2,9);
 const kAdd=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.getFullYear()+'-'+p2(x.getMonth()+1)+'-'+p2(x.getDate())};
@@ -397,15 +399,15 @@ function kStart(){if(!G.raw)return;KA.base=kClone(G.raw);KA.draft=kClone(G.raw);
  const tok=kTok();if(tok)fetch(KGH,{headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'},cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!KA.on)return;
   if(!j||!j.permissions||!j.permissions.push){KA.err='Dein Stewards-Login ist abgelaufen oder hat keine Schreibrechte. Bitte im Stewards-Büro neu anmelden, dann hier speichern.';kalRender()}}).catch(()=>{})}
 function kaRender(el){const s=kS();if(!s){KA.on=false;kalRender();return}const W=kWeeks(s),n=kDiff(),mv=W.filter(g=>!g.done);
- const card=(r,sp)=>{const o=sp?r.sprint:r,key=r.id+(sp?'-s':''),tk=kTk(o.track||r.track,o.short||r.short),d=new Date((sp?(o.date||r.date):r.date)+'T'+(r.time||'20:00')+':00'),lock=sp?!!(o.results&&o.results.length):!!(r.results&&r.results.length);
+ const card=(r,sp)=>{const o=sp?r.sprint:r,key=r.id+(sp?'-s':''),tk=kTk(o.track||r.track,o.short||r.short),d=new Date((sp?(o.date||r.date):r.date)+'T'+(kTOf(s,r,sp)||'20:00')+':00'),lock=sp?!!(o.results&&o.results.length):!!(r.results&&r.results.length);
   return`<div class="rc ka-c ${sp?'is-sp':''} ${KA.open===key?'on':''} ${lock?'dn':''}" data-kc="${key}" ${lock?'':'draggable="true"'} tabindex="0" role="button" aria-expanded="${KA.open===key}">${trk(tk)}<div class="rc-t"><span class="rc-c">${esc(o.short||'?')}<small>${sp?'Sprint':r.full?'100 %':'Rennen'}</small></span><h3>${esc(kGpName(o,sp))}</h3><p>${esc(o.track||'')}</p><small>${isNaN(d)?'Datum fehlt':WDL[d.getDay()]+', '+dd(d).slice(3)+' · '+hh(d)+' Uhr'}</small><span class="ka-hint">${lock?ic('lock')+'Ergebnis eingetragen':KA.open===key?ic('edit')+'Wird bearbeitet':ic('edit')+'Klicken zum Bearbeiten'}</span></div></div>`};
  const editor=(r,sp)=>{const o=sp?r.sprint:r,key=r.id+(sp?'-s':''),cur=kGpOf(o),has=sp?!!(o.results&&o.results.length):kHasRes(r);
   const opts=KGP.map(g=>`<option value="${g[0]}" ${g===cur?'selected':''}>${esc(g[2].replace(/^Großer Preis (von |der |des )?/,''))} · ${esc((G.tracks[g[0]]||{n:['']}).n[0])}</option>`).join('');
   return`<div class="ka-ed" data-ke="${key}"><div class="ka-eh"><b>${ic('edit')}${sp?'Sprint':'Rennen'} bearbeiten · ${esc(kGpName(o,sp))}</b><button type="button" class="ka-x" data-ka="close" aria-label="Schließen">${ic('close')}</button></div>
   <div class="ka-f"><label class="w2"><span>Grand Prix und Strecke</span><select data-kf="gp">${cur?'':'<option value="" selected>Bitte wählen</option>'}${opts}</select></label>
   <label><span>Datum</span>${kDateF(sp?(o.date||r.date):r.date)}</label>
-  ${sp?'':`<label><span>Startzeit</span>${kTimeF(r.time)}<em>${r.time?'Deutsche Zeit, 24 Stunden':'Standard: 20:00 Uhr'}</em></label>
-  <label><span>Wetter im Spiel</span><select data-kf="weather">${KWX.map(([v,t])=>`<option value="${v}" ${v===(r.weather||'')?'selected':''}>${t}</option>`).join('')}</select></label>
+  <label><span>Startzeit</span>${kTimeF(kTOf(s,r,sp))}<em>${o.time?'Deutsche Zeit, 24 Stunden':'Standard: '+(kTOf(s,r,sp)||'20:00')+' Uhr'}</em></label>
+  ${sp?'':`<label><span>Wetter im Spiel</span><select data-kf="weather">${KWX.map(([v,t])=>`<option value="${v}" ${v===(r.weather||'')?'selected':''}>${t}</option>`).join('')}</select></label>
   <label><span>Runden</span><input type="number" min="1" max="99" inputmode="numeric" data-kf="laps" value="${esc(r.laps||'')}" placeholder="Standard"></label>
   <label class="ka-tg"><input type="checkbox" data-kf="full" ${r.full?'checked':''}><i></i><span>100-%-Rennen</span></label>`}</div>
   <div class="ka-eb">${sp?(KA.ask==='dels:'+r.id?`<button type="button" class="btn ka-dang" data-ka="dels" data-r="${r.id}">${has?'Hat Ergebnisse! ':''}Sprint wirklich entfernen?</button>`:`<button type="button" class="btn gh" data-ka="asks" data-r="${r.id}">${ic('trash')}Sprint entfernen</button>`)
@@ -429,12 +431,12 @@ function kaClick(e){if(e.target.closest('[data-ka-go]')){kStart();return true}if
   if(a==='close'){KA.open='';KA.ask='';kalRender();return true}
   if(a==='askw'||a==='askr'||a==='asks'){KA.ask={askw:'delw:'+w,askr:'delr:'+id,asks:'dels:'+id}[a];kalRender();return true}
   kOp((s,t)=>{const r=id&&s.races.find(x=>x.id===id),used=new Set(s.races.flatMap(x=>[x.short,x.sprint&&x.sprint.short])),free=(KGP.find(g=>!used.has(g[3]))||KGP[0])[0];
-   if(a==='addr'){const g=kWeeks(s).find(x=>x.w===w);if(!g)return;const nr={id:kId(),name:'',short:'',flag:'',track:'',date:kAdd(g.dates[g.dates.length-1]||g.start,1),time:'',weekend:w,slot:'',dateLabel:'',weather:'',laps:'',results:[]};kSetGp(nr,free);s.races.push(nr);t.add(w);KA.open=nr.id}
+   if(a==='addr'){const g=kWeeks(s).find(x=>x.w===w);if(!g)return;const nr={id:kId(),name:'',short:'',flag:'',track:'',date:kAdd(g.dates[g.dates.length-1]||g.start,1),time:kStd(s,kAdd(g.dates[g.dates.length-1]||g.start,1)),weekend:w,slot:'',dateLabel:'',weather:'',laps:'',results:[]};kSetGp(nr,free);s.races.push(nr);t.add(w);KA.open=nr.id}
    else if(a==='addw'){const W=kWeeks(s),L=W[W.length-1],st=L?kAdd(L.start,7):kAdd(new Date().toISOString().slice(0,10),7),nw=Math.max(0,...s.races.map(x=>+x.weekend||0))+1;
-    const nr={id:kId(),name:'',short:'',flag:'',track:'',date:st,time:'',weekend:nw,slot:'',dateLabel:'',weather:'',laps:'',results:[]};kSetGp(nr,free);s.races.push(nr);t.add(nw);KA.open=nr.id}
+    const nr={id:kId(),name:'',short:'',flag:'',track:'',date:st,time:kStd(s,st),weekend:nw,slot:'',dateLabel:'',weather:'',laps:'',results:[]};kSetGp(nr,free);s.races.push(nr);t.add(nw);KA.open=nr.id}
    else if(a==='delw'){s.races=s.races.filter(x=>+x.weekend!==w||kHasRes(x));KA.open=''}
    else if(a==='delr'&&r){s.races=s.races.filter(x=>x!==r);t.add(r.weekend);KA.open=''}
-   else if(a==='adds'&&r&&!r.sprint){const d=new Date(r.date+'T12:00:00');r.sprint={name:'',track:'',flag:'',short:'',date:kAdd(r.date,d.getDay()===6?1:-1),results:[]};kSetGp(r.sprint,free);t.add(r.weekend);KA.open=r.id+'-s'}
+   else if(a==='adds'&&r&&!r.sprint){const d=new Date(r.date+'T12:00:00');const sd=kAdd(r.date,d.getDay()===6?1:-1);r.sprint={name:'',track:'',flag:'',short:'',date:sd,time:kStd(s,sd),results:[]};kSetGp(r.sprint,free);t.add(r.weekend);KA.open=r.id+'-s'}
    else if(a==='dels'&&r){delete r.sprint;t.add(r.weekend);KA.open=r.id}
    else if(a==='wup'||a==='wdn'){const mv=kWeeks(s).filter(g=>!g.done),i=mv.findIndex(g=>g.w===w),o=mv[i+(a==='wup'?-1:1)];if(o)kMoveWeek(s,w,o.w,t)}});
   return true}
@@ -443,6 +445,7 @@ function kaClick(e){if(e.target.closest('[data-ka-go]')){kStart();return true}if
 /* Datum und Uhrzeit immer deutsch (TT.MM.JJJJ, 24 Stunden), unabhängig von der Spracheinstellung des Browsers (Wunsch 19.12.2026) */
 function kDateF(iso){const ok=/^\d{4}-\d\d-\d\d$/.test(iso||'');
  return`<span class="ka-dt" data-kf="date"><input type="text" inputmode="numeric" maxlength="10" placeholder="TT.MM.JJJJ" autocomplete="off" data-dt="t" value="${ok?iso.slice(8,10)+'.'+iso.slice(5,7)+'.'+iso.slice(0,4):''}"><button type="button" class="ka-cal" data-dt="p" aria-label="Kalender öffnen">${ic('cal')}</button><input type="date" class="ka-nat" tabindex="-1" aria-hidden="true" data-dt="n" value="${ok?iso:''}"></span>`}
+function kTOf(s,r,sp){return sp?(r.sprint.time||kStd(s,r.sprint.date||r.date)||r.time||''):(r.time||kStd(s,r.date))}
 function kTimeF(t){const v=/^\d\d:\d\d$/.test(t||'')?t:'20:00',h=v.slice(0,2),m=v.slice(3),M=[...new Set([...Array(12)].map((x,i)=>p2(i*5)).concat(m))].sort();
  return`<span class="ka-tm" data-kf="time"><select data-tp="h" aria-label="Stunde">${[...Array(24)].map((x,i)=>`<option ${p2(i)===h?'selected':''}>${p2(i)}</option>`).join('')}</select><b>:</b><select data-tp="m" aria-label="Minute">${M.map(x=>`<option ${x===m?'selected':''}>${x}</option>`).join('')}</select><i>Uhr</i></span>`}
 function kVal(f,e){if(f.type==='checkbox')return f.checked;
@@ -454,7 +457,8 @@ D.addEventListener('click',e=>{const b=e.target.closest('[data-dt="p"]');if(!b)r
 function kaChange(e){const f=e.target.closest('[data-kf]');if(!f||!KA.on)return;const ed=f.closest('[data-ke]');if(!ed)return;const key=ed.dataset.ke,sp=/-s$/.test(key),id=sp?key.slice(0,-2):key;
  kOp((s,t)=>{const r=s.races.find(x=>x.id===id);if(!r)return;const o=sp?r.sprint:r;if(!o)return;const k=f.dataset.kf,v=kVal(f,e);t.add(r.weekend);
   if(k==='gp')kSetGp(o,v);
-  else if(k==='date'){if(!/^\d{4}-\d\d-\d\d$/.test(v))return;o.date=v;kRegroup(s,r,t)}
+  else if(k==='date'){if(!/^\d{4}-\d\d-\d\d$/.test(v))return;const a=kStd(s,o.date||r.date),b=kStd(s,v);if(b&&(!o.time||o.time===a))o.time=b;o.date=v;kRegroup(s,r,t)}
+  else if(k==='time')o.time=v;
   else if(k==='full'){if(v)r.full=true;else delete r.full}
   else if(k==='laps')r.laps=v?String(Math.max(1,Math.min(99,+v||0))||''):'';
   else r[k]=v})}

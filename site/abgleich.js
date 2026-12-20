@@ -8,7 +8,7 @@
 (function () {
   var SB = 'https://vrcofsvkwnauopitufbi.supabase.co/rest/v1/rpc/';
   var KEY = 'sb_publishable_zoC5b-PDcL0FT6MnL7FMNw_kNTcREWl'; // öffentlicher Schlüssel, nur Lesen
-  var KERN = 'site/kern.mjs?v=20261219l', LS = 'gfl-abgleich', MAXW = 3000;
+  var KERN = 'site/kern.mjs?v=20261220b', LS = 'gfl-abgleich', MAXW = 3000;
 
   function rpc(fn, seit, sel) {
     return fetch(SB + fn + (sel ? '?select=' + sel : ''), {

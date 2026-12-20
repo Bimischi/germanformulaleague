@@ -2820,6 +2820,10 @@
    "id": "s2",
    "name": "Saison 2",
    "game": "F1 25",
+   "startzeiten": {
+    "sa": "19:00",
+    "so": "14:00"
+   },
    "demo": false,
    "points": [
     25,
@@ -3100,7 +3104,7 @@
      "dateLabel": "9.–10. Januar",
      "weekend": 1,
      "slot": "R1",
-     "time": "",
+     "time": "19:00",
      "weather": "",
      "laps": "",
      "results": [],
@@ -3110,7 +3114,8 @@
       "track": "Shanghai International Circuit",
       "flag": "cn",
       "short": "CHN",
-      "date": "2027-01-10"
+      "date": "2027-01-10",
+      "time": "14:00"
      }
     },
     {
@@ -3123,7 +3128,7 @@
      "dateLabel": "16.–17. Januar",
      "weekend": 2,
      "slot": "R1",
-     "time": "",
+     "time": "14:00",
      "weather": "night",
      "laps": "",
      "results": [],
@@ -3133,7 +3138,8 @@
       "track": "Bahrain International Circuit",
       "flag": "bh",
       "short": "BHR",
-      "date": "2027-01-16"
+      "date": "2027-01-16",
+      "time": "19:00"
      }
     },
     {
@@ -3146,7 +3152,7 @@
      "dateLabel": "23.–24. Januar",
      "weekend": 3,
      "slot": "R1",
-     "time": "",
+     "time": "14:00",
      "weather": "",
      "laps": "",
      "results": [],
@@ -3156,7 +3162,8 @@
       "track": "Miami International Autodrome",
       "flag": "us",
       "short": "MIA",
-      "date": "2027-01-23"
+      "date": "2027-01-23",
+      "time": "19:00"
      }
     },
     {
@@ -3169,7 +3176,7 @@
      "dateLabel": "30.–31. Januar",
      "weekend": 4,
      "slot": "R1",
-     "time": "",
+     "time": "19:00",
      "weather": "",
      "laps": "",
      "results": [],
@@ -3179,7 +3186,8 @@
       "track": "Barcelona",
       "flag": "es",
       "short": "ESP",
-      "date": "2027-01-31"
+      "date": "2027-01-31",
+      "time": "14:00"
      }
     },
     {
@@ -3192,7 +3200,7 @@
      "dateLabel": "6.–7. Februar",
      "weekend": 5,
      "slot": "R1",
-     "time": "",
+     "time": "19:00",
      "weather": "",
      "laps": "",
      "results": []
@@ -3207,7 +3215,7 @@
      "dateLabel": "6.–7. Februar",
      "weekend": 5,
      "slot": "R2",
-     "time": "",
+     "time": "14:00",
      "weather": "",
      "laps": "",
      "results": [],
@@ -3223,7 +3231,7 @@
      "dateLabel": "13.–14. Februar",
      "weekend": 6,
      "slot": "R1",
-     "time": "",
+     "time": "19:00",
      "weather": "",
      "laps": "",
      "results": [],
@@ -3239,7 +3247,7 @@
      "dateLabel": "13.–14. Februar",
      "weekend": 6,
      "slot": "R2",
-     "time": "",
+     "time": "14:00",
      "weather": "",
      "laps": "",
      "results": []
@@ -3254,7 +3262,7 @@
      "dateLabel": "20.–21. Februar",
      "weekend": 7,
      "slot": "R1",
-     "time": "",
+     "time": "19:00",
      "weather": "",
      "laps": "",
      "results": []
@@ -3269,7 +3277,7 @@
      "dateLabel": "20.–21. Februar",
      "weekend": 7,
      "slot": "R2",
-     "time": "",
+     "time": "14:00",
      "weather": "",
      "laps": "",
      "results": [],
@@ -3285,7 +3293,7 @@
      "dateLabel": "27.–28. Februar",
      "weekend": 8,
      "slot": "R1",
-     "time": "",
+     "time": "14:00",
      "weather": "",
      "laps": "",
      "results": [],
@@ -3295,7 +3303,8 @@
       "track": "Marina Bay",
       "flag": "sg",
       "short": "SGP",
-      "date": "2027-02-27"
+      "date": "2027-02-27",
+      "time": "19:00"
      }
     },
     {
@@ -3308,7 +3317,7 @@
      "dateLabel": "6.–7. März",
      "weekend": 9,
      "slot": "R1",
-     "time": "",
+     "time": "19:00",
      "weather": "",
      "laps": "",
      "results": []
@@ -3323,7 +3332,7 @@
      "dateLabel": "6.–7. März",
      "weekend": 9,
      "slot": "R2",
-     "time": "",
+     "time": "14:00",
      "weather": "",
      "laps": "",
      "results": [],
@@ -3339,7 +3348,7 @@
      "dateLabel": "13.–14. März",
      "weekend": 10,
      "slot": "R1",
-     "time": "",
+     "time": "14:00",
      "weather": "night",
      "laps": "",
      "results": [],
@@ -3349,7 +3358,8 @@
       "track": "Las Vegas Strip Circuit",
       "flag": "us",
       "short": "LVG",
-      "date": "2027-03-13"
+      "date": "2027-03-13",
+      "time": "19:00"
      }
     }
    ],
