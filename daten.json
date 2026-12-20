@@ -2202,6 +2202,13 @@
      "team": "",
      "nat": "",
      "active": true
+    },
+    {
+     "id": "x95e917h",
+     "name": "Aceman",
+     "team": "",
+     "nat": "",
+     "active": true
     }
    ],
    "races": [
@@ -2810,11 +2817,183 @@
      "time": "14:00",
      "weather": "",
      "laps": "",
-     "results": [],
-     "weLabel": "18.–20. Dezember"
+     "results": [
+      {
+       "d": "xyvlfab1",
+       "t": "",
+       "a": true,
+       "p": 1,
+       "bl": "1:18:568"
+      },
+      {
+       "d": "fuchs",
+       "t": "",
+       "a": true,
+       "p": 2,
+       "bl": "1:20:204"
+      },
+      {
+       "d": "schuppi",
+       "t": "",
+       "a": true,
+       "p": 3,
+       "bl": "1:19:136"
+      },
+      {
+       "d": "x95e917h",
+       "t": "",
+       "a": true,
+       "p": 4,
+       "bl": "1:19:535"
+      },
+      {
+       "d": "joker",
+       "t": "",
+       "a": true,
+       "p": 5,
+       "bl": "1:19:455"
+      },
+      {
+       "d": "xr691u1k",
+       "t": "",
+       "a": true,
+       "p": 6,
+       "bl": "1:19:173"
+      },
+      {
+       "d": "white",
+       "t": "",
+       "a": true,
+       "p": 7,
+       "bl": "1:20:289"
+      },
+      {
+       "d": "xdqaca26",
+       "t": "",
+       "a": true,
+       "p": 8,
+       "bl": "1:20:720"
+      },
+      {
+       "d": "xlj2sgsk",
+       "t": "",
+       "a": true,
+       "p": 9,
+       "bl": "1:22:525"
+      },
+      {
+       "d": "xwhsogjz",
+       "t": "",
+       "a": true,
+       "p": 10,
+       "bl": "1:21:868"
+      },
+      {
+       "d": "xukfa7lr",
+       "t": "",
+       "a": true,
+       "p": 11,
+       "bl": "1:23:577"
+      },
+      {
+       "d": "x0ts2jvy",
+       "t": "",
+       "a": true,
+       "s": "DNF",
+       "bl": "1:20:426"
+      },
+      {
+       "d": "xyzfgyko",
+       "t": "",
+       "a": true,
+       "bl": "1:21:759",
+       "s": "DNF"
+      }
+     ],
+     "weLabel": "18.–20. Dezember",
+     "quali": [
+      {
+       "d": "white",
+       "p": 1,
+       "tm": "1:17:067"
+      },
+      {
+       "d": "x95e917h",
+       "p": 2,
+       "tm": "1:70:101"
+      },
+      {
+       "d": "xwhsogjz",
+       "p": 3,
+       "tm": "1:17:290"
+      },
+      {
+       "d": "schuppi",
+       "p": 4,
+       "tm": "1:17:420"
+      },
+      {
+       "d": "xyzfgyko",
+       "p": 5,
+       "tm": "1:17:486"
+      },
+      {
+       "d": "joker",
+       "p": 6,
+       "tm": "1:16:833"
+      },
+      {
+       "d": "xr691u1k",
+       "p": 7,
+       "tm": "1:17:507"
+      },
+      {
+       "d": "fuchs",
+       "p": 8,
+       "tm": "1:17:620"
+      },
+      {
+       "d": "xdqaca26",
+       "p": 9,
+       "tm": "1:17:972"
+      },
+      {
+       "d": "xyvlfab1",
+       "p": 10,
+       "tm": "1:47:604"
+      },
+      {
+       "d": "x0ts2jvy",
+       "p": 11,
+       "tm": "1:17:588"
+      },
+      {
+       "d": "xlj2sgsk",
+       "p": 12,
+       "tm": "1:19:131"
+      },
+      {
+       "d": "xukfa7lr",
+       "p": 13,
+       "tm": "1:21:723"
+      }
+     ],
+     "pole": "xyvlfab1",
+     "poleTime": "1:17:067",
+     "fl": "xyvlfab1",
+     "ot": "xyvlfab1",
+     "flTime": "1:18:568"
     }
    ],
-   "penalties": []
+   "penalties": [
+    {
+     "id": "xpxogrex",
+     "d": "xr691u1k",
+     "r": "r06",
+     "p": 1,
+     "why": "Gefährliches Fahren (Ganze Saison hinbezogen)"
+    }
+   ]
   },
   {
    "id": "s2",
@@ -2958,7 +3137,7 @@
      "team": "",
      "nat": "it",
      "active": true,
-     "role": "stamm"
+     "role": "ersatz"
     },
     {
      "id": "fuchs",
@@ -2974,7 +3153,7 @@
      "team": "",
      "nat": "",
      "active": true,
-     "role": "stamm"
+     "role": "ersatz"
     },
     {
      "id": "tore",
@@ -3005,7 +3184,8 @@
      "name": "Leokobra",
      "team": "",
      "nat": "de",
-     "active": true
+     "active": true,
+     "role": "ersatz"
     },
     {
      "id": "x0ts2jvy",
@@ -3026,22 +3206,24 @@
      "name": "David",
      "team": "",
      "nat": "de",
-     "active": true
+     "active": true,
+     "role": "ersatz"
     },
     {
      "id": "xr691u1k",
      "name": "Jonas",
-     "team": "",
+     "team": "wil",
      "nat": "de",
      "active": true,
-     "role": "ersatz"
+     "role": "stamm"
     },
     {
      "id": "x8rekif3",
      "name": "Silios100",
      "team": "",
      "nat": "de",
-     "active": true
+     "active": true,
+     "role": "ersatz"
     },
     {
      "id": "xyzfgyko",
@@ -3055,33 +3237,36 @@
      "name": "Diabloo",
      "team": "",
      "nat": "",
-     "active": true
+     "active": true,
+     "role": "ersatz"
     },
     {
      "id": "xwjk30td",
      "name": "SGYT",
      "team": "",
      "nat": "",
-     "active": true
+     "active": true,
+     "role": "ersatz"
     },
     {
      "id": "xukfa7lr",
      "name": "Blackgost",
      "team": "sau",
      "nat": "",
-     "active": true
+     "active": true,
+     "role": "ersatz"
     },
     {
      "id": "xwhsogjz",
      "name": "Mick",
-     "team": "",
+     "team": "sau",
      "nat": "",
      "active": true
     },
     {
      "id": "xlj2sgsk",
      "name": "rpd",
-     "team": "",
+     "team": "sau",
      "nat": "",
      "active": true
     },
@@ -3089,6 +3274,14 @@
      "id": "xk7e4w22",
      "name": "Stivie",
      "team": "",
+     "nat": "",
+     "active": true,
+     "role": "ersatz"
+    },
+    {
+     "id": "xgx37lgg",
+     "name": "Aceman",
+     "team": "mer",
      "nat": "",
      "active": true
     }
@@ -3107,52 +3300,35 @@
      "time": "19:00",
      "weather": "",
      "laps": "",
-     "results": [],
-     "sprint": {
-      "results": [],
-      "name": "Großer Preis von China",
-      "track": "Shanghai International Circuit",
-      "flag": "cn",
-      "short": "CHN",
-      "date": "2027-01-10",
-      "time": "14:00"
-     }
+     "results": []
     },
     {
      "id": "r04",
-     "name": "Großer Preis von Saudi-Arabien",
-     "short": "KSA",
-     "flag": "sa",
-     "track": "Jeddah Corniche Circuit",
-     "date": "2027-01-17",
+     "name": "Großer Preis von Bahrain",
+     "short": "BHR",
+     "flag": "bh",
+     "track": "Bahrain International Circuit",
+     "date": "2027-01-16",
      "dateLabel": "16.–17. Januar",
      "weekend": 2,
      "slot": "R1",
-     "time": "14:00",
-     "weather": "night",
+     "time": "19:00",
+     "weather": "",
      "laps": "",
      "results": [],
-     "sprint": {
-      "results": [],
-      "name": "Großer Preis von Bahrain",
-      "track": "Bahrain International Circuit",
-      "flag": "bh",
-      "short": "BHR",
-      "date": "2027-01-16",
-      "time": "19:00"
-     }
+     "full": true
     },
     {
      "id": "r06",
-     "name": "Großer Preis der Emilia-Romagna",
-     "short": "EMI",
-     "flag": "it",
-     "track": "Imola",
-     "date": "2027-01-24",
+     "name": "Großer Preis von Miami",
+     "short": "MIA",
+     "flag": "us",
+     "track": "Miami International Autodrome",
+     "date": "2027-01-23",
      "dateLabel": "23.–24. Januar",
      "weekend": 3,
      "slot": "R1",
-     "time": "14:00",
+     "time": "19:00",
      "weather": "",
      "laps": "",
      "results": [],
@@ -3179,16 +3355,7 @@
      "time": "19:00",
      "weather": "",
      "laps": "",
-     "results": [],
-     "sprint": {
-      "results": [],
-      "name": "Großer Preis von Spanien",
-      "track": "Barcelona",
-      "flag": "es",
-      "short": "ESP",
-      "date": "2027-01-31",
-      "time": "14:00"
-     }
+     "results": []
     },
     {
      "id": "r09",
@@ -3219,7 +3386,16 @@
      "weather": "",
      "laps": "",
      "results": [],
-     "full": true
+     "full": true,
+     "sprint": {
+      "results": [],
+      "name": "Großer Preis von Österreich",
+      "short": "AUT",
+      "flag": "at",
+      "track": "Red Bull Ring",
+      "date": "2027-02-07",
+      "time": "14:00"
+     }
     },
     {
      "id": "r11",
@@ -3265,7 +3441,16 @@
      "time": "19:00",
      "weather": "",
      "laps": "",
-     "results": []
+     "results": [],
+     "sprint": {
+      "results": [],
+      "name": "Großer Preis der Niederlande",
+      "short": "NED",
+      "flag": "nl",
+      "track": "Circuit Zandvoort",
+      "date": "2027-02-20",
+      "time": "19:00"
+     }
     },
     {
      "id": "r14",
@@ -3292,20 +3477,12 @@
      "date": "2027-02-28",
      "dateLabel": "27.–28. Februar",
      "weekend": 8,
-     "slot": "R1",
+     "slot": "R2",
      "time": "14:00",
      "weather": "",
      "laps": "",
      "results": [],
-     "sprint": {
-      "results": [],
-      "name": "Großer Preis von Singapur",
-      "track": "Marina Bay",
-      "flag": "sg",
-      "short": "SGP",
-      "date": "2027-02-27",
-      "time": "19:00"
-     }
+     "full": true
     },
     {
      "id": "r17",
@@ -3336,7 +3513,16 @@
      "weather": "",
      "laps": "",
      "results": [],
-     "full": true
+     "full": true,
+     "sprint": {
+      "results": [],
+      "name": "Großer Preis von Brasilien",
+      "short": "BRA",
+      "flag": "br",
+      "track": "São Paulo",
+      "date": "2027-03-07",
+      "time": "14:00"
+     }
     },
     {
      "id": "r20",
@@ -3347,20 +3533,112 @@
      "date": "2027-03-14",
      "dateLabel": "13.–14. März",
      "weekend": 10,
-     "slot": "R1",
+     "slot": "R2",
      "time": "14:00",
      "weather": "night",
+     "laps": "",
+     "results": []
+    },
+    {
+     "id": "xohftjp5",
+     "name": "Großer Preis von China",
+     "short": "CHN",
+     "flag": "cn",
+     "track": "Shanghai International Circuit",
+     "date": "2027-01-10",
+     "time": "14:00",
+     "weekend": 1,
+     "slot": "R2",
+     "dateLabel": "9.–10. Januar",
+     "weather": "",
      "laps": "",
      "results": [],
      "sprint": {
       "results": [],
-      "name": "Großer Preis von Las Vegas",
-      "track": "Las Vegas Strip Circuit",
-      "flag": "us",
-      "short": "LVG",
-      "date": "2027-03-13",
-      "time": "19:00"
+      "name": "Großer Preis von China",
+      "short": "CHN",
+      "flag": "cn",
+      "track": "Shanghai International Circuit",
+      "date": "2027-01-10",
+      "time": "14:00"
      }
+    },
+    {
+     "id": "xv6ddtc9",
+     "name": "Großer Preis von Saudi-Arabien",
+     "short": "KSA",
+     "flag": "sa",
+     "track": "Jeddah Corniche Circuit",
+     "date": "2027-01-17",
+     "time": "14:00",
+     "weekend": 2,
+     "slot": "R2",
+     "dateLabel": "16.–17. Januar",
+     "weather": "night",
+     "laps": "",
+     "results": []
+    },
+    {
+     "id": "x11hnz38",
+     "name": "Großer Preis der Emilia-Romagna",
+     "short": "EMI",
+     "flag": "it",
+     "track": "Imola",
+     "date": "2027-01-24",
+     "time": "14:00",
+     "weekend": 3,
+     "slot": "R2",
+     "dateLabel": "23.–24. Januar",
+     "weather": "",
+     "laps": "",
+     "results": []
+    },
+    {
+     "id": "x61k6dts",
+     "name": "Großer Preis von Spanien",
+     "short": "ESP",
+     "flag": "es",
+     "track": "Barcelona",
+     "date": "2027-01-31",
+     "time": "14:00",
+     "weekend": 4,
+     "slot": "R2",
+     "dateLabel": "30.–31. Januar",
+     "weather": "",
+     "laps": "",
+     "full": true,
+     "results": []
+    },
+    {
+     "id": "xoel7zns",
+     "name": "Großer Preis von Singapur",
+     "short": "SGP",
+     "flag": "sg",
+     "track": "Marina Bay",
+     "date": "2027-02-27",
+     "time": "19:00",
+     "weekend": 8,
+     "slot": "R1",
+     "dateLabel": "27.–28. Februar",
+     "weather": "",
+     "laps": "",
+     "results": []
+    },
+    {
+     "id": "x1pbuqk8",
+     "name": "Großer Preis von Las Vegas",
+     "short": "LVG",
+     "flag": "us",
+     "track": "Las Vegas",
+     "date": "2027-03-13",
+     "time": "19:00",
+     "weekend": 10,
+     "slot": "R1",
+     "dateLabel": "13.–14. März",
+     "weather": "",
+     "laps": "",
+     "full": true,
+     "results": []
     }
    ],
    "penalties": []
@@ -3436,7 +3714,7 @@
   "rpd": "sau"
  },
  "abgleich": {
-  "k": 0,
-  "st": 9
+  "k": 2,
+  "st": 26
  }
 }
