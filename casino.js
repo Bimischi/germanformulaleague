@@ -60,6 +60,7 @@ window.czAct=function(a,id){
   if(a==='czage'){if(!GB.ME()){GB.ob('who');return;}S().age={t:id,at:Date.now()};GB.save();intro();GB.renderMain();return;}
   if(!GB.ME()||!S().age){GB.renderMain();return;}
   if(a==='czgo'){V().cz=id;GB.renderMain();scrollTo(0,0);return;}
+  if(a==='czton'){TON.an=!TON.an;try{localStorage.setItem('gfl-cz-ton',TON.an?'1':'0');}catch(e){}if(TON.an){tonLaden();if(TON.lade)TON.lade.then(()=>ton('setzen'));}GB.renderMain();return;}
   if(a==='czbuy'||a==='czsell')return kasse(a,id);
   if(a.startsWith('czbj'))return bjAct(a,id);
   if(a.startsWith('czrl'))return rlAct(a,id);
@@ -268,7 +269,7 @@ function mpView(){const v=V();if(v.tab!=='casino'||!GB.ME()||!S().age)return nul
 function mpStat(k){const r=MP[k];if(!r||r.me<0)return;const s=r.seats[r.me];if(!s||!s.h)return;
   if(k==='pk'&&r.ph==='show'&&MP.stat.pk!==r.hn){MP.stat.pk=r.hn;stat('pk',s.inn||0,s.win||0);}
   if(k==='bj'&&r.ph==='done'&&MP.stat.bj!==r.hn){MP.stat.bj=r.hn;stat('bj',(s.hs||[]).reduce((a,h)=>a+(+h.b||0),0),s.won||0);}}
-function mpSet(k,r){if(!r||r.same||r.v==null)return;MP[k]=r;MP.v[k]=r.v;if(r.now)MP.off=r.now-Date.now();mpStat(k);}
+function mpSet(k,r){if(!r||r.same||r.v==null)return;if(k==='pk')pkTon(MP.pk,r);MP[k]=r;MP.v[k]=r.v;if(r.now)MP.off=r.now-Date.now();mpStat(k);}
 function mpRender(){const sl=document.getElementById('pkr'),sv=sl&&sl.value;GB.renderMain();const s2=document.getElementById('pkr');if(s2&&sv&&+sv>=+s2.min&&+sv<=+s2.max){s2.value=sv;const l=document.getElementById('pkrl');if(l)l.textContent=nf(+sv);}}
 function mpTick(){document.querySelectorAll('[data-dl]').forEach(e=>{e.textContent=secs(e.dataset.dl);});}
 function mpPoll(){const k=mpView();if(!k){clearInterval(MP.iv);MP.iv=null;return;}mpTick();if(MP.busy[k]||!mpOk())return;MP.busy[k]=1;
@@ -281,6 +282,53 @@ function mpDo(k,fn,args,refund){if(!mpOk()){if(refund)J(refund);GB.toast('Der Me
   if(MP.act){if(refund)J(refund);return Promise.resolve(null);}MP.act=true;
   return GB.rpc(fn,Object.assign({p_table:TB[k]},args||{})).then(r=>{MP.act=false;if(r&&r.v!=null&&r.seats)mpSet(k,r);else{MP.v[k]=-1;MP.busy[k]=0;mpPoll();}GB.renderMain();return r;})
     .catch(e=>{MP.act=false;if(refund)J(refund);GB.toast(esc(e.message||'Fehler'));MP.v[k]=-1;MP.busy[k]=0;mpPoll();return null;});}
+
+/* ---------- Poker-Geräusche: „Casino Audio“ von Kenney (kenney.nl), CC0, in sfx/poker als MP3 ----------
+   Geladen wird erst im Poker und erst nach einer Berührung (Browser-Regel für Ton). Ein/aus merkt sich der Browser in „gfl-cz-ton“. */
+const TONL={mischen:['card-shuffle'],geben:['card-slide-1','card-slide-2','card-slide-3','card-slide-4'],legen:['card-place-1','card-place-2','card-place-3','card-place-4'],
+  passen:['card-shove-1','card-shove-2','card-shove-3'],setzen:['chip-lay-1','chip-lay-2','chip-lay-3'],erhoehen:['chips-stack-1','chips-stack-2','chips-stack-3'],
+  allin:['chips-handle-5'],pot:['chips-handle-2','chips-handle-1'],einsammeln:['chips-collide-1','chips-collide-2'],zeigen:['card-fan-1']};
+const TON={ctx:null,g:null,buf:{},lade:null,geste:0,log:[],an:(()=>{try{return localStorage.getItem('gfl-cz-ton')!=='0';}catch(e){return true;}})()};
+function tonCtx(){if(TON.ctx)return TON.ctx;const ua=navigator.userActivation,AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC||!(TON.geste||(ua&&ua.hasBeenActive)))return null;try{TON.ctx=new AC();}catch(e){return null;}
+  TON.g=TON.ctx.createGain();TON.g.gain.value=.8;TON.g.connect(TON.ctx.destination);return TON.ctx;}
+function tonLaden(){if(TON.lade||!TON.an)return;const c=tonCtx();if(!c)return;
+  TON.lade=Promise.all([...new Set([].concat(...Object.values(TONL)))].map(f=>fetch('sfx/poker/'+f+'.mp3?v=1').then(r=>r.ok?r.arrayBuffer():Promise.reject())
+    .then(a=>new Promise((ok,no)=>c.decodeAudioData(a,ok,no))).then(b=>{TON.buf[f]=b;}).catch(()=>{})));}
+function tonSyn(k,z){const c=TON.ctx;
+  const sin=(at,f,v,d)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(f,at);o.frequency.exponentialRampToValueAtTime(f*.6,at+d);
+    g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(v,at+.004);g.gain.exponentialRampToValueAtTime(.0001,at+d);o.connect(g);g.connect(TON.g);o.start(at);o.stop(at+d+.03);};
+  const klick=(at,v)=>{const n=Math.floor(c.sampleRate*.03),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,5);
+    const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();f.type='lowpass';f.frequency.value=1400;g.gain.value=v;s.buffer=b;s.connect(f);f.connect(g);g.connect(TON.g);s.start(at);};
+  if(k==='klopfen'){[0,.14].forEach(t=>{klick(z+t,.9);sin(z+t,150,.8,.08);});}
+  else{sin(z,1046,.12,.5);sin(z+.11,1568,.1,.6);}}
+/* k = Geräusch, t = Verzögerung in s, v = Lautstärke */
+function ton(k,t,v){TON.log.push(k);if(TON.log.length>60)TON.log.shift();if(!TON.an)return;const c=tonCtx();if(!c)return;
+  if(c.state==='suspended')c.resume().catch(()=>{});const z=c.currentTime+.02+(t||0);
+  if(k==='klopfen'||k==='dran')return tonSyn(k,z);
+  const l=TONL[k],b=l&&TON.buf[l[Math.floor(Math.random()*l.length)]];if(!b)return;
+  const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.playbackRate.value=.95+Math.random()*.1;g.gain.value=v==null?1:v;s.connect(g);g.connect(TON.g);s.start(z);}
+['pointerdown','keydown'].forEach(e=>addEventListener(e,()=>{TON.geste=1;if(TON.ctx&&TON.ctx.state==='suspended')TON.ctx.resume().catch(()=>{});
+  try{if(mpView()==='pk')tonLaden();}catch(x){}},{passive:true,capture:true}));
+/* Geräusche aus dem Unterschied zwischen altem (a) und neuem (r) Tischstand */
+function pkTon(a,r){if(!a||!r||!r.seats||!a.seats||mpView()!=='pk')return;
+  if(r.hn!==a.hn){if(r.ph!=='hand')return;const n=r.seats.filter(p=>p&&p.h).length;ton('mischen',0,.5);
+    for(let i=0;i<Math.min(n*2,12);i++)ton('geben',1.1+i*.1,.7);ton('setzen',1.3+n*.2,.8);return;}
+  const ab0=(a.board||[]).length,nb=(r.board||[]).length;
+  /* Das letzte Check einer Setzrunde sieht man nur daran, dass die nächste Runde kommt und der Spieler nichts nachgelegt hat */
+  if(a.ph==='hand'&&a.cur>=0&&(nb>ab0||r.ph==='show')){const p=r.seats[a.cur],q=a.seats[a.cur];
+    if(p&&q&&p.n===q.n&&!p.fold&&!p.allin&&(+p.inn||0)===(+q.inn||0))ton('klopfen');}
+  if(nb>ab0){if(a.seats.some(p=>p&&+p.bet>0))ton('einsammeln',.2,.6);for(let i=ab0;i<nb;i++)ton('legen',.45+(i-ab0)*.15,.9);}
+  r.seats.forEach((p,i)=>{const q=a.seats[i];if(!p||!q||p.n!==q.n)return;
+    if(p.fold&&!q.fold){if(!p.left)ton('passen',0,.8);return;}
+    const mehr=(+p.inn||0)>(+q.inn||0)||(+p.bet||0)>(+q.bet||0);
+    if(p.allin&&!q.allin)ton('allin');else if(mehr)ton(/erh/.test(p.last||'')?'erhoehen':'setzen',0,.9);
+    else if(p.last!==q.last&&/checkt/.test(p.last||''))ton('klopfen');});
+  if(r.ph==='show'&&a.ph!=='show'){const sd=r.show&&Object.keys(r.show).length;if(sd)ton('zeigen',0,.8);if(r.seats.some(p=>p&&+p.win>0))ton('pot',sd?.8:.2,.9);}
+  if(r.ph==='hand'&&r.me>=0&&r.cur===r.me&&!(a.ph==='hand'&&a.cur===a.me))ton('dran',.3,.6);}
+const TONI={an:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
+  aus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>'};
+const tonBtn=()=>`<button class="kton${TON.an?'':' aus'}" data-a="czton" aria-pressed="${TON.an}" title="Poker-Geräusche ${TON.an?'ausschalten':'einschalten'}">${TON.an?TONI.an:TONI.aus}<span>${TON.an?'Ton an':'Ton aus'}</span></button>`;
 
 /* ---------- Poker (Texas Hold'em nur mit echten Spielern, Warteliste) ---------- */
 const PK={buy:1000,old:false};
@@ -304,7 +352,7 @@ function pkAct(a,id){const r=MP.pk;
 function pkJoinPanel(r){const n=r?r.seats.filter(Boolean).length:0,full=n>=6,q=r?(r.q||[]).length:0;
   if(r&&r.qp)return `<div class="ksa" style="font-size:24px;font-weight:700;color:#f3e6bf">Du bist Platz ${r.qp} auf der Warteliste</div><p class="ksub" style="margin:8px 0 14px">Sobald ein Platz frei wird, setzt du dich automatisch mit deinen Jetons an den Tisch.</p>${btn('Warteliste verlassen','czpkleave')}`;
   return `<div class="ksa" style="font-size:24px;font-weight:700;color:#f3e6bf">${full?'Tisch voll · Warteliste':'Platz nehmen'}</div><p class="ksub" style="margin:6px 0 14px">Nur echte Spieler aus der GFL, kein Computer. ${n} von 6 Plätzen besetzt${q?' · '+q+' auf der Warteliste':''}. Ab zwei Spielern geht es los.</p><div style="display:flex;gap:10px;margin-bottom:14px">${[400,1000,2000].map(v=>btn(nf(v)+' J','czpkbuy',v,PK.buy===v?'g':'s')).join('')}</div>${btn((full?'Auf die Warteliste mit ':'Hinsetzen mit ')+nf(PK.buy)+' J','czpksit',null,'g')}`;}
-function vPK(){mpStart();const cx=960,cy=480,r=MP.pk;let h=`<div class="krail" style="left:${cx-760}px;top:${cy-380}px;width:1520px;height:760px;border-radius:50%"><div class="kfelt" style="left:36px;top:36px;width:1448px;height:688px;border-radius:50%"></div></div>`;
+function vPK(){mpStart();tonLaden();const cx=960,cy=480,r=MP.pk;let h=ab(1890,26,tonBtn(),'translate(-100%,0)')+`<div class="krail" style="left:${cx-760}px;top:${cy-380}px;width:1520px;height:760px;border-radius:50%"><div class="kfelt" style="left:36px;top:36px;width:1448px;height:688px;border-radius:50%"></div></div>`;
   h+=ab(cx,cy+165,`<div class="kpal" style="font-size:25px;letter-spacing:9px;color:#e3c26f99;white-space:nowrap">TEXAS HOLD'EM · BLINDS 10/20 · NUR ECHTE SPIELER</div>`);
   if(!mpOk())return stage(h+ab(cx,cy,`<div class="kpanel" style="padding:30px 40px;text-align:center;max-width:760px"><div class="kpal" style="font-size:34px;color:#e6c879">Keine Verbindung</div><p class="ksub" style="margin-top:10px">Poker läuft nur am Mehrspieler-Tisch auf dem GFL-Server. Lade die Seite neu oder melde dich erneut an.</p></div>`));
   if(!r)return stage(h+ab(cx,cy,'<div class="ksub" style="font-size:26px">Verbinde mit dem Tisch …</div>'));
