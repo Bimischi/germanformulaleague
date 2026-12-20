@@ -190,7 +190,19 @@ function salary(d){var t=T(d.t0),half=t?t.tp/2:0;return {own:d.pts,half:half,tea
 /* Festgehalt pro Saison (ab 02.12.2026): Spanne je Team, Lage nach Ø-Fahrerbewertung (50 → Minimum, 88 → Maximum); ohne Bewertung 500.000 € */
 var SAL={mcl:[2e6,8e6],fer:[2e6,7.5e6],rbr:[2e6,7.5e6],mer:[2e6,7e6],ast:[1.2e6,5e6],wil:[1e6,4.5e6],alp:[8e5,4e6],rb:[8e5,4e6],haa:[5e5,3.5e6],sau:[5e5,3e6]},SAL_NEW=5e5;
 function rating(id){var f=((BEW&&BEW.fahrer)||[]).filter(function(x){return x.id===id;})[0],s=0,n=0;if(f&&f.rennen)f.rennen.forEach(function(r){if(r.tempo!=null){s+=(+r.tempo)+(+r.rv)+(+r.kon)+(+r.sau);n++;}});return n?s/n:null;}
-function fixSal(d){var r=SAL[d.t0],rt=rating(d.id);if(!r||rt==null)return {sum:SAL_NEW,rt:rt,r:r};var f=Math.max(0,Math.min(1,(rt-50)/38));return {sum:Math.round((r[0]+(r[1]-r[0])*f)/1e4)*1e4,rt:rt,f:f,r:r};}
+/* Sonderverträge Saison 2 (Nutzer, 20.12.2026): Fahrer, deren Marktwert unter dem Mindestwert ihres neuen Teams liegt, zahlen einen festen Betrag
+   über die ganze Saison verteilt nach (anteilig nach jedem gefahrenen Saisonrennen, nie ins Minus; was nicht gedeckt ist, wird später nachgeholt).
+   Aceman bei Mercedes: Festgehalt 80 % weniger und 8 Mio. € Nachzahlung. Jonas bei Williams: normales Festgehalt und 13 Mio. € Nachzahlung. */
+var SONDER={s2:{xgx37lgg:{team:'mer',gehalt:0.2,nach:8e6},xr691u1k:{team:'wil',nach:13e6}}};
+function sonder(d){var s=SEA&&SONDER[SEA.id],x=s&&d&&s[d.id];return x&&x.team===d.t0?x:null;}
+/* für den Hinweis in der Übersicht: auch schon vor dem ersten Rennen der Saison */
+function sonderAlle(d){var o=[];if(d)Object.keys(SONDER).forEach(function(sid){var x=SONDER[sid][d.id],se=DATA.seasons.filter(function(z){return z.id===sid;})[0];if(x&&se)o.push({sid:sid,se:se,x:x});});return o;}
+function fixSal(d){var r=SAL[d.t0],rt=rating(d.id),z=sonder(d),k=z&&z.gehalt!=null?z.gehalt:1,o;if(!r||rt==null)o={sum:SAL_NEW,rt:rt,r:r};else{var f=Math.max(0,Math.min(1,(rt-50)/38));o={sum:Math.round((r[0]+(r[1]-r[0])*f)/1e4)*1e4,rt:rt,f:f,r:r};}
+  if(k!==1){o.voll=o.sum;o.sum=Math.round(o.sum*k/1e4)*1e4;o.kuerz=1-k;}return o;}
+/* Nachzahlung: Soll = Betrag × gefahrene Saisonrennen / alle Saisonrennen; abgebucht wird höchstens, was auf dem Konto ist */
+function nachzahlen(d){var z=sonder(d);if(!z||!z.nach)return;var all=sortedRaces(SEA),n=all.length||1,dn=all.filter(done).length;if(!P.nz)P.nz={};
+  var paid=P.nz[SEA.id]||0,soll=Math.min(z.nach,Math.round(z.nach*dn/n)),v=Math.min(soll-paid,Math.max(0,Math.floor(P.cash)));
+  if(v>0){P.nz[SEA.id]=paid+v;money(-v,'Nachzahlung '+((T(d.t0)||{}).name||'')+' · '+SEA.name+': '+eur(paid+v)+' von '+eur(z.nach));}}
 function seasonPts(d){return sortedRaces(SEA).filter(counted).reduce(function(s,r){return s+pts(SEA,r,d.id);},0);}
 function money(delta,label){var from=P.cash;P.cash+=delta;P.ledger.unshift({l:label,v:delta,at:Date.now()});save();
   var el=document.getElementById('pops');if(el){var p=document.createElement('div');p.className='pop '+(delta>=0?'up':'dn');p.textContent=(delta>=0?'+ ':'− ')+eur(Math.abs(Math.round(delta)));el.appendChild(p);setTimeout(function(){p.remove();},2500);}
@@ -269,7 +281,7 @@ function settle(d){
     if(SEA.noSalary||!dabei){if(P.rf[k]&&P.rf[k]!==3){var fz=function(x){return is(x,ks+'Festgehalt')||(is(x,'Festgehalt ')&&x.l.slice(-(rn.length+3))===' · '+rn);},fl=P.ledger.filter(fz);
       if(fl.length){P.rf[k]=3;rebook(fz,-fl.reduce(function(a,x){return a+x.v;},0),function(){return '';});}}return;}
     if(done(r)&&(!P.rf[k]||P.rf[k]===3)){P.rf[k]=1;money(Math.round(fixSal(d).sum/raceCount()),'Festgehalt '+tn+' · '+rn);}});
-  settleBets();payDividends();
+  nachzahlen(d);settleBets();payDividends();
   if(all.length&&all.every(done)&&!P.paid[SEA.id]){P.paid[SEA.id]=1;var sp=seasonPts(d);if(sp&&!SEA.noTeams)money(Math.round(sp/2*R),'Konstrukteurs-Bonus '+SEA.name+': Hälfte deiner '+fmtP(sp)+' Punkte');var wdc=driverRows(SEA)[0],wcc=teamRows(SEA)[0];var big=raceCount()>=20;if(wdc&&wdc.id===d.id)money(wdcBonus(),'Weltmeister-Bonus '+SEA.name);if(!SEA.noTeams&&wcc&&wcc.id===d.t0)money(big?25e5:15e5,'Konstrukteurs-Weltmeister '+((T(d.t0)||{}).name||'')+' · '+SEA.name);}
   save();
 }
@@ -293,6 +305,16 @@ function hud(){
 
 /* ---------- Übersicht ---------- */
 function cbcd(t){var s=Math.max(0,Math.floor((t-Date.now())/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);function c(v,l){return '<div><b>'+('0'+v).slice(-2)+'</b><small>'+l+'</small></div>';}return c(d,'Tage')+c(h,'Std')+c(m,'Min');}
+/* Hinweis zum Sondervertrag oben in der Übersicht: groß, bis der Fahrer „Verstanden“ drückt, danach als kurze Zeile mit dem Stand */
+function sonderPanel(d){return sonderAlle(d).map(function(o){var x=o.x,tm=T(x.team)||{name:x.team,color:'#4A505C'},paid=(P.nz&&P.nz[o.sid])||0,n=(o.se.races||[]).length||1,ok=P.sonderOk&&P.sonderOk[o.sid];
+  if(x.nach&&paid>=x.nach&&ok)return '';
+  var pro=x.nach?eur(Math.round(x.nach/n)):'',bar=x.nach?'<div style="height:8px;border-radius:4px;background:rgba(127,127,127,.25);margin:10px 0 4px"><div style="height:100%;width:'+Math.min(100,paid/x.nach*100)+'%;border-radius:4px;background:'+tm.color+'"></div></div><small class="muted">Nachgezahlt: '+eur(paid)+' von '+eur(x.nach)+'</small>':'';
+  if(ok)return '<section class="panel" style="border-left:4px solid '+tm.color+'"><p style="margin:0">'+ico('receipt')+' <b>Sondervertrag '+esc(tm.name)+' ('+esc(o.se.name)+')</b>'+(x.gehalt!=null?' · Festgehalt −'+Math.round((1-x.gehalt)*100)+' %':' · normales Festgehalt')+(x.nach?' · Nachzahlung '+eur(x.nach):'')+'</p>'+bar+'</section>';
+  return '<section class="panel" style="border:2px solid '+tm.color+'"><p class="eyebrow">Wichtig · '+esc(o.se.name)+'</p><h3>Dein Vertrag bei '+esc(tm.name)+'</h3>'+
+   '<p>Dein Marktwert reicht eigentlich nicht für '+esc(tm.name)+': Er liegt unter dem Mindestwert des Teams. '+esc(tm.name)+' nimmt dich trotzdem, aber mit Sonderbedingungen:</p><ul>'+
+   (x.gehalt!=null?'<li><b>Festgehalt um '+Math.round((1-x.gehalt)*100)+' % gekürzt.</b> Du bekommst nur '+Math.round(x.gehalt*100)+' % vom normalen '+esc(tm.name)+'-Gehalt.</li>':'<li>Du bekommst das <b>normale Festgehalt</b> von '+esc(tm.name)+'.</li>')+
+   (x.nach?'<li><b>Du zahlst '+eur(x.nach)+' nach</b>, verteilt über die ganze '+esc(o.se.name)+': nach jedem Rennen '+pro+'. Es wird nie mehr abgebucht, als auf deinem Konto ist. Was offen bleibt, wird bei den nächsten Rennen nachgeholt.</li>':'')+
+   '</ul>'+bar+'<p style="margin-top:12px"><button class="btn" data-a="sonderok" data-id="'+o.sid+'">Verstanden</button></p></section>';}).join('');}
 function vAcc(){
   if(!ME)return '<div class="panel"><h3>Willkommen in Mein Bereich</h3><p class="muted">Hier haben alle GFL-Fahrer ihr Konto, ihren Trophäenschrank, ihre Häuser, Autos und Uhren und können an der Börse handeln. Melde dich mit deinem Zugangscode von der Ligaleitung an.</p><button class="btn" data-a="who">Anmelden</button></div>'+vHow(1);
   var d=D(ME)||{n:ME,w:0,pts:0,t0:'',t:''},t=T(d.t0)||{color:'#4A505C',name:'ohne Team'},g=salary(d),nt=T(d.t);
@@ -301,13 +323,14 @@ function vAcc(){
   var gain=Object.keys(P.hold).reduce(function(s,k){var o=P.hold[k];return o.n>0&&byTk(k)?s+o.n*price(k)-o.cost:s;},0);
   var mio=function(v){return (v<0?'− ':'')+'€ '+fmtP(Math.round(Math.abs(v)/1e4)/100)+' Mio.';};
   var h='<div class="sec-head"><div><p class="eyebrow">Mein Bereich · '+esc(SEA.name)+'</p><h2>Übersicht</h2></div><button class="btn sec" data-a="logout">'+ico('log-out')+' Abmelden</button></div>';
+  h+=sonderPanel(d);
   h+='<section class="cb" style="--tc:'+t.color+'"><div class="cb-drv"><span class="cb-num">'+(me?me.pos:'')+'</span><p class="eyebrow">'+esc(SEA.name)+' · Fahrer</p><h1>'+esc(d.n)+'</h1><div class="cb-team">'+ico('shirt')+esc(t.name)+'</div>'+
     '<span class="cb-pill">'+ico('medal')+'P'+(me?me.pos:'–')+' · '+fmtP(me?me.total:0)+' Pkt</span><span class="cb-pill">'+ico('arrow-right')+'Nächste Saison: '+(nt?esc(nt.name):'offen')+'</span>'+rankPill()+'</div>';
   var cell=function(ic,lb,v,sub,cls,tip){return '<div class="cb-c"'+(tip?' title="'+esc(tip)+'"':'')+'><span class="cb-l">'+ico(ic)+lb+'</span><b class="'+(cls||'')+'">'+v+'</b><small>'+sub+'</small></div>';};
   h+='<div class="cb-tele">'+cell('landmark','Gesamtvermögen',mio(tot),eur(Math.round(tot)))+cell('wallet','Kontostand',mio(P.cash),'frei verfügbar','up')+
     cell('chart-candlestick','Aktien, Gold &amp; Bitcoin',mio(dep+gv),'<span class="'+(gain>=0?'up':'dn')+'">'+(gain>=0?'+ ':'− ')+eur(Math.abs(Math.round(gain)))+'</span> Gewinn/Verlust')+
     cell('badge-euro','Marktwert',fmtP(d.w)+' Mio. €','Fahrer-Marktwert')+
-    (SEA.noSalary?cell('banknote','Festgehalt','–','in der '+esc(SEA.name)+' ausgesetzt'):cell('banknote','Festgehalt',mio(fs.sum),eur(Math.round(fs.sum/raceCount()))+' pro Rennen','',fs.r&&fs.rt!=null?t.name+': '+eur(fs.r[0])+' bis '+eur(fs.r[1])+', Ø-Bewertung '+fmtP(Math.round(fs.rt*10)/10):'Noch keine Bewertung: Einstiegsgehalt'))+
+    (SEA.noSalary?cell('banknote','Festgehalt','–','in der '+esc(SEA.name)+' ausgesetzt'):cell('banknote','Festgehalt',mio(fs.sum),eur(Math.round(fs.sum/raceCount()))+' pro Rennen'+(fs.kuerz?' · −'+Math.round(fs.kuerz*100)+' % (Sondervertrag)':''),'',fs.r&&fs.rt!=null?t.name+': '+eur(fs.r[0])+' bis '+eur(fs.r[1])+', Ø-Bewertung '+fmtP(Math.round(fs.rt*10)/10):'Noch keine Bewertung: Einstiegsgehalt'))+
     (SEA.noTeams?cell('trophy','Titelbonus',mio(wdcBonus()),'für den Meister der '+esc(SEA.name)):cell('star','Punkte-Bonus',mio(sp/2*ptRate()),'am Saisonende ('+fmtP(sp)+' Pkt)'))+'</div></section>';
   var q=function(tab,ic,lb,c){return '<button class="cb-q" data-a="tab" data-id="'+tab+'"><span class="cb-qi '+c+'">'+ico(ic)+'</span>'+lb+'</button>';};
   h+='<div class="cb-quick">'+q('mkt','chart-candlestick','Börse','blue')+q('hub','trophy','Trophäen','gold')+q('casino','dices','Glücksspiel','red')+q('home','house','Zuhause','violet')+q('shop','shopping-bag','Shop','ok')+q('drv','send','Überweisen','')+'<button class="cb-q" onclick="mgGo()"><span class="cb-qi blue">'+ico('gamepad-2')+'</span>Minigames</button></div>';
@@ -725,6 +748,7 @@ function act(a,id){track(a,id);
     if(amt<1){toast('Bitte mindestens 1 € eingeben.');return;}if(amt>P.cash){toast('Nicht genug Geld auf dem Konto.');return;}
     pushNow().then(function(){return rpc('transfer',{p_to:id,p_amount:amt,p_note:note});}).then(function(r){var from=P.cash;P.cash=+r.cash;P.ledger.unshift({l:'Überweisung an '+id+(note?' („'+note+'“)':''),v:-amt,at:Date.now()});save();countTo(from,P.cash);renderMain();toast('<b>Überwiesen:</b> '+eur(amt)+' an '+esc(id)+'.');})
       .catch(function(e){toast('Überweisung fehlgeschlagen: '+esc(e.message));});return;}
+  if(a==='sonderok'){if(!P.sonderOk)P.sonderOk={};P.sonderOk[id]=1;save();renderMain();return;}
   if(a==='logout'){ME=null;P=null;ls('gfl-bereich-me',null);try{localStorage.setItem('gfl-gast','1');}catch(e){}V.tab='acc';render();return;}
   if(a==='area'){V.tab='acc';V.visit=null;render();scrollTo(0,0);return;}
   if(a==='tabsel'){V.sel=id;V.tab='mkt';V.visit=null;V.edit=false;render();scrollTo(0,0);if(innerWidth<980){var dh0=document.querySelector('.det-head');if(dh0){var hh0=(document.querySelector('header.top')||{offsetHeight:0}).offsetHeight;window.scrollTo(0,dh0.getBoundingClientRect().top+scrollY-hh0-10);}}return;}
@@ -896,7 +920,7 @@ function achAll(){var A=P.ach||{},v=V.achV||{},d=D(ME),t=T(d&&d.t0)||{color:'#4A
     ACH.map(function(c){return '<h4>'+esc(c[0])+'</h4><div class="ach-grid">'+c[1].map(function(a){return badge(a,!!A[a.id],v[a.k]||0);}).join('')+'</div>';}).join('')+
     '</div><div class="wn-ft"><button class="btn gold" data-a="close">Schließen</button></div></div></div>';ovBind();}
 /* „Seit deinem letzten Besuch“: nur Dinge, die ohne eigenes Zutun passiert sind (Rennen, Umrechnungen, Dividenden, Überweisungen, Wetten, Erfolge) */
-var PASSIVE=/^(Punkte|Korrektur|Festgehalt|Startgeld|Konstrukteurs|Weltmeister|Dividende|Überweisung von|Abbuchung|Wette gewonnen)/;
+var PASSIVE=/^(Punkte|Korrektur|Festgehalt|Nachzahlung|Startgeld|Konstrukteurs|Weltmeister|Dividende|Überweisung von|Abbuchung|Wette gewonnen)/;
 function licon(l){return /Punkte|Bonus|Weltmeister/.test(l)?['medal','gold']:/Gehalt|Startgeld/.test(l)?['banknote','ok']:/Dividende/.test(l)?['coins','violet']:/berweis|Abbuchung/.test(l)?['send','']:/Wette/.test(l)?['dices','red']:['receipt',''];}
 function whatsNew(){
   if(!ME||!P||V.wnDone)return;V.wnDone=true;
