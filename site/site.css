@@ -1284,3 +1284,5 @@ button.rli:hover{border-color:rgba(255,255,255,.28);background:var(--s3)}
 .xkpis .kp{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
 /* Kopfzeile 1321 bis 1600 px (z. B. 1440 mit Scrollbalken): Schriftzug und Tastenkürzel ausblenden, damit "Anmelden" nicht rechts übersteht */
 @media (min-width:1321px) and (max-width:1600px){.brand span,.sbtn kbd{display:none}.nav{gap:16px}}
+/* Englische Etiketten im Paddock Magazin (Sprachwahl, 20.12.2026): gleiche Farben wie die deutschen */
+.mtag.t-confirmed{background:#16a34a}.mtag.t-rumour{background:#9333ea}.mtag.t-theory{background:#2563eb}.mtag.t-facts{background:#0891b2}.mtag.t-season{background:#e10600}.mtag.t-new{background:#f97316}.mtag.t-denial{background:#64748b}.mtag.t-exclusive{background:#db2777}

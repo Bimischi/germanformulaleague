@@ -911,6 +911,8 @@ window.GFLI18N&&GFLI18N.start({
 "Noch niemand": "Nobody yet",
 "Noch offen": "Still open",
 "Nochmal mit": "Again with",
+"Nr": "No",
+"Nr.": "No.",
 "Nur Ligaleitung": "League management only",
 "Nur Rennleitung": "Race control only",
 "Nur Spielgeld:": "Play money only:",
