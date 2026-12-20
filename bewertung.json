@@ -8794,6 +8794,78 @@
                                                       ]
                                       }
                                   ]
+                   },
+                   {
+                       "id":  "xgx37lgg",
+                       "gesamt":  {
+                                      "kritik":  "AceMan791 fuhr im Mini-Finale in Mexiko sein erstes Rennen und war gleich Dritter im Quali. Nach einer Kollision mit Schuppi2010 in Runde 3, an der er keine Schuld hatte, fiel er auf P9 zurück, fuhr aber ruhig und sauber zurück auf P5 und wurde offiziell Vierter.",
+                                      "staerken":  [
+                                                       "Quali-Tempo",
+                                                       "Ruhe nach Rückschlägen",
+                                                       "Sauberkeit"
+                                                   ],
+                                      "schwaechen":  [
+                                                         "Rennpace noch hinter der Spitze",
+                                                         "Position nach dem VSC-Ende halten"
+                                                     ],
+                                      "fokus":  [
+                                                    "Rennpace über einen ganzen Stint steigern",
+                                                    "Nach dem VSC-Ende die Innenseite schließen"
+                                                ]
+                                  },
+                       "rennen":  [
+                                      {
+                                          "s":  "mini",
+                                          "r":  "r06",
+                                          "tempo":  33,
+                                          "rv":  17,
+                                          "kon":  15,
+                                          "sau":  12,
+                                          "kurz":  "Im ersten Rennen Dritter im Quali und Start von P2. In Runde 3 fuhr ihn Schuppi2010 an, er fiel bis auf P9 zurück, kämpfte sich aber auf der Strecke wieder auf P5 nach vorne. Mit nur einer 3-s-Strafe wurde er offiziell Vierter.",
+                                          "quelle":  "Kommentatoren-Stream von Mesota über Qualifying und Rennen in Mexiko (Mini-Saison, Rennen 6) mit Ergebnis-, Ereignis- und Boxenstopp-Reiter, dazu die Onboards von Fabio, JokerFinn06, DON-FUCHSER88 und BLACKGOST23.",
+                                          "fakten":  {
+                                                         "quali":  "P3 · 1:17.101 (+0,268)",
+                                                         "start":  "P2 (nach Rückversetzung von JokerFinn06)",
+                                                         "ziel":  "P4 · +24,965 (mit 3 s Strafe), auf der Strecke P5",
+                                                         "runde":  "1:19.535 (fünftschnellste Runde)",
+                                                         "stopps":  "1 (Runde 9, 2,251 s, Medium auf Hard)",
+                                                         "strafen":  "Rennen: Track-Limits-Warnungen in Runde 3, 5, 17 und 25, dafür 3 s in Runde 17. In Runde 3 fuhr ihn Schuppi2010 an (Verwarnung für Schuppi2010)"
+                                                     },
+                                          "noten":  {
+                                                        "tempo":  "Dritter im Quali, nur 0,268 s hinter der schnellsten Zeit. Im Rennen fuhr er die fünftschnellste Runde, rund 1 s langsamer als Fabio.",
+                                                        "rv":  "Unter dem VSC lag er auf P2. Nach der Kollision mit Schuppi2010 in Runde 3 war er nur noch Neunter. Danach holte er Platz um Platz zurück und kam auf der Strecke als Fünfter an, offiziell durch die Strafen der anderen als Vierter.",
+                                                        "kon":  "Ohne eigenen Fehler und ohne Dreher. Nach dem Rückschlag in Runde 3 blieb er ruhig und fuhr konstant nach vorne.",
+                                                        "sau":  "Kein selbst verursachter Kontakt, nur vier Track-Limits-Warnungen und eine 3-s-Strafe."
+                                                    },
+                                          "pos":  [
+                                                      "Dritter im Quali in seinem ersten Rennen.",
+                                                      "Nach dem Rückschlag von P9 zurück auf P5.",
+                                                      "Nur eine 3-s-Strafe."
+                                                  ],
+                                          "neg":  [
+                                                      "Fiel nach der Kollision in Runde 3 weit zurück.",
+                                                      "Rennpace rund 1 s langsamer als Fabio."
+                                                  ],
+                                          "besser":  [
+                                                         "Nach dem VSC-Ende in den Kurvenfolgen Abstand halten.",
+                                                         "Track Limits in der zweiten Rennhälfte einhalten."
+                                                     ],
+                                          "analyse":  [
+                                                          {
+                                                              "t":  "Qualifying",
+                                                              "x":  "AceMan791 fuhr in seinem ersten Rennen eine 1:17.101 und wurde Dritter. Durch die Rückversetzung von JokerFinn06 startete er von P2."
+                                                          },
+                                                          {
+                                                              "t":  "Rennen",
+                                                              "x":  "Unter dem VSC in Runde 1 und 2 lag er auf P2. In Runde 3 berührte ihn Schuppi2010 in der Kurvenfolge vor dem Stadion. Er fiel auf P9 zurück. Nach seinem Stopp in Runde 9 arbeitete er sich wieder auf P5 nach vorne und lag zu Beginn der letzten Runde knapp hinter Jonas."
+                                                          },
+                                                          {
+                                                              "t":  "Sauberkeit",
+                                                              "x":  "Für die Kollision in Runde 3 wurde nur Schuppi2010 verwarnt. AceMan791 hatte vier Track-Limits-Warnungen und bekam dafür in Runde 17 einmal 3 s."
+                                                          }
+                                                      ]
+                                      }
+                                  ]
                    }
                ]
 }
