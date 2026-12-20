@@ -196,14 +196,6 @@
      "active": true
     },
     {
-     "id": "xksekzb1",
-     "name": "Spirit",
-     "team": "",
-     "nat": "de",
-     "active": true,
-     "role": "ersatz"
-    },
-    {
      "id": "xiued451",
      "name": "David",
      "team": "mcl",
@@ -1295,13 +1287,6 @@
        "a": true,
        "s": "DNF",
        "bl": "1:13.639"
-      },
-      {
-       "d": "xksekzb1",
-       "t": "",
-       "a": true,
-       "s": "DNS",
-       "bl": "1:13.974"
       }
      ],
      "sprint": {
@@ -1480,19 +1465,10 @@
        "a": true,
        "s": "DNF",
        "bl": "1:20.883"
-      },
-      {
-       "d": "xksekzb1",
-       "t": "",
-       "a": true,
-       "s": "DNS",
-       "bl": "1:19.402"
       }
      ],
      "ot": "x0ts2jvy",
      "clean": "white",
-     "fl": "xksekzb1",
-     "dotd": "xksekzb1",
      "pole": "white",
      "quali": [
       {
@@ -1541,7 +1517,6 @@
        "tm": "1:19.445"
       }
      ],
-     "flTime": "1:19.402",
      "poleTime": "1:15.698"
     },
     {
@@ -1623,12 +1598,6 @@
        "p": 8,
        "tm": "+29.543",
        "bl": "1:28.210"
-      },
-      {
-       "d": "xksekzb1",
-       "t": "",
-       "a": true,
-       "s": "DNS"
       }
      ],
      "sprint": {
@@ -1810,12 +1779,6 @@
        "p": 7,
        "tm": "+2 Runden",
        "bl": "1:12.611"
-      },
-      {
-       "d": "xksekzb1",
-       "t": "",
-       "a": true,
-       "s": "DNS"
       }
      ],
      "full": true,
@@ -1877,22 +1840,6 @@
      "r": "r06",
      "p": 1,
      "why": "Crash mit Tore R3"
-    },
-    {
-     "id": "xuqdwy69",
-     "d": "xksekzb1",
-     "r": "r07",
-     "p": 2,
-     "lap": 13,
-     "why": "T1 mit Finn"
-    },
-    {
-     "id": "x3bm29t0",
-     "d": "xksekzb1",
-     "r": "r07",
-     "p": 1,
-     "lap": 17,
-     "why": "T1 Fuchser"
     },
     {
      "id": "xcdf2omp",
@@ -3477,6 +3424,6 @@
  },
  "abgleich": {
   "k": 0,
-  "st": 8
+  "st": 9
  }
 }
