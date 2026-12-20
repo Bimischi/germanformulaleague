@@ -1844,6 +1844,13 @@ function mwVals(s,name,rs){
 function mwHist(s){var rs=sortedRaces(s).filter(counted);return {races:rs,rows:MW.fahrer.map(function(f){var m=mwVals(s,f.name,rs);return {name:f.name,id:m.id,v:m.v};})};}
 /* Marktwert-Entwicklung insgesamt (alle Saisons hintereinander) oder pro Saison */
 function mwSeasonsList(){return draft.seasons.filter(function(x){return !x.demo;});}
+/* Marktwerte-Teams (draft.marktZuteilung) und die Fahrer-Teams der kommenden Saison sind derselbe Eintrag (20.12.2026):
+   Wer eins ändert, ändert beide sofort mit, damit Marktwerte, Mein Bereich, Tabelle und Fahrerseiten nie auseinanderlaufen. */
+function mwZiel(){var z=null,zd='';mwSeasonsList().forEach(function(x){var d=(x.races||[]).map(function(r){return r.date||'';}).filter(Boolean).sort()[0]||'9999';if(!z||d>zd){z=x;zd=d;}});return z;}
+function mwSyncDriver(name,team){var z=mwZiel();if(!z)return;(z.drivers||[]).forEach(function(d){if(d.name===name)d.team=team||'';});}
+function mwSyncZu(s,d){var z=mwZiel();if(!z||!s||s.id!==z.id||!d)return;var za=draft.marktZuteilung=draft.marktZuteilung||{};
+  if(d.team)za[d.name]=d.team;else delete za[d.name];if(!Object.keys(za).length)delete draft.marktZuteilung;}
+function mwSyncTeamWeg(s,tid){var z=mwZiel(),za=draft.marktZuteilung;if(!z||!s||s.id!==z.id||!za)return;Object.keys(za).forEach(function(n){if(za[n]===tid)delete za[n];});if(!Object.keys(za).length)delete draft.marktZuteilung;}
 function mwHistFor(scope){
   var L=mwSeasonsList(),parts=scope==='all'?L:L.filter(function(x){return x.id===scope;}),races=[],rows={},order=[];
   MW.fahrer.forEach(function(f){rows[f.name]={name:f.name,id:'',v:[]};order.push(f.name);});
@@ -2640,7 +2647,7 @@ function setRes(s,r,d,patch){
   if(!x.p&&!x.s) r.results=r.results.filter(function(e){return e!==x;});
 }
 function applyField(f,el){
-  if(f==='mw-team'){var za=draft.marktZuteilung=draft.marktZuteilung||{};if(el.value)za[el.dataset.id]=el.value;else delete za[el.dataset.id];if(!Object.keys(za).length)delete draft.marktZuteilung;changed();render();return;}
+  if(f==='mw-team'){var za=draft.marktZuteilung=draft.marktZuteilung||{};if(el.value)za[el.dataset.id]=el.value;else delete za[el.dataset.id];if(!Object.keys(za).length)delete draft.marktZuteilung;mwSyncDriver(el.dataset.id,el.value);changed();render();return;}
   if(f.indexOf('imp-')===0){draft.impressum=draft.impressum||{};var ik=f.slice(4),iv=el.value.trim();if(iv)draft.impressum[ik]=iv;else delete draft.impressum[ik];if(!Object.keys(draft.impressum).length)delete draft.impressum;changed();return;}
   var s=S(ui.admSeason);if(!s)return;
   var v=el.type==='checkbox'?el.checked:el.value,id=el.dataset.id,r=null;
@@ -2663,8 +2670,8 @@ function applyField(f,el){
     case 's-salary':s.noSalary=!v;break;
     case 't-name':if(t&&v.trim())t.name=v.trim();break;
     case 't-color':if(t)t.color=v;break;
-    case 'd-name':if(d&&v.trim())d.name=v.trim();break;
-    case 'd-team':if(d)d.team=v;break;
+    case 'd-name':if(d&&v.trim()){var altN=d.name,za0=draft.marktZuteilung,z0=mwZiel();d.name=v.trim();if(za0&&z0&&s.id===z0.id&&altN!==d.name&&za0[altN]!=null){za0[d.name]=za0[altN];delete za0[altN];}}break;
+    case 'd-team':if(d){d.team=v;mwSyncZu(s,d);}break;
     case 'd-nat':if(d)d.nat=v;break;
     case 'd-active':if(d)d.active=v;break;
     case 'd-role':if(d)d.role=v;break;
@@ -2757,7 +2764,7 @@ function doAction(act,el){
         teams:base?clone(base.teams):[],drivers:base?clone(base.drivers.filter(function(d){return d.active!==false;})):[],races:[]};
       draft.seasons.unshift(ns);ui.admSeason=ns.id;ui.admRace=null;changed();break;}
     case 'addTeam':s=S(ui.admSeason);if(s){var nt={id:uid(),name:'Neues Team',color:'#8E95A2'};s.teams.push(nt);changed();render();var el1=document.getElementById('tn-'+nt.id);if(el1){el1.focus();el1.select();}return;}break;
-    case 'delTeam':s=S(ui.admSeason);if(s&&!usedTeam(s,id)){s.teams=s.teams.filter(function(t){return t.id!==id;});s.drivers.forEach(function(d){if(d.team===id)d.team='';});changed();}break;
+    case 'delTeam':s=S(ui.admSeason);if(s&&!usedTeam(s,id)){s.teams=s.teams.filter(function(t){return t.id!==id;});s.drivers.forEach(function(d){if(d.team===id)d.team='';});mwSyncTeamWeg(s,id);changed();}break;
     case 'newsOpen':ui.newsId=id||null;if(ui.view!=='news'){location.hash='news';}window.scrollTo(0,0);break;
     case 'myLogout':try{localStorage.removeItem('gfl-bereich-me');localStorage.setItem('gfl-gast','1');}catch(e){}break;
     case 'gateSkip':try{localStorage.setItem('gfl-gast','1');}catch(e){}break;
@@ -2809,7 +2816,7 @@ function doAction(act,el){
         });}}
       if(parts[0]==='delTeam'){s=S(ui.admSeason);var dt=parts[1];if(s){
         s.teams=s.teams.filter(function(t){return t.id!==dt;});
-        s.drivers.forEach(function(d){if(d.team===dt)d.team='';});
+        s.drivers.forEach(function(d){if(d.team===dt)d.team='';});mwSyncTeamWeg(s,dt);
         s.races.forEach(function(r){(r.results||[]).concat(r.quali||[],r.sprint&&r.sprint.results||[]).forEach(function(x){if(x.t===dt)x.t='';});});
       }}
       if(parts[0]==='delSprint'){s=S(ui.admSeason);if(s)s.races.forEach(function(x){if(x.id===parts[1])delete x.sprint;});ui.admSess='rennen';}

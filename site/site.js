@@ -738,7 +738,7 @@ D.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data
 D.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const t=e.target.closest&&e.target.closest('tr[data-rb]');if(t){e.preventDefault();t.click()}});
 
 /* Marktwerte */
-const MR=G.mwRaw||{teams:[],fahrer:[]},MA=(G.raw&&G.raw.marktZuteilung)||{},SEATS=2,MS={open:null,sc:'all',sel:null};
+const MR=G.mwRaw||{teams:[],fahrer:[]},MA=(()=>{/* Marktwerte-Teams = Fahrer-Teams der kommenden Saison aus dem Stewards-Büro (gleicher Eintrag, 20.12.2026) */const r=G.raw||{},o=Object.assign({},r.marktZuteilung||{});let z=null,zd='';(r.seasons||[]).filter(x=>!x.demo).forEach(x=>{const d=(x.races||[]).map(q=>q.date||'').filter(Boolean).sort()[0]||'9999';if(!z||d>zd){z=x;zd=d}});if(z)(z.drivers||[]).forEach(d=>{if(d.team&&d.active!==false)o[d.name]=d.team});return o})(),SEATS=2,MS={open:null,sc:'all',sel:null};
 const mwId=f=>f.id||Object.keys(NAME).find(k=>NAME[k]===f.name)||'';
 const mwVals=(x,name,rs)=>{const VL=MR.verlauf&&MR.verlauf[x.id]&&MR.verlauf[x.id][name],d=x.drivers.find(y=>y.name===name),id=d?d.id:'';let on=false;
  const f=(MR.fahrer||[]).find(y=>y.name===name),E=MR.saisonEnde&&MR.saisonEnde[x.id]&&MR.saisonEnde[x.id][name],base=E!=null?E:(f?f.wert:null);

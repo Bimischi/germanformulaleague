@@ -78,12 +78,16 @@ function img(k){return IMG+k+'.webp';}
 function sha(txt){var b=new TextEncoder().encode(txt);return crypto.subtle.digest('SHA-256',b).then(function(h){return Array.prototype.map.call(new Uint8Array(h),function(x){return ('0'+x.toString(16)).slice(-2);}).join('');});}
 
 /* ---------- Daten aufbauen ---------- */
+/* Marktwerte-Teams = Fahrer-Teams der kommenden Saison aus dem Stewards-Büro (gleicher Eintrag, 20.12.2026) */
+function mwZuteilung(D){var o={},k,z=null,zd='';var M=D.marktZuteilung||{};for(k in M)o[k]=M[k];
+  (D.seasons||[]).filter(function(x){return !x.demo;}).forEach(function(x){var d=(x.races||[]).map(function(r){return r.date||'';}).filter(Boolean).sort()[0]||'9999';if(!z||d>zd){z=x;zd=d;}});
+  if(z)(z.drivers||[]).forEach(function(d){if(d.team&&d.active!==false)o[d.name]=d.team;});return o;}
 function build(){
   /* Aktuelle Saison = neueste Saison mit mindestens einem gefahrenen Rennen (geplante Saisons ohne Ergebnis zählen noch nicht) */
   var seasons=DATA.seasons.filter(function(x){return !x.demo;});SEA=seasons[0];seasons.forEach(function(x){if((x.races||[]).some(done))SEA=x;});var s=SEA;
   var dr={},tr={};driverRows(s).forEach(function(r){dr[r.id]=r.total;});teamRows(s).forEach(function(r){tr[r.id]=r.total;});
   var mw={};(MWD.fahrer||[]).forEach(function(f){mw[f.name]=f.wert;});
-  var zu=DATA.marktZuteilung||{},seen={};
+  var zu=mwZuteilung(DATA),seen={};
   s.drivers.forEach(function(d){if(d.active===false||seen[d.name])return;seen[d.name]=1;
     DRV.push({n:d.name,id:d.id,t0:d.team||'',t:zu[d.name]||d.team||'',w:mw[d.name]||0,pts:dr[d.id]||0});});
   (MWD.fahrer||[]).forEach(function(f){if(!seen[f.name]){seen[f.name]=1;DRV.push({n:f.name,id:f.id,t0:'',t:zu[f.name]||'',w:f.wert,pts:0});}});
@@ -944,7 +948,9 @@ function vRank(){
 window.GB={rpc:rpc,online:function(){return ONLINE;},prof:function(){return PROFILES;},team:function(){var d=ME&&D(ME);return d?T(d.t0):null;},P:function(){return P;},ME:function(){return ME;},V:V,money:money,save:save,toast:toast,esc:esc,eur:eur,render:render,renderMain:renderMain,vBets:vBets,ob:ob};
 function start(){
   var bust='?t='+Date.now();
-  Promise.all([fetch('daten.json'+bust).then(function(r){return r.json();}),fetch('marktwerte.json'+bust).then(function(r){return r.json();}),fetch('bereich-codes.json'+bust).then(function(r){return r.json();}).catch(function(){return {};}),fetch('bewertung.json'+bust).then(function(r){return r.json();}).catch(function(){return {};})])
+  /* Ligadaten plus Änderungen aus Stewards-Büro und Kalender, die GitHub noch nicht übernommen hat (site/abgleich.js) */
+  var dat=fetch('daten.json'+bust).then(function(r){return r.json();});
+  Promise.all([window.GFLAbgleich?GFLAbgleich.laden(dat):dat,fetch('marktwerte.json'+bust).then(function(r){return r.json();}),fetch('bereich-codes.json'+bust).then(function(r){return r.json();}).catch(function(){return {};}),fetch('bewertung.json'+bust).then(function(r){return r.json();}).catch(function(){return {};})])
   .then(function(res){DATA=res[0];MWD=res[1];CODES=res[2];BEW=res[3]||{};build();
     var m=ls('gfl-bereich-me');var tab=(location.hash||'').slice(1);if(['acc','hub','home','vault','mkt','shop','bets','drv','rank','casino'].indexOf(tab)>=0)V.tab=tab==='bets'?'casino':tab;if(tab==='bets')V.cz='bets';
     loadProfiles();
