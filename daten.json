@@ -3190,7 +3190,7 @@
     {
      "id": "x0ts2jvy",
      "name": "Max",
-     "team": "mer",
+     "team": "haa",
      "nat": "de",
      "active": true
     },
@@ -3259,7 +3259,7 @@
     {
      "id": "xwhsogjz",
      "name": "Mick",
-     "team": "sau",
+     "team": "haa",
      "nat": "",
      "active": true
     },
@@ -3704,17 +3704,17 @@
   "Mesota": "rbr",
   "Mehlone": "rb",
   "Crashturtle2000": "rb",
-  "Max": "mer",
+  "Max": "haa",
   "Schuppi2010": "fer",
   "DON-FUCHSER88": "ast",
   "Danolo Frenzi": "ast",
   "Luca": "alp",
   "Blackgost": "sau",
-  "Mick": "sau",
+  "Mick": "haa",
   "rpd": "sau"
  },
  "abgleich": {
   "k": 2,
-  "st": 26
+  "st": 27
  }
 }
