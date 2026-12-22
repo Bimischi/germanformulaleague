@@ -142,5 +142,7 @@ body.cz-on .pnav{background:linear-gradient(90deg,#2a0d0a,#140807 60%)}
 @media (hover:none),(max-width:700px){.pfx{display:none}}
 #pnav .fx-car{color:var(--car,var(--hc));filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 3px #ffffff66)}
 /* Ton-Schalter im Poker */
-.kton{display:flex;align-items:center;gap:10px;white-space:nowrap;font:700 18px var(--f-display);letter-spacing:1.5px;text-transform:uppercase;padding:10px 18px 10px 14px;border-radius:999px;border:1.5px solid #c9a24a;color:#f3e6bf;background:linear-gradient(#2c1e14,#140d08);box-shadow:0 4px 10px #0008;cursor:pointer;transition:filter .15s}
-.kton:hover{filter:brightness(1.25)}.kton svg{width:28px;height:28px}.kton.aus{color:#9a8a66;border-color:#ffffff2a}
+.kton{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:0 0 8px}
+.kton button{display:flex;align-items:center;gap:8px;white-space:nowrap;font:700 14px var(--f-display);letter-spacing:1px;text-transform:uppercase;min-height:44px;padding:8px 16px 8px 12px;border-radius:999px;border:1.5px solid #c9a24a;color:#f3e6bf;background:linear-gradient(#2c1e14,#140d08);cursor:pointer;transition:filter .15s}
+.kton button:hover{filter:brightness(1.25)}.kton svg{width:22px;height:22px}.kton input{width:150px;height:44px;margin:0;accent-color:#e6c879;cursor:pointer}
+.kton.aus button{color:#9a8a66;border-color:#ffffff2a}.kton.aus input{opacity:.35}

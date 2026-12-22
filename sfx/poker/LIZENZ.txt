@@ -1,4 +1,46 @@
 Poker-Geräusche der GFL-Website
-Quelle: "Casino Audio" (Version 1.1) von Kenney Vleugels, https://kenney.nl
-Lizenz: Creative Commons Zero (CC0 1.0), https://creativecommons.org/publicdomain/zero/1.0/
-Für die Website in Mono-MP3 (64 kbit/s) umgewandelt, Dateinamen wie im Original.
+Alle Dateien: Creative Commons Zero (CC0 1.0), https://creativecommons.org/publicdomain/zero/1.0/
+Zugeschnitten, gleich laut gemacht und in kleine Mono-MP3 (64 kbit/s) umgewandelt.
+
+Datei | Original | Sammlung | Autor | Quelle
+auf-1.mp3 | cards-pack-open-1.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+auf-2.mp3 | cards-pack-open-2.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+auf-3.mp3 | cards-pack-take-out-2.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+zu-1.mp3 | card-shove-4.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+zu-2.mp3 | card-place-1.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+zu-3.mp3 | cards-pack-take-out-1.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+mischen-1.mp3 | card-shuffle.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+geben-1.mp3 | card-slide-1.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+geben-2.mp3 | card-slide-2.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+geben-3.mp3 | card-slide-3.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+geben-4.mp3 | card-slide-4.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+legen-1.mp3 | card-place-2.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+legen-2.mp3 | card-place-3.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+legen-3.mp3 | card-place-4.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+legen-4.mp3 | card-slide-7.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+zeigen-1.mp3 | card-fan-1.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+zeigen-2.mp3 | card-fan-2.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+setzen-1.mp3 | chip-lay-1.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+setzen-2.mp3 | chip-lay-2.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+setzen-3.mp3 | chip-lay-3.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+setzen-4.mp3 | chips-stack-5.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+erhoehen-1.mp3 | chips-stack-1.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+erhoehen-2.mp3 | chips-stack-3.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+erhoehen-3.mp3 | chips-stack-4.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+erhoehen-4.mp3 | chips-handle-4.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+allin-1.mp3 | chips-handle-5.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+allin-2.mp3 | chips-handle-1.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+allin-3.mp3 | chips-handle-6.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+einsammeln-1.mp3 | chips-collide-1.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+einsammeln-2.mp3 | chips-collide-2.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+einsammeln-3.mp3 | chips-collide-3.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+einsammeln-4.mp3 | chips-collide-4.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+passen-1.mp3 | card-shove-1.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+passen-2.mp3 | card-shove-2.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+passen-3.mp3 | card-shove-3.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+pot-1.mp3 | chips-handle-2.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+pot-2.mp3 | chips-handle-3.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+pot-3.mp3 | chips-handle-4.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+gewinn-1.mp3 | chips-handle-6.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+gewinn-2.mp3 | chips-handle-5.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+gewinn-3.mp3 | chips-handle-1.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
