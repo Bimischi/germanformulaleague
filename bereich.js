@@ -55,7 +55,7 @@ var GEN=[['NVDA','Nvidia','Chips & KI',64,1.8,'#76B900'],['AMD','AMD','Chips',38
 /* weitere echte Sponsoren der Formel-1-Teams (Stand 2025/26, ab 03.12.2026): Ticker -> [Team, Hinweis]. Kurs wie Weltmarkt (simuliert), steht in der Börse beim Team */
 var SPX={MSFT:['mer'],META:['mer','WhatsApp'],ADS:['mer'],QCOM:['mer','Snapdragon'],CRWD:['mer'],MNST:['mer'],HPQ:['fer','Titelsponsor'],SHEL:['fer'],IBM:['fer'],UCG:['fer'],PUM:['fer'],
   GOOG:['mcl','Google'],KO:['mcl'],DELL:['mcl'],HLT:['mcl'],F:['rbr','Motorenpartner ab 2026'],XOM:['rbr','Mobil 1'],XYZ:['rb','Cash App'],BOSS:['rb'],KOM:['wil'],SAN:['wil'],
-  TM:['haa','Toyota Gazoo Racing'],CTSH:['ast'],HMC:['ast','Motorenpartner ab 2026'],COIN:['ast'],RNO:['alp','Eigentümer'],MELI:['alp'],VOW:['sau','Audi-Konzern, Werksteam ab 2026']};var DATA,SEA,MWD,CODES,BEW={},DRV=[],TEAMS=[],STOCKS=[],WINS=[],HIST={},EV=[],NEWS=[],D0,NDAYS,P=null,ME=null;
+  TM:['haa','Toyota Gazoo Racing'],CTSH:['ast'],HMC:['ast','Motorenpartner ab 2026'],COIN:['ast'],RNO:['alp','Eigentümer'],MELI:['alp'],VOW:['sau','Audi-Konzern, Werksteam ab 2026']};var DATA,SEA,MWD,BEW={},DRV=[],TEAMS=[],STOCKS=[],WINS=[],HIST={},EV=[],NEWS=[],D0,NDAYS,P=null,ME=null;
 var V={tab:'acc',sel:'F1X',qty:1000,cat:'house',visit:null,edit:false},shown=0,slot=Math.floor(Date.now()/TICK);
 
 /* ---------- Helfer ---------- */
@@ -740,9 +740,7 @@ function act(a,id){track(a,id);
     err.textContent='Wird geprüft …';
     rpc('claim_driver',{p_name:id,p_code:v}).then(function(st){ONLINE=true;login(id,st);loadProfiles();toast('<b>Angemeldet.</b> Willkommen, '+esc(id)+'! Dein Spielstand liegt jetzt sicher auf dem GFL-Server.');}).catch(function(e){
       if(!/Code passt nicht/.test(e.message)){err.textContent='Server nicht erreichbar ('+e.message+'). Bitte gleich nochmal versuchen.';return;}
-      if(!CODES){err.textContent='Der Code passt nicht zu '+id+'.';return;}
-      var names=Object.keys(CODES);Promise.all(names.map(function(n){return sha(n+':'+v);})).then(function(hs){var o=null;hs.forEach(function(x,i){if(x===CODES[names[i]])o=names[i];});
-        err.textContent=o?'Dieser Code gehört zu '+o+'. Geh zurück und wähle '+o+' aus.':'Der Code passt nicht zu '+id+'. Bitte genau abtippen oder einen neuen Code bei der Ligaleitung holen.';});});return;}
+      err.textContent='Der Code passt nicht zu '+id+'. Bitte genau abtippen oder einen neuen Code bei der Ligaleitung holen.';});return;}
   if(ME&&a==='send'){var amt=Math.floor(+((document.getElementById('tamt')||{}).value)||0),note=(((document.getElementById('tnote')||{}).value)||'').trim().slice(0,120);
     if(!ONLINE){toast('Überweisen geht nur mit Server-Verbindung.');return;}
     if(amt<1){toast('Bitte mindestens 1 € eingeben.');return;}if(amt>P.cash){toast('Nicht genug Geld auf dem Konto.');return;}
@@ -974,8 +972,8 @@ function start(){
   var bust='?t='+Date.now();
   /* Ligadaten plus Änderungen aus Stewards-Büro und Kalender, die GitHub noch nicht übernommen hat (site/abgleich.js) */
   var dat=fetch('daten.json'+bust).then(function(r){return r.json();});
-  Promise.all([window.GFLAbgleich?GFLAbgleich.laden(dat):dat,fetch('marktwerte.json'+bust).then(function(r){return r.json();}),fetch('bereich-codes.json'+bust).then(function(r){return r.json();}).catch(function(){return {};}),fetch('bewertung.json'+bust).then(function(r){return r.json();}).catch(function(){return {};})])
-  .then(function(res){DATA=res[0];MWD=res[1];CODES=res[2];BEW=res[3]||{};build();
+  Promise.all([window.GFLAbgleich?GFLAbgleich.laden(dat):dat,fetch('marktwerte.json'+bust).then(function(r){return r.json();}),fetch('bewertung.json'+bust).then(function(r){return r.json();}).catch(function(){return {};})])
+  .then(function(res){DATA=res[0];MWD=res[1];BEW=res[2]||{};build();
     var m=ls('gfl-bereich-me');var tab=(location.hash||'').slice(1);if(['acc','hub','home','vault','mkt','shop','bets','drv','rank','casino'].indexOf(tab)>=0)V.tab=tab==='bets'?'casino':tab;if(tab==='bets')V.cz='bets';
     loadProfiles();
     if(m&&D(m)){sb('/rest/v1/players?select=state&name=eq.'+encodeURIComponent(m)).then(function(rows){if(rows&&rows.length){ONLINE=true;login(m,rows[0].state);}else{ME=null;ls('gfl-bereich-me',null);render();ob('code',m);var e=document.getElementById('codeerr');if(e)e.textContent='Bitte einmal deinen Code eingeben: Mein Bereich speichert jetzt auf dem GFL-Server. Bist du auf einem anderen Gerät angemeldet, wird dieses dort abgemeldet.';}})
