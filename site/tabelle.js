@@ -27,6 +27,7 @@ var FLAG={
   gb:UJ,us:US,
   au:'<rect width="30" height="20" fill="#012169"/><g transform="scale(.5)">'+UJ+'</g><circle cx="7.5" cy="15.5" r="1.7" fill="#fff"/><circle cx="23" cy="4" r="1" fill="#fff"/><circle cx="19.5" cy="9" r="1" fill="#fff"/><circle cx="26.5" cy="8.5" r="1" fill="#fff"/><circle cx="23" cy="16" r="1.1" fill="#fff"/>'
 };
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function flag(code,cls){
   if(!code) return '';
   var b=FLAG[code];

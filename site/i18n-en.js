@@ -264,6 +264,7 @@ window.GFLI18N&&GFLI18N.start({
 "Bitcoin schwankt deutlich stärker als Gold, neuer Kurs alle 30 Sekunden. Nur Spielgeld, kein echter Bitcoin.": "Bitcoin swings much more than gold, new price every 30 seconds. Play money only, no real Bitcoin.",
 "Bitte eine Anzahl Jetons eingeben.": "Please enter a number of chips.",
 "Bitte einmal deinen Code eingeben: Mein Bereich speichert jetzt auf dem GFL-Server. Bist du auf einem anderen Gerät angemeldet, wird dieses dort abgemeldet.": "Please enter your code once: My Area now saves on the GFL server. If you are logged in on another device, that one will be logged out.",
+"Bitte melde dich hier einmal mit deinem Zugangscode an. Den aktuellen Code bekommst du privat von der Ligaleitung. Dein Spielstand bleibt erhalten.": "Please log in here once with your access code. You get the current code privately from the league management. Your progress is kept.",
 "Bitte gib deinen Code ein.": "Please enter your code.",
 "Bitte gib vorher kurz dein Alter an": "Please tell us your age first",
 "Bitte lade die Seite in einem Moment neu.": "Please reload the page in a moment.",

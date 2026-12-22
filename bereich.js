@@ -68,6 +68,7 @@ function ini(n){return n.replace(/[^A-Za-z]/g,'').slice(0,2).toUpperCase()||'?';
 function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
 function byId(a,id){for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null;}
+function kuerzel(id){return String(id).toUpperCase().replace(/[^A-Z0-9]/g,'')||'X';}
 function T(id){return byId(TEAMS,id);}
 function D(n){for(var i=0;i<DRV.length;i++)if(DRV[i].n===n)return DRV[i];return null;}
 function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}}
@@ -92,9 +93,9 @@ function build(){
     DRV.push({n:d.name,id:d.id,t0:d.team||'',t:zu[d.name]||d.team||'',w:mw[d.name]||0,pts:dr[d.id]||0});});
   (MWD.fahrer||[]).forEach(function(f){if(!seen[f.name]){seen[f.name]=1;DRV.push({n:f.name,id:f.id,t0:'',t:zu[f.name]||'',w:f.wert,pts:0});}});
   DRV.sort(function(a,b){return b.w-a.w||a.n.localeCompare(b.n);});
-  s.teams.forEach(function(t){var sp=SP[t.id]||[t.name,t.id.toUpperCase(),1,1],m=byId(MWD.teams||[],t.id);
-    TEAMS.push({id:t.id,name:t.name,color:t.color||'#4A505C',sp:sp[0],tk:sp[1],base:sp[2],vol:sp[3],tp:tr[t.id]||0,min:m?m.min:0});});
-  var TINV=TEAMS.map(function(t){var x=TI[t.id]||[t.name+' Racing',t.id.toUpperCase()+'R'];return {id:t.id,name:t.name,color:t.color,sp:x[0],tk:x[1],team:true,vol:1};});
+  s.teams.forEach(function(t){var sp=SP[t.id]||[t.name,kuerzel(t.id),1,1],m=byId(MWD.teams||[],t.id);
+    TEAMS.push({id:t.id,name:t.name,color:farbe(t.color),sp:sp[0],tk:sp[1],base:sp[2],vol:sp[3],tp:tr[t.id]||0,min:m?m.min:0});});
+  var TINV=TEAMS.map(function(t){var x=TI[t.id]||[t.name+' Racing',kuerzel(t.id)+'R'];return {id:t.id,name:t.name,color:t.color,sp:x[0],tk:x[1],team:true,vol:1};});
   var G=GEN.map(function(g){var o=SPX[g[0]];return {id:'gen-'+g[0],name:g[2],color:g[5],sp:g[1],tk:g[0],gen:true,vol:g[4],base:g[3],of:o&&T(o[0])?o[0]:'',ofn:o?o[1]||'':''};}),spon=[];
   TEAMS.forEach(function(t){spon.push(t);G.forEach(function(x){if(x.of===t.id)spon.push(x);});});
   STOCKS=[{id:'etf',name:'Ganze Liga',color:'#FFCC00',sp:'Formel 1',tk:'F1X',etf:true}].concat(TINV,spon,G.filter(function(x){return !x.of;}));
@@ -177,9 +178,33 @@ function sb(path,body){return sbAuth().then(function(s){return fetch(SB_URL+path
   .then(function(r){return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null;}catch(e){}if(!r.ok)throw new Error((j&&j.message)||('Serverfehler '+r.status));return j;});});}
 function rpc(fn,args){return sb('/rest/v1/rpc/'+fn,args||{});}
 function pushNow(){clearTimeout(pushT);return ONLINE&&ME?rpc('save_state',{p_state:P}):Promise.resolve();}
-function save(){if(!ME)return;ls('gfl-bereich:'+ME,P);if(ONLINE){clearTimeout(pushT);pushT=setTimeout(function(){rpc('save_state',{p_state:P}).catch(function(e){console.warn('Speichern auf dem Server fehlgeschlagen',e);});},700);}}
+var NEUAN='Bitte melde dich hier einmal mit deinem Zugangscode an. Den aktuellen Code bekommst du privat von der Ligaleitung. Dein Spielstand bleibt erhalten.';
+/* Gerät ist nicht mehr verknüpft (neue Codes oder Anmeldung auf einem anderen Gerät): nach dem Code fragen statt still weiterzuspielen */
+function abgemeldet(){if(!ONLINE||!ME)return;ONLINE=false;var m=ME;ob('code',m);var e=document.getElementById('codeerr');if(e)e.textContent=NEUAN;}
+function save(){if(!ME)return;ls('gfl-bereich:'+ME,P);if(ONLINE){clearTimeout(pushT);pushT=setTimeout(function(){rpc('save_state',{p_state:P}).catch(function(e){console.warn('Speichern auf dem Server fehlgeschlagen',e);if(/verknüpft/.test(e&&e.message))abgemeldet();});},700);}}
 function pullInbox(){if(!ONLINE||!ME)return;rpc('claim_inbox').then(function(r){if(!r||!(+r.amount))return;(r.log||[]).forEach(function(x){if(!x)return;var neg=+x.amount<0;money(+x.amount,(neg?'Abbuchung durch ':'Überweisung von ')+x.from+(x.note?' („'+x.note+'“)':''));});if(+r.amount<0)toast('<b>Ablöse abgebucht:</b> '+eur(-r.amount)+((r.log||[]).filter(Boolean)[0]&&r.log.filter(Boolean)[0].note?'<br>'+esc(r.log.filter(Boolean)[0].note):''));else toast('<b>Geld erhalten:</b> '+eur(+r.amount));}).catch(function(){});}
-function loadProfiles(){return fetch(SB_URL+'/rest/v1/profiles?select=*',{headers:{apikey:SB_KEY}}).then(function(r){return r.ok?r.json():[];}).then(function(l){PROFILES={};(l||[]).forEach(function(p){PROFILES[p.name]=p;});if(V.tab==='drv'||V.tab==='rank'||V.tab==='acc')renderMain();}).catch(function(){});}
+/* Spielstände und Profile in feste Form bringen: Zahlen sind Zahlen, Listen sind Listen, Kennungen kommen aus dem Katalog */
+function zahl(v){v=+v;return isFinite(v)?v:0;}
+function farbe(c){return /^#[0-9a-fA-F]{3,8}$/.test(c)?c:'#4A505C';}
+function istObj(o){return !!o&&typeof o==='object'&&!Array.isArray(o);}
+function zahlen(o,F){if(istObj(o))(F||Object.keys(o)).forEach(function(k){if(o[k]!=null&&typeof o[k]!=='number')o[k]=zahl(o[k]);});return o;}
+function posten(h){if(!istObj(h))return {};Object.keys(h).forEach(function(k){if(!/^[A-Z0-9]{1,16}$/.test(k)||!istObj(h[k])){delete h[k];return;}h[k].n=zahl(h[k].n);h[k].cost=zahl(h[k].cost);});return h;}
+function profilForm(p){var L=function(a,K){return Array.isArray(a)?a.filter(function(id){return byId(K,id);}):[];};
+  return {name:String(p.name),house:byId(HOUSES,p.house)?p.house:null,houses:L(p.houses,HOUSES),cars:L(p.cars,CARS),watches:L(p.watches,WATCHES),extras:L(p.extras,EXTRAS),
+    gold:Math.max(0,Math.round(zahl(p.gold))),cash:p.cash==null?null:zahl(p.cash),hold:posten(p.hold),ach:istObj(p.ach)?p.ach:null};}
+function standForm(s){var kn=function(a){return Array.isArray(a)?a.filter(function(x){return typeof x==='string'&&/^[A-Za-z0-9]{1,16}$/.test(x);}):[];},L;
+  s.cash=zahl(s.cash);s.hold=posten(s.hold);if(!istObj(s.paid))s.paid={};
+  s.ledger=(Array.isArray(s.ledger)?s.ledger:[]).filter(istObj);s.ledger.forEach(function(x){x.l=String(x.l==null?'':x.l);x.v=zahl(x.v);x.at=zahl(x.at);zahlen(x,['chg','dv']);});
+  L=s.life=istObj(s.life)?s.life:blank().life;['houses','cars','watches','extras'].forEach(function(k){L[k]=kn(L[k]);});if(L.house!=null&&!byId(HOUSES,L.house))L.house=null;
+  if(!ACCS.some(function(a){return a[0]===L.acc;}))L.acc='glas';if(L.hb!=null)L.hb=istObj(L.hb)?zahlen(L.hb):{};
+  L.shelf=(Array.isArray(L.shelf)?L.shelf:[]).map(function(k){return typeof k==='string'?k:null;});L.lager=(Array.isArray(L.lager)?L.lager:[]).filter(function(k){return typeof k==='string';});
+  ['gold','btc'].forEach(function(k){if(s[k]!=null){if(istObj(s[k])){s[k].n=zahl(s[k].n);s[k].cost=zahl(s[k].cost);}else delete s[k];}});
+  if(s.bets!=null){s.bets=(Array.isArray(s.bets)?s.bets:[]).filter(istObj);s.bets.forEach(function(b){zahlen(b,['lo','hi','stake','odds','pos','at']);b.label=String(b.label==null?'':b.label);});}
+  ['nz','rp','rr','rf','ach','sonderOk','divPaid'].forEach(function(k){if(s[k]!=null)s[k]=istObj(s[k])?zahlen(s[k]):{};});zahlen(s,['seen','seenRank']);
+  if(s.use!=null){if(!istObj(s.use))s.use={};['t','a','d'].forEach(function(k){s.use[k]=istObj(s.use[k])?zahlen(s.use[k]):{};});zahlen(s.use,['last']);if(s.use.g!=null)s.use.g=istObj(s.use.g)?zahlen(s.use.g):{};}
+  if(s.cz!=null){if(istObj(s.cz)){zahlen(s.cz,['j','buy','pk']);s.cz.s=istObj(s.cz.s)?s.cz.s:{};Object.keys(s.cz.s).forEach(function(k){if(istObj(s.cz.s[k]))zahlen(s.cz.s[k]);else delete s.cz.s[k];});}else delete s.cz;}
+  return s;}
+function loadProfiles(){return fetch(SB_URL+'/rest/v1/profiles?select=*',{headers:{apikey:SB_KEY}}).then(function(r){return r.ok?r.json():[];}).then(function(l){PROFILES={};(Array.isArray(l)?l:[]).forEach(function(p){if(p&&p.name)PROFILES[p.name]=profilForm(p);});if(V.tab==='drv'||V.tab==='rank'||V.tab==='acc')renderMain();}).catch(function(){});}
 /* Punktegeld je Saison: ptMoney aus der Verwaltung, sonst 25.000 € (Nutzer, 12.12.2026); wdcMoney = eigener Meister-Bonus */
 function ptRate(){return SEA.ptMoney!=null?+SEA.ptMoney:RATE;}
 function wdcBonus(){return SEA.wdcMoney!=null?+SEA.wdcMoney:raceCount()>=20?1e7:5e6;}
@@ -286,7 +311,7 @@ function settle(d){
   save();
 }
 function login(name,srv){ME=name;ls('gfl-bereich-me',name);
-  var fresh=!(srv&&typeof srv==='object'&&Object.keys(srv).length);P=fresh?(ls('gfl-bereich:'+name)||blank()):srv;
+  var fresh=!(srv&&typeof srv==='object'&&Object.keys(srv).length);P=fresh?ls('gfl-bereich:'+name):srv;P=standForm(istObj(P)?P:blank());
   var b=blank();Object.keys(b).forEach(function(k){if(P[k]==null)P[k]=b[k];});Object.keys(b.life).forEach(function(k){if(P.life[k]==null)P.life[k]=b.life[k];});
   Object.keys(OLDTK).forEach(function(o){var h=P.hold[o];if(h){var n=OLDTK[o],x=P.hold[n]||{n:0,cost:0};x.n+=h.n;x.cost+=h.cost;P.hold[n]=x;delete P.hold[o];}});
   shown=P.cash;V.prevVisit=P.seen||(P.use&&P.use.last)||0;V.wnDone=false;V.achReady=false;syncShelf();ls('gfl-bereich:'+name,P);if(ONLINE&&fresh)pushNow().catch(function(){});ob();render();payouts();pullInbox();setTimeout(function(){V.achReady=true;if(V.tab==='acc')whatsNew();},900);}
@@ -365,7 +390,7 @@ function mgBoard(){
   var kls=['F1','GT3','GT4'];all.forEach(function(r){if(r.spiel===MG.sp&&kls.indexOf(r.klasse)<0)kls.push(r.klasse);});kls.sort();
   var sts=['melbourne'];all.forEach(function(r){if(sts.indexOf(r.strecke)<0)sts.push(r.strecke);});
   var sel=function(k,opts){return '<select onchange="mgSet(\''+k+'\',this.value)">'+opts.map(function(o){return '<option value="'+esc(o[0])+'"'+(MG[k]===o[0]?' selected':'')+'>'+esc(o[1])+'</option>';}).join('')+'</select>';};
-  var cap=function(s){return s.charAt(0).toUpperCase()+s.slice(1);};
+  var cap=function(s){s=String(s==null?'':s);return s.charAt(0).toUpperCase()+s.slice(1);};
   var h='<div class="mg-flt">'+sel('sp',Object.keys(G.SPIELE).map(function(k){return [k,G.SPIELE[k]];}))+sel('st',sts.map(function(s){return [s,cap(s)];}))+
     sel('kl',kls.map(function(k){return [k,k];}))+sel('art',Object.keys(G.ARTEN).map(function(k){return [k,G.ARTEN[k]];}))+'</div>';
   var L=all.filter(function(r){return r.spiel===MG.sp&&r.strecke===MG.st&&r.klasse===MG.kl&&r.art===MG.art;});
@@ -465,7 +490,7 @@ function vDrivers(){
       (function(){var pr=PROFILES[sel.n],x='',cars=(pr&&pr.cars)||[],wa=(pr&&pr.watches)||[];
         if(pr&&pr.house){var hh=byId(HOUSES,pr.house);if(hh)x+='<div class="house-hero" style="height:230px;margin-top:14px;background-image:url('+img('h_'+hh.id+'_ext')+')"><div class="room-tag"><b>'+esc(hh.n)+'</b><small>'+esc(sel.n)+' wohnt hier</small></div></div>';}
         if(cars.length)x+='<p class="eyebrow" style="margin-top:12px">Garage ('+cars.length+')</p><div class="dmini">'+cars.map(function(c){var cc=byId(CARS,c);return cc?'<img src="'+img('c_'+c)+'" alt="" title="'+esc(cc.n)+'" style="height:58px">':'';}).join('')+'</div>';
-        if(wa.length)x+='<p class="eyebrow" style="margin-top:12px">Uhren ('+wa.length+')</p><div class="dmini">'+wa.map(function(c){return '<img src="'+img('w_'+c)+'" alt="" style="height:58px">';}).join('')+'</div>';
+        if(wa.length)x+='<p class="eyebrow" style="margin-top:12px">Uhren ('+wa.length+')</p><div class="dmini">'+wa.map(function(c){var w=byId(WATCHES,c);return w?'<img src="'+img('w_'+w.id)+'" alt="" title="'+esc(w.n)+'" style="height:58px">':'';}).join('')+'</div>';
         var pa=sel.n===ME&&P?P.ach:pr&&pr.ach;if(pa){var ak=ACHL.filter(function(a){return pa[a.id];}).sort(function(a,b){return 'psgb'.indexOf(a.t)-'psgb'.indexOf(b.t);});if(ak.length)x+='<p class="eyebrow" style="margin-top:12px">Erfolge ('+ak.length+' von '+ACHL.length+')</p><div class="ach-row sm">'+ak.slice(0,12).map(function(a){return badge(a,true);}).join('')+'</div>';}
         if(pr&&pr.gold)x+='<p class="muted" style="margin-top:10px">Im Tresor: <b style="color:#ffe08a">'+pr.gold+' Goldbarren</b></p>';
         if(!pr)x+='<p class="muted" style="margin-top:12px">'+esc(sel.n)+' hat „Mein Bereich“ noch nicht genutzt.</p>';else if(!pr.house&&!cars.length)x+='<p class="muted" style="margin-top:12px">Noch keine Villa und keine Autos.</p>';
@@ -694,7 +719,7 @@ function ob(step,who){
     '<p class="eyebrow">Fahrer der GFL</p><div class="dlist">'+DRV.map(function(d){var t=T(d.t0)||{color:'#4A505C',name:'ohne Team'};return '<button class="drow" style="--tc:'+t.color+'" data-a="pick" data-id="'+esc(d.n)+'"><i></i><span class="ava" style="--tc:'+t.color+'">'+ini(d.n)+'</span><span><b>'+esc(d.n)+'</b><br><small>'+esc(t.name)+'</small></span><small class="muted">›</small></button>';}).join('')+'</div>';
   if(step==='code'){var d=D(who),t=T(d.t0)||{color:'#4A505C',name:'ohne Team'};
     h='<h2>Zugangscode</h2><p class="lead">Gib den Code ein, den du von der Ligaleitung bekommen hast.</p><div class="pick"><span class="ava" style="--tc:'+t.color+'">'+ini(d.n)+'</span><div><b>'+esc(d.n)+'</b><span class="muted">'+esc(t.name)+'</span></div></div>'+
-      '<input class="code-in" id="codein" maxlength="13" placeholder="GFL-····-····" autocomplete="off" spellcheck="false"><div class="code-err" id="codeerr"></div><button class="btn" style="width:100%;padding:12px" data-a="code" data-id="'+esc(d.n)+'">Anmelden</button>'+
+      '<input class="code-in" id="codein" maxlength="40" placeholder="GFL-····-····" autocapitalize="characters" autocomplete="off" spellcheck="false"><div class="code-err" id="codeerr"></div><button class="btn" style="width:100%;padding:12px" data-a="code" data-id="'+esc(d.n)+'">Anmelden</button>'+
       '<div class="lock"><span>🔒</span><span>Kein Passwort, keine E-Mail. Den Code bekommst du privat von der Ligaleitung. Dein Spielstand liegt sicher auf dem GFL-Server.</span></div><button class="back" data-a="who">Zurück zur Auswahl</button>';}
   if(step==='guest')h='<div class="ob-logo"><img src="logo.png" alt=""></div><h2>Willkommen!</h2><p class="lead">Als Gast kannst du dir die Börse und die Trophäenschränke ansehen. Mitspielen geht mit einem Fahrer-Account: Melde dich dazu im Discord bei der Ligaleitung.</p><button class="btn" style="width:100%" data-a="close">Weiter als Gast</button><button class="back" data-a="who">Zurück</button>';
   o.innerHTML='<div class="ov"><div class="ob">'+(step!=='who'?'':'<button class="back" style="margin:0 0 6px auto" data-a="close">Schließen ✕</button>')+h+'</div></div>';
@@ -735,8 +760,8 @@ function act(a,id){track(a,id);
     return;}
   if(a==='pick'){ob('code',id);return;}
   if(a==='code'){var raw=(document.getElementById('codein').value||'').toUpperCase().replace(/[^A-Z0-9]/g,''),err=document.getElementById('codeerr');
-    if(raw.indexOf('GFL')!==0)raw='GFL'+raw;var v=raw.length===11?raw.slice(0,3)+'-'+raw.slice(3,7)+'-'+raw.slice(7):raw;
-    if(!v){err.textContent='Bitte gib deinen Code ein.';return;}
+    if(raw.indexOf('GFL')!==0)raw='GFL'+raw;var v='GFL-'+(raw.slice(3).match(/.{1,4}/g)||[]).join('-');
+    if(raw.length<4){err.textContent='Bitte gib deinen Code ein.';return;}
     err.textContent='Wird geprüft …';
     rpc('claim_driver',{p_name:id,p_code:v}).then(function(st){ONLINE=true;login(id,st);loadProfiles();toast('<b>Angemeldet.</b> Willkommen, '+esc(id)+'! Dein Spielstand liegt jetzt sicher auf dem GFL-Server.');}).catch(function(e){
       if(!/Code passt nicht/.test(e.message)){err.textContent='Server nicht erreichbar ('+e.message+'). Bitte gleich nochmal versuchen.';return;}
@@ -976,7 +1001,7 @@ function start(){
   .then(function(res){DATA=res[0];MWD=res[1];BEW=res[2]||{};build();
     var m=ls('gfl-bereich-me');var tab=(location.hash||'').slice(1);if(['acc','hub','home','vault','mkt','shop','bets','drv','rank','casino'].indexOf(tab)>=0)V.tab=tab==='bets'?'casino':tab;if(tab==='bets')V.cz='bets';
     loadProfiles();
-    if(m&&D(m)){sb('/rest/v1/players?select=state&name=eq.'+encodeURIComponent(m)).then(function(rows){if(rows&&rows.length){ONLINE=true;login(m,rows[0].state);}else{ME=null;ls('gfl-bereich-me',null);render();ob('code',m);var e=document.getElementById('codeerr');if(e)e.textContent='Bitte einmal deinen Code eingeben: Mein Bereich speichert jetzt auf dem GFL-Server. Bist du auf einem anderen Gerät angemeldet, wird dieses dort abgemeldet.';}})
+    if(m&&D(m)){sb('/rest/v1/players?select=state&name=eq.'+encodeURIComponent(m)).then(function(rows){if(rows&&rows.length){ONLINE=true;login(m,rows[0].state);}else{ME=null;ls('gfl-bereich-me',null);render();ob('code',m);var e=document.getElementById('codeerr');if(e)e.textContent=NEUAN;}})
       .catch(function(){login(m);toast('Server gerade nicht erreichbar, Spielstand nur auf diesem Gerät.');});}
     else{render();if(!ls('gfl-bereich-seen')){ls('gfl-bereich-seen',1);ob('who');}}})
   .catch(function(e){document.getElementById('main').innerHTML='<div class="panel"><h3>Daten konnten nicht geladen werden</h3><p class="muted">'+esc(e&&e.message)+'</p></div>';});

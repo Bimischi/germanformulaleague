@@ -10,6 +10,27 @@
   var KEY = 'sb_publishable_zoC5b-PDcL0FT6MnL7FMNw_kNTcREWl'; // öffentlicher Schlüssel, nur Lesen
   var KERN = 'site/kern.mjs?v=20261220b', LS = 'gfl-abgleich', MAXW = 3000;
 
+  /* Ligadaten in feste Form bringen, bevor eine Seite sie zeichnet: Kennungen nur aus Buchstaben, Ziffern, _ und -,
+     Zahlen als Zahlen, Farben als #hex, Daten als JJJJ-MM-TT. Gültige Daten bleiben unverändert (gleiches Objekt). */
+  var KENN = ['id', 'd', 't', 'team', 's', 'r', 'fl', 'pole', 'clean', 'ot', 'dotd', 'flag', 'nat', 'type', 'role'],
+    ZAHL = ['p', 'weekend', 'at', 'grid', 'laps', 'flPoint', 'polePoint', 'cleanPoint', 'otPoint', 'dotdPoint', 'attendPoint', 'ptMoney', 'wdcMoney'];
+  function kenn(v) { return String(v).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 60); }
+  function form(o) {
+    if (Array.isArray(o)) { o.forEach(form); return; }
+    if (!o || typeof o !== 'object') return;
+    Object.keys(o).forEach(function (k) {
+      var v = o[k];
+      if (v == null || v === '') return;
+      if (KENN.indexOf(k) >= 0) { if (typeof v !== 'string' || kenn(v) !== v) o[k] = kenn(typeof v === 'object' ? '' : v); }
+      else if (ZAHL.indexOf(k) >= 0) { if (typeof v !== 'number' && !(typeof v === 'string' && isFinite(v))) o[k] = 0; }
+      else if (k === 'points' || k === 'sprintPoints') o[k] = (Array.isArray(v) ? v : []).map(function (n) { return isFinite(n) ? Number(n) : 0; });
+      else if (k === 'color') { if (!/^#[0-9a-fA-F]{3,8}$/.test(v)) o[k] = '#4A505C'; }
+      else if (k === 'date') { if (!/^\d{4}-\d\d-\d\d$/.test(v)) o[k] = ''; }
+      else form(v);
+    });
+  }
+  function sauber(D) { try { if (D && Array.isArray(D.seasons)) { form(D.seasons); form(D.penaltyRules); } } catch (e) { console.warn('Abgleich', e); } return D; }
+
   function rpc(fn, seit, sel) {
     return fetch(SB + fn + (sel ? '?select=' + sel : ''), {
       method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' },
@@ -48,7 +69,8 @@
   }
   // Für die Website: Ligadaten laden und offene Änderungen darauflegen. Die kleine Abfrage startet sofort mit dem
   // zuletzt gesehenen Zeiger; passt er nicht zu daten.json, wird mit dem richtigen nachgefragt.
-  function laden(datenPromise) {
+  function laden(datenPromise) { return ladenRoh(datenPromise).then(sauber); }
+  function ladenRoh(datenPromise) {
     // index.html startet die kleine Abfrage schon vorab (GFLPRE.ids), sonst hier mit dem gemerkten Zeiger
     var pre = window.GFLPRE && window.GFLPRE.ids; if (pre) delete window.GFLPRE.ids;
     var g = pre ? pre.z : gemerkt(), vor = pre ? pre.p.catch(function () { return null; }) : g ? ids(g).catch(function () { return null; }) : null;
@@ -67,7 +89,8 @@
   }
   window.GFLAbgleich = {
     laden: laden,
-    anwenden: function (D) { return anwenden(D).catch(function (e) { console.warn('Abgleich', e); return D; }); },
+    anwenden: function (D) { return anwenden(D).catch(function (e) { console.warn('Abgleich', e); return D; }).then(sauber); },
+    sauber: sauber,
     offen: null
   };
 })();

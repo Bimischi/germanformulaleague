@@ -975,7 +975,7 @@ header.top{background:#0a0b0e;border-bottom:3px solid var(--red)}
 <div id="app"><p class="loading">Ergebnisse werden geladen …</p></div>
 <script src="bereich-icons.js?v=202612071930"></script>
 <script src="strecken.js?v=202612152000"></script>
-<script src="site/abgleich.js?v=20261220b"></script>
+<script src="site/abgleich.js?v=20261222a"></script>
 <script>
 (function(){
 'use strict';
@@ -1496,7 +1496,7 @@ function posCell(s,r,d,noSpr){
   if(!done(r)) return '<span class="cell na">·</span>';
   if(!x) return '<span class="cell na" title="Nicht teilgenommen">–</span>';
   var cls,txt,tip=[r.short||r.name];
-  if(x.s){cls=x.s.toLowerCase();txt=x.s;tip.push(x.s);}
+  if(x.s){cls=String(x.s).toLowerCase().replace(/[^a-z]/g,'');txt=x.s;tip.push(x.s);}
   else{txt=x.p;cls=x.p<=3?'p'+x.p:(+s.points[x.p-1]?'pz':'out');tip.push('P'+x.p);}
   var p=pts(s,r,d),sx=sprintRes(r,d);if(sx)tip.push('Sprint '+(sx.s||'P'+sx.p));if(r.full)tip.push('100-%-Rennen');if(sx)tip.push('davon Sprint '+fmtP(sPts(s,r,d)));tip.push(fmtP(p)+' Pkt');
   if(r.pole===d){cls+=' pole';tip.push('Pole'+(r.poleTime?' '+r.poleTime:''));}
@@ -1621,7 +1621,7 @@ var PEN_DEF=[[3,'grid'],[5,'grid'],[7,'grid'],[9,'grid'],[10,'grid'],[11,'grid']
 var PEN_TYPES=[['grid','Grid-Strafe'],['quali','Ausschluss vom Qualifying'],['season','Ausschluss aus der laufenden Saison']];
 function penSteps(){
   var st=(draft.penaltyRules&&draft.penaltyRules.steps&&draft.penaltyRules.steps.length)?draft.penaltyRules.steps:PEN_DEF.map(function(x){return {at:x[0],type:x[1],grid:1};});
-  return st.map(function(x){return {at:Math.max(1,+x.at||1),type:x.type||'grid',grid:Math.max(1,+x.grid||1)};}).sort(function(a,b){return a.at-b.at;});
+  return st.map(function(x){return {at:Math.max(1,+x.at||1),type:PEN_TYPES.some(function(t){return t[0]===x.type;})?x.type:'grid',grid:Math.max(1,+x.grid||1)};}).sort(function(a,b){return a.at-b.at;});
 }
 function penRulesW(){if(!draft.penaltyRules||!draft.penaltyRules.steps||!draft.penaltyRules.steps.length)draft.penaltyRules={steps:penSteps()};return draft.penaltyRules;}
 function penSortSteps(){var R=penRulesW();R.steps.sort(function(a,b){return (+a.at||0)-(+b.at||0);});}
@@ -2324,15 +2324,18 @@ var USG_ACT={bplace:'Wette abgegeben',buy:'Im Shop gekauft',buyS:'Aktie gekauft'
 /* Daten kommen live aus Supabase (Funktion admin_usage). Sie gibt die Spielstände nur mit dem Schlüssel der Liga-Leitung heraus. */
 var USG_SB='https://vrcofsvkwnauopitufbi.supabase.co',USG_SBK='sb_publishable_zoC5b-PDcL0FT6MnL7FMNw_kNTcREWl',USG_NM=null;
 function usageNames(){if(USG_NM)return Promise.resolve(USG_NM);return fetch('bereich.js').then(function(r){return r.text();}).then(function(t){var m,re=/\{id:'([^']+)',n:'([^']+)'/g,o={};while((m=re.exec(t)))if(!(m[1] in o))o[m[1]]=m[2];USG_NM=o;return o;}).catch(function(){USG_NM={};return USG_NM;});}
+/* Zähler aus den Spielständen: nur Zahlen übernehmen */
+function usageUse(u){var z=function(o){var r={};if(o&&typeof o==='object'&&!Array.isArray(o))Object.keys(o).forEach(function(k){var v=+o[k];if(isFinite(v))r[k]=v;});return r;};
+  return {t:z(u.t),a:z(u.a),last:+u.last||0,g:u.g?z(u.g):null};}
 function usageBuild(raw,NM){
   var nm=function(x){return uA(x).filter(function(v){return v!=null&&v!=='';}).map(function(v){return NM[v]||String(v);});};
   var liga=[];((typeof DATA!=='undefined'&&DATA&&DATA.seasons)||[]).forEach(function(s){(s.drivers||[]).forEach(function(d){if(d.name&&liga.indexOf(d.name)<0)liga.push(d.name);});});
   var drivers=[],feed=[],seen={};
   uA(raw.players).forEach(function(p){var s=p.state||{},L=s.life||{},o={n:p.name,login:true,upd:p.upd};seen[p.name]=1;
     o.cash=Math.round(+s.cash||0);o.houses=nm(L.houses);o.cars=nm(L.cars);o.watches=nm(L.watches);o.extras=nm(L.extras);o.house=L.house?nm(L.house)[0]:null;
-    o.hold=[];if(s.hold&&typeof s.hold==='object')for(var tk in s.hold)if(s.hold[tk]&&s.hold[tk].n>0)o.hold.push({tk:tk,n:s.hold[tk].n});
+    o.hold=[];if(s.hold&&typeof s.hold==='object')for(var tk in s.hold)if(s.hold[tk]&&s.hold[tk].n>0)o.hold.push({tk:tk,n:+s.hold[tk].n});
     o.gold=s.gold?Math.round(+s.gold.n||0):0;var bl=uA(s.bets).filter(Boolean);o.bets=bl.length;o.betsOpen=bl.filter(function(b){return !b.st;}).length;
-    if(s.use)o.use=s.use;var led=uA(s.ledger).filter(Boolean);o.led=led.slice(0,10);
+    if(s.use&&typeof s.use==='object')o.use=usageUse(s.use);var led=uA(s.ledger).filter(Boolean);o.led=led.slice(0,10);
     led.slice(0,25).forEach(function(l){if(l.at)feed.push({n:p.name,l:l.l,v:Math.round(+l.v||0),at:+l.at});});drivers.push(o);});
   liga.forEach(function(n){if(!seen[n])drivers.push({n:n,login:false});});
   feed.sort(function(a,b){return b.at-a.at;});
@@ -2483,7 +2486,7 @@ function raceEditor(s,r){
   // Sessions
   var tabs=[['rennen','Rennergebnis',done(r)?'eingetragen':'offen'],['quali','Qualifying',(r.quali&&r.quali.length)?'eingetragen':'offen']];
   if(r.sprint) tabs.push(['sprint','Sprint',(sprintDone(r)?'eingetragen':'offen')+(sprintVenue(r).own?' · '+(sprintVenue(r).short||sprintVenue(r).track):'')+(spDate(r)?' · '+fmtDate(spDate(r)):'')]);
-  h+='<div class="ed-tabs" role="tablist">'+tabs.map(function(o){return '<button class="ed-tab" role="tab" data-act="admSess" data-id="'+o[0]+'" aria-selected="'+(sess===o[0])+'"><b>'+o[1]+'</b><small>'+o[2]+'</small></button>';}).join('')+
+  h+='<div class="ed-tabs" role="tablist">'+tabs.map(function(o){return '<button class="ed-tab" role="tab" data-act="admSess" data-id="'+o[0]+'" aria-selected="'+(sess===o[0])+'"><b>'+o[1]+'</b><small>'+esc(o[2])+'</small></button>';}).join('')+
     (r.full?'<div class="ed-tab full on" aria-disabled="true"><b>100-%-Rennen</b><small>alle Punkte doppelt</small></div>':'')+'</div>';
   var list=[],seen={};
   s.drivers.forEach(function(d){if(d.active!==false||resOf(r,d.id)||sprintRes(r,d.id)){seen[d.id]=1;list.push(d.id);}});
