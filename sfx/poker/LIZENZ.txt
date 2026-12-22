@@ -1,6 +1,6 @@
 Poker-Geräusche der GFL-Website
 Alle Dateien: Creative Commons Zero (CC0 1.0), https://creativecommons.org/publicdomain/zero/1.0/
-Zugeschnitten, gleich laut gemacht und in kleine Mono-MP3 (64 kbit/s) umgewandelt.
+Zugeschnitten, gleich laut gemacht und in kleine Mono-MP3 (80 kbit/s) umgewandelt.
 
 Datei | Original | Sammlung | Autor | Quelle
 auf-1.mp3 | cards-pack-open-1.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
@@ -40,7 +40,7 @@ passen-2.mp3 | card-shove-2.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl)
 passen-3.mp3 | card-shove-3.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
 pot-1.mp3 | chips-handle-2.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
 pot-2.mp3 | chips-handle-3.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
-pot-3.mp3 | chips-handle-4.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
-gewinn-1.mp3 | chips-handle-6.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
-gewinn-2.mp3 | chips-handle-5.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
-gewinn-3.mp3 | chips-handle-1.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+pot-3.mp3 | Mischung aus chips-handle-3 und chips-handle-2 | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+gewinn-1.mp3 | Mischung: Chip-Kaskade A | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+gewinn-2.mp3 | Mischung: Chip-Kaskade B | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+gewinn-3.mp3 | Mischung: Chip-Kaskade C | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips

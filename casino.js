@@ -290,12 +290,13 @@ function mpDo(k,fn,args,refund){if(!mpOk()){if(refund)J(refund);GB.toast('Der Me
 const TONL={auf:3,zu:3,mischen:1,geben:4,legen:4,zeigen:2,setzen:4,erhoehen:4,allin:3,einsammeln:4,passen:3,pot:3,gewinn:3};
 const TON={ctx:null,g:null,buf:{},lade:null,geste:0,log:[],letzt:{},zieh:0,nach:0,war:null,an:(()=>{try{return localStorage.getItem('gfl-cz-ton')!=='0';}catch(e){return true;}})(),
   vol:(()=>{try{const v=parseInt(localStorage.getItem('gfl-cz-vol'),10);return v>=0&&v<=100?v:60;}catch(e){return 60;}})()};
-const tonG=()=>Math.pow(TON.vol/100,2)*1.6;   // Regler wirkt gleichmäßig fürs Ohr, 60 % = angenehm leise
+const tonG=()=>Math.pow(TON.vol/100,2)*1.8;   // Regler wirkt gleichmäßig fürs Ohr, 60 % = angenehm leise
 function tonCtx(){if(TON.ctx)return TON.ctx;const ua=navigator.userActivation,AC=window.AudioContext||window.webkitAudioContext;
   if(!AC||!(TON.geste||(ua&&ua.hasBeenActive)))return null;try{TON.ctx=new AC();}catch(e){return null;}
-  TON.g=TON.ctx.createGain();TON.g.gain.value=tonG();TON.g.connect(TON.ctx.destination);return TON.ctx;}
+  TON.g=TON.ctx.createGain();TON.g.gain.value=tonG();   /* Begrenzer: auch bei voller Lautstärke und mehreren Tönen zugleich kratzt nichts */
+  const l=TON.ctx.createDynamicsCompressor();l.threshold.value=-8;l.knee.value=6;l.ratio.value=20;l.attack.value=.002;l.release.value=.12;TON.g.connect(l);l.connect(TON.ctx.destination);return TON.ctx;}
 function tonLaden(){if(TON.lade||!TON.an)return;const c=tonCtx();if(!c)return;
-  TON.lade=Promise.all([].concat(...Object.keys(TONL).map(k=>Array.from({length:TONL[k]},(_,i)=>k+'-'+(i+1)))).map(f=>fetch('sfx/poker/'+f+'.mp3?v=2').then(r=>r.ok?r.arrayBuffer():Promise.reject())
+  TON.lade=Promise.all([].concat(...Object.keys(TONL).map(k=>Array.from({length:TONL[k]},(_,i)=>k+'-'+(i+1)))).map(f=>fetch('sfx/poker/'+f+'.mp3?v=3').then(r=>r.ok?r.arrayBuffer():Promise.reject())
     .then(a=>new Promise((ok,no)=>c.decodeAudioData(a,ok,no))).then(b=>{TON.buf[f]=b;}).catch(()=>{})));}
 function tonSyn(k,z){const c=TON.ctx;
   const sin=(at,f,v,d)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(f,at);o.frequency.exponentialRampToValueAtTime(f*.6,at+d);
@@ -327,7 +328,7 @@ function pkTon(a,r){if(!a||!r||!r.seats||!a.seats||mpView()!=='pk')return;
     const mehr=(+p.inn||0)>(+q.inn||0)||(+p.bet||0)>(+q.bet||0);
     if(p.allin&&!q.allin)ton('allin');else if(mehr)ton(/erh/.test(p.last||'')?'erhoehen':'setzen',0,.9);
     else if(p.last!==q.last&&/checkt/.test(p.last||''))ton('klopfen');});
-  if(r.ph==='show'&&a.ph!=='show'){const sd=r.show&&Object.keys(r.show).length;if(sd)ton('zeigen',0,.8);if(r.seats.some(p=>p&&+p.win>0)){const ich=r.me>=0&&r.seats[r.me]&&+r.seats[r.me].win>0,t=sd?.8:.2;ton(ich?'gewinn':'pot',t,.9);if(ich)ton('erhoehen',t+.55,.7);}}
+  if(r.ph==='show'&&a.ph!=='show'){const sd=r.show&&Object.keys(r.show).length;if(sd)ton('zeigen',0,.8);if(r.seats.some(p=>p&&+p.win>0)){const ich=r.me>=0&&r.seats[r.me]&&+r.seats[r.me].win>0,t=sd?.8:.2;ton(ich?'gewinn':'pot',t,.9);}}
   if(r.ph==='hand'&&r.me>=0&&r.cur===r.me&&!(a.ph==='hand'&&a.cur===a.me))ton('dran',.3,.6);}
 const TONI={an:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
   aus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>'};
