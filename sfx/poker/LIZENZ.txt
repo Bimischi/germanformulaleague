@@ -10,6 +10,8 @@ zu-1.mp3 | card-shove-4.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | h
 zu-2.mp3 | card-place-1.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
 zu-3.mp3 | cards-pack-take-out-1.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
 mischen-1.mp3 | card-shuffle.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+mischen-2.mp3 | shuffle.wav | Playing Card Sounds | BMacZero | https://opengameart.org/content/playing-card-sounds
+mischen-3.mp3 | shuffleandbridge.wav | Playing Card Sounds | BMacZero | https://opengameart.org/content/playing-card-sounds
 geben-1.mp3 | card-slide-1.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
 geben-2.mp3 | card-slide-2.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
 geben-3.mp3 | card-slide-3.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
@@ -20,6 +22,7 @@ legen-3.mp3 | card-place-4.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) 
 legen-4.mp3 | card-slide-7.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
 zeigen-1.mp3 | card-fan-1.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
 zeigen-2.mp3 | card-fan-2.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+zeigen-3.mp3 | cut.wav | Playing Card Sounds | BMacZero | https://opengameart.org/content/playing-card-sounds
 setzen-1.mp3 | chip-lay-1.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
 setzen-2.mp3 | chip-lay-2.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
 setzen-3.mp3 | chip-lay-3.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
@@ -35,6 +38,10 @@ einsammeln-1.mp3 | chips-collide-1.ogg | Casino Audio 1.1 | Kenney Vleugels (ken
 einsammeln-2.mp3 | chips-collide-2.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
 einsammeln-3.mp3 | chips-collide-3.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
 einsammeln-4.mp3 | chips-collide-4.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+klopfen-1.mp3 | wood_hit_05.ogg (zweimal kurz nacheinander) | 100 CC0 metal and wood SFX | rubberduck | https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+klopfen-2.mp3 | wood_hit_07.ogg (zweimal kurz nacheinander) | 100 CC0 metal and wood SFX | rubberduck | https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+klopfen-3.mp3 | wood_hit_09.ogg (zweimal kurz nacheinander) | 100 CC0 metal and wood SFX | rubberduck | https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+dran-1.mp3 | bell_01.ogg | 100 CC0 SFX | rubberduck | https://opengameart.org/content/100-cc0-sfx
 passen-1.mp3 | card-shove-1.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
 passen-2.mp3 | card-shove-2.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
 passen-3.mp3 | card-shove-3.ogg | Casino Audio 1.1 | Kenney Vleugels (kenney.nl) | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips

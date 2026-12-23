@@ -287,7 +287,7 @@ function mpDo(k,fn,args,refund){if(!mpOk()){if(refund)J(refund);GB.toast('Der Me
 /* ---------- Poker-Geräusche: echte Aufnahmen (CC0, Quellen in sfx/poker/LIZENZ.txt), gebaut mit Skripte/Pokerton/bauen.py ----------
    Geladen wird erst im Poker und erst nach einer Berührung (Browser-Regel für Ton). Ein/aus merkt sich der Browser in „gfl-cz-ton“,
    die Lautstärke (0–100) in „gfl-cz-vol“. TONL = Anzahl der Varianten je Geräusch, Dateien heißen <Geräusch>-<Nummer>.mp3 */
-const TONL={auf:3,zu:3,mischen:1,geben:4,legen:4,zeigen:2,setzen:4,erhoehen:4,allin:3,einsammeln:4,passen:3,pot:3,gewinn:3};
+const TONL={auf:3,zu:3,mischen:3,geben:4,legen:4,zeigen:3,setzen:4,erhoehen:4,allin:3,einsammeln:4,passen:3,klopfen:3,dran:1,pot:3,gewinn:3};
 const TON={ctx:null,g:null,buf:{},lade:null,geste:0,log:[],letzt:{},zieh:0,nach:0,war:null,an:(()=>{try{return localStorage.getItem('gfl-cz-ton')!=='0';}catch(e){return true;}})(),
   vol:(()=>{try{const v=parseInt(localStorage.getItem('gfl-cz-vol'),10);return v>=0&&v<=100?v:60;}catch(e){return 60;}})()};
 const tonG=()=>Math.pow(TON.vol/100,2)*1.8;   // Regler wirkt gleichmäßig fürs Ohr, 60 % = angenehm leise
@@ -296,7 +296,7 @@ function tonCtx(){if(TON.ctx)return TON.ctx;const ua=navigator.userActivation,AC
   TON.g=TON.ctx.createGain();TON.g.gain.value=tonG();   /* Begrenzer: auch bei voller Lautstärke und mehreren Tönen zugleich kratzt nichts */
   const l=TON.ctx.createDynamicsCompressor();l.threshold.value=-8;l.knee.value=6;l.ratio.value=20;l.attack.value=.002;l.release.value=.12;TON.g.connect(l);l.connect(TON.ctx.destination);return TON.ctx;}
 function tonLaden(){if(TON.lade||!TON.an)return;const c=tonCtx();if(!c)return;
-  TON.lade=Promise.all([].concat(...Object.keys(TONL).map(k=>Array.from({length:TONL[k]},(_,i)=>k+'-'+(i+1)))).map(f=>fetch('sfx/poker/'+f+'.mp3?v=3').then(r=>r.ok?r.arrayBuffer():Promise.reject())
+  TON.lade=Promise.all([].concat(...Object.keys(TONL).map(k=>Array.from({length:TONL[k]},(_,i)=>k+'-'+(i+1)))).map(f=>fetch('sfx/poker/'+f+'.mp3?v=4').then(r=>r.ok?r.arrayBuffer():Promise.reject())
     .then(a=>new Promise((ok,no)=>c.decodeAudioData(a,ok,no))).then(b=>{TON.buf[f]=b;}).catch(()=>{})));}
 function tonSyn(k,z){const c=TON.ctx;
   const sin=(at,f,v,d)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(f,at);o.frequency.exponentialRampToValueAtTime(f*.6,at+d);
